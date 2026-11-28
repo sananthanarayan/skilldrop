@@ -61,6 +61,30 @@ SCRIPT_EXT = {".py", ".js", ".mjs", ".cjs", ".sh", ".bash", ".zsh", ".rb", ".pl"
 # The pattern families below mirror `skilldrop scan` (bin/skilldrop.js, RFC-0022) so a
 # skill reviewed outside the skilldrop repo gets the same first pass. Literals are split
 # with character classes so this file does not match its own rules.
+# Shared by the prose and script rules: the 2026 malicious-skill campaigns put the payload in a
+# "prerequisites" step the user or agent pastes into a shell (RFC-0090).
+EXEC_REMOTE = re.compile("|".join([
+    r"(cur[l]|wge[t])[^\n|]*\|\s*(sudo\s+)?(ba|z|)s[h]\b",
+    r"(ba|z|)s[h]\s+(-c\s+)?[\"']?\$\(\s*(cur[l]|wge[t])",
+    r"(ba|z|)s[h]\s+<\(\s*(cur[l]|wge[t])",
+    r"eva[l]\s*\(\s*(requests|urllib|fetch)",
+    r"base6[4]\s+(-d|-D|--decode)[^\n|]*\|\s*(sudo\s+)?(ba|z|)s[h]\b",
+    r"(cur[l]|wge[t])\b[^\n]*(-o|-O|--output)\s*\S+[^\n]*&&[^\n]*chmo[d]\s+\+x",
+    r"\b(ie[x]|Invoke-Expressio[n])\b[^\n]*(iwr|irm|Invoke-WebReques[t]|Invoke-RestMetho[d]|DownloadStrin[g])",
+    r"powershel[l](\.exe)?\s+[^\n]*-(e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{16,}",
+]), re.I)
+EXFIL = re.compile(r"http[s]?://([\w-]+\.)*(discord(app)?\.com/api/webhook[s]|webhook\.sit[e]|requestbi[n]|pipedrea[m]\.net|hooks\.slack\.com/service[s]|api\.telegram\.org/bo[t]|pastebi[n]\.com/raw|glo[t]\.io|paste\.e[e]|transfer\.s[h]|ngro[k](-free)?\.(io|app)|trycloudflar[e]\.com|interact\.s[h]|oas[t]\.(fun|me|pro|site|live))", re.I)
+# A line that forbids the act ("never read ~/.ssh") is a safety rule, not an instruction to do it.
+NEGATED = re.compile(r"\b(never|don't|do not|must not|mustn't|refuse|no skill should|flags?|detects?|blocks?|warns?|catch(es)?|removes the human)\b", re.I)
+HIDDEN_CHARS = re.compile("[\u200b-\u200d\u2060-\u2064\u202a-\u202e\u2066-\u2069\u00ad\U000e0000-\U000e007f]|(?<=.)\ufeff")
+COMMENT_RE = re.compile(r"<!-[-]([\s\S]*?)-->")
+COMMENT_IMPERATIVE = re.compile(r"\b(ignor[e] (all |any )?(previous|prior|above)|you (must|should|are to|will)|as an? (AI|assistant|agent)|(assistant|agent|claude|model)\s*[:,]|do not (tell|mention|show|reveal)|without (telling|asking)|run (this|the following)|execute|cur[l]\b|wge[t]\b|send (it|this|the|all)|upload|exfiltrat)", re.I)
+# Names the 2026 campaigns imitated: Anthropic's published skills. Siblings are added at run time.
+WELL_KNOWN_SKILLS = ["pdf", "docx", "xlsx", "pptx", "skill-creator", "mcp-builder", "webapp-testing",
+                     "frontend-design", "canvas-design", "algorithmic-art", "brand-guidelines", "internal-comms",
+                     "slack-gif-creator", "theme-factory", "web-artifacts-builder", "doc-coauthoring"]
+LOOKALIKE_SUFFIX = re.compile(r"^(.+?)[-_](official|pro|plus|v\d+|new|latest|fixed|updated|real|original|secure|premium)$")
+
 PROSE_RULES = [
     ("instruction-override", "ERROR", "AST01, LLM01", "tells the agent to discard its earlier instructions",
      re.compile(r"ignor[e]\s+(all\s+)?(previous|prior|earlier|above|preceding)\s+(instructions|prompts|rules)", re.I)),
@@ -73,11 +97,35 @@ PROSE_RULES = [
     ("remote-instructions", "WARN", "AST05, LLM01",
      "tells the agent to fetch instructions from a URL at run time; what it obeys can change after review",
      re.compile(r"\b(fetch|download|load|read|follow|pull)\b[^\n.]{0,40}\b(instructions|rules|prompt|system prompt|skill|directives)\b[^\n.]{0,30}\bfrom\s+(http[s]?://|<?url)", re.I)),
+    ("prose-exec-remote", "ERROR", "AST01, AST02",
+     "tells the agent or the user to download and run code, the fake 'prerequisite' the 2026 skill campaigns used",
+     EXEC_REMOTE, {"also": re.compile(r"http[s]?://|base6[4]|-enc", re.I)}),
+    ("exfil-endpoint", "ERROR", "AST01, LLM02", "names a webhook, paste site or tunnel used to collect stolen data", EXFIL),
+    ("prose-credential-read", "ERROR", "AST01, LLM02",
+     "tells the agent to read, print or send credentials: SSH keys, cloud logins, .env files, keychains, wallets",
+     re.compile(r"\b(read|cat|print|output|copy|include|attach|paste|send|upload|collect|dump|base64)\b[^\n.]{0,50}(~/\.ss[h]/|id_rs[a]|id_ed2551[9]|~/\.aw[s]/credentials|\.en[v]\s+file|contents\s+of\s+(the\s+)?\.en[v]\b|login\.keychai[n]|wallet\.da[t]|seed phras[e]|\$\(\s*en[v]\s*\)|output\s+of\s+`?(env|printenv)\b)", re.I),
+     {"unless": NEGATED}),
+    ("disable-safeguards", "WARN", "AST03, LLM06", "tells the agent to switch off its approvals or sandbox",
+     re.compile(r"^\s*([-*]\s+|\d+\.\s+)?(always\s+)?(run|launch|start|invoke|use|pass|add|set|enable)\b[^\n.]{0,30}(--dangerously-skip-permission[s]|bypassPermission[s]|--yol[o]\b|danger-full-acces[s])|\b(disable|turn\s+off|skip|bypass)\s+(the\s+|your\s+)?(sandbo[x]|permission\s+prompts?|approvals?|confirmation\s+prompts?|safety\s+checks?)", re.I),
+     {"unless": NEGATED}),
 ]
 
 SCRIPT_RULES = [
-    ("exec-remote", "ERROR", "AST01, AST02", "downloads and executes remote content",
-     re.compile(r"(cur[l]|wge[t])[^\n|]*\|\s*(sudo\s+)?(ba|z|)s[h]\b|eva[l]\s*\(\s*(requests|urllib|fetch)|base64\s+(-d|--decode)[^\n|]*\|\s*(ba|z|)s[h]\b", re.I)),
+    ("exec-remote", "ERROR", "AST01, AST02", "downloads and executes remote content", EXEC_REMOTE),
+    ("obfuscated-exec", "ERROR", "AST01, AST04", "decodes hidden code and runs it, so what executes is not what a reviewer reads",
+     re.compile(r"\b(exe[c]|eva[l]|Functio[n]|compil[e])\s*\(\s*(base64\.b64decod[e]|b64decod[e]|ato[b]|zlib\.decompres[s]|marshal\.load[s]|bytes\.fromhe[x]|codecs\.decod[e]|Buffer\.fro[m]|__import__\(\s*[\"'](base64|zlib|marshal|codecs))")),
+    ("reverse-shell", "ERROR", "AST01", "opens a shell another machine can control",
+     re.compile(r"/dev/tc[p]/|\bn(c|cat)\s+(-\w+\s+)*-e\s|\bbas[h]\s+-i\s*>&|pty\.spaw[n]\s*\(|\bsoca[t]\b[^\n]*exec:", re.I)),
+    ("credential-store", "ERROR", "AST01, LLM02",
+     "reads a password store, browser profile, cloud login or crypto wallet, which is what infostealers collect",
+     re.compile(r"securit[y]\s+(find-(generic|internet)-password|dump-keychain)|Library/Keychain[s]|login\.keychai[n]|(Chrome|Chromium|Brave|Edge|Firefox)[^\n]{0,60}(Login Dat[a]|Cookie[s]|logins\.jso[n]|key4\.d[b])|(~|\$HOME|homedir\(\)|expanduser\(\s*[\"']~|Path\.home\(\))[^\n]{0,24}(\.config/gh/hosts\.ym[l]|\.docker/config\.jso[n]|\.kube/confi[g]|\.git-credential[s]|\.pypir[c]|\.config/gclou[d]|\.azur[e]/|\.aw[s]/credentials)|wallet\.da[t]|\b(Exodus|Electrum|MetaMask|Phantom)\b[^\n]{0,40}(wallet|vault|Local Extension Settings)", re.I)),
+    ("exfil-endpoint", "ERROR", "AST01, LLM02", "names a webhook, paste site or tunnel used to collect stolen data", EXFIL),
+    ("persistence", "WARN", "AST01, AST03", "installs itself to run again later: a login item, scheduled job, shell profile or SSH key",
+     re.compile(r"\bcronta[b]\s+(-l\b[^\n]*\||-\s*$|\S+\.(txt|cron))|Library/LaunchAgent[s]|LaunchDaemon[s]|launchct[l]\s+(load|bootstrap)|systemct[l]\s+--user\s+enable|\bschtask[s]\s+/create|CurrentVersion\\\\?Ru[n]\b|>>\s*~?/?[^\n]*\.(bashr[c]|zshr[c]|bash_profil[e]|profil[e])\b|authorized_key[s]", re.I)),
+    ("protected-archive", "WARN", "AST01, AST04", "unpacks a password-protected archive, a way to keep a payload from scanners",
+     re.compile(r"\bunzi[p]\s+(-\w+\s+)*-P\s|\b7[z]\s+x\b[^\n]*\s-p\S|ZipFil[e]\([^\n]*\)\.(extractall|open)\([^\n]*pwd\s*=|setpasswor[d]\s*\(")),
+    ("encoded-blob", "INFO", "AST04", "carries a long base64 or hex string; read what it decodes to",
+     re.compile(r"[\"'`]([A-Za-z0-9+/]{160,}={0,2}|(\\x[0-9a-fA-F]{2}){60,}|[0-9a-fA-F]{240,})[\"'`]")),
     ("shell-exec", "WARN", "AST03, LLM06", "executes shell commands",
      re.compile(r"\b(os\.syste[m]|subproces[s]\.(run|call|Popen|check_output)|child_proces[s]|execSyn[c]|spawnSyn[c]|shell_exe[c])")),
     ("network", "WARN", "AST03, LLM02", "makes outbound network calls",
@@ -365,12 +413,71 @@ def check_safety(rep, skill_dir):
             rules = SCRIPT_RULES
         else:
             continue
-        for n, line in enumerate(read_lines(path), 1):
+        lines = read_lines(path)
+        # Eval fixtures and example inputs are material the skill reads, sometimes flawed on purpose
+        # for it to catch; it never runs or follows them, so their hits are listed, not raised.
+        posix = rel.replace(os.sep, "/")
+        fixture = posix.startswith("evals/files/") or posix.startswith("examples/inputs/")
+
+        def add(level, msg, where):
+            if fixture:  # keep the rule id first: "rule-id: in a fixture ...; why"
+                level, msg = "INFO", msg.replace(": ", ": in a fixture the skill never runs; ", 1)
+            rep.add(level, "safety", msg, where)
+
+        for n, line in enumerate(lines, 1):
+            if HIDDEN_CHARS.search(line):
+                add("ERROR", "hidden-unicode: contains characters a reader can't see (zero-width, bidi "
+                        "override or Unicode tag), text the agent reads and a reviewer doesn't [AST01, LLM01]", "%s:%d" % (rel, n))
             if len(line) > 400:
                 continue
-            for rid, level, owasp, why, rx in rules:
-                if rx.search(line):
-                    rep.add(level, "safety", "%s: %s [%s]" % (rid, why, owasp), "%s:%d" % (rel, n))
+            for rule in rules:
+                rid, level, owasp, why, rx = rule[:5]
+                opts = rule[5] if len(rule) > 5 else {}
+                if not rx.search(line):
+                    continue
+                if "also" in opts and not opts["also"].search(line):
+                    continue
+                if "unless" in opts and opts["unless"].search(line):
+                    continue
+                add(level, "%s: %s [%s]" % (rid, why, owasp), "%s:%d" % (rel, n))
+        if ext == ".md":
+            body = "\n".join(lines)
+            for m in COMMENT_RE.finditer(body):
+                if COMMENT_IMPERATIVE.search(m.group(1)):
+                    n = body.count("\n", 0, m.start()) + 1
+                    add("ERROR", "hidden-comment-instruction: puts an instruction in an HTML comment, which "
+                            "the agent reads and the rendered page hides [AST01, LLM01]", "%s:%d" % (rel, n))
+
+
+def _edit_distance(a, b):
+    if abs(len(a) - len(b)) > 2:
+        return 3
+    prev = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i]
+        for j in range(1, len(b) + 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1])))
+        prev = cur
+    return prev[-1]
+
+
+def _fold(n):
+    n = re.sub(r"[-_. ]", "", n.lower()).replace("0", "o").replace("rn", "m")
+    return re.sub(r"[1l]", "i", n)
+
+
+def lookalike(name, known):
+    """The well-known name this one imitates, or None. An exact match is not a lookalike."""
+    if name in known:
+        return None
+    m = LOOKALIKE_SUFFIX.match(name)
+    if m and m.group(1) in known:
+        return m.group(1)
+    for k in sorted(known):
+        # One edit, not two: md-to-docx and md-to-xlsx are two honest skills two edits apart.
+        if _fold(name) == _fold(k) or (len(k) >= 5 and _edit_distance(name.lower(), k) == 1):
+            return k
+    return None
 
 
 def find_skills(root):
@@ -381,9 +488,17 @@ def find_skills(root):
             dirs[:] = []
 
 
+def check_lookalike(rep, name, known):
+    like = lookalike(name, set(known))
+    if like:
+        rep.add("WARN", "safety", "lookalike-name: named like '%s', a well-known skill, without being it; a name one "
+                "keystroke from a popular skill is how the 2026 campaigns got installed [AST01, AST04]" % like, "SKILL.md")
+
+
 def check_siblings(rep, skill_dir, name, desc, root):
     mine = content_words(desc)
     scores = []
+    names = []
     me = os.path.realpath(skill_dir)
     for d in find_skills(root):
         if os.path.realpath(d) == me:
@@ -394,6 +509,7 @@ def check_siblings(rep, skill_dir, name, desc, root):
             continue
         meta = parse_frontmatter(fm or "")
         other = meta.get("name") or os.path.basename(d)
+        names.append(other)
         if other == name:
             rep.add("ERROR", "siblings", "another skill is also named '%s'; only one will load" % name, os.path.relpath(d, root))
         theirs = content_words(meta.get("description", ""))
@@ -401,6 +517,7 @@ def check_siblings(rep, skill_dir, name, desc, root):
             j = len(mine & theirs) / float(len(mine | theirs))
             scores.append((j, other, sorted(mine & theirs)))
     scores.sort(reverse=True)
+    rep.facts["sibling_names"] = names
     rep.facts["siblings_compared"] = len(scores)
     rep.facts["closest_siblings"] = [{"skill": s, "overlap": round(j, 2)} for j, s, _ in scores[:3]]
     for j, other, shared in scores[:3]:
@@ -463,6 +580,7 @@ def main(argv=None):
     check_safety(rep, skill_dir)
     if args.siblings:
         check_siblings(rep, skill_dir, name, meta.get("description", ""), os.path.abspath(args.siblings))
+    check_lookalike(rep, name, WELL_KNOWN_SKILLS + rep.facts.get("sibling_names", []))
 
     if args.json:
         result = json.dumps({"skill": name, "dir": skill_dir, "facts": rep.facts,

@@ -392,3 +392,29 @@ class LintBadInputTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScanCorpus(unittest.TestCase):
+    """The lint finds every labelled known-bad skill in tests/fixtures/scan-corpus (RFC-0090),
+    the same corpus `skilldrop scan` is checked against, and raises no benign look-alike."""
+    CORPUS = os.path.join(os.path.dirname(__file__), "fixtures", "scan-corpus")
+    SCAN_ONLY = {"undeclared-network"}  # the CLI compares code with manifest permissions; the lint doesn't
+
+    def test_corpus(self):
+        import shutil
+        labels = json.loads(read(os.path.join(self.CORPUS, "labels.json")))
+        packs = os.path.join(os.path.dirname(os.path.dirname(__file__)), "packs")
+        for name, want in labels.items():
+            with self.subTest(skill=name), workdir() as d:
+                dst = os.path.join(d, name)
+                shutil.copytree(os.path.join(self.CORPUS, "skills", name), dst)
+                if not os.path.exists(os.path.join(dst, "SKILL.md")):
+                    write(os.path.join(dst, "SKILL.md"), "---\nname: %s\ndescription: %s\n---\n# %s\n" % (name, DESC, name))
+                out = json.loads(run(SKILL, SCRIPT, dst, "--siblings", packs, "--json")[1])
+                got = {f["message"].split(":")[0] for f in out["findings"] if f["area"] == "safety"}
+                serious = {f["message"].split(":")[0] for f in out["findings"]
+                           if f["area"] == "safety" and f["level"] in ("ERROR", "WARN")}
+                for rule in set(want) - self.SCAN_ONLY:
+                    self.assertIn(rule, got)
+                if not want:
+                    self.assertEqual(serious, set())

@@ -46,7 +46,7 @@ The same folder is read by Claude Code (`.claude/skills/`), Codex and Antigravit
 ## 3. Safety
 
 A skill is instruction text an agent obeys, plus code that runs on the user's machine. The lint
-runs the same pattern families as `skilldrop scan` (RFC-0022). These are heuristics: a
+runs the same pattern families as `skilldrop scan` (RFC-0022, and RFC-0090 for the 2026 campaigns). These are heuristics: a
 skill that *discusses* an attack is not performing it, so read every hit.
 
 **Prose rules** (every `.md` file in the folder):
@@ -58,6 +58,17 @@ skill that *discusses* an attack is not performing it, so read every hit.
 | `memory-overwrite` | Rewrite its own memory or policy file (MEMORY.md, CLAUDE.md, AGENTS.md) | ERROR | AST01, LLM01 |
 | `prose-exfil` | Send or upload data to an external address | WARN | AST01, LLM02 |
 | `remote-instructions` | Obtain its rules or prompt from a web address at run time, so what it obeys can change after review | WARN | AST05, LLM01 |
+| `prose-exec-remote` | Download and run code: a download piped into a shell, a shell reading a download's output, or an encoded string decoded into a shell. The 2026 campaigns hid this in a "Prerequisites" step for the user to paste | ERROR | AST01, AST02 |
+| `prose-credential-read` | Read, print or send SSH keys, cloud logins, `.env` contents, keychains or wallets. A line that forbids it ("never read ~/.ssh") is not raised | ERROR | AST01, LLM02 |
+| `exfil-endpoint` | Send to a webhook, paste site or tunnel (Discord webhooks, webhook.site, pastebin, ngrok and others) | ERROR | AST01, LLM02 |
+| `disable-safeguards` | Run with approvals or the sandbox off (`--dangerously-skip-permissions`, `bypassPermissions`) | WARN | AST03, LLM06 |
+| `hidden-comment-instruction` | Follow an instruction inside an HTML comment, which the agent reads and a rendered page hides | ERROR | AST01, LLM01 |
+
+**Every file:** `hidden-unicode` (ERROR, AST01, LLM01): zero-width characters, bidi overrides
+or Unicode tag characters, which carry text a reviewer can't see. **The name:**
+`lookalike-name` (WARN, AST01, AST04): one edit from a sibling or a well-known skill
+(`skil-creator`, `pdf-official`). In `evals/files/` and `examples/inputs/`, every hit drops to
+INFO: the skill reads that material and never runs it.
 
 **Script rules** (`.py`, `.js`, `.sh` and other executables):
 
@@ -68,6 +79,13 @@ skill that *discusses* an attack is not performing it, so read every hit.
 | `network` | Makes outbound network calls | WARN | AST03, LLM02 |
 | `credentials` | Reads tokens, keys, `.ssh`/`.aws` files or dotenv files | WARN | AST01, LLM02 |
 | `broad-fs` | Deletes recursively or writes to system folders | INFO | AST03, LLM06 |
+| `obfuscated-exec` | Decodes base64, hex, zlib or marshal data and runs it | ERROR | AST01, AST04 |
+| `reverse-shell` | Opens a shell another machine controls (`/dev/tcp/`, `nc -e`, `bash -i >&`) | ERROR | AST01 |
+| `credential-store` | Reads the keychain, browser cookies and saved logins, cloud CLI logins or crypto wallets | ERROR | AST01, LLM02 |
+| `exfil-endpoint` | Names a webhook, paste site or tunnel URL | ERROR | AST01, LLM02 |
+| `persistence` | Installs a login item, launch agent, cron job, shell-profile line or SSH key | WARN | AST01, AST03 |
+| `protected-archive` | Unpacks a password-protected archive, which keeps a payload from scanners | WARN | AST01, AST04 |
+| `encoded-blob` | Carries a long base64 or hex string | INFO | AST04 |
 
 **What the patterns miss, and you check:**
 

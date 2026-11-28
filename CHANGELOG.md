@@ -8,6 +8,20 @@ cannot ship undocumented.
 Format: `## <version> — <YYYY-MM-DD>`, newest first, one bullet per user-visible change.
 Bullets say what a user can now do, not which files moved.
 
+## 1.19.0 — 2026-11-28
+
+- **`skilldrop scan` catches what the 2026 malicious-skill campaigns did** ([RFC-0090](docs/rfcs/0090-scan-2026-campaign-patterns.md)). It now flags:
+  - a "Prerequisites" step that has you paste a download-and-run command, base64 included;
+  - instructions to read SSH keys, cloud logins, `.env` files, keychains or wallets;
+  - webhook, paste-site and tunnel addresses;
+  - instructions hidden in HTML comments or invisible characters;
+  - code that decodes itself and runs, reverse shells, browser-profile and keychain reads, login items and shell-profile persistence, and password-protected archives;
+  - a third-party skill named one keystroke from a bundled or well-known one (`skil-creator`, `pdf-official`).
+
+  Against a labelled set of 23 known-bad skills, the old scan raised 3 at 🟥 or 🟧 and the new one raises 22, with the 23rd, a long encoded string, at 🟨. Of the 5 benign look-alikes, none is raised. The set is checked on every CI run. `skill-review` 0.2.0 runs the same rules and tells the reviewer to read a setup step as closely as a script.
+- **`--ide gemini` installs for Gemini CLI** ([RFC-0089](docs/rfcs/0089-native-cursor-and-gemini.md)), for the Code Assist Standard and Enterprise licences that still have it: `~/.gemini/skills`, or `.agents/skills` with `--project`. `--ide all` recognises `.gemini/` and `GEMINI.md`.
+- **`--ide cursor` no longer writes a `.cursor/rules/<skill>.mdc` pointer.** Cursor now finds `.cursor/skills/` on its own. `install`, `update` and `uninstall` remove pointers an older skilldrop wrote, and keep any rule you wrote yourself. `doctor` lists the stale ones.
+
 ## 1.18.1 — 2026-11-28
 
 - **`subagent-design` 0.2.0 can now simplify a multi-agent system, not only build one.** Before recommending a split, it tries the one-agent fixes first: procedures as skills loaded when needed, hard limits and lookups as tools, tools grouped by what the user is doing. Permission separation now counts as a reason to split. When you already run several agents, it gives a fold plan: tightly coupled specialists first, one at a time, each kept only if the folded version scores worse on an end-to-end eval run more than once. It also names three new anti-patterns: one agent per team, summaries as handoffs, and a router in front of a capable model. Run `skilldrop update` to pick it up.

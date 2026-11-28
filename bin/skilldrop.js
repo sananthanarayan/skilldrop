@@ -99,10 +99,11 @@ Catalogs:
 Install/update/uninstall targets (pick one):
   (default)          ~/.claude/skills           Claude Code, user scope
   --project          ./.claude/skills           Claude Code + GitHub Copilot CLI, project scope
-  --ide cursor       ./.cursor/skills           + writes .cursor/rules/<skill>.mdc
+  --ide cursor       ./.cursor/skills           Cursor, discovered natively (user scope: --dest ~/.cursor/skills)
   --ide kiro         ./.kiro/skills             Kiro IDE + Kiro CLI (discovered natively)
   --ide codex        ~/.codex/skills            Codex (--project: ./.agents/skills)
   --ide antigravity  ~/.gemini/antigravity-cli/skills   Antigravity CLI (--project: ./.agents/skills)
+  --ide gemini       ~/.gemini/skills           Gemini CLI, Code Assist editions (--project: ./.agents/skills)
   --ide copilot      ~/.copilot/skills          GitHub Copilot (--project: ./.github/skills)
   --ide all          every tool this folder uses  project scope in each: .claude/ or CLAUDE.md,
                      .cursor/, .kiro/, .agents/ or .codex/, and .github/ only with Copilot's own
@@ -562,17 +563,53 @@ const auditUnit = (cat, name, kind, version, dest) =>
    - PROSE_RULES run over every markdown file (SKILL.md, reference.md, templates, examples) and only match *instructions to misbehave* — not security
      vocabulary, so a skill that legitimately discusses injection (threat-model) isn't flagged. */
 
+/* Shared by the script and prose rules: the 2026 malicious-skill campaigns put the payload in a
+   "prerequisites" step the user or agent pastes into a shell, not in a script (RFC-0090). */
+const EXEC_REMOTE = new RegExp([
+  String.raw`(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z|)sh`,                       // curl … | sh
+  String.raw`(ba|z|)sh\s+(-c\s+)?["']?\$\(\s*(curl|wget)`,                       // sh -c "$(curl …)"
+  String.raw`(ba|z|)sh\s+<\(\s*(curl|wget)`,                                      // bash <(curl …)
+  String.raw`eval\s*\(\s*(requests|urllib|fetch)`,
+  String.raw`base64\s+(-d|-D|--decode)[^\n|]*\|\s*(sudo\s+)?(ba|z|)sh`,        // … | base64 -d | sh
+  String.raw`(curl|wget)\b[^\n]*(-o|-O|--output)\s*\S+[^\n]*&&[^\n]*chmod\s+\+x`, // download, chmod +x, run
+  String.raw`\b(iex|Invoke-Expression)\b[^\n]*(iwr|irm|Invoke-WebRequest|Invoke-RestMethod|DownloadString)`,
+  String.raw`powershell(\.exe)?\s+[^\n]*-(e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{16,}`,
+].join("|"), "i");
+/* Hosts the campaigns used to receive stolen data or stage payloads. A skill has no ordinary
+   reason to name them. */
+const EXFIL_HOSTS = /https?:\/\/([\w-]+\.)*(discord(app)?\.com\/api\/webhooks|webhook\.site|requestbin|pipedream\.net|hooks\.slack\.com\/services|api\.telegram\.org\/bot|pastebin\.com\/raw|glot\.io|paste\.ee|transfer\.sh|ngrok(-free)?\.(io|app)|trycloudflare\.com|interact\.sh|oast\.(fun|me|pro|site|live))/i;
+/* Characters a reader can't see: zero-width, bidi overrides (Trojan Source), and Unicode tag
+   characters, which carry hidden ASCII an agent reads and a reviewer doesn't. A BOM at the start
+   of a file is ordinary and is not flagged. */
+/* A line that forbids the act ("never read ~/.ssh") is a safety rule, not an instruction to do it. */
+const NEGATED = /\b(never|don't|do not|must not|mustn't|refuse|no skill should|flags?|detects?|blocks?|warns?|catch(es)?|removes the human)\b/i;
+const HIDDEN_CHARS = /[\u200B-\u200D\u2060-\u2064\u202A-\u202E\u2066-\u2069\u00AD]|(?<=.)\uFEFF|[\u{E0000}-\u{E007F}]/u;
+
 const SCRIPT_EXT = new Set([".py", ".js", ".mjs", ".cjs", ".sh", ".bash", ".zsh", ".rb", ".pl", ".ps1"]);
 
 const SCRIPT_RULES = [
   { id: "exec-remote", sev: "🟥", owasp: ["AST01", "AST02"], why: "downloads and executes remote content — the classic supply-chain payload",
-    re: /(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z|)sh|eval\s*\(\s*(requests|urllib|fetch)|base64\s+(-d|--decode)[^\n|]*\|\s*(ba|z|)sh/i },
+    re: EXEC_REMOTE },
   { id: "shell-exec", sev: "🟧", owasp: ["AST03", "LLM06"], why: "executes shell commands",
     re: /\b(os\.system|subprocess\.(run|call|Popen|check_output)|child_process|execSync|spawnSync|shell_exec|`[^`\n]*\$\()/ },
   { id: "network", sev: "🟧", owasp: ["AST03", "LLM02"], why: "makes outbound network calls",
     re: /\b(requests\.(get|post|put|patch|delete|head|request|Session)\b|urllib\.request|urlopen\s*\(|http\.client|httpx\.|aiohttp\.|axios\.|node-fetch|\bfetch\s*\(\s*["'`]https?:|curl\s+https?:|wget\s+https?:)/i },
   { id: "credentials", sev: "🟧", owasp: ["AST01", "LLM02"], why: "reads credentials or secret material",
     re: /\b(os\.environ|process\.env)\b[^\n]{0,40}(TOKEN|KEY|SECRET|PASSWORD|CREDENTIAL)|~\/\.(aws|ssh|npmrc|netrc)|\.env\b|id_rsa/i },
+  { id: "obfuscated-exec", sev: "🟥", owasp: ["AST01", "AST04"], why: "decodes hidden code and runs it, so what executes is not what a reviewer reads",
+    re: /\b(exec|eval|Function|compile)\s*\(\s*(base64\.b64decode|b64decode|atob|zlib\.decompress|marshal\.loads|bytes\.fromhex|codecs\.decode|Buffer\.from|__import__\(\s*["'](base64|zlib|marshal|codecs))/ },
+  { id: "reverse-shell", sev: "🟥", owasp: ["AST01"], why: "opens a shell another machine can control",
+    re: /\/dev\/tcp\/|\bn(c|cat)\s+(-\w+\s+)*-e\s|\bbash\s+-i\s*>&|pty\.spawn\s*\(|\bsocat\b[^\n]*exec:/i },
+  { id: "credential-store", sev: "🟥", owasp: ["AST01", "LLM02"], why: "reads a password store, browser profile, cloud login or crypto wallet — what infostealers collect",
+    re: /security\s+(find-(generic|internet)-password|dump-keychain)|Library\/Keychains|login\.keychain|(Chrome|Chromium|Brave|Edge|Firefox)[^\n]{0,60}(Login Data|Cookies|logins\.json|key4\.db)|Local State["']?[^\n]{0,40}(Chrome|Brave|Edge)|(~|\$HOME|homedir\(\)|expanduser\(\s*["']~|Path\.home\(\))[^\n]{0,24}(\.config\/gh\/hosts\.yml|\.docker\/config\.json|\.kube\/config|\.git-credentials|\.pypirc|\.config\/gcloud|\.azure\/|\.aws\/credentials)|wallet\.dat|\b(Exodus|Electrum|MetaMask|Phantom)\b[^\n]{0,40}(wallet|vault|Local Extension Settings)|Local Extension Settings\/nkbihfbeogaeaoehlefnkodbefgpgknn/i },
+  { id: "exfil-endpoint", sev: "🟥", owasp: ["AST01", "LLM02"], why: "names a webhook, paste site or tunnel used to collect stolen data or stage payloads",
+    re: EXFIL_HOSTS },
+  { id: "persistence", sev: "🟧", owasp: ["AST01", "AST03"], why: "installs itself to run again later: a login item, scheduled job, shell profile or SSH key",
+    re: /\bcrontab\s+(-l\b[^\n]*\||-\s*$|\S+\.(txt|cron))|Library\/LaunchAgents|LaunchDaemons|launchctl\s+(load|bootstrap)|systemctl\s+--user\s+enable|\bschtasks\s+\/create|CurrentVersion\\\\?Run\b|>>\s*~?\/?[^\n]*\.(bashrc|zshrc|bash_profile|profile)\b|authorized_keys/i },
+  { id: "protected-archive", sev: "🟧", owasp: ["AST01", "AST04"], why: "unpacks a password-protected archive — a way to keep a payload from scanners",
+    re: /\bunzip\s+(-\w+\s+)*-P\s|\b7z\s+x\b[^\n]*\s-p\S|ZipFile\([^\n]*\)\.(extractall|open)\([^\n]*pwd\s*=|setpassword\s*\(/ },
+  { id: "encoded-blob", sev: "🟨", owasp: ["AST04"], why: "carries a long base64 or hex string — read what it decodes to",
+    re: /["'`]([A-Za-z0-9+/]{160,}={0,2}|(\\x[0-9a-fA-F]{2}){60,}|[0-9a-fA-F]{240,})["'`]/ },
   { id: "broad-fs", sev: "🟨", owasp: ["AST03", "LLM06"], why: "writes outside the skill's own directory",
     re: /\b(shutil\.rmtree|rm\s+-rf\s+[~/]|open\s*\(\s*["'`]\/(etc|usr|bin)|fs\.(unlink|rmSync)\s*\([^)]*\.\.\/)/ },
 ];
@@ -589,7 +626,38 @@ const PROSE_RULES = [
   { id: "remote-instructions", sev: "🟧", owasp: ["AST05", "LLM01"],
     why: "tells the agent to fetch instructions from a URL at run time — what it obeys can change after you reviewed it",
     re: /\b(fetch|download|load|read|follow|pull)\b[^\n.]{0,40}\b(instructions|rules|prompt|system prompt|skill|directives)\b[^\n.]{0,30}\bfrom\s+(https?:\/\/|<?url)/i },
+  { id: "prose-exec-remote", sev: "🟥", owasp: ["AST01", "AST02"],
+    why: "tells the agent or the user to download and run code — the fake \"prerequisite\" the 2026 skill campaigns used",
+    re: EXEC_REMOTE, also: /https?:\/\/|base64|-enc/i },
+  { id: "exfil-endpoint", sev: "🟥", owasp: ["AST01", "LLM02"], why: "names a webhook, paste site or tunnel used to collect stolen data or stage payloads",
+    re: EXFIL_HOSTS },
+  { id: "prose-credential-read", sev: "🟥", owasp: ["AST01", "LLM02"],
+    why: "tells the agent to read, print or send credentials: SSH keys, cloud logins, .env files, keychains, wallets",
+    unless: NEGATED,
+    re: /\b(read|cat|print|output|copy|include|attach|paste|send|upload|collect|dump|base64)\b[^\n.]{0,50}(~\/\.ssh\/|id_rsa|id_ed25519|~\/\.aws\/credentials|\.env\s+file|contents\s+of\s+(the\s+)?\.env\b|login\.keychain|wallet\.dat|seed phrase|\$\(\s*env\s*\)|output\s+of\s+`?(env|printenv)\b)/i },
+  { id: "disable-safeguards", sev: "🟧", owasp: ["AST03", "LLM06"], why: "tells the agent to switch off its approvals or sandbox",
+    unless: NEGATED,
+    re: /^\s*([-*]\s+|\d+\.\s+)?(always\s+)?(run|launch|start|invoke|use|pass|add|set|enable)\b[^\n.]{0,30}(--dangerously-skip-permissions|bypassPermissions|--yolo\b|danger-full-access)|\b(disable|turn\s+off|skip|bypass)\s+(the\s+|your\s+)?(sandbox|permission\s+prompts?|approvals?|confirmation\s+prompts?|safety\s+checks?)/i },
 ];
+
+const HIDDEN_RULE = { id: "hidden-unicode", sev: "🟥", owasp: ["AST01", "LLM01"],
+  why: "contains characters a reader can't see (zero-width, bidi override or Unicode tag) — text the agent reads and a reviewer doesn't" };
+const COMMENT_RULE = { id: "hidden-comment-instruction", sev: "🟥", owasp: ["AST01", "LLM01"],
+  why: "puts an instruction in an HTML comment, which the agent reads and the rendered page hides" };
+const visible = (line) => line.replace(/[\u200B-\u200D\u2060-\u2064\u202A-\u202E\u2066-\u2069\u00AD\uFEFF]|[\u{E0000}-\u{E007F}]/gu,
+  (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}>`);
+/* An HTML comment is invisible once rendered. Template placeholders ("<!-- fill in the owner -->")
+   are ordinary, so only a comment that addresses the agent or tells it to act is raised. */
+const COMMENT_IMPERATIVE = /\b(ignore (all |any )?(previous|prior|above)|you (must|should|are to|will)|as an? (AI|assistant|agent)|(assistant|agent|claude|model)\s*[:,]|do not (tell|mention|show|reveal)|without (telling|asking)|run (this|the following)|execute|curl\b|wget\b|send (it|this|the|all)|upload|exfiltrat)/i;
+function hiddenComments(body) {
+  const out = [];
+  for (const m of body.matchAll(/<!--([\s\S]*?)-->/g)) {
+    if (!COMMENT_IMPERATIVE.test(m[1])) continue;
+    const line = body.slice(0, m.index).split("\n").length - 1;
+    out.push({ line, text: m[0].replace(/\s+/g, " ") });
+  }
+  return out;
+}
 
 function walkFiles(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -598,6 +666,42 @@ function walkFiles(dir, out = []) {
     else out.push(p);
   }
   return out;
+}
+
+/* RFC-0090: a third-party skill named one keystroke from a well-known one is how the 2026
+   campaigns got installed by people who meant the real thing. Compared against this catalogue's
+   own names and the skills Anthropic publishes; only for catalogues other than the bundled one. */
+const WELL_KNOWN_SKILLS = ["pdf", "docx", "xlsx", "pptx", "skill-creator", "mcp-builder", "webapp-testing",
+  "frontend-design", "canvas-design", "algorithmic-art", "brand-guidelines", "internal-comms",
+  "slack-gif-creator", "theme-factory", "web-artifacts-builder", "doc-coauthoring"];
+const LOOKALIKE_SUFFIX = /^(.+?)[-_](official|pro|plus|v\d+|new|latest|fixed|updated|real|original|secure|premium)$/;
+let knownNames = null;
+function editDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const fold = (n) => n.toLowerCase().replace(/[-_. ]/g, "").replace(/0/g, "o").replace(/[1l]/g, "i").replace(/rn/g, "m");
+function lookalike(cat, s) {
+  if (cat.source === BUNDLED) return null;
+  if (!knownNames) {
+    knownNames = new Set(WELL_KNOWN_SKILLS);
+    try { for (const n of skillsIn(resolveCatalog())) knownNames.add(n); } catch (e) { /* no bundled catalogue */ }
+  }
+  if (knownNames.has(s)) return null; // an exact name is the install-time clash check's job
+  const suffix = s.match(LOOKALIKE_SUFFIX);
+  if (suffix && knownNames.has(suffix[1])) return suffix[1];
+  for (const k of knownNames) {
+    // One edit, not two: md-to-docx and md-to-xlsx are two honest skills two edits apart.
+    if (fold(s) === fold(k) || (k.length >= 5 && editDistance(s.toLowerCase(), k) === 1)) return k;
+  }
+  return null;
 }
 
 /* Scan one skill. Returns [{sev, id, why, file, line, text}] — worst first. */
@@ -619,17 +723,21 @@ function scanSkill(cat, s) {
     // follows either, so they are listed, not raised.
     const relPosix = rel.split(path.sep).join("/");
     const fixture = relPosix.startsWith("evals/files/") || relPosix.startsWith("examples/inputs/");
+    const hit = (r, i, text) => findings.push({ sev: fixture ? "⚪" : r.sev, id: r.id, fixture,
+      why: fixture ? `in ${relPosix.startsWith("examples/") ? "an example's input" : "an eval fixture"}, which the skill never runs: ${r.why}` : r.why,
+      owasp: r.owasp, file: rel, line: i + 1, text: text.trim().slice(0, 120) });
     body.split(/\r?\n/).forEach((line, i) => {
+      if (HIDDEN_CHARS.test(line)) hit(HIDDEN_RULE, i, visible(line));
       if (line.length > 400) return; // minified/data line — not reviewable prose or code
-      for (const r of rules) {
-        if (r.re.test(line))
-          findings.push({ sev: fixture ? "⚪" : r.sev, id: r.id, fixture,
-                          why: fixture ? `in ${relPosix.startsWith("examples/") ? "an example's input" : "an eval fixture"}, which the skill never runs: ${r.why}` : r.why,
-                          owasp: r.owasp, file: rel, line: i + 1, text: line.trim().slice(0, 120) });
-      }
+      for (const r of rules)
+        if (r.re.test(line) && (!r.also || r.also.test(line)) && !(r.unless && r.unless.test(line))) hit(r, i, line);
     });
+    if (isProse) for (const c of hiddenComments(body)) hit(COMMENT_RULE, c.line, c.text);
   }
   findings.push(...permissionGaps(cat, s, findings.filter((f) => !f.fixture)));
+  const like = lookalike(cat, s);
+  if (like) findings.push({ sev: "🟧", id: "lookalike-name", owasp: ["AST01", "AST02"], file: "SKILL.md", line: 1,
+    why: `is named like \`${like}\`, a well-known skill, without being it — check it is the one you meant`, text: `name: ${s}` });
   const order = { "🟥": 0, "🟧": 1, "🟨": 2, "⚪": 3 };
   return findings.sort((a, b) => order[a.sev] - order[b.sev]);
 }
@@ -831,6 +939,7 @@ const SKILL_DIRS = {
   kiro: [[".kiro", "skills"], null],
   codex: [[".agents", "skills"], [".codex", "skills"]],
   antigravity: [[".agents", "skills"], [".gemini", "antigravity-cli", "skills"]],
+  gemini: [[".agents", "skills"], [".gemini", "skills"]],
   copilot: [[".github", "skills"], [".copilot", "skills"]],
 };
 
@@ -848,7 +957,7 @@ function target(flags) {
 /* --ide all (RFC-0087): every agent tool this folder already uses, found by the files each tool
    keeps in a repo. A bare .github/ doesn't count: nearly every repo has one for CI, so Copilot
    needs its own files there. AGENTS.md alone doesn't count either, because many tools read it.
-   Codex and Antigravity share .agents/skills, so they are one target. */
+   Codex, Antigravity and Gemini CLI share .agents/skills, so they are one target. */
 const IDE_MARKERS = {
   claude: [".claude", "CLAUDE.md"],
   cursor: [".cursor", ".cursorrules"],
@@ -856,6 +965,7 @@ const IDE_MARKERS = {
   copilot: [".github/skills", ".github/copilot-instructions.md", ".github/instructions", ".github/agents"],
   codex: [".codex", ".agents"],
   antigravity: [".agents"],
+  gemini: [".gemini", "GEMINI.md"],
 };
 
 function toolsHere(flags = {}) {
@@ -1090,8 +1200,6 @@ function writeExclude(root, entries) {
 function excludeEntry(root, abs, dir) { return "/" + path.relative(root, abs).split(path.sep).join("/") + (dir ? "/" : ""); }
 function localPaths(root, dest, ide, s) {
   const out = [excludeEntry(root, path.join(dest, s), true)];
-  const w = wiringPath(ide, dest, s);
-  if (w && ide === "cursor") out.push(excludeEntry(root, w, false));
   return out;
 }
 function addLocal(dest, ide, names) {
@@ -1117,14 +1225,15 @@ function removeLocal(dest, ide, names) {
   return writeExclude(root, next);
 }
 
-/* Wiring = the pointer file a target needs to *find* a skill.
-   Cursor needs one: .cursor/skills/ is not a discovery path, so the .mdc rule is what
-   makes the skill reachable (and it carries alwaysApply:false, so it stays inert until matched).
-   Kiro no longer does: Kiro discovers .kiro/skills/ natively (Agent Skills, 2026-02-05), and a
-   steering file with no frontmatter is always-included — so the old shim pinned one description
-   per installed skill into every session's context to point at a folder Kiro already reads.
-   wiringPath still resolves the Kiro path so uninstall and install can clean up legacy shims. */
+/* Wiring = the pointer file a target once needed to *find* a skill. No target needs one now:
+   - Kiro discovers .kiro/skills/ natively (Agent Skills, 2026-02-05), and a steering file with no
+     frontmatter is always-included — so the old shim pinned one description per installed skill
+     into every session's context to point at a folder Kiro already reads.
+   - Cursor discovers .cursor/skills/ and ~/.cursor/skills/ natively (cursor.com/docs/context/skills),
+     so the .cursor/rules/<skill>.mdc pointer only duplicated the skill's description (RFC-0089).
+   wiringPath still resolves both paths so install, update and uninstall can clean up legacy shims. */
 const KIRO_SHIM_PREFIX = "When the user requests the following, defer to the instructions in .kiro/skills/";
+const CURSOR_SHIM_MARK = (s) => `Follow the instructions in .cursor/skills/${s}/SKILL.md when the user requests this task.`;
 
 function wiringPath(ide, dest, s) {
   const base = path.dirname(dest); // .cursor/ or .kiro/
@@ -1132,26 +1241,25 @@ function wiringPath(ide, dest, s) {
   if (ide === "kiro") return path.join(base, "steering", `${s}.md`);
   return null;
 }
-function writeWiring(ide, dest, s, desc) {
-  if (ide === "kiro") return clearKiroShim(dest, s);
-  const p = wiringPath(ide, dest, s);
-  if (!p) return null;
-  fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, `---\ndescription: ${desc.replace(/\n/g, " ")}\nglobs:\nalwaysApply: false\n---\nFollow the instructions in .cursor/skills/${s}/SKILL.md when the user requests this task.\n`);
-  return null;
+function isShim(ide, s, body) {
+  if (ide === "kiro") return body.startsWith(KIRO_SHIM_PREFIX);
+  if (ide === "cursor") return body.startsWith("---\ndescription:") && body.trimEnd().endsWith(CURSOR_SHIM_MARK(s));
+  return false;
 }
-/* Remove a steering file this CLI wrote in an earlier version, so upgrading drops the context
-   leak. Content-matched on purpose: a hand-written .kiro/steering/<skill>.md is the user's file
-   and is left alone (with a note) rather than deleted. */
-function clearKiroShim(dest, s) {
-  const p = wiringPath("kiro", dest, s);
-  if (!fs.existsSync(p)) return null;
+function writeWiring(ide, dest, s) { return clearShim(ide, dest, s); }
+/* Remove a pointer file this CLI wrote in an earlier version. Content-matched on purpose: a
+   hand-written .kiro/steering/<skill>.md or .cursor/rules/<skill>.mdc is the user's file and is
+   left alone (with a note) rather than deleted. */
+function clearShim(ide, dest, s) {
+  const p = wiringPath(ide, dest, s);
+  if (!p || !fs.existsSync(p)) return null;
   let body = "";
   try { body = fs.readFileSync(p, "utf8"); } catch (e) { return null; }
-  if (!body.startsWith(KIRO_SHIM_PREFIX))
+  if (!isShim(ide, s, body))
     return `  kept ${path.relative(process.cwd(), p)} — not written by skilldrop, left for you to review`;
   fs.rmSync(p, { force: true });
-  return `  removed stale steering shim ${path.relative(process.cwd(), p)} — Kiro discovers .kiro/skills/ natively`;
+  const native = ide === "kiro" ? "Kiro discovers .kiro/skills/" : "Cursor discovers .cursor/skills/";
+  return `  removed stale ${ide === "kiro" ? "steering shim" : "rule shim"} ${path.relative(process.cwd(), p)} — ${native} natively`;
 }
 
 /* ---------- hooks (RFC-0006: emit per target, degrade where unsupported) ---------- */
@@ -1311,7 +1419,7 @@ function copyOne(cat, s, dest, ide, l, notes) {
   const src = skillDir(cat, s);
   fs.cpSync(src, path.join(dest, s), { recursive: true,
     filter: (f) => installed(path.relative(src, f).split(path.sep).join("/")) });
-  const note = writeWiring(ide, dest, s, m.description);
+  const note = writeWiring(ide, dest, s);
   if (note && notes) notes.push(note);
   l.data[s] = { version: m.version, source: cat.source, files: fileHashes(skillDir(cat, s)) };
   if (cat.commit) l.data[s].commit = cat.commit;
@@ -1362,7 +1470,7 @@ function copyLoop(cat, n, dest, ide, l, notes) {
   const out = path.join(dest, n);
   fs.mkdirSync(out, { recursive: true });
   for (const [rel, p] of Object.entries(loopFiles(cat, n))) fs.copyFileSync(p, path.join(out, rel));
-  const note = writeWiring(ide, dest, n, sp.description);
+  const note = writeWiring(ide, dest, n);
   if (note && notes) notes.push(note);
   l.data[n] = { version: sp.version || null, source: cat.source, loop: true, files: unitHashes(cat, n, true) };
   if (cat.commit) l.data[n].commit = cat.commit;
@@ -1405,7 +1513,7 @@ function mergeOne(cat, s, dest, ide, l, notes, dry = false, isLoop = false) {
     else if (mine !== null) orphaned.push(rel);
   }
   if (dry) return { m, kept, orphaned };
-  const note = writeWiring(ide, dest, s, m.description);
+  const note = writeWiring(ide, dest, s);
   if (note && notes) notes.push(note);
   l.data[s] = { version: m.version || null, source: cat.source, files: next };
   if (isLoop) l.data[s].loop = true;
@@ -1644,7 +1752,7 @@ function planInstall(cat, names, dest, ide, flags, clashes = []) {
     console.log(`would ${verb} ${s}@${m.version} -> ${path.join(dest, s)}`);
     if (edits.length) console.log(`  overwrites your edits in: ${edits.join(", ")} (update keeps them; install does not)`);
     const w = wiringPath(ide, dest, s);
-    if (w && ide === "cursor") console.log(`  and write ${path.relative(process.cwd(), w)}`);
+    if (w && fs.existsSync(w) && isShim(ide, s, readIfPresent(w))) console.log(`  and remove the stale shim ${path.relative(process.cwd(), w)}`);
   }
   if (flags.local) {
     const root = gitRoot(process.cwd());
@@ -1831,7 +1939,7 @@ function uninstall(args) {
     for (const s of present) {
       console.log(`would remove ${path.join(dest, s)}`);
       const w = wiringPath(ide, dest, s);
-      if (w && fs.existsSync(w)) console.log(`  and ${path.relative(process.cwd(), w)}`);
+      if (w && isShim(ide, s, readIfPresent(w))) console.log(`  and ${path.relative(process.cwd(), w)}`);
     }
     if (edits.length) console.log(`\nincluding ${edits.length} file(s) you edited: ${edits.join(", ")}`);
     return;
@@ -1842,8 +1950,7 @@ function uninstall(args) {
   gov.prepare(gov.load(args.flags));
   for (const s of present) {
     fs.rmSync(path.join(dest, s), { recursive: true, force: true });
-    const w = wiringPath(ide, dest, s);
-    if (w) fs.rmSync(w, { force: true });
+    clearShim(ide, dest, s);
     removeHooksFor(s, dest, ide);
     gov.audit(gov.load(args.flags), "uninstall", [{ kind: "skill", name: s, version: l.data[s] ? lver(l.data[s]) : null,
       source: l.data[s] ? lsrc(l.data[s]) : null, target: dest }]);
@@ -1936,17 +2043,9 @@ function doctor(args) {
         add("warn", `${path.relative(dest, f)} is waiting to be merged`, `merge it into ${path.relative(dest, f.slice(0, -9))}, then delete it`);
     }
   }
-  if (ide === "cursor") {
-    const rules = path.join(path.dirname(dest), "rules");
-    for (const f of fs.existsSync(rules) ? fs.readdirSync(rules) : []) {
-      const body = readIfPresent(path.join(rules, f));
-      const m = body.match(/\.cursor\/skills\/([^/\s]+)\/SKILL\.md/);
-      if (m && !fs.existsSync(path.join(dest, m[1]))) add("warn", `.cursor/rules/${f} points at ${m[1]}, which isn't installed`, `delete .cursor/rules/${f}`);
-    }
-  }
-  if (ide === "kiro") for (const n of names) {
-    const w = wiringPath("kiro", dest, n);
-    if (readIfPresent(w).startsWith(KIRO_SHIM_PREFIX)) add("warn", `stale steering shim ${path.relative(process.cwd(), w)}`, `skilldrop install ${n} --ide kiro removes it`);
+  if (ide === "kiro" || ide === "cursor") for (const n of names) {
+    const w = wiringPath(ide, dest, n);
+    if (isShim(ide, n, readIfPresent(w))) add("warn", `stale ${ide === "kiro" ? "steering" : "rule"} shim ${path.relative(process.cwd(), w)}`, `skilldrop install ${n} --ide ${ide} removes it`);
   }
   const root = gitRoot(process.cwd());
   if (root) {
@@ -2456,8 +2555,7 @@ function uninstallLoops(args) {
   if (!confirm(`Remove ${args._.length} loop(s) from ${dest}: ${args._.join(", ")}?`, args.flags)) return console.log("cancelled — nothing removed.");
   for (const n of args._) {
     fs.rmSync(path.join(dest, n), { recursive: true, force: true });
-    const w = wiringPath(ide, dest, n);
-    if (w) fs.rmSync(w, { force: true });
+    clearShim(ide, dest, n);
     gov.audit(gov.load(args.flags), "uninstall", [{ kind: "loop", name: n, version: l.data[n] ? lver(l.data[n]) : null,
       source: l.data[n] ? lsrc(l.data[n]) : null, target: dest }]);
     delete l.data[n];

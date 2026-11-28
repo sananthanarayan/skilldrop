@@ -114,21 +114,64 @@ check("project install into a git repo", () => {
   expect(exists(repo, ".claude", "skills", "doc-critique", "SKILL.md"), "--project did not write .claude/skills");
   run(["install", "md-to-xlsx", "--project", "--ide", "cursor"], { cwd: repo });
   expect(exists(repo, ".cursor", "skills", "md-to-xlsx", "SKILL.md"), "--ide cursor did not write .cursor/skills");
+  expect(!exists(repo, ".cursor", "rules", "md-to-xlsx.mdc"), "--ide cursor still wrote a .mdc pointer");
+});
+
+check("--ide cursor removes the rule shim an older version wrote, and keeps a hand-written rule", () => {
+  const repo = gitRepo("repo-cursor-shim");
+  const rules = path.join(repo, ".cursor", "rules");
+  fs.mkdirSync(rules, { recursive: true });
+  fs.writeFileSync(path.join(rules, "doc-critique.mdc"), "---\ndescription: Critique a doc\nglobs:\nalwaysApply: false\n---\n" +
+    "Follow the instructions in .cursor/skills/doc-critique/SKILL.md when the user requests this task.\n");
+  fs.writeFileSync(path.join(rules, "md-to-xlsx.mdc"), "---\ndescription: my own rule\n---\nAlways use tabs.\n");
+  const out = run(["install", "doc-critique", "md-to-xlsx", "--ide", "cursor"], { cwd: repo });
+  expect(!exists(rules, "doc-critique.mdc"), "the old shim was not removed");
+  expect(exists(rules, "md-to-xlsx.mdc") && out.includes("not written by skilldrop"), "a hand-written rule was touched");
+});
+
+check("--ide gemini installs to ~/.gemini/skills, and --project to the shared .agents/skills", () => {
+  const repo = gitRepo("repo-gemini");
+  run(["install", "doc-critique", "--ide", "gemini"], { cwd: repo });
+  expect(exists(HOME, ".gemini", "skills", "doc-critique", "SKILL.md"), "--ide gemini did not write ~/.gemini/skills");
+  run(["install", "doc-critique", "--ide", "gemini", "--project"], { cwd: repo });
+  expect(exists(repo, ".agents", "skills", "doc-critique", "SKILL.md"), "--ide gemini --project did not write .agents/skills");
+  run(["uninstall", "doc-critique", "--ide", "gemini", "--yes"], { cwd: repo });
+  expect(!exists(HOME, ".gemini", "skills", "doc-critique"), "--ide gemini uninstall left the copy");
 });
 
 check("--ide all installs into every tool the repo uses", () => {
   const repo = gitRepo("repo-ide-all");
-  for (const d of [".claude", ".cursor", ".agents", path.join(".github", "workflows")]) fs.mkdirSync(path.join(repo, d), { recursive: true });
+  for (const d of [".claude", ".cursor", ".agents", ".gemini", path.join(".github", "workflows")]) fs.mkdirSync(path.join(repo, d), { recursive: true });
   const out = run(["install", "doc-critique", "--ide", "all"], { cwd: repo });
   for (const t of [".claude", ".cursor", ".agents"])
     expect(exists(repo, t, "skills", "doc-critique", "SKILL.md"), `--ide all did not write ${t}/skills`);
   expect(!exists(repo, ".github", "skills"), "--ide all treated a CI-only .github/ as Copilot");
-  expect(out.includes("codex + antigravity"), "the shared .agents/skills target was not installed once for both");
+  expect(out.includes("codex + antigravity + gemini"), "the shared .agents/skills target was not installed once for both");
   expect(run(["doctor", "--project"], { cwd: repo }).includes("agent tools in this folder"), "doctor does not list the tools it found");
   run(["uninstall", "doc-critique", "--ide", "all"], { cwd: repo });
   expect(!exists(repo, ".cursor", "skills", "doc-critique"), "--ide all uninstall left the cursor copy");
   run(["install", "doc-critique", "--ide", "all"], { cwd: dir("no-tools"), ok: false });
   run(["install", "doc-critique", "--ide", "all", "--dest", dir("both")], { cwd: repo, ok: false });
+});
+
+check("scan catches every labelled known-bad skill and raises no benign one", () => {
+  const corpus = path.join(ROOT, "tests", "fixtures", "scan-corpus");
+  const labels = JSON.parse(fs.readFileSync(path.join(corpus, "labels.json"), "utf8"));
+  const got = {};
+  for (const r of json(["scan", "--from", corpus, "--json"]).skills) got[r.skill] = r.findings;
+  const missed = [], raised = [];
+  for (const [name, want] of Object.entries(labels)) {
+    const ids = new Set((got[name] || []).map((f) => f.id));
+    for (const id of want) if (!ids.has(id)) missed.push(`${name}: ${id}`);
+    if (!want.length && (got[name] || []).some((f) => f.sev === "🟥" || f.sev === "🟧")) raised.push(name);
+  }
+  expect(!missed.length, `scan missed: ${missed.join("; ")}`);
+  expect(!raised.length, `scan raised benign skills: ${raised.join(", ")}`);
+  const bundled = json(["scan", "--json"]);
+  // agent-threat-model's worked example quotes an injected ticket on purpose; nothing else may be red.
+  const red = bundled.skills.concat(bundled.agents).flatMap((r) => r.findings.filter((f) => f.sev === "🟥")
+    .map((f) => `${r.skill || r.agent}: ${f.id} ${f.file}:${f.line}`)).filter((x) => !x.startsWith("agent-threat-model: instruction-override examples/"));
+  expect(!red.length, `the bundled catalogue now has red findings: ${red.join("; ")}`);
 });
 
 check("an older CLI refuses to install once a newer one is out", () => {

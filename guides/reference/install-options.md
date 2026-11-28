@@ -10,12 +10,12 @@ The commands, flags and plugin details behind [Install skills, packs and loops](
 
 ## The skilldrop CLI
 
-The repo ships as the npm package **`skilldrop-cli`** (command: `skilldrop`): a zero-dependency installer that copies skills byte-identical into your tool's location, and writes a pointer file only where the tool needs one to find them (Cursor). From a clone, or before the package is published, run `node bin/skilldrop.js <same args>`. Scope and design: [RFC-0002](../../docs/rfcs/0002-skilldrop-cli.md); the full command surface is in [`docs/designs/skilldrop-cli-design.md`](../../docs/designs/skilldrop-cli-design.md).
+The repo ships as the npm package **`skilldrop-cli`** (command: `skilldrop`): a zero-dependency installer that copies skills byte-identical into your tool's location, and writes no pointer files: every target tool now discovers skills folders natively. From a clone, or before the package is published, run `node bin/skilldrop.js <same args>`. Scope and design: [RFC-0002](../../docs/rfcs/0002-skilldrop-cli.md); the full command surface is in [`docs/designs/skilldrop-cli-design.md`](../../docs/designs/skilldrop-cli-design.md).
 
 ```bash
 npx skilldrop-cli install --pack product-manager        # Claude Code, user scope (~/.claude/skills)
 npx skilldrop-cli install --pack dev-team --project     # .claude/skills — also read by GitHub Copilot CLI
-npx skilldrop-cli install prfaq --ide cursor            # + writes .cursor/rules/prfaq.mdc
+npx skilldrop-cli install prfaq --ide cursor            # .cursor/skills — discovered natively
 npx skilldrop-cli install --pack sre-oncall --ide kiro  # .kiro/skills — Kiro IDE + Kiro CLI, discovered natively
 npx skilldrop-cli install adr-generator --dest .agents/skills   # Codex + Copilot CLI
 npx skilldrop-cli loops                                 # every loop, its stages and gates

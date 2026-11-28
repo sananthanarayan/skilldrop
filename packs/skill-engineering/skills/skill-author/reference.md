@@ -100,7 +100,7 @@ lines needs a table of contents at the top.
 | Antigravity | `.agents/skills/<name>/` | `~/.gemini/antigravity-cli/skills/<name>/` |
 | GitHub Copilot | `.github/skills/<name>/` (Copilot CLI also reads `.claude/skills/` and `.agents/skills/`) | `~/.copilot/skills/<name>/` |
 | Kiro (IDE and CLI) | `.kiro/skills/<name>/` | `~/.kiro/skills/<name>/` |
-| Cursor | Copy the folder to `.cursor/skills/<name>/` and add a rule at `.cursor/rules/<name>.mdc` whose `description` is the skill's description and whose body says to follow that SKILL.md | — |
+| Cursor | Copy the folder to `.cursor/skills/<name>/` (or `~/.cursor/skills/<name>/`); Cursor discovers it natively | — |
 | Continue, Cline, Aider | Copy the folder anywhere in the repo and attach `SKILL.md` to the prompt (`@file`, or `/add` in Aider) | — |
 
 Copy the whole folder, never its parent, and keep the layout intact so relative paths

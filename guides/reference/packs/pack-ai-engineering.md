@@ -75,7 +75,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/ai-engineering/skills/a
 
 Review a coding agent's configuration for access broader than the work needs and give a verdict — SAFE AS CONFIGURED, TIGHTEN BEFORE USE or DO NOT USE — reading what actually wins across every scope (Claude Code user, project, local and managed settings; permission allow/deny/ask lists, defaultMode, sandbox, hooks, plugins, env; .mcp.json; subagent tool lists; Codex sandbox_mode and approval_policy and the profile in use; Cursor and Copilot agent settings), with each finding's file and line, what it lets happen in plain words, and the exact replacement config.
 
-Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/ai-engineering/skills/agent-config-review/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agent-config-review/)
+Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/ai-engineering/skills/agent-config-review/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agent-config-review/)
 
 **Use it when** the user asks "is this Claude Code / Codex / Cursor setup safe", "review our .claude/settings.json", "audit our agent permissions", "is Bash(npm:*) OK in the allow list", "check this repo's agent config before we open it", or wants an agent's permissions tightened before use.
 
@@ -106,7 +106,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/ai-engineering/skills/a
 
 Plan the first hour after something went wrong with an AI coding agent or its tooling — a leaked or stolen API key, a destructive command (a dropped table, a force-push), a runaway bill, a malicious MCP server or skill, an agent prompt-injected into sending data out. It answers the person's actual question first, reads their logs for what they didn't mention, splits a bill from the usage export, gives the exact recovery for what was destroyed, revokes at the provider before cleanup when the evidence says the credential is in someone else's hands, and lays out the first 15 minutes, the next hour and who to tell.
 
-Tier **standard** · v0.2.0 · [SKILL.md](../../../packs/ai-engineering/skills/agent-incident-response/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agent-incident-response/)
+Tier **standard** · v0.2.1 · [SKILL.md](../../../packs/ai-engineering/skills/agent-incident-response/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agent-incident-response/)
 
 **Use it when** the user says "I leaked my API key", "the agent committed a secret", "the agent deleted / force-pushed / dropped something", "is the table gone for good", "huge bill overnight", "we installed a malicious MCP server", "our agent platform was breached", or "what do I do now".
 

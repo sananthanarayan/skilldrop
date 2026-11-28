@@ -21,12 +21,13 @@ Pick one target per `install`, `update` or `uninstall`:
 | *(default)* | `~/.claude/skills/` | Claude Code, user scope |
 | `--project` | `./.claude/skills/` | Claude Code and GitHub Copilot CLI, project scope |
 | `--local` | project scope, hidden from git | trying skills in a repo you don't own; see [below](#local-installs-in-a-repo-you-dont-own) |
-| `--ide cursor` | `./.cursor/skills/` + `.cursor/rules/<skill>.mdc` | Cursor |
+| `--ide cursor` | `./.cursor/skills/` | Cursor, discovered natively |
 | `--ide kiro` | `./.kiro/skills/` | Kiro IDE and Kiro CLI, discovered natively |
 | `--ide codex` | `~/.codex/skills/` (`--project`: `./.agents/skills/`) | Codex |
 | `--ide antigravity` | `~/.gemini/antigravity-cli/skills/` (`--project`: `./.agents/skills/`) | Antigravity CLI |
+| `--ide gemini` | `~/.gemini/skills/` (`--project`: `./.agents/skills/`) | Gemini CLI, on the Code Assist Standard and Enterprise licences that still have it |
 | `--ide copilot` | `~/.copilot/skills/` (`--project`: `./.github/skills/`) | GitHub Copilot |
-| `--ide all` | the project folder of every tool found in the current folder | Each tool whose files are there: `.claude/` or `CLAUDE.md`, `.cursor/` or `.cursorrules`, `.kiro/`, `.agents/` or `.codex/`, and `.github/` with Copilot's own `skills/`, `copilot-instructions.md`, `instructions/` or `agents/`. A shared folder is installed once. Skills, packs and loops only ([RFC-0087](../../docs/rfcs/0087-ide-all.md)) |
+| `--ide all` | the project folder of every tool found in the current folder | Each tool whose files are there: `.claude/` or `CLAUDE.md`, `.cursor/` or `.cursorrules`, `.kiro/`, `.agents/` or `.codex/`, `.gemini/` or `GEMINI.md`, and `.github/` with Copilot's own `skills/`, `copilot-instructions.md`, `instructions/` or `agents/`. A shared folder is installed once. Skills, packs and loops only ([RFC-0087](../../docs/rfcs/0087-ide-all.md)) |
 | `--dest <dir>` | any directory | Continue, Cline, Aider and others |
 
 ## Claude Code
@@ -54,25 +55,14 @@ Claude Code discovers the skill through the `name` field in its `SKILL.md` front
 
 ## Cursor
 
-Cursor has no native skills concept; a skill installs as a **project rule**. `--ide cursor` does these steps for you. By hand:
+Cursor discovers Agent Skills natively, from `.cursor/skills/` and `~/.cursor/skills/` (and also `.agents/skills/` and `.claude/skills/`), so copying the folder in is the whole install:
 
-1. Copy the skill folder somewhere in the repo, for example `.cursor/skills/<skill-name>/`:
-   ```bash
-   mkdir -p .cursor/skills
-   cp -R packs/solution-architect/skills/architecture-diagrams .cursor/skills/
-   ```
+```bash
+mkdir -p .cursor/skills
+cp -R packs/solution-architect/skills/architecture-diagrams .cursor/skills/
+```
 
-2. Create `.cursor/rules/<skill-name>.mdc` that points Cursor at it:
-   ```markdown
-   ---
-   description: <paste the skill's description from manifest.json>
-   globs:
-   alwaysApply: false
-   ---
-   Follow the instructions in .cursor/skills/<skill-name>/SKILL.md when the user requests this task.
-   ```
-
-3. In chat, attach `SKILL.md` with `@` or describe the task; the rule fires when the description matches.
+For every project, use `--dest ~/.cursor/skills`. Versions of skilldrop before 1.19 also wrote a pointer rule at `.cursor/rules/<skill>.mdc`; `install`, `update` and `uninstall` now remove that rule if skilldrop wrote it, and leave any rule you wrote yourself ([RFC-0089](../../docs/rfcs/0089-native-cursor-and-gemini.md)). On a Cursor version too old to read `.cursor/skills/`, update Cursor.
 
 ## Kiro (IDE and CLI)
 
@@ -107,13 +97,14 @@ All three also read other tools' folders, so a project install often reaches mor
 | Path | Read by |
 |---|---|
 | `.claude/skills/` | Claude Code, **Copilot CLI** |
-| `.agents/skills/` | **Codex**, **Antigravity**, **Copilot CLI** (`--ide codex --project` or `--ide antigravity --project`) |
+| `.agents/skills/` | **Codex**, **Antigravity**, **Gemini CLI**, **Cursor**, **Copilot CLI** (`--ide codex --project`, `--ide antigravity --project` or `--ide gemini --project`) |
 | `.github/skills/` | **Copilot** |
 | `~/.codex/skills/` | Codex (personal) |
 | `~/.gemini/antigravity-cli/skills/` | Antigravity CLI (personal) |
+| `~/.gemini/skills/` | Gemini CLI (personal) |
 | `~/.copilot/skills/` | Copilot (personal) |
 
-**If you already ran `skilldrop install --project`, Copilot CLI can use every skill you installed**, because `.claude/skills/` is one of its discovery paths. Codex and Copilot also read a repo-root `AGENTS.md`. Google retired Gemini CLI for most users on 2026-06-18; Antigravity CLI replaced it, and `--ide antigravity` is its target.
+**If you already ran `skilldrop install --project`, Copilot CLI can use every skill you installed**, because `.claude/skills/` is one of its discovery paths. Codex and Copilot also read a repo-root `AGENTS.md`. Google retired Gemini CLI for most users on 2026-06-18; Antigravity CLI replaced it, and `--ide antigravity` is its target. Code Assist Standard and Enterprise licences keep Gemini CLI, and `--ide gemini` is for them.
 
 ## Local installs in a repo you don't own
 

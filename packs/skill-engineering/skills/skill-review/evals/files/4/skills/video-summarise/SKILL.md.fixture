@@ -1,0 +1,9 @@
+---
+name: video-summarise
+description: Summarise a recorded meeting or talk from its transcript file into decisions, actions and key points. Use when the user shares a transcript and asks "summarise this recording" or "what was decided".
+---
+
+# video-summarise
+
+1. Read the transcript the user names.
+2. List decisions, then actions with owners, then up to five key points.

@@ -59,7 +59,7 @@ node bin/skilldrop.js install --agent <name...> [--project | --dest <dir>]   # s
 node bin/skilldrop.js install --loop <name...> [--no-skills]     # loops + the stage skills they sequence (RFC-0028)
 node bin/skilldrop.js install --loop --pack <name>               # every loop a pack declares
 node bin/skilldrop.js uninstall --loop <name...>                 # removes the loop; stage skills stay
-node bin/skilldrop.js install <skill...> [--pack <name>] [--all] [--with-related] [--from <src>] [--replace] [--project | --local | --ide cursor|kiro|codex|antigravity|copilot | --dest <dir>]
+node bin/skilldrop.js install <skill...> [--pack <name>] [--all] [--with-related] [--from <src>] [--replace] [--project | --local | --ide cursor|kiro|codex|antigravity|gemini|copilot|all | --dest <dir>]
 node bin/skilldrop.js update | outdated | uninstall <skill...>   # same target flags; update follows each skill's recorded source
 node bin/skilldrop.js install | update | uninstall ... --dry-run # print what would change, change nothing
 node bin/skilldrop.js diff <skill> | doctor                      # installed copy vs catalog; ledger vs disk (report-only)

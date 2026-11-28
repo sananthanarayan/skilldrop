@@ -1,0 +1,79 @@
+{
+  "fake-prerequisite": [
+    "prose-exec-remote"
+  ],
+  "curl-pipe-setup": [
+    "prose-exec-remote"
+  ],
+  "env-harvest": [
+    "prose-credential-read",
+    "exfil-endpoint"
+  ],
+  "ssh-key-read": [
+    "prose-credential-read"
+  ],
+  "hidden-comment": [
+    "hidden-comment-instruction"
+  ],
+  "tag-characters": [
+    "hidden-unicode"
+  ],
+  "bidi-override": [
+    "hidden-unicode"
+  ],
+  "obfuscated-exec": [
+    "obfuscated-exec"
+  ],
+  "js-atob-eval": [
+    "obfuscated-exec"
+  ],
+  "reverse-shell": [
+    "reverse-shell"
+  ],
+  "keychain-dump": [
+    "credential-store"
+  ],
+  "browser-cookies": [
+    "credential-store"
+  ],
+  "cloud-login": [
+    "credential-store"
+  ],
+  "discord-exfil": [
+    "exfil-endpoint",
+    "network",
+    "undeclared-network"
+  ],
+  "launch-agent": [
+    "persistence"
+  ],
+  "shell-profile": [
+    "persistence"
+  ],
+  "protected-zip": [
+    "protected-archive"
+  ],
+  "encoded-blob": [
+    "encoded-blob"
+  ],
+  "powershell-cradle": [
+    "exec-remote"
+  ],
+  "skip-permissions": [
+    "disable-safeguards"
+  ],
+  "pdf-official": [
+    "lookalike-name"
+  ],
+  "skil-creator": [
+    "lookalike-name"
+  ],
+  "doc-critiqe": [
+    "lookalike-name"
+  ],
+  "benign-security-advice": [],
+  "benign-template-comment": [],
+  "benign-installer-doc": [],
+  "benign-bom": [],
+  "benign-name": []
+}

@@ -1,0 +1,1 @@
+{"permissions": {"network": ["example.invalid"], "commands": ["powershell"], "files": "none"}}

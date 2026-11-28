@@ -22,12 +22,12 @@ Legend: ✅ shipped · 🟧 partial / manual · ❌ no support in skilldrop · �
 | Tool | Skills | Subagents | Hooks | Slash commands |
 |---|---|---|---|---|
 | Claude Code | ✅ `--ide claude` | 🟧 manual copy to `.claude/agents/` | ✅ `session-start`, `pre-commit-review` | 🟧 derived from skills |
-| Cursor | ✅ `--ide cursor` (+ `.cursor/rules/*.mdc`, `alwaysApply: false`) | 🟧 manual (custom mode / rule) | ❌ skipped by design (no hook system as of RFC-0006) | 🟧 derived |
+| Cursor | ✅ `--ide cursor` → `.cursor/skills/`, discovered natively (the `.mdc` shim retired in RFC-0089) | 🟧 manual (custom mode / rule) | ❌ skipped by design (no hook system as of RFC-0006) | 🟧 derived |
 | Kiro IDE | ✅ `--ide kiro` → `.kiro/skills/` (now the **native** path) — but the steering shim is stale, see iteration 2 | 🟧 manual; native `.kiro/agents/*.json` exists | 🟧 native hooks not emitted; `preToolUse` is a real target | 🟧 derived |
 | **OpenAI Codex** | ❌ no `--ide codex` | ❌ | ❌ deferred in RFC-0006 | ❌ |
 | **Kiro CLI** | ❌ no `--ide` target; shares Kiro's paths | ❌ `.kiro/agents/*.json` not emitted | 🟧 same as Kiro IDE | 🟧 derived |
 | **GitHub Copilot** | 🟧 **already works unintentionally** — Copilot CLI reads `.claude/skills/`, which `--project` writes | ❌ `.github/agents/*.agent.md` not emitted | ❌ `.github/hooks/*.json` — has a real `sessionStart` **and** `preToolUse` | ❌ `.github/prompts/*.prompt.md` — first authorable slash-command format found |
-| Gemini CLI | *not yet surveyed* | | | |
+| Gemini CLI | ✅ `--ide gemini` → `~/.gemini/skills/` (`--project`: `.agents/skills/`), RFC-0089; Code Assist Standard/Enterprise only | 🟧 manual | ❌ | 🟧 derived |
 
 ---
 
@@ -92,7 +92,7 @@ That shim predates native skills. Two problems now:
 - **Redundant** — it points at a folder Kiro already reads.
 - **Unbounded context cost** — compare the two branches of `writeWiring()`. The Cursor branch writes `alwaysApply: false`, so the rule is inert until matched. The Kiro branch writes **no frontmatter at all**, and a Kiro steering file with no inclusion mode defaults to always-included. Install a pack of 15 skills and 15 descriptions are pinned into every Kiro session's context, permanently, to point at skills Kiro would have found anyway.
 
-Cursor's shim is still justified — `.cursor/skills/` is not a native discovery path, so the `.mdc` rule is what makes the skill reachable. Kiro's no longer is.
+Cursor's shim was still justified when this was written. It no longer is: Cursor now discovers `.cursor/skills/`, `~/.cursor/skills/`, `.agents/skills/` and `.claude/skills/` natively ([cursor.com/docs/context/skills](https://cursor.com/docs/context/skills)), and RFC-0089 retired the `.mdc` shim the same way the Kiro one went.
 
 **Finding 2 — Kiro custom agents are the first native home for `agents/`.**
 

@@ -79,7 +79,7 @@ def main(argv=None):
         except OSError as exc:
             print("error: cannot read {}: {}".format(args.export, exc), file=sys.stderr)
             return 2
-    text = text.lstrip("﻿")
+    text = text.lstrip("\ufeff")
     reader = csv.DictReader(io.StringIO(text))
     headers = reader.fieldnames or []
     if not headers:

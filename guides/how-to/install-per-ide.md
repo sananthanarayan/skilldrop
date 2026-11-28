@@ -22,13 +22,13 @@ Every project now has the skill: invoke it with `/architecture-diagrams` or desc
 
 ## Install into Cursor
 
-Cursor has no skills folder, so the CLI copies the skill and writes a project rule that points at it:
+Cursor reads `.cursor/skills/` natively, so the CLI copies the skill there and nothing else:
 
 ```bash
 npx skilldrop-cli install architecture-diagrams --ide cursor
 ```
 
-The skill lands in `.cursor/skills/` and the rule in `.cursor/rules/architecture-diagrams.mdc`, which fires when your request matches the skill's description.
+The skill lands in `.cursor/skills/`, and Cursor uses it when your request matches its description. A `.cursor/rules/architecture-diagrams.mdc` pointer left by skilldrop before 1.19 is removed.
 
 ## Copy a skill into Kiro
 

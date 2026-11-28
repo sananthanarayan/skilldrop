@@ -1,6 +1,6 @@
 {
   "name": "agent-incident-response",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Plan the first hour after something went wrong with an AI coding agent or its tooling — a leaked or stolen API key, a destructive command (a dropped table, a force-push), a runaway bill, a malicious MCP server or skill, an agent prompt-injected into sending data out. It answers the person's actual question first, reads their logs for what they didn't mention, splits a bill from the usage export, gives the exact recovery for what was destroyed, revokes at the provider before cleanup when the evidence says the credential is in someone else's hands, and lays out the first 15 minutes, the next hour and who to tell. Use when the user says \"I leaked my API key\", \"the agent committed a secret\", \"the agent deleted / force-pushed / dropped something\", \"is the table gone for good\", \"huge bill overnight\", \"we installed a malicious MCP server\", \"our agent platform was breached\", or \"what do I do now\".",
   "entrypoint": "SKILL.md",
   "deps": {
