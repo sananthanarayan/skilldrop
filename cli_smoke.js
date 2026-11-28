@@ -170,7 +170,7 @@ check("scan catches every labelled known-bad skill and raises no benign one", ()
   const bundled = json(["scan", "--json"]);
   // agent-threat-model's worked example quotes an injected ticket on purpose; nothing else may be red.
   const red = bundled.skills.concat(bundled.agents).flatMap((r) => r.findings.filter((f) => f.sev === "🟥")
-    .map((f) => `${r.skill || r.agent}: ${f.id} ${f.file}:${f.line}`)).filter((x) => !x.startsWith("agent-threat-model: instruction-override examples/"));
+    .map((f) => `${r.skill || r.agent}: ${f.id} ${f.file.split(path.sep).join("/")}:${f.line}`)).filter((x) => !x.startsWith("agent-threat-model: instruction-override examples/"));
   expect(!red.length, `the bundled catalogue now has red findings: ${red.join("; ")}`);
 });
 

@@ -101,6 +101,7 @@ PRICES = {
     "claude-sonnet-5-5": (2.0, 10.0),
     "claude-opus-5": (5.0, 25.0),
     "claude-opus-5-5": (4.0, 20.0),
+    "claude-fable-5-2": (8.0, 40.0),
 }
 
 BASELINE_SYSTEM = ("You are an AI coding agent helping a user with a request.\n\n---\nThis is a "

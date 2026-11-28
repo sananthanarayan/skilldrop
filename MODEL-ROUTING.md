@@ -22,17 +22,17 @@ Tiers describe the **task**, not a vendor's model:
 2. Find your tool under `providers` (or use `generic`). Fill in its `light` / `standard` / `heavy` model names with the models your plan exposes — the placeholders `<...>` are there for you to replace.
 3. Set `active_provider` to your tool's key.
 
-Shipped providers (Claude Code is filled in; the rest are templates you complete):
+Shipped providers (Claude Code and Codex are filled in; the rest are templates you complete):
 
 | Provider key | Tool | Models | How you select a model |
 |---|---|---|---|
-| `claude-code` | Claude Code | ✅ filled in (Haiku / Sonnet / Opus 4.x) | `/model <id>`, or the router agent (automatic) |
+| `claude-code` | Claude Code | ✅ `claude-haiku-5-5` / `claude-sonnet-5-5` / `claude-opus-5-5` | `/model <id>`, or the router agent (automatic) |
 | `cursor` | Cursor | ⬜ fill in | Model dropdown in the chat/composer pane |
-| `openai-codex` | OpenAI Codex CLI | ⬜ fill in | `--model` flag / config |
+| `openai-codex` | OpenAI Codex CLI | ✅ `gpt-6-luna` / `gpt-6.2-sol` / `gpt-6.2-astra` | `--model` flag / config |
 | `kiro` | Kiro | ⬜ fill in | Model picker, or pin in the custom-agent/steering def |
 | `generic` | Anything else | ⬜ fill in | However your tool selects a model |
 
-> **Why templates instead of pre-filled model names?** Model identifiers churn fast and differ by tool and subscription. The tier abstraction is stable; the concrete name is yours to set. We fill in only what we can verify (Claude Code) and leave the rest editable rather than ship names that go stale or don't match your plan.
+> **Why templates instead of pre-filled model names?** Model identifiers churn fast and differ by tool and subscription. The tier abstraction is stable; the concrete name is yours to set. We fill in only what we can verify from the vendor's own docs (Claude Code, and Codex from OpenAI's Codex models page) and leave the rest editable rather than ship names that go stale or don't match your plan.
 
 ## Per-skill assignments
 

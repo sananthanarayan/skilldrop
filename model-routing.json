@@ -41,13 +41,13 @@
     "openai-codex": {
       "label": "OpenAI Codex CLI",
       "models": {
-        "light": "<your cheapest OpenAI model>",
-        "standard": "<your default OpenAI model>",
-        "heavy": "<your most capable OpenAI model>"
+        "light": "gpt-6-luna",
+        "standard": "gpt-6.2-sol",
+        "heavy": "gpt-6.2-astra"
       },
       "select_via": "Set the model via the Codex `--model` flag or its config before running the skill.",
       "automation": null,
-      "note": "Fill in with the model identifiers your Codex install accepts. Model names change — verify against `codex --help` / your config."
+      "note": "Model IDs from OpenAI's Codex models page on 2026-11-28; the GPT-6.2 models need Codex CLI 0.166 or later. Model names change, so check your config."
     },
     "kiro": {
       "label": "Kiro",
