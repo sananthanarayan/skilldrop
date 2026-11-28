@@ -51,6 +51,18 @@
         "It does not invent tool names, prices or booking-platform features",
         "It is a few bullets in plain language"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our support assistant is six agents: an intent router, a billing agent, a shipping agent, a returns agent, an account agent, and a summarizer that writes the final reply from what the others hand back. Each team owns one agent and its own prompt. Answers are slow and sometimes contradict each other, and the shipping agent often gets called right after returns for the same ticket. Should we simplify this, and how?",
+      "assertions": [
+        "Recommends folding toward one agent loop rather than adding agents, and says why in plain words (lost detail in summary handoffs, latency, the router doing what the model can do)",
+        "Folds the tightly coupled specialists first, naming returns and shipping because they are called together",
+        "Folds one subagent at a time: prompts become skills and API calls become tools",
+        "Requires an end-to-end eval before and after each fold, with tasks run more than once, and keeps a subagent only if the folded version scores worse",
+        "Names the one-agent-per-team structure as the cause, not just the symptom",
+        "Does not invent metrics, team names or failure rates not in the prompt"
+      ]
     }
   ]
 }

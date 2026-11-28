@@ -367,15 +367,16 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/ai-engineering/skills/m
 
 ### `subagent-design`
 
-Decompose a task into an orchestrator and subagents — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator.
+Decide whether a task needs several agents and design them if it does — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator — or fold an existing multi-agent system back into one agent loop with skills and tools, one subagent at a time against an end-to-end eval.
 
-Tier **heavy** · v0.1.4 · [SKILL.md](../../../packs/ai-engineering/skills/subagent-design/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/subagent-design/)
+Tier **heavy** · v0.2.0 · [SKILL.md](../../../packs/ai-engineering/skills/subagent-design/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/subagent-design/)
 
-**Use it when** the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, or asks "should this be one agent or several".
+**Use it when** the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, asks "should this be one agent or several", or wants to simplify, consolidate or fold subagents.
 
 **A good result:**
 
-- **The fan-out is justified by one of the three reasons, by name** — or the plan says "one agent" and means it.
+- **The fan-out is justified by one of the four reasons, by name, after the single-loop fix was tried** — or the plan says "one agent" and means it.
+- **A fold plan goes one subagent at a time**, tightly coupled ones first, each kept only if the folded version scores worse on an end-to-end eval run more than once.
 - **Every mission is one sentence with no "and".** Two jobs, two cards.
 - **Every output contract is typed.** A reader could write the JSON schema from the card.
 - **Isolation lines are explicit** — each card says what the agent is denied and why.

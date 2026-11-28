@@ -1,7 +1,7 @@
 {
   "name": "subagent-design",
-  "version": "0.1.4",
-  "description": "Decompose a task into an orchestrator and subagents — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator. Use when the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, or asks \"should this be one agent or several\".",
+  "version": "0.2.0",
+  "description": "Decide whether a task needs several agents and design them if it does — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator — or fold an existing multi-agent system back into one agent loop with skills and tools, one subagent at a time against an end-to-end eval. Use when the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, asks \"should this be one agent or several\", or wants to simplify, consolidate or fold subagents.",
   "entrypoint": "SKILL.md",
   "deps": { "npm": [], "pip": [] },
   "env": { "required": [], "optional": [] },

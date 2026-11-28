@@ -1,6 +1,6 @@
 # Orchestration plan: {task}
 
-> Fan-out justification: {context separation | independence | role conflict} — {one line why}. If none applies, this document should instead say: use one agent.
+> Fan-out justification: {context separation | independence | role conflict | permission separation} — {one line why}, after trying skills and tools loaded on demand inside one agent. If none applies, this document should instead say: use one agent.
 
 ## Role cards
 
@@ -40,6 +40,11 @@ flowchart LR
 ## Budget line
 
 Fleet cap per run: {tokens/currency} `[source: agent-budget spec | assumption]` · Worker tiers as carded above · On cap: {stop and escalate — see the loop spec}
+
+## Fold plan (for an existing multi-agent system)
+
+| Order | Subagent | Why fold it now (calls in sequence, shares data, used together) | Becomes (skill / tool / subagent called as a tool) | End-to-end eval: before → after (each task run ×2) | Keep or fold |
+|---|---|---|---|---|---|
 
 ## Hand-offs
 

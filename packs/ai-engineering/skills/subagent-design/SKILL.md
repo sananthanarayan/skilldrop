@@ -1,11 +1,11 @@
 ---
 name: subagent-design
-description: Decompose a task into an orchestrator and subagents — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator. Use when the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, or asks "should this be one agent or several".
+description: Decide whether a task needs several agents and design them if it does — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator — or fold an existing multi-agent system back into one agent loop with skills and tools, one subagent at a time against an end-to-end eval. Use when the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, asks "should this be one agent or several", or wants to simplify, consolidate or fold subagents.
 ---
 
 # subagent-design
 
-Produces an **orchestration plan**: which subagents exist, what each one alone is for, how their outputs compose, and who checks the result. The default answer to "should this be several agents?" is **no** — one context that fits is always simpler; fan out only when a plan survives step 1. Two skilldrop skills are ready-made instances of the patterns worth copying — `council-review` (a judge panel of independent perspectives) and `devils-advocate` (an adversarial verifier that isn't the generator) — cite them as patterns even where they aren't installed. Loop mechanics around the fan-out belong to `agent-loop-design`; what the fleet may spend belongs to `agent-budget`.
+Produces an **orchestration plan**: which subagents exist, what each one alone is for, how their outputs compose, and who checks the result — or a **fold plan** that takes an existing multi-agent system back toward one agent loop. The default answer to "should this be several agents?" is **no** — one context that fits is always simpler, and skills and tools loaded on demand now fix most of what used to force a split; fan out only when a plan survives step 1. Two skilldrop skills are ready-made instances of the patterns worth copying — `council-review` (a judge panel of independent perspectives) and `devils-advocate` (an adversarial verifier that isn't the generator) — cite them as patterns even where they aren't installed. Loop mechanics around the fan-out belong to `agent-loop-design`; what the fleet may spend belongs to `agent-budget`.
 
 ## How to respond
 
@@ -17,10 +17,13 @@ Produces an **orchestration plan**: which subagents exist, what each one alone i
 - **Write for someone who has never heard of this skill.** No skill names, no paths or scripts from this folder, no internal terms, and nothing about how the run was set up. A next step is one plain sentence at the end that describes the work.
 - **For this skill:** A yes-or-no question gets yes or no and the reason in two or three sentences. A design names what each agent checks, with what tools, and what the final report contains. Budget numbers come from the user or are left out.
 
-1. **Justify the fan-out or refuse it.** Exactly three reasons earn multiple agents — name which applies, or recommend a single agent and stop:
-   - **Context separation**: the task spans more material than one context holds well, and it partitions cleanly (per-module audit, per-source research).
+1. **Justify the fan-out or refuse it.** First try the single-loop fix. When the pull toward splitting is a long or self-contradicting system prompt, a context crowded with instructions, or tool choice going wrong (it degrades past roughly 30–50 tool definitions), the fix is usually inside one agent: move procedures into skills loaded when needed, put hard limits and lookups into tools, and group tools by what the user is trying to do (or load them through tool search). Split only what still fails after that. Then exactly four reasons earn multiple agents — name which applies, or recommend a single agent and stop:
+   - **Context separation**: the task spans more material than one context holds well even with instructions loaded on demand, and it partitions cleanly (per-module audit, per-source research), each part handing back a compact result.
    - **Independence**: judgments must not contaminate each other — reviewers, estimators, hypothesis-testers whose value is that they haven't seen each other's answers.
    - **Role conflict**: one agent can't hold both jobs honestly — the generator must not grade itself; the negotiator must not also be the auditor.
+   - **Permission separation**: one part needs a capability the rest must never hold (writing to production, sending money, using a customer's credentials), and isolating it is cleaner than gating every call.
+
+   **Folding an existing system:** when the user already runs several agents, plan the fold before adding anything. Fold tightly coupled specialists first: the ones that call each other in sequence, share data, or are almost always used together. Fold one at a time: its prompt becomes a skill, its API calls become tools. As an intermediate step, the main agent can call a subagent as a tool (shared response schema, trimmed input) so the main agent keeps the conversation; hand the user over to a subagent only when it must talk to them directly. Keep a subagent only where the folded version scores worse on an end-to-end eval: about ten golden tasks owned by one person, final answers graded against a rubric, each task run at least twice, because a skipped tool call can show up in one run of two. One-agent-per-team designs are the first candidates.
 
    "It would be faster" alone is not on the list — parallelism is a consequence of separation, not a reason to manufacture it. Non-interactive run (no user to ask): derive the task from the input, tag assumptions `[assumption]`; no task derivable → emit `BLOCKED: need the task being decomposed`.
 
@@ -43,7 +46,8 @@ Produces an **orchestration plan**: which subagents exist, what each one alone i
 
 ## Quality bar
 
-- **The fan-out is justified by one of the three reasons, by name** — or the plan says "one agent" and means it.
+- **The fan-out is justified by one of the four reasons, by name, after the single-loop fix was tried** — or the plan says "one agent" and means it.
+- **A fold plan goes one subagent at a time**, tightly coupled ones first, each kept only if the folded version scores worse on an end-to-end eval run more than once.
 - **Every mission is one sentence with no "and".** Two jobs, two cards.
 - **Every output contract is typed.** A reader could write the JSON schema from the card.
 - **Isolation lines are explicit** — each card says what the agent is denied and why.
@@ -56,6 +60,7 @@ Produces an **orchestration plan**: which subagents exist, what each one alone i
 - ✅ "Should this be one agent or several?" — including when the honest answer is one
 - ✅ Designing a multi-agent review, audit, research sweep, or migration
 - ✅ A fan-out exists but produces mush — retrofit contracts, isolation, and verification
+- ✅ "We have a dozen agents — should some of them be one?" — a fold plan
 - ✅ Choosing between pipeline, barrier, and judge-panel shapes for a workflow
 
 ## When NOT to use this skill
@@ -68,6 +73,9 @@ Produces an **orchestration plan**: which subagents exist, what each one alone i
 ## Anti-patterns to avoid
 
 - ❌ **Fan-out as a lifestyle.** Five agents doing what one context does well is five times the cost for a coordination tax. The burden of proof is on splitting.
+- ❌ **The org chart as architecture.** One subagent per team or problem type, each with its own prompt, owner and eval, until the system mirrors the reporting lines and nobody owns the whole answer.
+- ❌ **Summaries as handoffs.** Agents passing each other summaries lose detail at every hop; an agent that saw each earlier step can connect them.
+- ❌ **A router in front of a capable model.** Code-driven intent classifiers and fixed pipelines doing the choosing the model now does itself; one clear prompt with a few thin tools and firm output checks usually beats them.
 - ❌ **Prose contracts.** "Each agent reports its findings" guarantees an unmergeable pile and a surprise summarization stage. Schemas or it didn't happen.
 - ❌ **Contaminated judges.** A panel that sees each other's verdicts is one opinion with extra steps — independence is the entire value.
 - ❌ **The trusting orchestrator.** Merging whatever comes back because it arrived confidently. Contract-invalid output goes to the failure route, not the report.

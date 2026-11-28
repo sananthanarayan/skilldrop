@@ -6,7 +6,7 @@
 > 123 installs and runs alone by folder copy in Claude Code, Cursor, Kiro, Codex,
 > Copilot and Antigravity. Zero runtime dependencies. This file indexes the docs so a tool
 > can read the few relevant pages instead of the whole tree. Links are raw file content.
-> Version 1.18.0.
+> Version 1.18.1.
 
 ## Start here
 
@@ -205,7 +205,7 @@ stdlib JSON Schema subset in validate.py, never by a dependency.
 - [Use source-synthesis](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-source-synthesis.md) *(how-to)*: Answer a question from a set of sources the user supplied
 - [Use sql-review](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-sql-review.md) *(how-to)*: Review a SQL query for correctness first and performance second
 - [Use strategy-analysis](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-strategy-analysis.md) *(how-to)*: Run a strategy framework
-- [Use subagent-design](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-subagent-design.md) *(how-to)*: Decompose a task into an orchestrator and subagents
+- [Use subagent-design](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-subagent-design.md) *(how-to)*: Decide whether a task needs several agents and design them if it does
 - [Use success-metrics](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-success-metrics.md) *(how-to)*: Define how a feature's success will be measured before it's built
 - [Use team-status-report](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-team-status-report.md) *(how-to)*: Write a weekly team status report from tracker data (Jira, Linear or GitHub Projects, via CSV, JSON or an MCP tool)
 - [Use tech-debt-register](https://raw.githubusercontent.com/sananthanarayan/skilldrop/main/guides/how-to/skills/use-tech-debt-register.md) *(how-to)*: Turn a pile of technical-debt complaints, TODOs and incident notes into a ranked register
