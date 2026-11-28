@@ -580,3 +580,32 @@ It was retired on that result. With `build` and `design` gone, `release` is the 
 lifecycle. The lesson of both retirements is the same: when a loop's skills already hand off to
 each other, each rule added to the loop fixes the last failure and causes the next.
 
+
+## The same skills on a stronger model
+
+A stronger model should need less of what a skill tells it. To test that, the 41 skills with
+no script that the judges preferred to plain `claude-sonnet-5-5` on 5 November ran again on
+28 November on `claude-fable-5-2`. Both arms used that model, on the same 102 held-out evals,
+with one trial and the same two judges, for $78.76
+([`fable-5.2-instruction-winners.json`](../../docs/benchmarks/fable-5.2-instruction-winners.json)).
+
+| 41 instruction-only skills, 102 evals | Assertions met, skill | Without | Preferred blind, judge 1 | Judge 2 |
+|---|---|---|---|---|
+| On `claude-fable-5-2` | 89% | 84% | 40% (31 to 49) | 38% (29 to 47) |
+
+- **19 still met the bar** of both judges preferring them in at least half their pairs. Ahead with
+  both judges: `test-plan-generator`, `design-doc` and `devils-advocate`.
+- **22 fell below it.** Nine lost every pair with both judges: `audience-profile`,
+  `business-case`, `exec-summary`, `incident-comms`, `pr-description-writer`, `prfaq`,
+  `service-blueprint`, `sonar-onboard` and `strategy-analysis`.
+- **The reason was nearly always the same.** The request asked for "a few bullets", "one page"
+  or "three or four sentences". The plain model gave that. The skill gave its own structure:
+  extra sections, a template with placeholders, a longer paper. The judges preferred the
+  answer shaped like the request.
+
+None of these skills was retired on this result. They were admitted on `claude-sonnet-5-5`,
+the standard tier, and still beat it there. Two pairs and one trial per skill is a small sample,
+and in ten of the 22 one judge was at or above the bar. What it shows is a direction: on a stronger model, a skill's
+fixed structure costs more than it adds unless it checks something the model misses. The first
+fix to try is general: let the person's requested length and shape override the skill's own.
+Then both models should be measured again.

@@ -1,0 +1,480 @@
+{
+ "date": "2026-11-28",
+ "backend": "claude-cli",
+ "judge_model": "claude-sonnet-5-5",
+ "trials": 1,
+ "scripted": [],
+ "models": {
+  "claude-fable-5-2": {
+   "label": "claude-fable-5-2",
+   "evals": 102,
+   "runs": 102,
+   "skill": 0.8897175536881419,
+   "baseline": 0.8423202614379085,
+   "lift": 0.047397292250233425,
+   "lift_ci": [
+    0.01767040149393091,
+    0.07600373482726423
+   ],
+   "win": 0.39705882352941174,
+   "win_ci": [
+    0.3088235294117647,
+    0.49019607843137253
+   ],
+   "second_judge": "claude-opus-5-5",
+   "win2": 0.37745098039215685,
+   "win2_ci": [
+    0.28921568627450983,
+    0.47058823529411764
+   ],
+   "judges_agree": 77,
+   "judges_decided": 100,
+   "cost_skill": 0.37085753039215685,
+   "cost_baseline": 0.26184223725490197,
+   "out_tokens_skill": 4284.990196078431,
+   "out_tokens_baseline": 3147.274509803922,
+   "truncated": 0,
+   "refused": 0,
+   "trial_range": 0.0,
+   "errors": 0,
+   "skipped": 0,
+   "by_kind": {
+    "held_out": {
+     "evals": 102,
+     "skills": 41,
+     "skill": 0.8897175536881419,
+     "baseline": 0.8423202614379085,
+     "lift": 0.047397292250233425,
+     "lift_ci": [
+      0.01767040149393091,
+      0.07600373482726423
+     ],
+     "win": 0.39705882352941174,
+     "win_ci": [
+      0.3088235294117647,
+      0.49019607843137253
+     ],
+     "win2": 0.37745098039215685,
+     "win2_ci": [
+      0.28921568627450983,
+      0.47058823529411764
+     ]
+    }
+   }
+  }
+ },
+ "routing": [],
+ "floor": 0.13389355742296918,
+ "skills": [
+  {
+   "skill": "adr-generator",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.8452380952380952,
+   "preferred": 0.5,
+   "cost_skill": 0.38038775,
+   "cost_baseline": 0.2011801
+  },
+  {
+   "skill": "agent-loop-design",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.8571428571428572,
+   "preferred": 0.5,
+   "cost_skill": 0.46320105000000006,
+   "cost_baseline": 0.3025864
+  },
+  {
+   "skill": "agent-threat-model",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 1.0,
+   "preferred": 0.5,
+   "cost_skill": 0.2875641,
+   "cost_baseline": 0.16365925
+  },
+  {
+   "skill": "agents-md-generator",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.9166666666666667,
+   "preferred": 0.5,
+   "cost_skill": 0.30134105,
+   "cost_baseline": 0.21245035
+  },
+  {
+   "skill": "ai-adoption-rollout",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.7142857142857142,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.0,
+   "cost_skill": 0.38416480000000003,
+   "cost_baseline": 0.22707505
+  },
+  {
+   "skill": "application-form-answers",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.875,
+   "baseline_met": 0.75,
+   "preferred": 0.5,
+   "cost_skill": 0.29209430000000003,
+   "cost_baseline": 0.23025220000000002
+  },
+  {
+   "skill": "audience-profile",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8285714285714285,
+   "baseline_met": 0.6857142857142857,
+   "preferred": 0.0,
+   "cost_skill": 0.22469055,
+   "cost_baseline": 0.1364862
+  },
+  {
+   "skill": "business-case",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 1.0,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.0,
+   "cost_skill": 0.4069471,
+   "cost_baseline": 0.40214634999999993
+  },
+  {
+   "skill": "capacity-cost-model",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8571428571428571,
+   "baseline_met": 0.8571428571428572,
+   "preferred": 0.5,
+   "cost_skill": 0.49827924999999995,
+   "cost_baseline": 0.384527
+  },
+  {
+   "skill": "council-review",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8571428571428571,
+   "baseline_met": 0.7857142857142857,
+   "preferred": 0.5,
+   "cost_skill": 0.34498065,
+   "cost_baseline": 0.16642545
+  },
+  {
+   "skill": "data-contract",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.6190476190476191,
+   "baseline_met": 0.6785714285714286,
+   "preferred": 0.0,
+   "cost_skill": 0.44306455,
+   "cost_baseline": 0.27208815000000003
+  },
+  {
+   "skill": "design-doc",
+   "model": "claude-fable-5-2",
+   "evals": 6,
+   "skill_met": 0.9285714285714285,
+   "baseline_met": 0.9077380952380952,
+   "preferred": 0.8333333333333334,
+   "cost_skill": 0.4052803166666667,
+   "cost_baseline": 0.3462734666666667
+  },
+  {
+   "skill": "design-system-spec",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8333333333333333,
+   "baseline_met": 0.75,
+   "preferred": 0.5,
+   "cost_skill": 0.5411399000000001,
+   "cost_baseline": 0.3570212
+  },
+  {
+   "skill": "devils-advocate",
+   "model": "claude-fable-5-2",
+   "evals": 6,
+   "skill_met": 0.8214285714285715,
+   "baseline_met": 0.8968253968253969,
+   "preferred": 0.6666666666666666,
+   "cost_skill": 0.3432566833333333,
+   "cost_baseline": 0.19532703333333332
+  },
+  {
+   "skill": "eval-harness-generator",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 1.0,
+   "baseline_met": 1.0,
+   "preferred": 0.5,
+   "cost_skill": 0.47582075,
+   "cost_baseline": 0.30231854999999996
+  },
+  {
+   "skill": "exec-summary",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9,
+   "baseline_met": 0.7285714285714285,
+   "preferred": 0.0,
+   "cost_skill": 0.22893755000000002,
+   "cost_baseline": 0.18238005
+  },
+  {
+   "skill": "feature-implement-loop",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.7619047619047619,
+   "baseline_met": 0.7619047619047619,
+   "preferred": 0.5,
+   "cost_skill": 0.60879415,
+   "cost_baseline": 0.32059335
+  },
+  {
+   "skill": "guide-builder",
+   "model": "claude-fable-5-2",
+   "evals": 6,
+   "skill_met": 0.9107142857142857,
+   "baseline_met": 0.8492063492063492,
+   "preferred": 0.3333333333333333,
+   "cost_skill": 0.2307991833333333,
+   "cost_baseline": 0.22879205
+  },
+  {
+   "skill": "incident-comms",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 1.0,
+   "baseline_met": 0.8333333333333333,
+   "preferred": 0.0,
+   "cost_skill": 0.26467324999999997,
+   "cost_baseline": 0.1843679
+  },
+  {
+   "skill": "job-fit-analysis",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.8660714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.24459889999999998,
+   "cost_baseline": 0.15841970000000002
+  },
+  {
+   "skill": "llm-eval-harness",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8571428571428571,
+   "baseline_met": 0.7142857142857142,
+   "preferred": 0.5,
+   "cost_skill": 0.32545725,
+   "cost_baseline": 0.32483805
+  },
+  {
+   "skill": "nfr-spec",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.7619047619047619,
+   "baseline_met": 0.6785714285714286,
+   "preferred": 0.0,
+   "cost_skill": 0.50952035,
+   "cost_baseline": 0.29851795
+  },
+  {
+   "skill": "observability-plan",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8333333333333333,
+   "baseline_met": 0.8452380952380952,
+   "preferred": 0.5,
+   "cost_skill": 0.5124941000000001,
+   "cost_baseline": 0.36763599999999996
+  },
+  {
+   "skill": "pr-description-writer",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.8571428571428572,
+   "preferred": 0.0,
+   "cost_skill": 0.2157754,
+   "cost_baseline": 0.1446865
+  },
+  {
+   "skill": "prfaq",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 1.0,
+   "preferred": 0.0,
+   "cost_skill": 0.3226299,
+   "cost_baseline": 0.2650667
+  },
+  {
+   "skill": "prompt-caching-advisor",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9,
+   "baseline_met": 0.9,
+   "preferred": 0.5,
+   "cost_skill": 0.26310479999999997,
+   "cost_baseline": 0.12552945
+  },
+  {
+   "skill": "refactor-plan",
+   "model": "claude-fable-5-2",
+   "evals": 4,
+   "skill_met": 0.9375,
+   "baseline_met": 0.75,
+   "preferred": 0.5,
+   "cost_skill": 0.794477875,
+   "cost_baseline": 0.632935325
+  },
+  {
+   "skill": "release-notes",
+   "model": "claude-fable-5-2",
+   "evals": 6,
+   "skill_met": 0.9315476190476191,
+   "baseline_met": 0.8125,
+   "preferred": 0.4166666666666667,
+   "cost_skill": 0.17058605000000002,
+   "cost_baseline": 0.19021643333333335
+  },
+  {
+   "skill": "requirements-interview",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.47624215,
+   "cost_baseline": 0.2822046
+  },
+  {
+   "skill": "reverse-architecture",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.0,
+   "cost_skill": 0.2972867,
+   "cost_baseline": 0.21330549999999998
+  },
+  {
+   "skill": "role-shortlist",
+   "model": "claude-fable-5-2",
+   "evals": 4,
+   "skill_met": 0.9375,
+   "baseline_met": 0.8705357142857143,
+   "preferred": 0.25,
+   "cost_skill": 0.17474957500000002,
+   "cost_baseline": 0.148729425
+  },
+  {
+   "skill": "runbook-generator",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 1.0,
+   "cost_skill": 0.39528844999999996,
+   "cost_baseline": 0.3091705
+  },
+  {
+   "skill": "security-questionnaire-response",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.75,
+   "preferred": 0.5,
+   "cost_skill": 0.40388880000000005,
+   "cost_baseline": 0.22292415
+  },
+  {
+   "skill": "service-blueprint",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.7619047619047619,
+   "preferred": 0.0,
+   "cost_skill": 0.38578894999999996,
+   "cost_baseline": 0.56271025
+  },
+  {
+   "skill": "slide-outliner",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.9,
+   "preferred": 0.5,
+   "cost_skill": 0.2679425,
+   "cost_baseline": 0.1584108
+  },
+  {
+   "skill": "sonar-onboard",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.75,
+   "preferred": 0.0,
+   "cost_skill": 0.585529,
+   "cost_baseline": 0.30083899999999997
+  },
+  {
+   "skill": "sonar-review",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.25264535,
+   "cost_baseline": 0.13034625
+  },
+  {
+   "skill": "strategy-analysis",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.8571428571428572,
+   "baseline_met": 0.8452380952380952,
+   "preferred": 0.0,
+   "cost_skill": 0.2143348,
+   "cost_baseline": 0.1347637
+  },
+  {
+   "skill": "terraform-module",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.9166666666666667,
+   "preferred": 0.5,
+   "cost_skill": 0.7009248999999999,
+   "cost_baseline": 0.36781939999999996
+  },
+  {
+   "skill": "test-plan-generator",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.75,
+   "preferred": 1.0,
+   "cost_skill": 0.50025385,
+   "cost_baseline": 0.20023625
+  },
+  {
+   "skill": "user-story-splitter",
+   "model": "claude-fable-5-2",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.7619047619047619,
+   "preferred": 0.5,
+   "cost_skill": 0.50572555,
+   "cost_baseline": 0.29581535
+  }
+ ]
+}
