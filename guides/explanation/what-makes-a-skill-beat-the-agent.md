@@ -68,6 +68,30 @@ height-linked side yard right, totalled the rooms, and read the app's code well 
 the same undisclosed services, then offered more options and fuller drafts. The judges
 preferred the fuller answer. Arithmetic a capable agent already does correctly is not a skill.
 
+### A later attempt: a pre-screen that misled
+
+On 29 November a fifth idea was tried with the rule below applied first: a check that lists
+everything depending on a function before it is renamed, deleted or re-signed. One blind
+request went through plain Claude Code twice, and both times it missed a caller that built
+the function's name from a string, and said it had found no such lookup. That looked like the
+kind of error a script should catch, so the skill was built, with a script that resolved
+imports, re-exports, aliases and overrides and listed every computed lookup.
+
+It was measured three times on fresh blind requests, two trials and two judges each:
+
+| Draft | Pairs won (judge 1, judge 2, of 4) |
+|---|---|
+| First | 2, 2 |
+| Second, after a bug fix | 2, 1 |
+| Third, after one revision | 1, 0 |
+
+It was removed. The script's output was right each time it was checked. The plain agent found
+the hidden lookup in most repos, so the gap seen in the pre-screen was one repo's, not the
+task's. With the skill, the agent copied line numbers wrongly, dropped places the script had
+listed, and wrote more than a short question asked for. **One blind request is enough to rule
+an idea out, and not enough to rule it in:** an error seen once needs to show up on a second
+and third request before a skill is built around it.
+
 ## The rule
 
 Before building a skill, run one blind request through plain Claude Code and look at what
