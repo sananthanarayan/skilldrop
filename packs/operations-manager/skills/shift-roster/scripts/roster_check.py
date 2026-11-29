@@ -38,6 +38,9 @@ DEFAULT_RULES = {"min_rest_hours": 11, "max_consecutive_days": 6, "max_hours_per
 ANY = "any"
 
 
+MAX_NEED = 500  # people in one role on one shift; a larger figure is a typo, and matching builds a slot per person
+
+
 class InputError(Exception):
     pass
 
@@ -175,6 +178,8 @@ def load(doc):
         for k, v in needs.items():
             if isinstance(v, bool) or not isinstance(v, int) or v < 0:
                 raise InputError(f"{hid}: needs.{k} must be a whole number")
+            if v > MAX_NEED:
+                raise InputError(f"{hid}: needs.{k} is {v}; one shift can ask for at most {MAX_NEED} people in a role")
             if v:
                 clean[k] = v
         shifts[hid] = {"id": hid, "day": d, "start": d * 1440 + st, "end": d * 1440 + en,

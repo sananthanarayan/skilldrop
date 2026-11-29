@@ -179,6 +179,13 @@ class RosterCheckTest(unittest.TestCase):
         with self.assertRaises(self.m.InputError):
             self.m.load(d)
 
+    def test_an_absurd_head_count_is_an_input_error_not_a_hang(self):
+        # found by the fuzzer: a need of 10**27 people built one slot per person and never returned
+        d = roster()
+        d["shifts"][0]["needs"] = {"till": 1111111111111111111111111111}
+        with self.assertRaises(self.m.InputError):
+            self.m.load(d)
+
 
 class RosterCheckCliTest(unittest.TestCase):
     def test_exit_codes_and_svg(self):
