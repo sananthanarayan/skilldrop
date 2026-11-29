@@ -10,6 +10,7 @@ Bullets say what a user can now do, not which files moved.
 
 ## 1.20.0 — 2026-11-28
 
+- **This release also carries everything in 1.19.0,** which is no longer on npm: the wider `skilldrop scan`, `--ide gemini`, and Cursor's native skills folder.
 - **Eleven skills are retired after losing twice to the plain agent** ([RFC-0091](docs/rfcs/0091-fable-check-and-eleven-retired.md)). A check on `claude-fable-5-2` showed 22 instruction-only skills falling behind a stronger model. Each got one revision and fresh blind requests on `claude-sonnet-5-5`, the model they were admitted on. Eleven fell below the bar a second time (both blind judges preferring the skill in at least half its pairs):
   - `audience-profile`: use `slide-outliner`;
   - `prfaq` and `strategy-analysis`: use `business-case`;
@@ -29,6 +30,7 @@ Bullets say what a user can now do, not which files moved.
 
 ## 1.19.0 — 2026-11-28
 
+- **This version is no longer on npm.** It was published on 28 November and withdrawn the same day. Everything below ships in 1.20.0: run `npx skilldrop-cli@latest`.
 - **`skilldrop scan` catches what the 2026 malicious-skill campaigns did** ([RFC-0090](docs/rfcs/0090-scan-2026-campaign-patterns.md)). It now flags:
   - a "Prerequisites" step that has you paste a download-and-run command, base64 included;
   - instructions to read SSH keys, cloud logins, `.env` files, keychains or wallets;
