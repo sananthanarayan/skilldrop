@@ -63,4 +63,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/agents-md-generator/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/agents-md-generator/)
-- Related: [doc-critique](use-doc-critique.md), [reverse-architecture](use-reverse-architecture.md), [runbook-generator](use-runbook-generator.md)
+- Related: [architecture-diagrams](use-architecture-diagrams.md), [doc-critique](use-doc-critique.md), [runbook-generator](use-runbook-generator.md)

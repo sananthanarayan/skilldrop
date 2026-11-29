@@ -53,14 +53,14 @@ A good result:
 
 ## Use something else when
 
-- Repo isn't set up for Sonar (no `sonar-project.properties`). Run `sonar-onboard` first.
+- Repo isn't set up for Sonar (no `sonar-project.properties`). Set it up in Sonar first.
 - User wants a code review broader than Sonar's catalog covers (architecture, idiomatic concerns, test-design). Use `devils-advocate` instead — different lens.
 - User wants to fix the *whole codebase*'s Sonar debt. This skill is per-change; for a debt-paydown plan, query the Sonar UI directly.
 - Repo only has linters (ESLint, Pylint, golangci-lint) and no Sonar. Different tool, different catalog — running this skill would produce nothing.
-- Repo isn't wired to *either* SonarQube server or SonarCloud — no `sonar-project.properties` means there's nothing to scan against. Run `sonar-onboard` first.
+- Repo isn't wired to *either* SonarQube server or SonarCloud — no `sonar-project.properties` means there's nothing to scan against. Set it up in Sonar first.
 
 ## Next
 
 - [SKILL.md](../../../packs/dev-team/skills/sonar-review/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/sonar-review/)
-- Related: [devils-advocate](use-devils-advocate.md), [sonar-onboard](use-sonar-onboard.md)
+- Related: [devils-advocate](use-devils-advocate.md)

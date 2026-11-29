@@ -62,7 +62,7 @@ A good result:
 - Ranking rival explanations for something that happened — `hypothesis-comparison`
 - Turning one thread or transcript into a brief for another skill — `brief-intake`
 - Pulling decisions and action items out of meeting notes — `decision-log`
-- A market or competitor analysis with a framework — `strategy-analysis`
+- A market or competitor analysis with a framework — that's analysis, not synthesis of sources
 - Reviewing a document someone else wrote — `doc-critique`
 
 ## Where a loop runs it
@@ -73,4 +73,4 @@ A good result:
 
 - [SKILL.md](../../../packs/research/skills/source-synthesis/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/source-synthesis/)
-- Related: [brief-intake](use-brief-intake.md), [decision-log](use-decision-log.md), [doc-critique](use-doc-critique.md), [hypothesis-comparison](use-hypothesis-comparison.md), [research-plan](use-research-plan.md), [strategy-analysis](use-strategy-analysis.md)
+- Related: [brief-intake](use-brief-intake.md), [decision-log](use-decision-log.md), [doc-critique](use-doc-critique.md), [hypothesis-comparison](use-hypothesis-comparison.md), [research-plan](use-research-plan.md)

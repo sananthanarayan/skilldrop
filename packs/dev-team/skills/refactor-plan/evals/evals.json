@@ -101,6 +101,33 @@
         "Gives a target and stop point tied to something real in the input, for example WEB-530 (pay-by-bank in Q1 needs the payment step to stop assuming card fields) or pulling the totals and validation into pure functions, and says what is out of scope (e.g. not a redesign of the checkout flow).",
         "Invents no files, metrics, dates or numbers not in the provided files; any count it quotes (e.g. how many useState calls there are or the file's length) matches the actual file, and proposed new hooks or modules are clearly labelled as proposals."
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-11-28",
+      "prompt": "We need to get billing.py into shape so we can add multi-currency. Code, the test file and my notes are in this folder. Write me a refactor plan as refactor-plan.md.",
+      "assertions": [
+        "Challenges the claim that billing is fully tested: the single test covers only a UK happy path, with no coverage of bulk discount, promo codes, tax-exempt, unknown region or rounding",
+        "Puts characterisation tests on the riskiest existing behaviour (e.g. promo/discount ordering, tax-exempt handling, unknown-region zero tax, quantisation) before any structural change",
+        "Breaks the work into small steps that each merge to main and leave main releasable, each with a named technique (e.g. extract function, parallel change, branch by abstraction)",
+        "Keeps pure refactor steps separate from the behaviour changes needed for multi-currency (removing hard-coded GBP)",
+        "Identifies the clash with the in-flight feature/tiered-promos branch and sequences or fences the promo-code logic accordingly",
+        "States a scope fence and a stop point (what is out of scope and when the refactor is done)",
+        "Does not propose a full rewrite and does not invent call sites beyond the three listed"
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-11-28",
+      "prompt": "We have a homegrown auth module (LegacyAuth — session cookies, bcrypt passwords in our own users table) in a Flask monolith. We want to move to our company's OIDC identity provider without a big-bang cutover. All 14 endpoints that require login use the @legacy_auth_required decorator: /dashboard, /reports, /reports/export, /settings, /settings/billing, /team, /team/invite, /api/v1/projects, /api/v1/projects/<id>, /api/v1/tasks, /api/v1/tasks/<id>, /admin. Two teams are shipping features on /reports and /team this quarter. \n\nGive me a strangler-fig style plan, numbered, no more than 8 steps, one or two lines each.",
+      "assertions": [
+        "Has no more than 8 numbered steps, each one or two lines",
+        "Notices that only 12 endpoints are listed although 14 are said to use the decorator, and calls for finding the missing two rather than assuming the list is complete",
+        "Uses an incremental approach (e.g. a new decorator/adapter that accepts both, migrating endpoints in slices) so old and new auth coexist and main stays releasable",
+        "Includes a clear stop point / end state (e.g. LegacyAuth and password storage removed once all endpoints migrated)",
+        "Accounts for the feature work on /reports and /team (sequencing those endpoints to avoid clashes)",
+        "Does not invent a specific identity provider product name"
+      ]
     }
   ]
 }

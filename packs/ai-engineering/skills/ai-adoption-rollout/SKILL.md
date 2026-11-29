@@ -11,6 +11,13 @@ Rollouts fail quietly. Licences get assigned, a launch email goes out, usage spi
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 1. **Restate what's being rolled out, to whom, and the adoption outcome.** Not "increase AI usage" — a behaviour: "support agents draft first responses with assistance on the top 3 categories". Usage is a proxy; the behaviour is the goal. Cap clarifying questions at 2.
 
 2. **Design cohorts, smallest first.** Default three waves — **pilot** (5–15 volunteers, highest tolerance) → **early** (one whole team or function, includes sceptics) → **general**. Each cohort names who is in it and *why they're next*: the pilot proves the workflow, the early wave proves it survives people who didn't ask for it. Skipping straight to general is the most common failure and this skill refuses it.

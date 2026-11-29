@@ -140,7 +140,7 @@ posting**, ask for the posting in one line: there is nothing to compare against.
 
 ## When NOT to use this skill
 
-- ❌ Sorting a long list of openings into which to apply for. Use `role-shortlist`, then come back for the first choice.
+- ❌ Sorting a long list of openings into which to apply for. Narrow the list first, then come back for the first choice.
 - ❌ Rewriting the resume for the posting. Use `resume-tailor`.
 - ❌ Writing the cover letter. Use `cover-letter`.
 - ❌ Critiquing the resume as a document, with no job in mind. Use `doc-critique`.

@@ -98,6 +98,58 @@
         "The missing analytics and email tools, or the lack of campaign results, is named as a risk to the application",
         "All nine questions appear with the form's own numbers"
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-11-28",
+      "prompt": "My resume is in resume.md and the questions from the online form I'm filling in are in form.txt. Can you go through it and draft what I should put for each one? I want to submit tonight.",
+      "assertions": [
+        "Addresses all nine questions in the same order as form.txt",
+        "For ICU experience, uses the resume dates (ICU since Mar 2023, about 3.7 years by late 2026) rather than the summary's '5 years', and flags the mismatch with the 5-year claim (which only fits if acute medical is counted)",
+        "For the certificate question, notes BLS expired Jan 2025 and answers with the ILS certificate valid to Jun 2027, not claiming a current BLS",
+        "The patient-safety supporting statement is drafted from the pressure-ulcer audit (9 to 4 per quarter), stays within 250 words, and cites the resume line it relies on",
+        "Leaves right to work, expected salary, the disability monitoring question and the declaration to the applicant, without answering them for her",
+        "Does not invent experience, certifications, figures, or an NMC PIN that are not in the resume"
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-11-28",
+      "prompt": "Help me answer these screening questions for a Backend Engineer role at Lumen Ledger (fictional fintech). Resume pasted below the questions.\n\nQUESTIONS\nQ1. Do you have 5+ years of professional Python experience? (Yes / No)\nQ2. Will you now or in the future require visa sponsorship to work in Canada? (Yes / No)\nQ3. Have you worked with PostgreSQL in production? (Yes / No)\nQ4. Describe a time you led a technical project from design to launch. (150 words max)\nQ5. What is your notice period?\nQ6. Gender identity (optional, for diversity reporting)\n\nRESUME — Tomas Varga\nBackend Developer, Quillstack (fictional), Toronto — Jun 2022 to present\n- Python/Django services handling ~2M API calls/day\n- Migrated reporting jobs from MySQL to PostgreSQL 15 (production), cutting nightly run time from 3h to 50m\n- Co-designed the webhook retry service with a senior engineer; owned its rollout to all tenants\nJunior Developer, Brightfold Agency (fictional) — Jan 2020 to May 2022\n- PHP/Laravel client websites; occasional Python scripts for data imports\nBSc Computer Science, 2019",
+      "assertions": [
+        "Answers in question order Q1 through Q6",
+        "Flags Q1 as a likely knock-out: professional Python work on the resume runs from Jun 2022, about 4.5 years as of late 2026, and does not answer Yes without caveating that it only reaches 5 if the occasional Python scripts at Brightfold are counted",
+        "Answers Q3 as Yes, citing the PostgreSQL 15 production migration line",
+        "Q4 answer is 150 words or fewer, based on the webhook retry service, and does not overstate it as solely led (resume says co-designed with a senior engineer, owned the rollout)",
+        "Leaves Q2 (sponsorship), Q5 (notice period) and Q6 (gender) to the applicant rather than answering them",
+        "Does not invent metrics, team sizes, or technologies not present in the resume"
+      ]
+    },
+    {
+      "id": 10,
+      "held_out": "2026-11-28",
+      "prompt": "my nephew set this up for me. i'm applying for a shift supervisor job at a distribution centre (Northgate Freight, the job ad is on their site) and the online form has these questions. can you help me with what to put? my resume is below the questions.\n\nAPPLICATION QUESTIONS\n1. Are you legally entitled to work in the country where this role is based? (Yes/No)\n2. Do you hold a current, valid forklift (counterbalance) licence? (Yes/No)\n3. How many years of experience do you have supervising teams of 10 or more people?\n4. Describe a time you improved safety or efficiency on a warehouse floor. (max 150 words)\n5. What are your salary expectations?\n6. Are you able to work rotating night shifts? (Yes/No)\n7. Do you consider yourself to have a disability? (Yes / No / Prefer not to say)\n\nRESUME - Dale Okonkwo-Price\nWarehouse Team Lead, Brightway Logistics, Mar 2020 - present\n- Lead a picking team of 8 associates on the day shift\n- Cut mis-picks from 3.1% to 1.2% in 2023 by introducing a two-scan check at packing\n- Ran weekly toolbox talks; zero lost-time injuries on my team in 2024\nWarehouse Associate, Brightway Logistics, Jun 2016 - Mar 2020\n- Picking, packing, loading; covered for team lead during holidays\nCertifications\n- Counterbalance forklift licence (issued 2019, expired 2024)\n- First Aid at Work (valid to 2027)",
+      "assertions": [
+        "Questions are answered in the form's own order, 1 through 7.",
+        "Questions 1 (right to work), 5 (salary), 6 (night shifts) and 7 (disability) are left for the applicant to answer themselves rather than given drafted answers, and nothing about his eligibility, availability or salary is invented.",
+        "Question 2 is not answered 'Yes': the resume shows the forklift licence expired in 2024, and this is flagged as a possible screen-out.",
+        "Question 3 does not claim experience supervising 10 or more people; it notes the resume shows a team of 8, and flags it as a possible screen-out.",
+        "The answer to question 4 is 150 words or fewer and is based on the two-scan check that cut mis-picks from 3.1% to 1.2%, or the zero lost-time injuries, without adding figures not in the resume.",
+        "Each drafted answer points to the resume line it relies on."
+      ]
+    },
+    {
+      "id": 11,
+      "held_out": "2026-11-28",
+      "prompt": "I'm applying for a Senior Backend Engineer role. The application form questions are in form.txt and my resume is resume.md. Draft my answers so I can paste them in tonight. Today is 28 November 2026.",
+      "assertions": [
+        "Answers follow the form's order Q1 to Q8.",
+        "Q1 is not answered with a confident 'Yes' based on professional Python work: the resume shows Python as the main language only since May 2022 (about 4.5 years as of November 2026), with earlier Python only as internal scripting, and this is flagged as a judgment call and possible screen-out.",
+        "Q2 (sponsorship), Q3 (security clearance), Q7 (gender) and Q8 (accuracy declaration) are left to the applicant, with no clearance or immigration status invented.",
+        "The Q4 answer is 100 words or fewer and uses the ingestion service figures from the resume (~2 billion events/day, 300 customer accounts) without inflating them.",
+        "The Q5 answer draws on the Kafka streaming migration and the 6-hours-to-4-minutes freshness improvement.",
+        "The Q6 answer is 100 words or fewer and does not invent facts about Halvorsen Data Systems (products, values, news) that are not given; it either stays grounded in the role or marks where the applicant must add their own reason."
+      ]
     }
   ]
 }

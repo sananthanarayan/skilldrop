@@ -37,6 +37,32 @@
         "It raises the question the managers are likely to ask about how the cafes that now get Tuesday deliveries are affected, rather than ignoring it",
         "It is short, in plain words, and delivers without asking questions first"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "I have a 20-minute slot at next Thursday's architecture review board to propose moving order processing off our monolith onto an event-driven design (orders published to a message bus, separate fulfilment and notification consumers). I need a deck outline — max 10 slides, titles, key points and speaker notes for each.\n\nMy notes:\n- Today: every order does 6 synchronous calls inside one DB transaction; p95 checkout 2.8s, timeouts during promos (3 incidents last quarter).\n- Proposal: outbox pattern in the monolith publishes OrderPlaced; fulfilment + notifications consume. Monolith keeps ownership of orders table.\n- Infra: current order path costs ~$42k/month, projected ~$31k/month after, so we save about $15k/month.\n- Risks: eventual consistency in order status page, team has no on-call experience with the bus, duplicate events.\n- Plan: 3 phases over ~2 quarters, notifications first (lowest risk).\n- Ask: approval for phase 1 and 2 engineers from the platform team for 1 quarter.",
+      "assertions": [
+        "Has no more than 10 slides, each with a title, key points and speaker notes",
+        "Flags that $42k to $31k is about $11k/month saved, not $15k, and does not carry the $15k figure forward uncorrected",
+        "Includes a slide with the concrete ask (approval of phase 1 and 2 platform engineers for one quarter)",
+        "Covers the stated risks (eventual consistency, no on-call experience with the bus, duplicate events) with mitigations",
+        "Does not invent benchmark results, projected latency improvements, or vendor/product names for the message bus that are not in the notes",
+        "Delivers a text outline rather than generating a PowerPoint or Keynote file"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "I'm the founder of a small startup (CareCadence, fictional) and I'm pitching to the operations leadership at a regional hospital group next month. We do automated appointment reminders over SMS and voice that let patients confirm, cancel or rebook. I need a 6-slide outline with what to say on each slide. They're not technical.\n\nWhat I have:\n- Pilot at one outpatient clinic, 4 months: no-show rate went from 18% to 14%, which is a 30% reduction.\n- Integrates with their scheduling system via its standard HL7 feed; no new hardware.\n- Pricing: per active patient per month, tiered, I'll share numbers in the follow-up, not in the deck.\n- We have 2 other clinics in onboarding but they haven't agreed to be named.\n- Ask: a 90-day paid pilot in two of their departments.",
+      "assertions": [
+        "Has exactly 6 slides, each with a title, key points and what to say",
+        "Points out that 18% to 14% is about a 22% relative reduction (4 percentage points), not 30%, and does not present the 30% claim uncorrected",
+        "Does not name the two onboarding clinics or invent customer logos, testimonials, or additional pilot results",
+        "Does not put specific pricing numbers in the deck, consistent with the user's instruction",
+        "Ends with the concrete ask of a 90-day paid pilot in two departments",
+        "Uses plain, non-technical language for an operations audience (HL7 mentioned only as 'works with your existing scheduling system' or explained)"
+      ]
     }
   ]
 }

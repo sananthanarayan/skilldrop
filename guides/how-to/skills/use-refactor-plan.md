@@ -62,7 +62,7 @@ A good result:
 - Listing or ranking the debt in the first place — `tech-debt-register`
 - Moving data, changing a schema or switching platforms with a backfill — `migration-plan`
 - Writing the code for one of the steps — `feature-implement-loop`
-- Deciding the target architecture or recording why — `adr-generator` or `design-doc`
+- Deciding the target architecture or recording why — `design-doc`
 - Reviewing a refactor PR that already exists — `pre-merge-review`
 - Splitting a feature into user stories — `user-story-splitter`
 
@@ -74,4 +74,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/refactor-plan/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/refactor-plan/)
-- Related: [adr-generator](use-adr-generator.md), [design-doc](use-design-doc.md), [feature-implement-loop](use-feature-implement-loop.md), [migration-plan](use-migration-plan.md), [pre-merge-review](use-pre-merge-review.md), [tech-debt-register](use-tech-debt-register.md), [user-story-splitter](use-user-story-splitter.md)
+- Related: [design-doc](use-design-doc.md), [feature-implement-loop](use-feature-implement-loop.md), [migration-plan](use-migration-plan.md), [pre-merge-review](use-pre-merge-review.md), [tech-debt-register](use-tech-debt-register.md), [user-story-splitter](use-user-story-splitter.md)

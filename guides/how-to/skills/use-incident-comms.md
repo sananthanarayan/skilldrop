@@ -44,7 +44,7 @@ If another skill answers instead, ask for this one by name: "use incident-comms"
 A good result:
 
 - **First sentence is reader-facing impact**, not internal symptom. If a customer needs your architecture diagram to parse it, rewrite.
-- **Every message names the next-update time** (or marks it `[set HH:MM]`). The cadence promise is the entire contract; an update with no next-time is a dead end.
+- **Every message names the next-update time the team has committed to.** The cadence promise is the entire contract. When no time is committed, the message carries none, and the reply says so; a placeholder in a message someone pastes mid-incident gets published.
 - **Zero retractable claims.** No unconfirmed cause, no committed fix-ETA, no premature all-clear. The only time committed is the next update.
 - **Three audiences are genuinely different**, not one text with words swapped. Exec version is business impact + ask; customer version is impact + action; internal version arms the relayer.
 - **Blameless and forward-safe** — no person, no unconfirmed vendor blame, nothing you wouldn't want screenshotted.

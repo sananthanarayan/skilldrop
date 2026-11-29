@@ -16,8 +16,7 @@
     "decision-log",
     "doc-critique",
     "hypothesis-comparison",
-    "research-plan",
-    "strategy-analysis"
+    "research-plan"
   ],
   "handoff": [
     {
@@ -34,7 +33,11 @@
     "citations",
     "evidence"
   ],
-  "permissions": {"network": [], "commands": [], "files": "named-paths"},
+  "permissions": {
+    "network": [],
+    "commands": [],
+    "files": "named-paths"
+  },
   "model": {
     "tier": "light",
     "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 83% and 78% of checks in two tier trials, against standard's 76% and heavy's 85% and 82%, within 5 points of the best both times."

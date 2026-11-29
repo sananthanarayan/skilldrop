@@ -16,8 +16,7 @@
     ]
   },
   "related": [
-    "devils-advocate",
-    "sonar-onboard"
+    "devils-advocate"
   ],
   "tags": [
     "sonarqube",

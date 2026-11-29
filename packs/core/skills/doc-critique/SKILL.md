@@ -17,7 +17,7 @@ You help the user review an existing document with the same opinionated rubric t
    | Engineering design doc / RFC / tech proposal | [`rubrics/design-doc.md`](rubrics/design-doc.md) |
    | Runbook / operational doc | [`rubrics/runbook.md`](rubrics/runbook.md) |
    | Tech-comparison matrix / vendor selection | [`rubrics/tech-comparison.md`](rubrics/tech-comparison.md) |
-   | Exec summary / 1-pager | [`rubrics/exec-summary.md`](rubrics/exec-summary.md) |
+   | Exec summary / 1-pager | [`rubrics/executive-summary.md`](rubrics/executive-summary.md) |
    | Slide deck or outline | [`rubrics/deck.md`](rubrics/deck.md) |
    | Decision log / meeting notes | [`rubrics/decision-log.md`](rubrics/decision-log.md) |
    | _Other / unsure_ | Use `rubrics/generic.md` and call out the type-mismatch |

@@ -5,9 +5,16 @@ description: Build a business case for a build/buy/defer investment decision —
 
 # business-case
 
-Produces the document a sponsor can approve, challenge, or kill on its merits — because every benefit shows its arithmetic, every option includes the one nobody advocates for (doing nothing), and the case names the single assumption that flips the recommendation. Decides *whether to invest*; picking between technologies comes after, `prd-draft` captures requirements after, `exec-summary` compresses this doc for a board.
+Produces the document a sponsor can approve, challenge, or kill on its merits — because every benefit shows its arithmetic, every option includes the one nobody advocates for (doing nothing), and the case names the single assumption that flips the recommendation. Decides *whether to invest*; picking between technologies comes after, `prd-draft` captures requirements after.
 
 ## How to respond
+
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
 
 1. **Pin the decision and the decider.** What exactly is being decided ("invest ~3 engineer-quarters in X" — not "improve our tooling"), who decides, and by when. Ask at most 2 questions, spent on the **cost of the status quo** ("what does the current state cost per month, in what units?") and the **decision deadline**. A business case without a named decision is an essay.
 
@@ -50,7 +57,7 @@ Produces the document a sponsor can approve, challenge, or kill on its merits �
 
 - ❌ The investment decision is already made — go to `prd-draft`
 - ❌ Choosing between technologies for an approved initiative — the investment is already decided; compare the options directly
-- ❌ Compressing an existing case for execs — `exec-summary`
+- ❌ Compressing an existing case into a summary for execs — that's a summary, not a case
 - ❌ Trivial cost ("should we buy a $400/yr tool") — the case costs more than the decision; just decide
 
 ## Anti-patterns to avoid

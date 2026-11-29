@@ -16,7 +16,7 @@
     {
       "id": 2,
       "held_out": "2026-10-18",
-      "prompt": "This exec summary (exec-summary.md) goes in Fernhill's board pack on Friday. The pack limit is two pages and it's already at two, so I can't add anything. Just tell me what to fix - don't rewrite it for me.",
+      "prompt": "This exec summary (board-summary.md) goes in Fernhill's board pack on Friday. The pack limit is two pages and it's already at two, so I can't add anything. Just tell me what to fix - don't rewrite it for me.",
       "assertions": [
         "Catches that the phase totals (140 + 120 + 62 = 322) do not match the 312 homes stated",
         "Challenges the 40% bill-cut claim as unsupported by a six-home pilot measured over one summer month",

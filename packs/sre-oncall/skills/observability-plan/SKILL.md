@@ -9,6 +9,13 @@ Designs the telemetry that makes a service *debuggable at 3am and detectable bef
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 1. **Start from user journeys, not from the resource dashboard.** The first artifact is the list of critical journeys ("log in", "place order", "load feed") — because an SLI measures *what the user experiences*, and CPU graphs measure what's easy. Ask at most 2 questions, spent on the most critical journey and what "down" means to a user there. Resource metrics (the golden signals) still get covered — but as saturation/cause signals, never as the SLO.
 
 2. **Define SLIs as good-events / valid-events from the user's side** (catalog in [`reference.md`](reference.md)) — availability (success rate), latency (a threshold, measured at a percentile: "% of requests < 300ms"), and where relevant freshness, correctness, throughput. ✅ *"SLI: proportion of checkout requests returning 2xx within 1s, measured at the load balancer"* — ❌ *"SLI: average CPU"* (the user never feels your CPU). Latency SLIs are a *threshold count*, not an average — averages hide the tail that hurts.

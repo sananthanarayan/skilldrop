@@ -1,6 +1,6 @@
 # Critique: {Doc title}
 
-_Type: {ADR | design-doc | runbook | tech-comparison | exec-summary | deck | decision-log | generic}_
+_Type: {ADR | design-doc | runbook | tech-comparison | executive-summary | deck | decision-log | generic}_
 _Reviewed: {YYYY-MM-DD}_
 _Rubric: `rubrics/{type}.md`_
 

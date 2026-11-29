@@ -9,6 +9,13 @@ You help the user plan a deck before they open PowerPoint, by producing a slide-
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 1. **Pin down audience + format + time.**
    - **Audience:** engineering peers? execs? customers? regulators? Mix?
    - **Format:** live presentation (with discussion) vs. read-ahead doc vs. async share?

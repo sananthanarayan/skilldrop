@@ -10,7 +10,7 @@ kind: how-to
 
 Design-phase artifacts: diagrams, decision records, design docs, contracts, schemas, threat models, and the reviews that gate them.
 
-**Reach for it when:** You have an agreed requirement and need to decide how to build it, then record that decision.
+**Reach for it when:** You have an agreed requirement and need to decide how to build it, and have the decision reviewed.
 
 ## 1. Install it
 
@@ -25,17 +25,17 @@ In Claude Code you can also add the marketplace once (`/plugin marketplace add s
 
 It brings `core` with it, so the shared skills are there too.
 
-## 2. Run the first task: record an architecture decision your team already made
+## 2. Run the first task: set the quality targets for a feature before it is designed
 
 Paste this into your agent:
 
 ```text
-Write an ADR: we're moving our session store from Redis to DynamoDB. We considered staying on Redis, DynamoDB, and Postgres; we chose DynamoDB for managed scaling and lower ops load.
+Set the non-functional requirements for a password-reset email flow: about 2,000 resets a day, peaks after a marketing send, users in the EU and US.
 ```
 
-**How to tell it worked:** adr-generator returns an ADR with context, the options considered with their trade-offs, the decision, and its consequences.
+**How to tell it worked:** nfr-spec returns each non-functional category with a measurable target and how to verify it, an explicit not-applicable list, and tagged defaults where it had to assume.
 
-**If nothing happens:** If adr-generator does not activate, ask for it by name ("use adr-generator") and check that its folder exists in your skills folder (`~/.claude/skills/` by default).
+**If nothing happens:** If nfr-spec does not activate, ask for it by name ("use nfr-spec") and check that its folder exists in your skills folder (`~/.claude/skills/` by default).
 
 ## 3. A typical session
 
@@ -58,10 +58,8 @@ A session takes about 1–3 hours.
 5. **`council-review`**: Put the design and threat model in front of the review panel.
    You get: Independent positions from each seat, the named cruxes, and a Chair's verdict that records dissent and what would change the decision.
    **You decide:** Gate G1: PROCEED or PROCEED WITH CONDITIONS moves on; REVISE sends you back to the design doc; SPLIT or RECONSIDER leaves the loop.
-6. **`adr-generator`**: Ask for the ADR once the panel has agreed, including any conditions it set.
-   You get: An ADR in MADR or Nygard format with context, the options and why each was rejected, the decision and its consequences.
 
-You end with: NFR targets, a design doc with matching diagrams, a threat model, the panel's verdict, and an ADR that carries its conditions.
+You end with: NFR targets, a design doc with matching diagrams, a threat model, and the panel's verdict with its conditions, ready to record as a decision in your repo's ADR format.
 
 ## Next
 

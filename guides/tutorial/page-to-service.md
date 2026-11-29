@@ -23,7 +23,8 @@ npx skilldrop-cli install --pack experience-design
 ```
 
 This adds `information-architecture`, `content-design`, `ux-writing`, `design-system-spec`
-and `service-blueprint`, plus `core`. This tutorial uses three of them.
+and `locale-check`, plus `core`. This tutorial uses two of them, and then asks the agent to
+trace the service.
 
 ## Gather the page and what the team knows
 
@@ -103,7 +104,7 @@ check with whoever runs payments. The skill marked it because nobody had said so
 > Blueprint the service from a resident applying to parking legally with the permit, with
 > the fail points and the fixes ranked.
 
-`service-blueprint` lays out seven steps across what the resident does, what they see, and
+The agent lays out seven steps across what the resident does, what they see, and
 what happens behind the line of visibility. The worst fail points are backstage. Documents
 land in a shared inbox that nobody owns. The status never changes during review. A rejected
 document is chased from someone's personal mailbox. And the handhelds sync overnight only.
@@ -121,7 +122,7 @@ couldn't fix them, and a better form couldn't either.
 
 ## Run all three as a loop next time
 
-The `clarify` loop runs the same three skills in order. It writes the complaints down before
+The `clarify` loop runs the same three steps in order. It writes the complaints down before
 anything is rewritten, and its gate checks each complaint against the new page, the new
 strings and the blueprint.
 

@@ -1,7 +1,12 @@
 {
-  "description": "Direction to requirements: PR/FAQs, strategy frameworks, OKRs, business cases, interviews, PRDs, journey maps, and success measurement.",
+  "description": "Direction to requirements: business cases, OKRs, interviews, PRDs, journey maps, feedback synthesis and success measurement.",
   "display_name": "Product manager",
-  "keywords": ["prfaq", "prd", "strategy", "okr", "discovery"],
+  "keywords": [
+    "prd",
+    "strategy",
+    "okr",
+    "discovery"
+  ],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/product-manager/"
   },
@@ -13,12 +18,14 @@
   "first-value": {
     "audience-posture": "non-technical",
     "prerequisites": [],
-    "starter-task": "Pressure-test a product idea before anyone builds it",
-    "starter-prompt": "Write a PR/FAQ for a feature that lets customers pause their subscription for up to three months instead of cancelling.",
-    "verification": "prfaq returns a launch press release, a customer FAQ and an internal FAQ that names the hard questions.",
-    "recovery": "If prfaq does not activate, ask for it by name (\"use prfaq\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
+    "starter-task": "Decide whether a product idea is worth building",
+    "starter-prompt": "Write a business case for letting customers pause their subscription for up to three months instead of cancelling: we lose about 400 subscribers a month at $18 each, and a survey says a third would pause instead.",
+    "verification": "business-case returns a recommendation with the arithmetic behind every benefit, a do-nothing option, and the one assumption that would flip it.",
+    "recovery": "If business-case does not activate, ask for it by name (\"use business-case\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
   },
-  "requires": ["core"],
+  "requires": [
+    "core"
+  ],
   "journey": {
     "when": "You are deciding what to build and need a requirement a human has agreed to before design starts.",
     "you_bring": [

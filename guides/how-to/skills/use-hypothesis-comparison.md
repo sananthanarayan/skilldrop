@@ -60,7 +60,7 @@ A good result:
 ## Use something else when
 
 - Choosing between technologies, vendors or approaches for the future — this ranks explanations, not options
-- Market or competitive position, SWOT, Five Forces — `strategy-analysis`
+- Market or competitive position, SWOT, Five Forces — a strategy framework, not a test of explanations
 - Planning what evidence to collect before you have any — `research-plan`
 - Summarising what a set of sources says — `source-synthesis`
 - Reviewing someone's written argument for weak spots — `doc-critique`
@@ -74,4 +74,4 @@ A good result:
 
 - [SKILL.md](../../../packs/research/skills/hypothesis-comparison/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/hypothesis-comparison/)
-- Related: [doc-critique](use-doc-critique.md), [postmortem-generator](use-postmortem-generator.md), [research-plan](use-research-plan.md), [source-synthesis](use-source-synthesis.md), [strategy-analysis](use-strategy-analysis.md)
+- Related: [doc-critique](use-doc-critique.md), [postmortem-generator](use-postmortem-generator.md), [research-plan](use-research-plan.md), [source-synthesis](use-source-synthesis.md)

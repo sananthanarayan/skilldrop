@@ -9,6 +9,13 @@ Treats a dataset, table, or topic as a **product with an owner and a guarantee**
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 1. **Establish producer, consumers, and the asset.** What dataset (table / topic / file feed), who produces it, and **who consumes it** — because the consumer list is what makes a change "breaking". Ask at most 2 questions, spent on the asset's update mechanism (batch / streaming / CDC) and whether any consumer is outside the producing team's control (another team, a partner, a trained model). A dataset with unknown consumers can't have a contract — surfacing that is the first value.
 
 2. **Specify schema with semantics, not just types.** Types prevent crashes; semantics prevent silent wrongness. Every field gets: name, type, **nullability**, **unit or allowed-values**, and a **one-line meaning**. ✅ *"`amount` — int64, not null, minor currency units (cents), the net charged after discounts"* — ❌ *"`amount` — integer"* (cents or dollars? gross or net? the model that assumed dollars is now off by 100×). Mark every field's `[required]` vs `[optional]` and whether `null` is a valid value distinct from absent.

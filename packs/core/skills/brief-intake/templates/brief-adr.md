@@ -1,6 +1,6 @@
 # Brief: ADR
 
-> Target downstream skill: `adr-generator`
+> Target: an ADR
 
 ## Decision
 {One-sentence noun phrase — the decision, not the question} [explicit|implied|inferred|missing]
@@ -32,10 +32,10 @@
 {`MADR` (default) | `Nygard` (if source frames it as a simple decision)}
 
 ## Numbering hint
-{ADR directory mentioned in source, e.g. `docs/adr/` — or `unknown` so adr-generator asks}
+{ADR directory mentioned in source, e.g. `docs/adr/` — or `unknown`}
 
 ---
 
 ## 🚩 Missing for downstream
-- {field: why it matters to adr-generator}
-- {e.g. "Only 1 option captured — adr-generator requires ≥2 considered options"}
+- {field: why it matters to the ADR}
+- {e.g. "Only 1 option captured — an ADR needs at least 2 considered options"}

@@ -61,7 +61,7 @@ A good result:
 - The sources are already collected and need summarising — `source-synthesis`
 - Ranking rival explanations for something that already happened — `hypothesis-comparison`
 - Writing the interview scripts for stakeholders — `requirements-interview`
-- A strategy framework such as SWOT or Five Forces on a market — `strategy-analysis`
+- A strategy framework such as SWOT or Five Forces on a market — that's analysis, not a research plan
 - Turning a messy thread into a brief for another skill — `brief-intake`
 
 ## Where a loop runs it
@@ -72,4 +72,4 @@ A good result:
 
 - [SKILL.md](../../../packs/research/skills/research-plan/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/research-plan/)
-- Related: [brief-intake](use-brief-intake.md), [hypothesis-comparison](use-hypothesis-comparison.md), [requirements-interview](use-requirements-interview.md), [source-synthesis](use-source-synthesis.md), [strategy-analysis](use-strategy-analysis.md)
+- Related: [brief-intake](use-brief-intake.md), [hypothesis-comparison](use-hypothesis-comparison.md), [requirements-interview](use-requirements-interview.md), [source-synthesis](use-source-synthesis.md)

@@ -1,6 +1,6 @@
 {
   "name": "observability-plan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design an observability plan for a service — user-journey SLIs, SLOs with error budgets, symptom-based burn-rate alerting (page vs ticket, every page actionable and runbook-linked), and a deliberate metrics/logs/traces split with a cardinality and cost budget. Use when the user needs SLOs, alerting design, a monitoring/observability strategy, dashboards, or wants to fix alert fatigue and know what to measure.",
   "entrypoint": "SKILL.md",
   "deps": { "npm": [], "pip": [] },

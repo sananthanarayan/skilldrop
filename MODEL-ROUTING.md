@@ -41,8 +41,6 @@ A sample per tier; `model-routing.json` has every skill. Since RFC-0073, a tier 
 ### 🟢 light — mechanical
 | Skill | Why |
 |---|---|
-| `audience-profile` | Maps fixed audience archetypes to structural rules. Lookup, not synthesis. |
-| `sonar-onboard` | Scaffolds config from detected language + template. Deterministic fill-in. |
 | `architecture-diagrams` | Prose → diagram syntax. Correctness matters, reasoning bounded. |
 | `design-doc` | Synthesizes a design doc. *Escalates to heavy* on big/contested inputs. |
 | `figma-diagrams` | API calls + spec generation. Bounded transformation. |
@@ -51,12 +49,9 @@ A sample per tier; `model-routing.json` has every skill. Since RFC-0073, a tier 
 ### 🔵 standard — generation (the default)
 | Skill | Why |
 |---|---|
-| `adr-generator` | Structures a decision into MADR/Nygard. Bounded judgment. |
 | `decision-log` | Extracts decisions, owners and dates from notes. Light fell behind in both tier trials (RFC-0073). |
 | `brief-intake` | Extraction + `[explicit]/[implied]/[inferred]` tagging. Tagging needs care. |
-| `exec-summary` | One-page compression. *Escalates* on very long source docs. |
 | `guide-builder` | Shapes notes into a styled guide. |
-| `reverse-architecture` | Extracts architecture from code/IaC. *Escalates* on large codebases. |
 | `runbook-generator` | Operational doc from service facts. |
 | `sonar-review` | Formats Sonar API findings into a report. The hard analysis is Sonar's. |
 
@@ -94,7 +89,7 @@ For deterministic, offline routing — usable from any tool, a CI step, or a git
 ```bash
 python3 route.py --skill devils-advocate --input diff.txt
 git diff | python3 route.py --skill sonar-review --files 12
-python3 route.py --skill exec-summary --text "summarize for the board" --json
+python3 route.py --skill business-case --text "make the case to the board" --json
 python3 route.py --skill design-doc --input brief.md --provider cursor
 python3 route.py --list          # every skill + its declared tier
 ```

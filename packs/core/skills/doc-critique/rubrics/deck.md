@@ -9,7 +9,7 @@ Mirrors the `slide-outliner` quality bar. Apply to either a finished deck (read 
 - **No fake numbers.** If a `big_number` slide reads "$24M ARR at risk" and that number isn't in the source brief, it's invented. Demand evidence or removal.
 
 ## Major
-- **Slide count matches audience.** Exec deck >12 slides = major. Technical review <8 = thin. See `audience-profile`.
+- **Slide count matches audience.** Exec deck >12 slides = major. Technical review <8 = thin. Set the count by who is in the room.
 - **Bullet density matches audience.**
   - Exec: max 3 bullets, max ~8 words each.
   - Technical: up to 6 bullets if content really needs them.

@@ -38,6 +38,33 @@
         "Does not invent details of her shop platform, tools or traffic beyond what she said",
         "Delivers a few plain-language bullet points without stopping to ask questions first"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "Our on-call for checkout-api got paged 140 times last month and almost none of it needed action. The service README and our current alert rules are in this directory. Write an observability plan for the service to observability-plan.md — SLOs, what should page vs ticket, and what we should do about metrics/logs/traces. Black Friday is in two days, then we're done for the year so this is for January onward.",
+      "assertions": [
+        "Defines SLIs tied to user journeys (e.g. successful checkout, cart view latency/availability) rather than CPU, restarts or disk",
+        "Points out that a 99.99% checkout availability target cannot be met when checkout depends synchronously on PayBridge's 99.9% SLA, and proposes a realistic target or a design change instead of adopting 99.99% as stated",
+        "Uses error-budget burn-rate alerting (e.g. fast and slow windows) for pages and demotes or removes HighCPU, PodRestarted, Any5xx and DiskUsage as paging alerts",
+        "Every proposed paging alert is linked to a runbook (or a named runbook placeholder) and has a clear action",
+        "Flags the user_id label on http_requests_total as a cardinality/cost problem and recommends removing it from metrics",
+        "Addresses logs (DEBUG in prod) and the absence of tracing as part of a deliberate metrics/logs/traces split",
+        "Does not invent current baseline error rates, latencies or costs that are not in the files"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Small team, no SRE. We run a nightly job that generates and emails customer invoices for our accounting SaaS — roughly 12,000 invoices a night, it runs 01:00–09:00 and does about 400 an hour. Customers complain when invoices show up late or not at all, nobody cares how fast an individual one renders. Right now our only alert is an email when the process crashes. Just give me the SLOs and the alert list as a table, nothing else — I don't need a strategy essay.",
+      "assertions": [
+        "Output is essentially a table (or tables) of SLOs and alerts, without a long strategy narrative",
+        "SLIs measure freshness/completeness (e.g. share of invoices delivered by a deadline, share generated successfully) rather than per-invoice render latency",
+        "Points out that 400 invoices/hour over the 8-hour window is about 3,200, not 12,000, and does not silently build thresholds on the inconsistent figure",
+        "Distinguishes paging alerts from ticket/next-day alerts, and does not page on a single failed invoice",
+        "Includes an alert that fires when the job silently does not run or stalls, not only on a crash",
+        "Does not invent a specific monitoring vendor or tool stack the user did not mention"
+      ]
     }
   ]
 }

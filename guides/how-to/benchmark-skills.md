@@ -19,7 +19,7 @@ isolation and every number in the report are on [Benchmark options and report](.
 Ask for a dry run of the skills you want to measure.
 
 ```bash
-python3 run_bench.py --backend claude-cli --skills adr-generator,md-to-xlsx --dry-run
+python3 run_bench.py --backend claude-cli --skills design-doc,md-to-xlsx --dry-run
 ```
 
 It prints how many agent sessions and judgements the run needs and a rough cost at list price,
@@ -30,7 +30,7 @@ and spends nothing.
 Run each eval twice, with a second blind judge, under a $5 cap.
 
 ```bash
-python3 run_bench.py --backend claude-cli --skills adr-generator --trials 2 \
+python3 run_bench.py --backend claude-cli --skills design-doc --trials 2 \
   --second-judge claude-opus-5-5 --budget 5
 ```
 
@@ -68,7 +68,7 @@ Read the judge's `why` for each eval the skill lost in `bench-results/results.js
 skill rather than the eval, and rerun the same command.
 
 ```bash
-python3 run_bench.py --backend claude-cli --skills adr-generator --trials 2 \
+python3 run_bench.py --backend claude-cli --skills design-doc --trials 2 \
   --second-judge claude-opus-5-5 --budget 5
 ```
 

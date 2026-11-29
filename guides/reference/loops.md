@@ -13,7 +13,7 @@ skilldrop ships **loops**, not just parts. A loop is a named sequence of stages 
 
 A loop *sequences* skills — it never contains one. Every skill stays independently installable and runnable on its own, which is what keeps a single-folder copy working in Cursor, Kiro, or Aider.
 
-The lifecycle has five stages, separated by **reversibility**: how expensive the mistake is to unwind. One of them has a loop: shipping it. The loops for finding the problem, deciding how to build it, building it and running it were retired ([RFC-0074](../../docs/rfcs/0074-loops-measured-four-retired.md), [RFC-0085](../../docs/rfcs/0085-build-retired-design-kept.md), [RFC-0086](../../docs/rfcs/0086-design-retired.md)), because on held-out evals their own skills, used without the loop, were preferred. Those stages use their skills in order: `feedback-synthesis`, `requirements-interview` or `user-journey-map`, then `prd-draft`; `context-graph` and `nfr-spec`, then `design-doc` and `architecture-diagrams`, then `threat-model`, `council-review` and `adr-generator`, one record per decision; `user-story-splitter` or `bug-triage` (with `codebase-tour` in an unfamiliar repository), then `feature-implement-loop`, then `pre-merge-review`, whose gate script decides and whose merge is yours; and `observability-plan`, `runbook-generator`, `incident-comms`, then `postmortem-generator`.
+The lifecycle has five stages, separated by **reversibility**: how expensive the mistake is to unwind. One of them has a loop: shipping it. The loops for finding the problem, deciding how to build it, building it and running it were retired ([RFC-0074](../../docs/rfcs/0074-loops-measured-four-retired.md), [RFC-0085](../../docs/rfcs/0085-build-retired-design-kept.md), [RFC-0086](../../docs/rfcs/0086-design-retired.md)), because on held-out evals their own skills, used without the loop, were preferred. Those stages use their skills in order: `feedback-synthesis`, `requirements-interview` or `user-journey-map`, then `prd-draft`; `context-graph` and `nfr-spec`, then `design-doc` and `architecture-diagrams`, then `threat-model` and `council-review`, then an ADR per decision in your repo's format; `user-story-splitter` or `bug-triage` (with `codebase-tour` in an unfamiliar repository), then `feature-implement-loop`, then `pre-merge-review`, whose gate script decides and whose merge is yours; and `observability-plan`, `runbook-generator`, `incident-comms`, then `postmortem-generator`.
 
 | Loop | Takes | Gate | Produces | Mistake costs |
 |---|---|---|---|---|
@@ -333,7 +333,7 @@ flowchart LR
 
     page["page<br/><small>content-design</small>"]:::gen
     strings["strings<br/><small>ux-writing</small>"]:::gen
-    blueprint["blueprint<br/><small>service-blueprint</small>"]:::review
+    blueprint["blueprint<br/><small>the loop itself</small>"]:::review
     G14{"G14 · review"}:::gate
     DONE(["complete"]):::ship
 

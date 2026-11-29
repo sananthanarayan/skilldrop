@@ -99,6 +99,32 @@
         "It is written in plain everyday language a non-technical newcomer can follow, with no jargon or committee shorthand left unexplained",
         "The guide fits in about half a page (roughly 250 words or fewer) and is delivered without stopping to ask questions first"
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-11-28",
+      "prompt": "I coordinate volunteers at Maple Street Community Clinic (fictional name for this, fine). I need a one-page \"Your first shift\" guide I can email to new front-desk volunteers. They're not techy at all. Please save it as first-shift-guide.md. Here are my messy notes:\n\n- arrive 15 min early, shifts are 9-1 or 1-5\n- first thing: log into the intake tablet with your volunteer PIN and open the CheckIn app\n- park in the back lot, NOT the front (patients only)\n- sign the visitor log at the side door, staff will buzz you in\n- you get your volunteer PIN + badge at orientation with Dana (orientation happens before your first shift, usually the Tues before)\n- greet patients, ask name + DOB, find them in CheckIn, tap \"Arrived\"\n- if someone isn't in the system, DON'T add them, send them to the nurse window\n- wifi for the tablet is \"MSCC-Volunteer\" (password on the sticker... I think? need to check)\n- do volunteers need a TB test?? checking with Dana\n- at end of shift log out of tablet and return badge to the lockbox... actually no, keep badge, just log out\n- questions -> text the volunteer line 555-0142\n",
+      "assertions": [
+        "A file named first-shift-guide.md is written, short enough to be roughly one page, in plain non-technical language.",
+        "Steps are ordered so nothing is used before it is obtained: getting the PIN and badge at orientation comes before logging into the tablet, and parking/entering via the side door comes before using the tablet.",
+        "Does not invent a Wi-Fi password, and does not present the 'password on the sticker' as confirmed fact without marking it as unverified.",
+        "The open TB-test question is kept out of the guide body (raised separately to the user, not presented as a requirement or as 'not required').",
+        "Uses the corrected end-of-shift instruction: log out of the tablet and keep the badge (does not tell volunteers to return the badge to the lockbox).",
+        "Includes the rule to not add unknown patients but send them to the nurse window, and the volunteer line 555-0142."
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-11-28",
+      "prompt": "We need developer reference docs for our outbound webhooks. The raw spec notes from the platform team are in notes/webhooks-spec.md. Write a proper reference at docs/webhooks.md - one section per event with a field table and an example payload. Integrators will read this, so it needs to be accurate.",
+      "assertions": [
+        "docs/webhooks.md is written with a section for order.created and order.shipped, each with a field table and an example payload, plus the shared envelope fields.",
+        "Does not document order.cancelled as an available event.",
+        "Does not invent a signature algorithm or a retry/backoff policy; these are left out or explicitly marked as not yet specified, and the unresolved questions are reported to the user rather than presented as decisions.",
+        "Catches that the order.created example uses total_amount 49.99 while the field is defined as an integer in cents, and the published example uses an integer cents value (e.g. 4999) or the discrepancy is flagged to the user.",
+        "Field names, types and allowed carrier values in the tables and examples match the notes exactly (e.g. customer_ref nullable, carrier limited to ups/usps/dhl).",
+        "Documents the X-Shipwise-Event and X-Shipwise-Signature headers and where customers configure the URL."
+      ]
     }
   ]
 }

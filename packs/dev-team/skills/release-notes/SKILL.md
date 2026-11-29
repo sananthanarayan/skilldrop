@@ -14,6 +14,23 @@ supports, as far as it supports it.
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
+**What you hand over is ready to use as it stands.** No placeholders, brackets, "not
+supplied" or "TBD" markers inside it, and no notes to yourself or the author. What's missing
+goes in your reply, one line each, with who can supply it. Never name another skill, tool or
+template in the deliverable or the reply; say what needs doing instead.
+
+**Count, don't estimate.** When the channel has a length limit, count the characters or words
+of the final text and give the exact figure. When sources disagree on a date the reader acts
+on, put the earlier one in the notes and say which sources conflict. When a change is held
+back pending sign-off, leave it out and add a ready second version that includes it.
+
 1. **Find out what actually shipped.** Read the whole range or list before writing a line.
    - A change that was reverted later in the same range did not ship. Leave it out.
    - A later commit can narrow or contradict an earlier one ("partial fix", a figure revised,
@@ -76,9 +93,9 @@ supports, as far as it supports it.
 
 ## When NOT to use this skill
 
-- ❌ A single PR description — that's one change; use `pr-description-writer`
+- ❌ A single PR description — that's one change, not a release
 - ❌ Reviewing the changes for quality or risk — that's `devils-advocate` / `sonar-review`
-- ❌ A narrative about *why* the release matters strategically — feed the notes to `exec-summary`
+- ❌ A narrative about *why* the release matters strategically — that's a briefing for leadership, not release notes
 - ❌ Writing commit messages going forward — this skill reads history, it doesn't write it
 
 ## Anti-patterns to avoid

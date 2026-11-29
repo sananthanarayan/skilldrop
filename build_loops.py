@@ -44,6 +44,8 @@ CLS = {"generate": "gen", "verify": "review", "gate": "gate"}
 
 def _skills(stage):
     s = stage["skills"]
+    if not s:
+        return "the loop itself"
     return "·".join(s) if len(s) <= 2 else f"{s[0]} +{len(s) - 1}"
 
 
@@ -124,7 +126,7 @@ STAGE_SKILLS = {
     "discover": ("product-manager", [["feedback-synthesis", "requirements-interview", "user-journey-map"],
                                      ["prd-draft"]]),
     "design":   ("solution-architect", [["context-graph", "nfr-spec"], ["design-doc", "architecture-diagrams"],
-                                        ["threat-model"], ["council-review"], ["adr-generator"]]),
+                                        ["threat-model"], ["council-review"]]),
     "build":    ("dev-team", [["user-story-splitter", "bug-triage", "codebase-tour"], ["feature-implement-loop"],
                               ["pre-merge-review"]]),
     "operate":  ("sre-oncall", [["observability-plan"], ["runbook-generator"], ["incident-comms"],

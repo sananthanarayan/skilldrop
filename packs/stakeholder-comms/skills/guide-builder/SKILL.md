@@ -22,6 +22,13 @@ the office manager."*
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 1. **Write for the reader they named, at the size asked for.** A README section, a page for a
    new starter, a sheet for volunteers, a reference for developers: that sets the voice,
    length and shape. Short asks get short guides.
@@ -67,7 +74,7 @@ the office manager."*
 
 - ❌ SRE operational runbook — incidents, on-call escalation, deploy/rollback, SLOs → `runbook-generator`.
 - ❌ Proposing a design for review/approval — options, trade-offs, risks, rollout → `design-doc`.
-- ❌ Compressing a long doc for an exec audience → `exec-summary`.
+- ❌ Compressing a long doc into a summary for executives: that's a summary, not a guide.
 - ❌ Raw unstructured mess that isn't ready to shape (a transcript, a Slack thread) → run `brief-intake` first, then come back.
 
 ## Anti-patterns to avoid

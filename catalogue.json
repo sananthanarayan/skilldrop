@@ -1,14 +1,38 @@
 {
   "$comment": "RFC-0034. The catalogue index: pack display order and the outcome browse axis (RFC-0026). Pack metadata lives in packs/<pack>/pack.json; membership is the folders — a skill is in a pack because it sits at packs/<pack>/skills/<name>/.",
   "version": "1.0.0",
-  "packs": ["core", "solution-architect", "product-manager", "dev-team", "sre-oncall", "stakeholder-comms", "design", "ai-engineering", "api-builder", "converters", "experience-design", "research", "trackers", "data-analytics", "grc", "infra-as-code", "frontend", "skill-engineering", "career", "civil-architect", "operations-manager", "event-planner", "interior-designer", "startup-legal", "educator"],
+  "packs": [
+    "core",
+    "solution-architect",
+    "product-manager",
+    "dev-team",
+    "sre-oncall",
+    "stakeholder-comms",
+    "design",
+    "ai-engineering",
+    "api-builder",
+    "converters",
+    "experience-design",
+    "research",
+    "trackers",
+    "data-analytics",
+    "grc",
+    "infra-as-code",
+    "frontend",
+    "skill-engineering",
+    "career",
+    "civil-architect",
+    "operations-manager",
+    "event-planner",
+    "interior-designer",
+    "startup-legal",
+    "educator"
+  ],
   "outcomes": {
     "decide-what-to-build": {
       "for": "Product managers · founders · strategists",
       "description": "Turn a direction into a committed, measurable plan: press releases, strategy frameworks, OKRs, business cases, requirements, PRDs, and the metrics that will say whether it worked.",
       "skills": [
-        "prfaq",
-        "strategy-analysis",
         "okr-cascade",
         "business-case",
         "capacity-cost-model",
@@ -25,10 +49,8 @@
       "for": "Architects · tech leads",
       "description": "Commit the shape before the code: decision records, design docs, diagrams, API and data contracts, migration and threat models, and the design of any agentic parts.",
       "skills": [
-        "adr-generator",
         "design-doc",
         "architecture-diagrams",
-        "reverse-architecture",
         "interactive-diagram",
         "figma-diagrams",
         "api-contract-draft",
@@ -54,11 +76,9 @@
         "devils-advocate",
         "council-review",
         "accessibility-audit",
-        "sonar-onboard",
         "sonar-review",
         "test-plan-generator",
         "bug-triage",
-        "pr-description-writer",
         "tech-debt-register",
         "agents-md-generator",
         "llm-eval-harness",
@@ -106,9 +126,7 @@
       "for": "Anyone presenting to leadership",
       "description": "Get a non-technical audience to a decision: audience profiling, deck outlines and real decks, exec summaries, decision logs, and how-to guides.",
       "skills": [
-        "audience-profile",
         "slide-outliner",
-        "exec-summary",
         "decision-log",
         "guide-builder",
         "team-status-report"
@@ -156,7 +174,6 @@
         "content-design",
         "design-system-spec",
         "information-architecture",
-        "service-blueprint",
         "ux-writing",
         "locale-check"
       ]
@@ -201,7 +218,6 @@
       "for": "Anyone applying for a job, in any field",
       "description": "Choose which of an employer's roles to go for, then prepare one application that is tailored and true: an honest fit check against the posting, a resume reworked without adding a claim, a cover letter built only from what you supplied, and the application form's answers drafted from your resume.",
       "skills": [
-        "role-shortlist",
         "job-fit-analysis",
         "resume-tailor",
         "cover-letter",
@@ -256,21 +272,122 @@
     }
   },
   "retired": {
-    "tech-comparison-matrix": { "in": "0.16.13", "why": "On evals it was never revised against, the agent without it did as well, and its weighted totals were wrong in 4 of 8 runs." },
-    "db-schema-design": { "in": "0.16.13", "why": "On evals it was never revised against, the agent without it met as many checks (73% against 71%) and got types, time zones and constraints right unprompted." },
-    "metric-definition": { "in": "0.16.13", "why": "On evals it was never revised against, the agent without it did everything the skill teaches unprompted and won 13 of 16 blind verdicts." },
-    "contribution-wizard": { "in": "0.16.13", "why": "It prescribed a skill layout this catalogue no longer uses and imposed it on other repos. To add a skill to skilldrop, follow AGENTS.md and run validate.py." },
-    "md-to-html": { "in": "1.2.0", "why": "On its held-out evals, in each of two trials and with both blind judges, the agent without it made the better page: the skill's script showed raw HTML as text and its security policy blocked embeds, and it adds no rule the agent breaks." },
-    "mermaid-render": { "in": "1.2.0", "why": "On its held-out evals, in each of two trials and with both blind judges, the agent without it fixed the same diagrams, ran the Mermaid CLI itself and said plainly what it had not rendered; the skill adds no rule it breaks." },
-    "marketing-flyer": { "in": "1.2.0", "why": "On its held-out evals, in each of two trials and with both blind judges, the agent without it built the whole flyer with placeholders where the skill stopped or used a generic template; it adds no rule the agent breaks." },
-    "deck-builder": { "in": "1.2.0", "why": "On its held-out evals the agent without it built the better deck in each of two trials; rebuilt rule-first, with its script able to run, it still lost on fresh evals (judges 2 and 1 of 4; 69% of checks against 81%).", "instead": "md-to-pptx" },
-    "ai-usage-report": { "in": "1.4.0", "why": "On its held-out evals, over three trials and with both blind judges, the agent without it made the better report: it kept every rule the skill teaches (counts show activity, not quality; missing data is not zero; no leaderboard), while the skill refused to rank when asked, hid names the manager had supplied, and its script read neither eval's export." },
-    "lean-canvas": { "in": "1.4.0", "why": "On its held-out evals, in each of three trials and with both blind judges, the agent without it made the better canvas: it caught the same errors and went further, while the skill's lead on checks came from its own format and its script's break-even left out the cost of replacing lost customers.", "instead": "business-case" },
-    "adopt": { "in": "1.5.0", "kind": "loop", "why": "On its held-out evals its own four skills, installed without the loop, were preferred in every pair by both blind judges: the loop narrowed the policy to the first use case when the team had no rules at all, its gate swapped out the use case the sponsor had chosen, and its reply carried gate jargon. Install ai-use-case-triage, ai-readiness-assessment, ai-usage-policy and ai-adoption-rollout and run them in the pack's order." },
-    "apply": { "in": "1.5.0", "kind": "loop", "why": "On its held-out evals its own skills, installed without the loop, were preferred in every pair by both blind judges: its fit gate stopped before writing anything even when the candidate had already decided to apply, and its confirm gate left form answers blank. Use job-fit-analysis to decide, then resume-tailor, cover-letter and application-form-answers." },
-    "discover": { "in": "1.5.0", "kind": "loop", "why": "On its held-out evals the plain agent was preferred in every pair and its own skills in three of four: its ratification gate refused to record an approval the requester had already given, and its reply carried gate jargon. Use feedback-synthesis on raw signal, then prd-draft." },
-    "operate": { "in": "1.5.0", "kind": "loop", "why": "On its held-out evals its own skills, installed without the loop, were preferred in every pair by both blind judges: the skills already link instrumentation, runbook, comms and postmortem, and the loop added gate jargon and broke its own one rule. Use observability-plan, runbook-generator, incident-comms and postmortem-generator in that order." },
-    "build": { "in": "1.16.0", "kind": "loop", "why": "Measured four times on fresh held-out evals. Its own skills, installed without the loop, were preferred in the last round by both blind judges (25% and 25% of pairs), and each rebuild's fix overshot on the next evals: it blocked a sound pull request over an invented input-type problem, and pasted gate output into its reply. Use user-story-splitter or bug-triage (codebase-tour in an unfamiliar repo), then feature-implement-loop, then pre-merge-review; the merge stays yours." },
-    "design": { "in": "1.17.0", "kind": "loop", "why": "Measured five times on fresh held-out evals. In the last round its own skills, installed without the loop, were preferred by both blind judges (25% and 25% of pairs): where the house rules allowed one decision per ADR, it wrote one bundled record and left the rest unrecorded, while the skills wrote one record per decision. Across rounds each rebuild traded one failure for another. Use context-graph and nfr-spec, then design-doc and architecture-diagrams, then threat-model, then council-review, then adr-generator; the decision stays yours." }
+    "tech-comparison-matrix": {
+      "in": "0.16.13",
+      "why": "On evals it was never revised against, the agent without it did as well, and its weighted totals were wrong in 4 of 8 runs."
+    },
+    "db-schema-design": {
+      "in": "0.16.13",
+      "why": "On evals it was never revised against, the agent without it met as many checks (73% against 71%) and got types, time zones and constraints right unprompted."
+    },
+    "metric-definition": {
+      "in": "0.16.13",
+      "why": "On evals it was never revised against, the agent without it did everything the skill teaches unprompted and won 13 of 16 blind verdicts."
+    },
+    "contribution-wizard": {
+      "in": "0.16.13",
+      "why": "It prescribed a skill layout this catalogue no longer uses and imposed it on other repos. To add a skill to skilldrop, follow AGENTS.md and run validate.py."
+    },
+    "md-to-html": {
+      "in": "1.2.0",
+      "why": "On its held-out evals, in each of two trials and with both blind judges, the agent without it made the better page: the skill's script showed raw HTML as text and its security policy blocked embeds, and it adds no rule the agent breaks."
+    },
+    "mermaid-render": {
+      "in": "1.2.0",
+      "why": "On its held-out evals, in each of two trials and with both blind judges, the agent without it fixed the same diagrams, ran the Mermaid CLI itself and said plainly what it had not rendered; the skill adds no rule it breaks."
+    },
+    "marketing-flyer": {
+      "in": "1.2.0",
+      "why": "On its held-out evals, in each of two trials and with both blind judges, the agent without it built the whole flyer with placeholders where the skill stopped or used a generic template; it adds no rule the agent breaks."
+    },
+    "deck-builder": {
+      "in": "1.2.0",
+      "why": "On its held-out evals the agent without it built the better deck in each of two trials; rebuilt rule-first, with its script able to run, it still lost on fresh evals (judges 2 and 1 of 4; 69% of checks against 81%).",
+      "instead": "md-to-pptx"
+    },
+    "ai-usage-report": {
+      "in": "1.4.0",
+      "why": "On its held-out evals, over three trials and with both blind judges, the agent without it made the better report: it kept every rule the skill teaches (counts show activity, not quality; missing data is not zero; no leaderboard), while the skill refused to rank when asked, hid names the manager had supplied, and its script read neither eval's export."
+    },
+    "lean-canvas": {
+      "in": "1.4.0",
+      "why": "On its held-out evals, in each of three trials and with both blind judges, the agent without it made the better canvas: it caught the same errors and went further, while the skill's lead on checks came from its own format and its script's break-even left out the cost of replacing lost customers.",
+      "instead": "business-case"
+    },
+    "adopt": {
+      "in": "1.5.0",
+      "kind": "loop",
+      "why": "On its held-out evals its own four skills, installed without the loop, were preferred in every pair by both blind judges: the loop narrowed the policy to the first use case when the team had no rules at all, its gate swapped out the use case the sponsor had chosen, and its reply carried gate jargon. Install ai-use-case-triage, ai-readiness-assessment, ai-usage-policy and ai-adoption-rollout and run them in the pack's order."
+    },
+    "apply": {
+      "in": "1.5.0",
+      "kind": "loop",
+      "why": "On its held-out evals its own skills, installed without the loop, were preferred in every pair by both blind judges: its fit gate stopped before writing anything even when the candidate had already decided to apply, and its confirm gate left form answers blank. Use job-fit-analysis to decide, then resume-tailor, cover-letter and application-form-answers."
+    },
+    "discover": {
+      "in": "1.5.0",
+      "kind": "loop",
+      "why": "On its held-out evals the plain agent was preferred in every pair and its own skills in three of four: its ratification gate refused to record an approval the requester had already given, and its reply carried gate jargon. Use feedback-synthesis on raw signal, then prd-draft."
+    },
+    "operate": {
+      "in": "1.5.0",
+      "kind": "loop",
+      "why": "On its held-out evals its own skills, installed without the loop, were preferred in every pair by both blind judges: the skills already link instrumentation, runbook, comms and postmortem, and the loop added gate jargon and broke its own one rule. Use observability-plan, runbook-generator, incident-comms and postmortem-generator in that order."
+    },
+    "build": {
+      "in": "1.16.0",
+      "kind": "loop",
+      "why": "Measured four times on fresh held-out evals. Its own skills, installed without the loop, were preferred in the last round by both blind judges (25% and 25% of pairs), and each rebuild's fix overshot on the next evals: it blocked a sound pull request over an invented input-type problem, and pasted gate output into its reply. Use user-story-splitter or bug-triage (codebase-tour in an unfamiliar repo), then feature-implement-loop, then pre-merge-review; the merge stays yours."
+    },
+    "design": {
+      "in": "1.17.0",
+      "kind": "loop",
+      "why": "Measured five times on fresh held-out evals. In the last round its own skills, installed without the loop, were preferred by both blind judges (25% and 25% of pairs): where the house rules allowed one decision per ADR, it wrote one bundled record and left the rest unrecorded, while the skills wrote one record per decision. Across rounds each rebuild traded one failure for another. Use context-graph and nfr-spec, then design-doc and architecture-diagrams, then threat-model, then council-review, then adr-generator; the decision stays yours."
+    },
+    "audience-profile": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it set the same audience rules and kept to the length asked for.",
+      "instead": "slide-outliner"
+    },
+    "exec-summary": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it caught the same mismatched figures and stayed closer to the paper. Ask your agent for the summary, in the length you need."
+    },
+    "prfaq": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it wrote the shorter press release and FAQ that were asked for, without invented quotes.",
+      "instead": "business-case"
+    },
+    "role-shortlist": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it ranked the same postings and caught the same duplicates and deal-breakers.",
+      "instead": "job-fit-analysis"
+    },
+    "sonar-onboard": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it chose the simpler correct setup for the repo in front of it. Ask your agent to wire up SonarQube or SonarCloud, and check the quality gate in Sonar."
+    },
+    "strategy-analysis": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it caught the same faulty figures and gave the one-page answer that was asked for.",
+      "instead": "business-case"
+    },
+    "reverse-architecture": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it drew the as-is system from the same files without inventing parts it couldn't see.",
+      "instead": "architecture-diagrams"
+    },
+    "adr-generator": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, with one revision between: both blind judges preferred the agent without it in the second round. The agent without it caught the arithmetic and weekday errors in the brief that the skill copied into the record. Ask your agent to write the ADR in your repo's existing format."
+    },
+    "pr-description-writer": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, with one revision between: both blind judges preferred the agent without it in the second round. The agent without it wrote the shorter, tighter description, and flagged the same unmentioned changes. Ask your agent to write the PR description from the diff."
+    },
+    "service-blueprint": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The clarify loop, measured with and without it, did as well doing the trace itself: install the loop with `skilldrop install --loop clarify`."
+    }
   }
 }

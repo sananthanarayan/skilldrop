@@ -16,7 +16,7 @@ Works against both deployment modes — the mode is detected from `sonar-project
 | **SonarQube server** | No `sonar.organization` line | `$SONAR_HOST_URL` (set by user) | `$SONAR_TOKEN` |
 | **SonarCloud** | `sonar.organization=<key>` present | `https://sonarcloud.io` (fixed) | `$SONAR_TOKEN` |
 
-The API endpoints are identical between the two — only the host differs. If the user is jumping in cold and the repo isn't wired up, run [`sonar-onboard`](../sonar-onboard/SKILL.md) first.
+The API endpoints are identical between the two — only the host differs. If the user is jumping in cold and the repo isn't wired up, set it up in Sonar first.
 
 ## How to respond
 
@@ -30,7 +30,7 @@ The API endpoints are identical between the two — only the host differs. If th
 
    | Check | Applies to | If missing |
    |---|---|---|
-   | `sonar-project.properties` at repo root | both | Stop. Tell the user to run `sonar-onboard` first — there's no project config to scan against. |
+   | `sonar-project.properties` at repo root | both | Stop. Tell the user to set the repo up in Sonar first — there's no project config to scan against. |
    | `sonar-scanner` on `PATH` | both | Stop. Print the install hint (see step 3). Do not attempt to install it. |
    | `SONAR_TOKEN` env var set | both | Stop. Tell the user to export it from their Sonar account → Security → Tokens. |
    | `SONAR_HOST_URL` env var set | **server only** | Stop. Tell the user to export it (e.g. `export SONAR_HOST_URL=https://sonar.company.com`). |
@@ -203,11 +203,11 @@ The API endpoints are identical between the two — only the host differs. If th
 
 ## When NOT to use this skill
 
-- ❌ Repo isn't set up for Sonar (no `sonar-project.properties`). Run `sonar-onboard` first.
+- ❌ Repo isn't set up for Sonar (no `sonar-project.properties`). Set it up in Sonar first.
 - ❌ User wants a code review broader than Sonar's catalog covers (architecture, idiomatic concerns, test-design). Use `devils-advocate` instead — different lens.
 - ❌ User wants to fix the *whole codebase*'s Sonar debt. This skill is per-change; for a debt-paydown plan, query the Sonar UI directly.
 - ❌ Repo only has linters (ESLint, Pylint, golangci-lint) and no Sonar. Different tool, different catalog — running this skill would produce nothing.
-- ❌ Repo isn't wired to *either* SonarQube server or SonarCloud — no `sonar-project.properties` means there's nothing to scan against. Run `sonar-onboard` first.
+- ❌ Repo isn't wired to *either* SonarQube server or SonarCloud — no `sonar-project.properties` means there's nothing to scan against. Set it up in Sonar first.
 
 ## Anti-patterns to avoid
 

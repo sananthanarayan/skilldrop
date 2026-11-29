@@ -13,7 +13,7 @@ Job applications, for any occupation: a shortlist of which of an employer's role
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack career` |
-| Skills | 5 plus 5 from core |
+| Skills | 4 plus 5 from core |
 | Loops | none |
 | How-to | [Use the Job applications pack](../../how-to/packs/use-the-career-pack.md) |
 
@@ -23,7 +23,7 @@ Job applications, for any occupation: a shortlist of which of an employer's role
 
 Prepare the answers to a job application form from the person's resume: each question in the form's own order with either a drafted answer and the resume line behind it, or a note that it is theirs alone to answer (right to work, sponsorship, salary, declarations, monitoring questions), plus the questions that could screen the application out and the ones their resume already bears on. Works for any occupation.
 
-Tier **light** · v0.1.1 · [SKILL.md](../../../packs/career/skills/application-form-answers/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/application-form-answers/)
+Tier **light** · v0.1.2 · [SKILL.md](../../../packs/career/skills/application-form-answers/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/application-form-answers/)
 
 **Use it when** the user says "help me fill in this application form", "answer these application questions", "what do I put for these screening questions", or pastes the questions from an online job application.
 
@@ -84,7 +84,7 @@ Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/career/skills/job-fit-a
 
 **Not for:**
 
-- Sorting a long list of openings into which to apply for. Use `role-shortlist`, then come back for the first choice.
+- Sorting a long list of openings into which to apply for. Narrow the list first, then come back for the first choice.
 - Rewriting the resume for the posting. Use `resume-tailor`.
 - Writing the cover letter. Use `cover-letter`.
 - Critiquing the resume as a document, with no job in mind. Use `doc-critique`.
@@ -115,35 +115,11 @@ Tier **light** · v0.1.3 · [SKILL.md](../../../packs/career/skills/resume-tailo
 - Writing the covering letter. Use `cover-letter`.
 - Reviewing a resume's quality with no job in mind. Use `doc-critique`.
 
-### `role-shortlist`
-
-Read every open role on an employer's careers page, a job-board export or a folder of saved postings, and say which ones one person should apply for — each role judged only from its own posting text, roles that couldn't be read listed as unread instead of guessed from their titles, a role whose screening requirement the person doesn't meet named as out whatever else fits, and the same role posted twice counted once. Works for any occupation.
-
-Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/career/skills/role-shortlist/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/role-shortlist/)
-
-**Use it when** the user asks "which of these jobs should I apply for", "go through this company's openings", "shortlist these postings against my CV", or has more postings than they want to check one by one.
-
-**A good result:**
-
-- **No role is ranked without its posting text having been read.** Unread roles are listed as unread, with no verdict.
-- **A role with an unmet screening requirement is never under Apply,** and the requirement is named. An item the posting calls preferred is never treated as one.
-- **Every role given appears exactly once;** duplicates are merged, closed ones are noted.
-- **Every "fits" rests on the person's own material,** and a similar thing is not counted as the named one.
-- **The answer opens the reply,** and the size is the one asked for, with no empty groups.
-
-**Hands off to:** `job-fit-analysis` when the shortlist has put one or two roles under Apply.
-
-**Not for:**
-
-- A full, requirement-by-requirement check of one posting — use `job-fit-analysis` on the role this shortlist puts first
-- Rewriting the resume for a role — use `resume-tailor`
-- Searching the internet for jobs to apply for — this reads the postings you have or point to
-
 ## Included from core
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake.
+- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
 - `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.

@@ -256,10 +256,10 @@ evals taken out of that run.
   within 5 points of the best, light is enough for 56 of 97 skills, standard for 15 and heavy
   for 26. Of the 13 skills assigned heavy, light is enough for eight
   (`accessibility-audit`, `devils-advocate`, `doc-critique`, `dpia`, `skill-review`,
-  `sql-review`, `strategy-analysis`, `terraform-plan-review`), standard for two
+  `sql-review`, `terraform-plan-review` and one since retired), standard for two
   (`agent-threat-model`, `council-review`), and three need heavy (`business-case`,
   `hypothesis-comparison`, `threat-model`). Heavy led standard by 15 points or more on 25
-  skills, among them `adr-generator`, `bug-triage`, `prd-draft`, `pre-merge-review` and
+  skills, among them `bug-triage`, `prd-draft`, `pre-merge-review` and
   `subagent-design`, which is the weak standard model showing again.
 - **No tier was changed.** Each row is two evals and one trial, and the standard tier ran on
   a different day and a slightly different catalogue: 29 of the 97 skills changed in between,
@@ -271,8 +271,8 @@ evals taken out of that run.
 
 Claude Code had no price for Haiku 5.5 when this ran, so its runs are priced from the
 runner's own table at $0.10 and $0.50 per million tokens. Light runs wrote more: 7,015 output
-tokens with the skill and 4,099 without. Evals 4 and 5 of `role-shortlist` ran on the version
-before 0.16.21.
+tokens with the skill and 4,099 without. Evals 4 and 5 of one career skill, since retired, ran on the
+version before 0.16.21.
 
 ### Standard on Sonnet 5.5
 
@@ -414,7 +414,7 @@ and [`tier-heavy-trial-2.json`](../../docs/benchmarks/tier-heavy-trial-2.json).
     `prompt-caching-advisor` and `subagent-design`. A heavy skill must ship an example that
     shows its judgment, and these don't yet.
   - **Four heavy skills where light did as well stay heavy:** `accessibility-audit`,
-    `doc-critique`, `skill-review` and `strategy-analysis`. The routing rule is that heavy is
+    `doc-critique`, `skill-review` and one since retired. The routing rule is that heavy is
     never routed down.
 
 ## The loops, measured for the first time
@@ -595,17 +595,28 @@ with one trial and the same two judges, for $78.76
 
 - **19 still met the bar** of both judges preferring them in at least half their pairs. Ahead with
   both judges: `test-plan-generator`, `design-doc` and `devils-advocate`.
-- **22 fell below it.** Nine lost every pair with both judges: `audience-profile`,
-  `business-case`, `exec-summary`, `incident-comms`, `pr-description-writer`, `prfaq`,
-  `service-blueprint`, `sonar-onboard` and `strategy-analysis`.
+- **22 fell below it,** and nine of them lost every pair with both judges.
 - **The reason was nearly always the same.** The request asked for "a few bullets", "one page"
   or "three or four sentences". The plain model gave that. The skill gave its own structure:
   extra sections, a template with placeholders, a longer paper. The judges preferred the
   answer shaped like the request.
 
-None of these skills was retired on this result. They were admitted on `claude-sonnet-5-5`,
-the standard tier, and still beat it there. Two pairs and one trial per skill is a small sample,
-and in ten of the 22 one judge was at or above the bar. What it shows is a direction: on a stronger model, a skill's
-fixed structure costs more than it adds unless it checks something the model misses. The first
-fix to try is general: let the person's requested length and shape override the skill's own.
-Then both models should be measured again.
+None of these skills was retired on this result alone. All 22 got one revision, a rule that
+the request's length and shape win, and were measured again on `claude-sonnet-5-5`, the model
+they were admitted on, with fresh blind requests
+([`revision-2026-11-28.json`](../../docs/benchmarks/revision-2026-11-28.json),
+[RFC-0091](../../docs/rfcs/0091-fable-check-and-ten-retired.md)):
+
+- **Eleven were kept.** Eight passed on the fresh requests straight away. Three more passed
+  after a second revision that took placeholders and other skills' names out of their output.
+- **Ten were retired.** Each fell below the bar twice on `claude-sonnet-5-5`. None had a
+  script, and the plain agent caught the same errors in the material.
+- **One is held.** `release-notes` lost twice but is a stage of the `release` loop, which will
+  be measured with and without it first.
+- **A loop outlived its skill.** `clarify` was measured with and without its blueprint skill
+  on the same requests. Doing the trace itself, it met 83% of its checks against 81%, and the
+  judges preferred it to the plain agent as often.
+
+The sample is small throughout: two requests and two trials per skill per round. What it shows
+is a direction. On a stronger model, a skill's fixed structure costs more than it adds unless
+it checks something the model misses.

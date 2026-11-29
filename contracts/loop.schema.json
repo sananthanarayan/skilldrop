@@ -46,9 +46,8 @@
           "intent": { "type": "string", "description": "One line: what this stage is for." },
           "skills": {
             "type": "array",
-            "minItems": 1,
             "items": { "type": "string" },
-            "description": "Skill folder names, in order. Each must be a real skill folder (packs/<pack>/skills/<name>). `*` means any generator, and is legal only in a wrapper."
+            "description": "Skill folder names, in order. Each must be a real skill folder (packs/<pack>/skills/<name>). `*` means any generator, and is legal only in a wrapper. An empty list means the loop does the stage itself, from the steps in LOOP.md (RFC-0091)."
           },
           "gate": {
             "type": "object",

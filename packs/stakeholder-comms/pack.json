@@ -1,7 +1,11 @@
 {
-  "description": "Non-technical audiences: audience profiling, exec summaries, decision logs, and guides. Decks live in the design pack.",
+  "description": "Non-technical audiences: decision logs and guides people can follow. Decks live in the design pack.",
   "display_name": "Stakeholder comms",
-  "keywords": ["exec-summary", "deck", "audience", "decision-log"],
+  "keywords": [
+    "decision-log",
+    "guide",
+    "audience"
+  ],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/stakeholder-comms/"
   },
@@ -13,18 +17,19 @@
   "first-value": {
     "audience-posture": "non-technical",
     "prerequisites": [],
-    "starter-task": "Turn a long document into a one-page summary for leadership",
-    "starter-prompt": "Turn this design doc into a one-page executive summary for our steering committee: <paste the doc>.",
-    "verification": "exec-summary returns a one-page summary that a time-poor reader can act on in 30 seconds, written without jargon.",
-    "recovery": "If exec-summary does not activate, ask for it by name (\"use exec-summary\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
+    "starter-task": "Turn a meeting into decisions with owners and dates",
+    "starter-prompt": "Pull the decisions and action items out of these meeting notes, with an owner and a due date for each: <paste the notes>.",
+    "verification": "decision-log returns each decision and action item with its owner and due date, and lists what the notes left unassigned.",
+    "recovery": "If decision-log does not activate, ask for it by name (\"use decision-log\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
   },
-  "requires": ["core"],
+  "requires": [
+    "core"
+  ],
   "journey": {
-    "when": "You need to turn a long document or a meeting into something a non-technical or time-poor audience can act on.",
+    "when": "You need to turn a meeting or a messy procedure into something a non-technical audience can act on.",
     "you_bring": [
-      "the long document, such as a design doc or proposal",
-      "notes or a transcript from the meeting where it was discussed",
-      "who the audience is, such as a steering committee or an exec sponsor"
+      "notes or a transcript from the meeting",
+      "who the audience is, such as a steering committee or new volunteers"
     ],
     "time": "30–60 minutes",
     "steps": [
@@ -34,19 +39,14 @@
         "you_get": "A structured log of decisions, action items, owners and due dates you can paste into a doc or tracker."
       },
       {
-        "skill": "audience-profile",
-        "you_do": "Say who will read it, in your own words.",
-        "you_get": "The audience archetype with its rules: length, density, tone, must-have sections and things to never include."
-      },
-      {
-        "skill": "exec-summary",
-        "you_do": "Hand it the long document, the decisions, and the audience profile.",
-        "you_get": "A one-page summary a time-poor reader can act on in 30 seconds, without jargon."
+        "skill": "guide-builder",
+        "you_do": "Hand it the decisions and any procedure that came out of the meeting, and say who will follow it.",
+        "you_get": "A guide in the length and voice its reader needs, with steps in an order that works and nothing invented."
       },
       {
         "skill": "doc-critique",
-        "you_do": "Run it on the summary before it goes out.",
-        "you_get": "A verdict and severity-tagged findings, such as a missing Ask, each with a suggested fix.",
+        "you_do": "Run it on the guide before it goes out.",
+        "you_get": "A verdict and severity-tagged findings, each with a suggested fix.",
         "decide": "Ship, ship with the listed changes, or rewrite."
       },
       {
@@ -55,6 +55,6 @@
         "you_get": "The text with machine artifacts stripped and any prose tells quoted with rewrites."
       }
     ],
-    "you_end_with": "A decision log with owners and dates, and a reviewed one-page summary ready to send."
+    "you_end_with": "A decision log with owners and dates, and a reviewed guide ready to send."
   }
 }

@@ -17,7 +17,7 @@ free instead of spending a model on the decision.
 Usage:
   python3 route.py --skill devils-advocate --input diff.txt
   git diff | python3 route.py --skill sonar-review --files 12
-  python3 route.py --skill exec-summary --text "summarize this for the board" --json
+  python3 route.py --skill business-case --text "make the case to the board" --json
   python3 route.py --skill design-doc --input brief.md --provider cursor
   python3 route.py --list
 """

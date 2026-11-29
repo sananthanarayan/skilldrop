@@ -1,6 +1,6 @@
 # Brief: Deck
 
-> Target downstream skills: `slide-outliner` (and `audience-profile` for the structural rules)
+> Target downstream skill: `slide-outliner`
 
 ## Topic / working title
 {One line} [explicit|implied|inferred|missing]

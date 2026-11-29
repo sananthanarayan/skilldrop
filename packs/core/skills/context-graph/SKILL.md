@@ -8,9 +8,9 @@ description: Map the decisions behind a codebase from its ADRs, RFCs and design 
 Answers "why is it like this?" from what the team actually decided and wrote down, and says
 plainly when nothing was written down. It reads every decision record (ADRs, RFCs, design
 decisions), builds the graph between them and the code they govern, and checks that graph against
-the repository as it is today. Writing a new or corrected record is `adr-generator`. Explaining how
+the repository as it is today. Writing a new or corrected record is a separate job. Explaining how
 the code works now, with no decision history, is `codebase-tour`. Recovering the architecture from
-the code itself is `reverse-architecture`.
+the code itself is `architecture-diagrams`.
 
 ## How to respond
 
@@ -105,9 +105,9 @@ the code itself is `reverse-architecture`.
 
 ## When NOT to use this skill
 
-- ❌ Writing a new ADR or fixing one: use `adr-generator`
+- ❌ Writing a new ADR or fixing one: that's writing a record, not reading the ones in force
 - ❌ How the code works now, with no decision history: use `codebase-tour`
-- ❌ Recovering the architecture from code with no records: use `reverse-architecture`
+- ❌ Recovering the architecture from code with no records: use `architecture-diagrams`
 - ❌ A record of business or product decisions for stakeholders: use `decision-log`
 
 ## Anti-patterns to avoid

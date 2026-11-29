@@ -9,7 +9,7 @@ Picks a rendering mode for every route of a web app and records why: what the ro
 mode that meets it at the lowest cost, what invalidates it, and what the user sees when its data
 source fails. It decides rendering, not the whole system: the system design is `design-doc`,
 latency and availability targets are `nfr-spec`, and recording the chosen strategy as a
-decision record is `adr-generator`.
+decision record is a separate step.
 
 ## How to respond
 
@@ -134,7 +134,7 @@ page shows`, because a route table of invented pages decides nothing.
 ## When NOT to use this skill
 
 - ❌ Designing the whole system (services, data stores, rollout) — `design-doc`
-- ❌ Writing the chosen strategy up as a numbered decision record — `adr-generator`
+- ❌ Writing the chosen strategy up as a numbered decision record — record it in your repo's ADR format once it's chosen
 - ❌ Setting latency or availability targets for the app — `nfr-spec`
 - ❌ Diagnosing why a page is slow from a Lighthouse report — that is a page-speed review, not a rendering decision
 

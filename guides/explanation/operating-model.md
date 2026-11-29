@@ -20,7 +20,7 @@ Start at the stage your work is in. A bug fix starts at build.
 | Stage | Loop | Pack | It ends when |
 |---|---|---|---|
 | Find the problem worth solving | none: `feedback-synthesis` or `requirements-interview`, then `prd-draft` | `product-manager` | You agree the requirement |
-| Decide how to build it | none: `context-graph` and `nfr-spec`, then `design-doc` and `architecture-diagrams`, then `threat-model`, `council-review` and `adr-generator` | `solution-architect` | A review panel accepts the design and you record the decision |
+| Decide how to build it | none: `context-graph` and `nfr-spec`, then `design-doc` and `architecture-diagrams`, then `threat-model` and `council-review`, then an ADR in your repo's format | `solution-architect` | A review panel accepts the design and you record the decision |
 | Build it | none: `user-story-splitter` or `bug-triage`, then `feature-implement-loop`, then `pre-merge-review` | `dev-team` | The checks pass and you merge |
 | Ship it | `release` | `dev-team` | Readiness is shown on evidence (G3) and you say go (G3.1) |
 | Run it | none: `observability-plan`, `runbook-generator`, `incident-comms`, `postmortem-generator` | `sre-oncall` | You close the incident with a postmortem |
@@ -33,7 +33,7 @@ You turn a request, a complaint or a strategy question into a requirement someon
 
 ## Decide how to build it
 
-You turn the requirement into a recorded decision. Run `context-graph` to read the decisions already in force and `nfr-spec` to set the quality targets, then `design-doc` and `architecture-diagrams`, and `threat-model` on the result. Then `council-review` puts the design to a panel of independent reviewers, and `adr-generator` writes the agreed decision down, one record per decision. A design mistake costs months once it is in code, so disagreement is kept, not smoothed over. This stage had a loop; it was retired after five measurements because its own skills did better without it. See [the solution architect workflow](../tutorial/solution-architect-workflow.md).
+You turn the requirement into a recorded decision. Run `context-graph` to read the decisions already in force and `nfr-spec` to set the quality targets, then `design-doc` and `architecture-diagrams`, and `threat-model` on the result. Then `council-review` puts the design to a panel of independent reviewers, and you have the agent write the agreed decision down in your repo's ADR format, one record per decision. A design mistake costs months once it is in code, so disagreement is kept, not smoothed over. This stage had a loop; it was retired after five measurements because its own skills did better without it. See [the solution architect workflow](../tutorial/solution-architect-workflow.md).
 
 ## Build it
 

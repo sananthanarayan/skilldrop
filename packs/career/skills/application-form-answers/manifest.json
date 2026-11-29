@@ -1,6 +1,6 @@
 {
   "name": "application-form-answers",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Prepare the answers to a job application form from the person's resume: each question in the form's own order with either a drafted answer and the resume line behind it, or a note that it is theirs alone to answer (right to work, sponsorship, salary, declarations, monitoring questions), plus the questions that could screen the application out and the ones their resume already bears on. Works for any occupation. Use when the user says \"help me fill in this application form\", \"answer these application questions\", \"what do I put for these screening questions\", or pastes the questions from an online job application.",
   "entrypoint": "SKILL.md",
   "deps": {

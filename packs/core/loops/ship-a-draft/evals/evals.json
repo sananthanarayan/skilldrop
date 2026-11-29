@@ -5,7 +5,7 @@
       "id": "picks-the-generator-before-collecting",
       "prompt": "Run ship-a-draft on this Slack thread — I need something the exec team can read.",
       "assertions": [
-        "Chooses the target generator (exec-summary) BEFORE running intake, because the brief is shaped for a target",
+        "Chooses the target (an executive summary) BEFORE running intake, because the brief is shaped for a target",
         "Runs brief-intake and tags every field explicit / implied / inferred / missing",
         "Runs doc-critique at G5 against the same rubric the generator was held to",
         "Runs output-hygiene last, only once the argument is settled",

@@ -95,7 +95,7 @@ and stop. With an export, use the defaults above, list each assumption at the to
 
 ## When NOT to use this skill
 
-- ❌ Condensing a long document into a one-page summary for executives; use `exec-summary`
+- ❌ Condensing a long document into a one-page summary for executives; that's a summary of one document, not a status report
 - ❌ Cleaning up the backlog itself (duplicates, stale items, ordering); use `backlog-triage`
 - ❌ Recording a decision and its rationale; use `decision-log`
 

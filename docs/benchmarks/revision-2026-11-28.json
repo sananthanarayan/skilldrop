@@ -1,0 +1,288 @@
+{
+ "date": "2026-11-28",
+ "model": "claude-sonnet-5-5",
+ "judges": [
+  "claude-sonnet-5-5",
+  "claude-opus-5-5"
+ ],
+ "backend": "claude-cli",
+ "note": "The 22 instruction-only skills that fell below the bar on claude-fable-5-2, revised and measured against plain claude-sonnet-5-5. Shares are of blind pairs in which each judge preferred the skill (a tie counts half). fresh: two new blind evals, two trials. earlier: the revised skill on the held-out evals it was admitted on, one trial, run only for skills that lost on fresh. second: a second revision on two more new blind evals, two trials.",
+ "skills": [
+  {
+   "skill": "adr-generator",
+   "fresh": {
+    "judge1": 0.375,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 1.0,
+    "judge2": 1.0,
+    "pairs": 2
+   },
+   "second": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "agents-md-generator",
+   "fresh": {
+    "judge1": 0.5,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "ai-adoption-rollout",
+   "fresh": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "application-form-answers",
+   "fresh": {
+    "judge1": 0.75,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 1.0,
+    "judge2": 0.5,
+    "pairs": 2
+   },
+   "second": {
+    "judge1": 1.0,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "audience-profile",
+   "fresh": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.5,
+    "judge2": 0.0,
+    "pairs": 2
+   }
+  },
+  {
+   "skill": "business-case",
+   "fresh": {
+    "judge1": 1.0,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "data-contract",
+   "fresh": {
+    "judge1": 0.5,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "exec-summary",
+   "fresh": {
+    "judge1": 0.5,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 2
+   }
+  },
+  {
+   "skill": "guide-builder",
+   "fresh": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "incident-comms",
+   "fresh": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 1.0,
+    "judge2": 1.0,
+    "pairs": 2
+   },
+   "second": {
+    "judge1": 0.75,
+    "judge2": 0.5,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "nfr-spec",
+   "fresh": {
+    "judge1": 0.0,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 2
+   },
+   "second": {
+    "judge1": 0.5,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "observability-plan",
+   "fresh": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "pr-description-writer",
+   "fresh": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 2
+   },
+   "second": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "prfaq",
+   "fresh": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.0,
+    "judge2": 0.5,
+    "pairs": 2
+   }
+  },
+  {
+   "skill": "refactor-plan",
+   "fresh": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "release-notes",
+   "fresh": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.5,
+    "judge2": 0.8333333333333334,
+    "pairs": 6
+   },
+   "second": {
+    "judge1": 0.375,
+    "judge2": 0.5,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "reverse-architecture",
+   "fresh": {
+    "judge1": 0.75,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 2
+   }
+  },
+  {
+   "skill": "role-shortlist",
+   "fresh": {
+    "judge1": 0.625,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.375,
+    "judge2": 0.25,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "service-blueprint",
+   "fresh": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.0,
+    "judge2": 0.5,
+    "pairs": 2
+   }
+  },
+  {
+   "skill": "slide-outliner",
+   "fresh": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   }
+  },
+  {
+   "skill": "sonar-onboard",
+   "fresh": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 2
+   }
+  },
+  {
+   "skill": "strategy-analysis",
+   "fresh": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "earlier": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 2
+   }
+  }
+ ]
+}

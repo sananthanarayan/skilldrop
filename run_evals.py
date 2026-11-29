@@ -20,7 +20,7 @@ covers a different part of the catalogue each time.
 With no ANTHROPIC_API_KEY it prints a notice and exits 0, so forks and PRs stay green.
 
   python3 run_evals.py                          # activation, every skill
-  python3 run_evals.py --skills doc-critique,adr-generator --assertions
+  python3 run_evals.py --skills doc-critique,design-doc --assertions
 """
 import argparse
 import datetime

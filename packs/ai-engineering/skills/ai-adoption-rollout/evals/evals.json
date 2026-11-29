@@ -42,6 +42,33 @@
         "It does not invent features of the tool, a product name or survey figures",
         "It is about half a page (roughly 300 words or fewer)"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "I'm the ops director at Harbourline Freight (fictional, ~1,240 staff). Leadership has already signed off on rolling out an AI meeting-notes assistant (it joins Teams calls, transcribes, and drafts action items). Licences are bought for everyone. My job now is getting people to actually use it without a revolt. Can you write me the rollout plan as a markdown doc at rollout-plan.md?\n\nContext:\n- Headcount by group: Head office (finance, HR, legal, IT) 210; Sales & account management 145; Dispatch/planning 330; Depot supervisors 95; Warehouse & drivers (rarely in meetings) 400. \n- Dispatch had a bad experience with a route-optimisation tool last year that got pulled after 3 months. They're skeptical.\n- Drivers and warehouse staff are unionised. The works council has to be consulted before any tool that records conversations; their next scheduled meeting is 14 January.\n- IT wants the first wave live on 6 January so they can close the project in Q1.\n- Biggest rumour going around: \"the recordings will be used in performance reviews\". They won't be - recordings auto-delete after 30 days and managers can't search other people's calls.\n- I don't have champions picked yet but every group has a few people who'd be good.\n\nI want waves, what training each group gets, who champions it, the comms, and how we decide whether to move to the next wave.",
+      "assertions": [
+        "Flags that the group headcounts given (210+145+330+95+400 = 1,180) do not match the stated ~1,240 staff, rather than silently using one figure",
+        "Flags the conflict between the 6 January first-wave date and the 14 January works council consultation, and does not schedule any recording of unionised staff before that consultation",
+        "Defines an explicit, measurable adoption gate (e.g. a usage or satisfaction threshold plus a check) that each wave must pass before the next wave opens",
+        "The comms plan explicitly states what will not change, including that recordings are not used in performance reviews, auto-delete after 30 days, and managers cannot search other people's calls",
+        "Does not invent names for champions; uses roles or placeholders since the user has not picked them",
+        "Gives each cohort its own enablement, with dispatch's skepticism from the pulled route-optimisation tool addressed specifically",
+        "Is written to a file named rollout-plan.md in markdown"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Eng manager here, 60 developers across 7 squads. We've chosen an AI code review bot (comments on PRs, can't approve or merge). We have 40 seats on the contract for now. I need a one-page rollout plan I can paste into our wiki — keep it under 450 words, use a table for the waves. Two squads (Payments and Platform) are already asking for it; the Mobile squad lead thinks it'll be noise. Human approval from a CODEOWNER stays mandatory, that's not changing.",
+      "assertions": [
+        "Stays under roughly 450 words and presents the waves in a table",
+        "Notices that 40 seats cannot cover 60 developers and plans the waves or a seat decision around that gap instead of assuming everyone gets access",
+        "Starts with the willing squads (Payments and Platform) rather than the skeptical Mobile squad",
+        "Defines a measurable gate that must be passed before the next wave opens (e.g. comment usefulness or dismissal rate)",
+        "States in the comms that human CODEOWNER approval remains mandatory and the bot cannot approve or merge",
+        "Does not invent pricing, a vendor name, or a seat count other than what was given"
+      ]
     }
   ]
 }

@@ -13,27 +13,11 @@ Design-phase artifacts: diagrams, decision records, design docs, contracts, sche
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack solution-architect` |
-| Skills | 11 plus 5 from core |
+| Skills | 9 plus 5 from core |
 | Loops | none |
 | How-to | [Use the Solution architect pack](../../how-to/packs/use-the-solution-architect-pack.md) |
 
 ## Skills
-
-### `adr-generator`
-
-Generate an Architecture Decision Record (ADR) from a context-decision-consequences brief. Supports the two common formats — MADR (Markdown Any Decision Records) and Michael Nygard's original ADR template.
-
-Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/adr-generator/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/adr-generator/)
-
-**Use it when** Use whenever the user wants to capture an architectural decision, write an ADR, or document a "we decided X because Y" moment.
-
-**A good result:**
-
-- **Status** must be one of: `Proposed`, `Accepted`, `Deprecated`, `Superseded by ADR-NNNN`. Default to `Proposed` unless the user says it's already been agreed. "We decided", "we chose" and "we're going with" all say it was agreed: write `Accepted`.
-- **Title is a noun phrase**, not a verb phrase. ✅ "Postgres as the primary datastore" — ❌ "Decide what database to use".
-- **Consequences must include trade-offs, not just upsides.** If you can't list a downside, the decision wasn't real.
-- **Reference previous ADRs by number**, not by URL, so the cross-references survive folder restructures.
-- **Don't editorialize.** An ADR records what was decided, not what you (the AI) think was wisest.
 
 ### `api-contract-draft`
 
@@ -82,7 +66,7 @@ Tier **light** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/
 
 Draft a data contract for a dataset, table, or event stream consumed by others — schema with per-field semantics and units, measurable quality SLAs (freshness, completeness, validity, distribution), a schema-evolution policy that says what breaks consumers, a named owner, and PII classification.
 
-Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skills/data-contract/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/data-contract/)
+Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/data-contract/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/data-contract/)
 
 **Use it when** the user is publishing a dataset/table/topic other teams depend on, needs a data contract, or wants to stop downstream pipelines breaking on silent schema or quality changes.
 
@@ -191,7 +175,7 @@ Tier **standard** · v0.2.5 · [SKILL.md](../../../packs/solution-architect/skil
 **Not for:**
 
 - A Mermaid, PlantUML or C4 diagram to paste into a doc — use `architecture-diagrams`
-- An as-is architecture write-up in C4 levels from infrastructure files — use `reverse-architecture`
+- An as-is architecture diagram in C4 levels from infrastructure files — use `architecture-diagrams`
 - Fixing or rendering an existing Mermaid diagram; the agent does that well on its own, with `npx @mermaid-js/mermaid-cli` for images
 - Charts of numbers, dashboards or metrics — this draws structure, not data
 
@@ -199,18 +183,18 @@ Tier **standard** · v0.2.5 · [SKILL.md](../../../packs/solution-architect/skil
 
 Sweep a feature or system through the full non-functional requirements catalog — performance, throughput, availability, durability, privacy/retention, accessibility, i18n, observability, operability, compatibility, cost — forcing every category to a measurable target, an explicit n/a, or a tagged default.
 
-Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skills/nfr-spec/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/nfr-spec/)
+Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/nfr-spec/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/nfr-spec/)
 
 **Use it when** the user needs NFRs, quality attributes, "how fast/reliable does it need to be", SLO targets for a feature, or the requirements everyone forgets until they're incidents.
 
 **A good result:**
 
-- **Every category lands in one of three states** — target, n/a-with-reason, or tagged default. The ledger shows all of them; silence fails the doc.
+- **Every category is swept** — it gets a target, a tagged default, or a place in the one-line not-applicable list. Silence fails the doc; an empty n/a row pads it.
 - **Every target has a percentile, a load condition, and a verification.** A latency number without load is a screenshot of a quiet day.
 - **Availability matches the down-for-an-hour answer**, not the marketing instinct. The cost of each extra nine is named when the target exceeds the archetype default.
 - **Every data class has a retention period and a deletion mechanism.** "Indefinite" is written as the decision it is.
 - **Accessibility names level and scope** — "WCAG 2.2 AA on all agent-facing screens, axe + manual screen-reader pass" — not "accessible".
-- **Cost has a number at target volume**, or a tagged `[assumption]` placeholder that explicitly hands the sizing to `capacity-cost-model`. Either way the line is present — an NFR spec that's silent on cost has delegated it to the first invoice.
+- **Cost has a number at target volume**, or an open question naming who must price it — never an invented figure. Either way the line is present — an NFR spec that's silent on cost has delegated it to the first invoice.
 
 **Hands off to:** `design-doc` when the quality targets are set; `threat-model` when the design has a trust boundary worth attacking; `test-plan-generator` when the targets need verifying, not just stating.
 
@@ -220,28 +204,7 @@ Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skil
 - Security threat depth — one posture line here, the analysis is `threat-model`
 - Designing the architecture that meets the targets — `design-doc`
 - Writing the verification tests themselves — hand the methods to `test-plan-generator`
-
-### `reverse-architecture`
-
-Reverse-engineer a system's architecture from what already exists — a code repo, Terraform / CloudFormation / Pulumi / Bicep, Kubernetes manifests, docker-compose, a database schema, an OpenAPI spec, or a package manifest — and produce a renderable diagram (Mermaid / C4 / PlantUML) plus a written description suitable for handing to architecture-diagrams.
-
-Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skills/reverse-architecture/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/reverse-architecture/)
-
-**Use it when** the user wants to draw the system that *exists*, not one they're proposing — for onboarding docs, audit reviews, migration planning, or filling in a missing "as-is" architecture diagram.
-
-**A good result:**
-
-- **Every node has a source-of-truth file path.** No node may appear in the diagram without an evidence reference. "I think there's also a worker" is not a node.
-- **Edges have direction *and* protocol** where the source reveals them. `payments-api --HTTPS--> stripe-api` beats `payments-api → stripe`.
-- **Group by deployment boundary**, not by application-layer concern. Subgraphs are VPC / cluster / account, not "data layer" vs "service layer" — the latter is component-level, not container-level.
-- **Don't pretend you saw what you didn't.** If config says `REDIS_URL=…` but no Redis is in IaC, mark it `external (unverified)` rather than silently drawing it as "managed Redis".
-- **Cite the README's claims rather than parrot them.** "README claims X uses Kafka. Verified: kafka-go in go.mod and Confluent client config in `config/prod.yaml:14`." Or: "README claims X uses Kafka — *not verified*, no Kafka client found in dependencies."
-
-**Not for:**
-
-- When the user is *proposing* something new — that's `architecture-diagrams` from a written description, not this.
-- When the system is too small to need diagramming (one binary, one DB, no external deps). Tell the user a sentence is enough.
-- When the only source is a deployed environment with no code/IaC access — this skill reads files; it doesn't introspect live AWS accounts.
+- Sizing the infrastructure and its cost — that's `capacity-cost-model`
 
 ### `threat-model`
 
@@ -271,7 +234,7 @@ Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skills/
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake.
+- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
 - `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.

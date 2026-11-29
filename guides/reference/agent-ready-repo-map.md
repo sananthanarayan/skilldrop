@@ -21,7 +21,6 @@ Both catalogues ship a skill with each of these names. They are separate skills,
 | `rendering-strategy` | Per-route rendering decision (SSG, ISR, SSR, CSR, edge) from freshness, personalisation, indexing and cost (`frontend`) | Per-route rendering model (CSR, SSR, SSG, ISR, RSC) from data access, performance and personalisation (`frontend-engineering`) |
 | `content-design` | A content spec for a page from user needs, with a plain-language rewrite and a readability check (`experience-design`) | What a surface should communicate and how its copy should feel, in three modes up to a brand register (`experience-design`) |
 | `information-architecture` | An IA for a product or site: inventory, labels, navigation, sitemap and a tree-test plan (`experience-design`) | What goes where on a screen or flow, including dashboards and reports (`experience-design`) |
-| `service-blueprint` | A blueprint from a scenario, with fail points, waits, owners and ranked fixes (`experience-design`) | A blueprint across an existing customer journey's frontstage, backstage and support (`experience-design`) |
 | `ux-writing` | A string table for a flow: every string with its context, budget and a variant (`experience-design`) | UI copy voice, recurring state microcopy, and review of copy before it ships (`experience-design`) |
 
 The `devils-advocate` pair does different jobs. For the other six, pick the one whose output you want. Both catalogues also have packs named `core`, `converters` and `experience-design`, with different contents.

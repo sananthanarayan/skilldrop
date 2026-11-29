@@ -14,7 +14,7 @@ Build-and-ship: story splitting, implementation with adversarial review, test pl
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack dev-team` |
-| Skills | 20 plus 5 from core |
+| Skills | 18 plus 5 from core |
 | Loops | modernize, release |
 | How-to | [Use the Dev team pack](../../how-to/packs/use-the-dev-team-pack.md) |
 
@@ -49,7 +49,7 @@ Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/dev-team/skills/accessibil
 
 Generate or audit a repository's AGENTS.md — the agent-policy file Claude Code, Codex, Cursor, Copilot, Kiro and Antigravity read — with every command traced to real evidence in the repo, generic virtue instructions stripped, and forbidden actions named.
 
-Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/dev-team/skills/agents-md-generator/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agents-md-generator/)
+Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/dev-team/skills/agents-md-generator/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agents-md-generator/)
 
 **Use it when** a repo has no AGENTS.md, when an existing one is stale or ignored, when onboarding a codebase to agentic coding, or when an agent keeps running commands that don't exist.
 
@@ -152,7 +152,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/dev-team/skills/codebas
 
 **Not for:**
 
-- A full as-is architecture write-up or diagram of the whole system: `reverse-architecture`
+- A full as-is architecture diagram of the whole system: `architecture-diagrams`
 - Drawing a diagram of a flow or a system: `interactive-diagram` or `architecture-diagrams`
 - Writing a standing `AGENTS.md` or agent-policy file for the repo: `agents-md-generator`
 - Writing the code for the change: `feature-implement-loop`
@@ -289,29 +289,6 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/dev-team/skills/migrati
 - The test depth itself — emit gates here, hand verification design to `test-plan-generator`
 - Organizational/process migrations with no system state — different problem
 
-### `pr-description-writer`
-
-Write the pull request title and description for one change, from the actual diff and commits: what changed and why, how it was tested with only the checks that were really run, what a reviewer should look at first, and the risk and rollback. It also reports what the diff contains that the commits don't mention, such as a dependency bump, a deleted test or a schema change.
-
-Tier **light** · v0.1.1 · [SKILL.md](../../../packs/dev-team/skills/pr-description-writer/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/pr-description-writer/)
-
-**Use it when** the user asks to write a PR description, a pull request summary, a merge request body, or says "describe this change for review", "write up this branch".
-
-**A good result:**
-
-- **Everything traces to the diff, the commits or the user.** No invented issue numbers, metrics, reviewers or test results.
-- **The test section is honest.** A check that wasn't run is listed as not run.
-- **A reviewer learns where to look.** The body names the riskiest part of the diff.
-- **Surprises are surfaced.** A dependency bump, deleted test, migration or API change that the commits skip appears under Reviewer notes.
-- **Claims about the code are checked.** Before saying a test does or doesn't cover a change, or that two changes are independent, work it through against the diff (run the arithmetic, trace the call). If you can't confirm it, leave the claim out.
-- **Short.** The body fits on one screen. A long PR gets a tighter summary, not a longer one.
-
-**Not for:**
-
-- Notes for a whole release or a changelog entry across many changes. Use `release-notes`.
-- Deciding whether the change is safe to merge. Use `pre-merge-review`.
-- Designing the tests the change needs. Use `test-plan-generator`.
-
 ### `pre-merge-review`
 
 Gate an existing change for merge — run one skill that fires the whole production-readiness pass. First a deterministic mechanical gate (lint + typecheck + tests, via a script whose exit code decides), then the three-reviewer panel dispatched in parallel — devils-advocate (correctness), security-reviewer (exploitability), code-quality (craft) — then a single READY / NOT READY verdict. Use before opening a PR or merging, when you want the full review fleet run on a diff you already have. Do NOT use to implement a feature from a spec (that's feature-implement-loop) or to review a document (that's doc-critique).
@@ -340,7 +317,7 @@ Tier **light** · v0.1.6 · [SKILL.md](../../../packs/dev-team/skills/pre-merge-
 
 Plan paying down one piece of technical debt as a refactor that serves the goal it is blocking — characterisation tests on the riskiest behaviour first, then small steps each merged to main with main releasable after every one, pure refactors kept apart from the behaviour changes the goal needs, a scope fence, a stop point, a technique per step (extract, branch by abstraction, parallel change, strangler fig, mikado) and the clashes with in-flight feature work.
 
-Tier **standard** · v0.2.0 · [SKILL.md](../../../packs/dev-team/skills/refactor-plan/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/refactor-plan/)
+Tier **standard** · v0.2.1 · [SKILL.md](../../../packs/dev-team/skills/refactor-plan/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/refactor-plan/)
 
 **Use it when** the user asks for a refactor plan, how to untangle, break up, replace or clean up a module without a rewrite, how to pay down a tech-debt item, "how do we refactor X without stopping feature work", "how do we get off X without a big bang", or wants a strangler-fig or mikado plan.
 
@@ -362,7 +339,7 @@ Tier **standard** · v0.2.0 · [SKILL.md](../../../packs/dev-team/skills/refacto
 - Listing or ranking the debt in the first place — `tech-debt-register`
 - Moving data, changing a schema or switching platforms with a backfill — `migration-plan`
 - Writing the code for one of the steps — `feature-implement-loop`
-- Deciding the target architecture or recording why — `adr-generator` or `design-doc`
+- Deciding the target architecture or recording why — `design-doc`
 - Reviewing a refactor PR that already exists — `pre-merge-review`
 - Splitting a feature into user stories — `user-story-splitter`
 
@@ -370,7 +347,7 @@ Tier **standard** · v0.2.0 · [SKILL.md](../../../packs/dev-team/skills/refacto
 
 Write release notes from a git log, a list of merged PRs or rough notes about what changed — for the audience and in the format the user names (a customer changelog page, an email, an in-app "what's new", store text, a CHANGELOG.md entry). Says nothing the input doesn't, writes a vague change only as far as it was described, puts breaking changes and anything the reader must do first, and keeps internal noise and working notes out of the text.
 
-Tier **light** · v0.2.1 · [SKILL.md](../../../packs/dev-team/skills/release-notes/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/release-notes/)
+Tier **light** · v0.2.2 · [SKILL.md](../../../packs/dev-team/skills/release-notes/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/release-notes/)
 
 **Use it when** the user wants release notes, a changelog entry, "what's in this release", a deploy announcement, or to summarise changes since the last tag.
 
@@ -385,9 +362,9 @@ Tier **light** · v0.2.1 · [SKILL.md](../../../packs/dev-team/skills/release-no
 
 **Not for:**
 
-- A single PR description — that's one change; use `pr-description-writer`
+- A single PR description — that's one change, not a release
 - Reviewing the changes for quality or risk — that's `devils-advocate` / `sonar-review`
-- A narrative about *why* the release matters strategically — feed the notes to `exec-summary`
+- A narrative about *why* the release matters strategically — that's a briefing for leadership, not release notes
 - Writing commit messages going forward — this skill reads history, it doesn't write it
 
 ### `rollout-plan`
@@ -423,30 +400,6 @@ Tier **standard** · v0.2.2 · [SKILL.md](../../../packs/dev-team/skills/rollout
 - The on-call procedure for the service as a whole: `runbook-generator`
 - A change with no flag, canary or staged deploy: there is nothing to ramp; plan the gate first
 
-### `sonar-onboard`
-
-Scaffold a repo for Sonar compliance — supports both **SonarQube server** (self-hosted) and **SonarCloud** (SaaS), user picks at setup time. Generates `sonar-project.properties` with language-correct source/test/coverage paths, a CI workflow that runs the scanner on every push and PR and blocks merge on quality-gate failure, and a README snippet documenting the gate. One-shot setup; pair with `sonar-review` for per-change feedback.
-
-Tier **light** · v0.1.0 · [SKILL.md](../../../packs/dev-team/skills/sonar-onboard/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/sonar-onboard/)
-
-**Use it when** the user says "set up Sonar", "add SonarQube to this repo", "wire up SonarCloud", "set up the quality gate", or asks to make a project Sonar-compliant for the first time.
-
-**A good result:**
-
-- **Properties file is keyed to the actual repo.** `sonar.projectKey`, `sonar.sources`, `sonar.tests`, and the coverage path must reflect what's on disk — not a generic example. A properties file that scans the wrong directories produces a green gate that means nothing.
-- **The workflow blocks merge on gate failure.** A scan that runs but doesn't fail PRs is decoration. The `sonarqube-quality-gate-action` step is non-negotiable.
-- **Coverage path exists or is marked TODO.** Pointing at a coverage file that the test step never produces gives Sonar 0% coverage and a false-failing gate. Either wire it up end-to-end or leave it explicit.
-- **`fetch-depth: 0` in checkout.** Shallow clones break Sonar's new-code-period detection. The first scan will look fine; the next ten PRs will mis-attribute issues.
-- **Secrets are referenced, never inlined.** No raw tokens or URLs in committed files. The token belongs in GitHub Secrets; the URL too, even though it's not technically secret — it keeps fork PRs from leaking the host.
-- **README snippet tells the next contributor what the gate enforces.** "Sonar must pass" is not enough — list the conditions (no new bugs, no new vulnerabilities, coverage on new code ≥ X%, duplication ≤ Y%).
-
-**Not for:**
-
-- Repo already has a working `sonar-project.properties` and a CI workflow that runs the scanner. Use `sonar-review` for per-change feedback instead.
-- User wants to disable rules or relax the gate to make a failing scan pass. That's a code-quality conversation, not a setup task — push back.
-- User wants language-specific deep config (custom rule profiles, Sonar plugins, branch analysis tuning). Out of scope; point at [`reference.md`](../../../packs/dev-team/skills/sonar-onboard/reference.md) and the Sonar docs.
-- User wants both SonarQube server *and* SonarCloud scanning the same repo. Pick one — running both means two gates, two histories, and two answers to "did the build pass?".
-
 ### `sonar-review`
 
 Run a Sonar scan against the just-changed code on the current branch and produce a structured compliance report — quality-gate verdict (PASS / FAIL), then severity-tagged findings (🟥 blocker / 🟧 critical / 🟨 major / ⚪ minor / ⚪ info) scoped to changed files, each with file:line, the Sonar rule ID, the category (bug / vulnerability / security hotspot / code smell), why it matters, and a concrete fix. Works against both **SonarQube server** (self-hosted) and **SonarCloud** (SaaS) — mode is detected from `sonar-project.properties`. Sister skill to `devils-advocate`, but enforces Sonar's rule catalog and the project's quality gate rather than a hand-rolled lens sweep. Use after writing code, before pushing or opening a PR, when the user says "is this Sonar-compliant?", "run Sonar on this", "will the quality gate pass?", or any pre-merge compliance check.
@@ -467,11 +420,11 @@ Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/dev-team/skills/sonar-r
 
 **Not for:**
 
-- Repo isn't set up for Sonar (no `sonar-project.properties`). Run `sonar-onboard` first.
+- Repo isn't set up for Sonar (no `sonar-project.properties`). Set it up in Sonar first.
 - User wants a code review broader than Sonar's catalog covers (architecture, idiomatic concerns, test-design). Use `devils-advocate` instead — different lens.
 - User wants to fix the *whole codebase*'s Sonar debt. This skill is per-change; for a debt-paydown plan, query the Sonar UI directly.
 - Repo only has linters (ESLint, Pylint, golangci-lint) and no Sonar. Different tool, different catalog — running this skill would produce nothing.
-- Repo isn't wired to *either* SonarQube server or SonarCloud — no `sonar-project.properties` means there's nothing to scan against. Run `sonar-onboard` first.
+- Repo isn't wired to *either* SonarQube server or SonarCloud — no `sonar-project.properties` means there's nothing to scan against. Set it up in Sonar first.
 
 ### `tech-debt-register`
 
@@ -578,7 +531,7 @@ Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/dev-team/loops/release
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake.
+- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
 - `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.

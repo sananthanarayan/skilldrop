@@ -13,7 +13,6 @@ Most skills need no credentials. Three skills in the catalogue declare environme
 | `figma-diagrams` | `FIGMA_TOKEN` | Required | Figma REST API — reading file structure, posting comments |
 | `sonar-review` | `SONAR_TOKEN` | Required | SonarQube/SonarCloud API — fetching issue and quality-gate data |
 | `sonar-review` | `SONAR_HOST_URL` | Optional | SonarCloud by default; set to your self-hosted instance URL |
-| `sonar-onboard` | `SONAR_HOST_URL` | Optional | Same as above |
 
 If a skill's `env.required` variable is absent, the skill's script will error on startup and tell you exactly which variable is missing — it never silently produces wrong output.
 

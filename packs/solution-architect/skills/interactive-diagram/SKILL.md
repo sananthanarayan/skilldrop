@@ -143,7 +143,7 @@ don't cite them in the first place, and read the page before it leaves the team.
 ## When NOT to use this skill
 
 - ❌ A Mermaid, PlantUML or C4 diagram to paste into a doc — use `architecture-diagrams`
-- ❌ An as-is architecture write-up in C4 levels from infrastructure files — use `reverse-architecture`
+- ❌ An as-is architecture diagram in C4 levels from infrastructure files — use `architecture-diagrams`
 - ❌ Fixing or rendering an existing Mermaid diagram; the agent does that well on its own, with `npx @mermaid-js/mermaid-cli` for images
 - ❌ Charts of numbers, dashboards or metrics — this draws structure, not data
 

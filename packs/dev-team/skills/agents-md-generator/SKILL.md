@@ -15,6 +15,13 @@ Two modes, chosen by what's already there:
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 **Four rules come before the steps and outrank them:**
 
 - **Answer what was asked, first.** Open with the answer, the decision or the artifact, in plain words. Scores, matrices, frameworks and tags come after it, and anything that doesn't change the answer is cut.
@@ -68,7 +75,7 @@ Two modes, chosen by what's already there:
 - ✅ An existing `AGENTS.md` is stale, ignored, or full of advice rather than facts
 - ✅ Agents keep running commands that don't exist in the repo
 - ✅ Onboarding a legacy codebase where the real commands live only in CI
-- ✅ After `reverse-architecture` — its extraction is good input for the conventions section
+- ✅ After `architecture-diagrams` has drawn the system — its picture is good input for the conventions section
 
 ## When NOT to use this skill
 

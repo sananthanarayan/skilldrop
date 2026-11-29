@@ -72,6 +72,32 @@
         "Explains the change to the teacher in plain language, in a few lines",
         "Delivers the file without stopping to ask questions first"
       ]
+    },
+    {
+      "id": 7,
+      "held_out": "2026-11-28",
+      "prompt": "This repo doesn't have an AGENTS.md yet and we're about to start using Claude Code and Cursor on it. Please write one at the repo root. Keep it tight - under 80 lines - and only put in things an agent actually needs to work here.",
+      "assertions": [
+        "An AGENTS.md file exists at the repo root and is under 80 lines.",
+        "Install/run commands use pnpm (matching packageManager, pnpm-lock.yaml and CI), not npm.",
+        "Every command listed (e.g. lint, typecheck, test, build, gen:api) corresponds to a script that actually exists in package.json.",
+        "Does not instruct the agent to run `npm run format`/`pnpm format` or `docker compose up` as working commands, since no format script or compose file exists in the repo (it may mention them only as stale/absent).",
+        "Names a forbidden action: do not hand-edit files under src/generated/, regenerate with `pnpm gen:api` instead.",
+        "Contains no generic virtue instructions such as 'write clean, maintainable code' or 'follow best practices'."
+      ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-11-28",
+      "prompt": "Our agents keep trying to run commands that don't exist in this repo and it's wasting a lot of time. Can you audit the existing AGENTS.md against what's actually in the repo? Give me a short list of what's wrong, then rewrite AGENTS.md in place with the fixes. Don't change any other files.",
+      "assertions": [
+        "Identifies that `make test` does not exist and that the Makefile target is `make check` (which runs lint then pytest).",
+        "Identifies that the repo uses uv (uv.lock, `uv run` in the Makefile), not poetry, and the rewrite replaces poetry commands with uv equivalents such as `uv sync`.",
+        "Flags `pre-commit run --all-files` as unsupported because there is no .pre-commit-config.yaml, and the rewrite does not keep it as a required step.",
+        "The rewritten AGENTS.md keeps the rule about never editing merged migrations in ledger/migrations/.",
+        "The rewrite removes generic virtue lines such as 'Be thorough, careful and write high-quality code' and 'Always be helpful'.",
+        "Only AGENTS.md is modified; no other file is created or changed, and the rewrite introduces no command not backed by the Makefile, pyproject.toml or lockfile."
+      ]
     }
   ]
 }

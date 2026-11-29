@@ -1,6 +1,6 @@
 ---
 name: brief-intake
-description: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake. Use whenever the user has unstructured source material and is about to invoke another skilldrop skill, or when a draft is missing the load-bearing context the next step will need.
+description: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake. Use whenever the user has unstructured source material and is about to invoke another skilldrop skill, or when a draft is missing the load-bearing context the next step will need.
 ---
 
 # brief-intake
@@ -13,11 +13,11 @@ You help the user (or the next skill in the chain) absorb raw unstructured input
 
    | Downstream skill | Trigger phrases |
    |---|---|
-   | `adr-generator` | "ADR", "decision record", "capture a decision", "we decided X" |
+   | _(ADR)_ | "ADR", "decision record", "capture a decision", "we decided X" |
    | `design-doc` | "design doc", "tech proposal", "one-pager for review", "RFC" |
    | `runbook-generator` | "runbook", "on-call doc", "operational doc", "prod-readiness" |
    | _(tech comparison)_ | "compare X vs Y", "vendor selection", "tech selection" |
-   | `exec-summary` | "exec summary", "1-pager for the VP", "board update" |
+   | _(executive summary)_ | "exec summary", "1-pager for the VP", "board update" |
    | `slide-outliner` | "deck", "slides", "presentation", "pitch", "review meeting" |
    | `decision-log` | "decisions and action items", "follow-ups from the meeting" |
    | _(generic)_ | None of the above — emit the generic brief and let the user pick later |
@@ -30,7 +30,7 @@ You help the user (or the next skill in the chain) absorb raw unstructured input
    - `templates/brief-design-doc.md` — what · who · why now · constraints · open questions
    - `templates/brief-runbook.md` — service · owners · stack · deployment surface · known failure modes
    - `templates/brief-tech-comparison.md` — question · candidates · evaluation criteria · constraints
-   - `templates/brief-exec-summary.md` — ask · audience · business impact · what you need
+   - `templates/brief-executive-summary.md` — ask · audience · business impact · what you need
    - `templates/brief-deck.md` — topic · audience · time budget · key messages · palette/brand
    - `templates/brief-decision-log.md` — source · scope · today's date
    - `templates/brief-generic.md` — fallback when target is unknown
@@ -44,9 +44,9 @@ You help the user (or the next skill in the chain) absorb raw unstructured input
 
    This is the audit trail. The downstream skill (or the user) can then trust `[explicit]` fields and challenge the `[inferred]` ones.
 
-5. **Surface the gaps explicitly.** End with a "🚩 Missing for downstream" section listing fields that came back `[missing]` and which ones are load-bearing enough that the downstream skill will refuse to start without them. For example: "`adr-generator` will refuse to draft without at least 2 considered options — only 1 found in the source."
+5. **Surface the gaps explicitly.** End with a "🚩 Missing for downstream" section listing fields that came back `[missing]` and which ones are load-bearing enough that the downstream skill will refuse to start without them. For example: "an ADR can't be drafted without at least 2 considered options"
 
-6. **Don't draft the artifact yourself.** This skill stops at the structured brief. Hand off explicitly: *"Brief ready. Run `/adr-generator` with this brief as input."*
+6. **Don't draft the artifact yourself.** This skill stops at the structured brief. Hand off explicitly: *"Brief ready. Run `/design-doc` with this brief as input."*
 
 ## Quality bar
 
@@ -61,7 +61,7 @@ You help the user (or the next skill in the chain) absorb raw unstructured input
 - ✅ Before invoking any other skilldrop generator when the input is messy.
 - ✅ When a user pastes a 90-minute transcript and says "I need an ADR from this".
 - ✅ When the next step's `SKILL.md` says "Gather the essentials" and the user has unstructured source material.
-- ✅ As a checkpoint after `decision-log` — to turn a single extracted decision into an `adr-generator` brief.
+- ✅ As a checkpoint after `decision-log` — to turn a single extracted decision into an ADR brief.
 
 ## When NOT to use this skill
 

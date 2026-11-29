@@ -80,9 +80,9 @@ The engineer runs `architecture-diagrams` with the ratified requirement. The ski
 3. Job queries the database, streams rows to S3 as CSV
 4. Pre-signed URL (24h expiry) is sent to the user by email
 
-### `adr-generator`
+### The decision record
 
-`adr-generator` records the key decision: async job queue over synchronous HTTP response.
+Ask the agent for an ADR in the repo's format. It records the key decision: async job queue over synchronous HTTP response.
 
 > **ADR-012: Use async export jobs over synchronous response**
 > Context: CSV exports can take up to 60s for large accounts. A synchronous HTTP response risks timeout at the load balancer or client.

@@ -1,6 +1,5 @@
 # Rubric: ADR
 
-Mirrors `adr-generator`'s quality bar.
 
 ## Blockers
 - **Title is a noun phrase**, not a verb phrase or a question.

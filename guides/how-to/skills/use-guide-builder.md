@@ -54,11 +54,11 @@ A good result:
 
 - SRE operational runbook — incidents, on-call escalation, deploy/rollback, SLOs → `runbook-generator`.
 - Proposing a design for review/approval — options, trade-offs, risks, rollout → `design-doc`.
-- Compressing a long doc for an exec audience → `exec-summary`.
+- Compressing a long doc into a summary for executives: that's a summary, not a guide.
 - Raw unstructured mess that isn't ready to shape (a transcript, a Slack thread) → run `brief-intake` first, then come back.
 
 ## Next
 
 - [SKILL.md](../../../packs/stakeholder-comms/skills/guide-builder/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/guide-builder/)
-- Related: [brief-intake](use-brief-intake.md), [design-doc](use-design-doc.md), [exec-summary](use-exec-summary.md), [runbook-generator](use-runbook-generator.md)
+- Related: [brief-intake](use-brief-intake.md), [design-doc](use-design-doc.md), [runbook-generator](use-runbook-generator.md)

@@ -29,7 +29,7 @@ to the rules you mean:
 Check it before you hand it out; a policy with a mistake stops every install:
 
 ```bash
-skilldrop install adr-generator --dest /tmp/policy-check --policy policy.json --dry-run
+skilldrop install design-doc --dest /tmp/policy-check --policy policy.json --dry-run
 ```
 
 ## Hand it out

@@ -59,7 +59,7 @@ Maps what one customer experiences on the way to one outcome — outside-in, fro
 
 - ❌ Screen-by-screen interaction or flow design — that's below this altitude; the map hands off to it
 - ❌ Internal/employee process mapping — this skill is outside-in; org-internal flows are a process diagram (`architecture-diagrams` sequence flows)
-- ❌ Backstage service wiring behind the touchpoints — `reverse-architecture` / `architecture-diagrams`
+- ❌ Backstage service wiring behind the touchpoints — `architecture-diagrams`
 - ❌ A committed feature needing requirements — `prd-draft`
 
 ## Anti-patterns to avoid

@@ -43,12 +43,12 @@ If another skill answers instead, ask for this one by name: "use nfr-spec".
 
 A good result:
 
-- **Every category lands in one of three states** — target, n/a-with-reason, or tagged default. The ledger shows all of them; silence fails the doc.
+- **Every category is swept** — it gets a target, a tagged default, or a place in the one-line not-applicable list. Silence fails the doc; an empty n/a row pads it.
 - **Every target has a percentile, a load condition, and a verification.** A latency number without load is a screenshot of a quiet day.
 - **Availability matches the down-for-an-hour answer**, not the marketing instinct. The cost of each extra nine is named when the target exceeds the archetype default.
 - **Every data class has a retention period and a deletion mechanism.** "Indefinite" is written as the decision it is.
 - **Accessibility names level and scope** — "WCAG 2.2 AA on all agent-facing screens, axe + manual screen-reader pass" — not "accessible".
-- **Cost has a number at target volume**, or a tagged `[assumption]` placeholder that explicitly hands the sizing to `capacity-cost-model`. Either way the line is present — an NFR spec that's silent on cost has delegated it to the first invoice.
+- **Cost has a number at target volume**, or an open question naming who must price it — never an invented figure. Either way the line is present — an NFR spec that's silent on cost has delegated it to the first invoice.
 
 ## Use something else when
 
@@ -56,6 +56,7 @@ A good result:
 - Security threat depth — one posture line here, the analysis is `threat-model`
 - Designing the architecture that meets the targets — `design-doc`
 - Writing the verification tests themselves — hand the methods to `test-plan-generator`
+- Sizing the infrastructure and its cost — that's `capacity-cost-model`
 
 ## Next
 

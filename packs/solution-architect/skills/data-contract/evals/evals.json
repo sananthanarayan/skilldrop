@@ -38,6 +38,32 @@
         "Does not invent columns, penalties, legal terms or deadlines not in the message; any notice period is offered as a suggestion",
         "Keeps to a few bullets in plain language a non-technical bus company would follow"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "Our checkout squad publishes a `checkout_completed` event to Kafka (topic `commerce.checkout.completed.v1`) and finance + the recommendations ML team both consume it. Last month we renamed a field and broke finance's revenue job for two days. Can you draft a data contract for this stream so that doesn't happen again? Here's what I have:\n\nFields (from our producer code):\n- event_id (uuid)\n- occurred_at (timestamp, UTC)\n- order_id (string)\n- buyer_id (string, internal id)\n- buyer_email (string)\n- client_ip (string)\n- total (number) - order total in minor units (cents)\n- currency (string, ISO-4217)\n- item_count (int)\n- coupon_code (string, nullable)\n\nSample message:\n{\"event_id\":\"3f1c...\",\"occurred_at\":\"2026-11-02T10:15:00Z\",\"order_id\":\"o-8812\",\"buyer_id\":\"b-221\",\"buyer_email\":\"jo@example.com\",\"client_ip\":\"203.0.113.7\",\"total\":49.99,\"currency\":\"EUR\",\"item_count\":3,\"coupon_code\":null}\n\nOps says events land in the topic within 5 minutes of checkout at p99. Volume is ~40k/day. Finance needs every checkout - missing events = wrong revenue.\n",
+      "assertions": [
+        "Covers all ten listed fields with per-field semantics, and states units for total (minor units/cents) and the UTC timezone for occurred_at.",
+        "Flags that the sample message's total of 49.99 contradicts the 'minor units (cents)' definition and asks for it to be resolved rather than silently picking one.",
+        "Classifies buyer_email and client_ip as PII (and treats buyer_id as at least a pseudonymous identifier).",
+        "Sets a measurable freshness SLA consistent with the stated 5-minute p99 and a completeness expectation reflecting finance's need for every checkout.",
+        "The schema-evolution policy explicitly treats renaming or removing a field (and changing a field's type or units) as breaking, requiring a new version/topic or a consumer migration window.",
+        "Does not invent a named individual owner; the owner is the checkout squad or a clearly marked placeholder to fill in."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Write a data contract for our `analytics.dim_customer` table as a YAML file at contracts/dim_customer.yaml. The DDL is in sql/dim_customer.sql and the team's notes are in notes.txt. Keep it short - just the YAML file plus a couple of lines in your reply on anything I need to sort out.",
+      "assertions": [
+        "contracts/dim_customer.yaml exists and is valid YAML.",
+        "Lists exactly the ten columns from the DDL with their types and nullability, and does not add an `email` column as if it already exists.",
+        "Flags that a 06:00 UTC completion guarantee is impossible if the CRM source export lands at 07:00 UTC, rather than restating the 06:00 SLA as achievable.",
+        "Classifies full_name and date_of_birth as PII/sensitive.",
+        "States the SCD2 rule (one current row per crm_customer_id where valid_to is null) as a checkable quality rule, notes lifetime_value is in USD, and treats adding a new segment value as a change needing consumer notice.",
+        "Names data-platform@example.com as owner, and any numeric quality threshold not given in the notes is marked as a proposed default rather than an agreed figure; the reply outside the file is brief."
+      ]
     }
   ]
 }

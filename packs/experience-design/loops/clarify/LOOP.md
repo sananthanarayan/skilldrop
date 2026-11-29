@@ -7,7 +7,7 @@ description: Take a service people struggle with from its page to the service be
 
 One service, from the words people read to the work behind them. A clearer page stops the calls
 that come from confusion and none of the calls that come from a wait or a lost handoff. The
-content spec and the strings fix the words. Then the blueprint traces each complaint to the cell
+content spec and the strings fix the words. Then the trace follows each complaint to the step
 that causes it. That shows which complaints the new words reach and which need the service
 itself to change. Neither writing skill can judge that about its own output.
 
@@ -17,7 +17,7 @@ itself to change. Neither writing skill can judge that about its own output.
 |---|---|---|---|---|
 | 1 | `page` | generate | [`content-design`](../../skills/content-design/SKILL.md) | — |
 | 2 | `strings` | generate | [`ux-writing`](../../skills/ux-writing/SKILL.md) | — |
-| 3 | `blueprint` | verify | [`service-blueprint`](../../skills/service-blueprint/SKILL.md) | **G14** review |
+| 3 | `blueprint` | verify | — (the loop does it) | **G14** review |
 
 ## How to run this loop
 
@@ -32,10 +32,13 @@ itself to change. Neither writing skill can judge that about its own output.
 3. **Write the strings.** Run `ux-writing` on the form or flow, using the terms the content spec
    chose, so the page and the form call the same thing by the same name. Save the string table
    as `strings.md`.
-4. **Blueprint the service.** Run `service-blueprint` on the scenario the complaints describe,
-   from the page through to the outcome the person is waiting for. Trace every complaint in
-   `complaints.md` to the cell that causes it. Then mark each complaint as reached by the page,
-   reached by the strings, or caused backstage. Save it as `blueprint.md`.
+4. **Trace the service.** Walk the scenario the complaints describe, from the page through to
+   the outcome the person is waiting for: what the person does, what they see, what staff do
+   that they don't see, and the systems and handoffs behind it, with how long each step takes
+   where the material says. Trace every complaint in `complaints.md` to the step that causes
+   it, using only what the material shows. Then mark each complaint as reached by the page,
+   reached by the strings, or caused backstage, with who owns the backstage fix. Save it as
+   `blueprint.md`.
 5. **Judge the fixes at G14.** Ask three questions, then choose the verdict below:
    - Is every complaint caused by the words reached by a specific line in `page.md` or
      `strings.md`?
@@ -43,7 +46,7 @@ itself to change. Neither writing skill can judge that about its own output.
      happens and how long it takes?
    - Do the page, the strings and the blueprint use the same names for the same things?
 6. **On `REVISE`, fix the words for the missed complaint.** Return to `page` with the complaint
-   and the cell that causes it. Then re-run `strings` when the change touches the form. Each
+   and the step that causes it. Then re-run `strings` when the change touches the form. Each
    return counts against the cap.
 7. **Hand over what changes and what can't change here.** Lead with the complaints the new page
    and form should stop, and the ones they can't, with the backstage fix and its owner. The
@@ -84,9 +87,9 @@ On the cap-th `REVISE`, emit `PROCEED WITH CONDITIONS` with the missed complaint
 ## Non-interactive runs
 
 A missing reader or voice degrades to the skills' `[assumption]` lines. With no complaints at
-all, tag the loop's output `[no complaint evidence]` and judge G14 on the blueprint's fail
-points alone. With no service or scenario, `service-blueprint` emits
-`BLOCKED: need the service and one customer scenario`; carry it through as the verdict.
+all, tag the loop's output `[no complaint evidence]` and judge G14 on the trace's fail
+points alone. With no service or scenario, the verdict is
+`BLOCKED: need the service and one customer scenario`.
 
 ## When a stage's skill is not installed
 
@@ -114,7 +117,7 @@ The log holds verdicts only: never the page, the complaints or the quotes.
 ## Quality bar
 
 - **The complaints are written down before any rewrite.** Every later stage is judged against them.
-- **Every complaint is traced to the cell that causes it,** and marked as reached by the page, reached by the strings, or caused backstage.
+- **Every complaint is traced to the step that causes it,** and marked as reached by the page, reached by the strings, or caused backstage.
 - **The page and the form use the same name for the same thing,** and the blueprint uses it too.
 - **A backstage cause is named with its owner,** never written around with friendlier words.
 - **The reply says which complaints the new words can't stop.**

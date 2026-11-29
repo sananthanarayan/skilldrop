@@ -34,7 +34,7 @@ Say it the way you would to a colleague. Requests like these route to it:
 Requests like these belong to a different skill, so it shouldn't answer them:
 
 - "Model our service's cloud infrastructure costs at 10x scale"
-- "Which model tier should the adr-generator skill run on?"
+- "Which model tier should the design-doc skill run on?"
 - "Design the loop with exit criteria for this automation"
 
 If another skill answers instead, ask for this one by name: "use agent-budget".

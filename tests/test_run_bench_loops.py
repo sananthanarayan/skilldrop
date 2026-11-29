@@ -217,6 +217,12 @@ class HeldOutFilterTest(unittest.TestCase):
         args.held_out = False
         self.assertEqual(len(run_bench.held_out_filter(evals, args)), 4)
 
+    def test_since_a_date_keeps_only_held_out_evals_from_that_day_on(self):
+        evals = [("a", {"id": 1}), ("a", {"id": 2, "held_out": "2026-10-18"}),
+                 ("a", {"id": 3, "held_out": "2026-11-28"}), ("b", {"id": 4, "held_out": True})]
+        args = type("A", (), {"held_out": False, "held_out_through": None, "held_out_since": "2026-11-28"})()
+        self.assertEqual([e["id"] for _, e in run_bench.held_out_filter(evals, args)], [3])
+
 
 class AllowBashTest(unittest.TestCase):
     def test_allow_bash_changes_the_generation_key_and_nothing_else(self):
@@ -241,13 +247,13 @@ class FlagTest(unittest.TestCase):
         self.assertIn("--loops needs --backend claude-cli", r.stderr)
 
     def test_loops_refuse_skills_and_the_tools_arm(self):
-        for extra in (["--skills", "adr-generator"], ["--tools-arm"]):
+        for extra in (["--skills", "design-doc"], ["--tools-arm"]):
             r = self.run_bench("--backend", "claude-cli", "--loops", "research", *extra)
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("can't be combined", r.stderr)
 
     def test_allow_bash_refuses_the_api_backend(self):
-        r = self.run_bench("--allow-bash", "--skills", "adr-generator")
+        r = self.run_bench("--allow-bash", "--skills", "design-doc")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("--allow-bash needs --backend claude-cli", r.stderr)
 

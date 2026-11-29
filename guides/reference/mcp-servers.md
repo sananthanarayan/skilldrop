@@ -27,7 +27,7 @@ Prefer the official server, the one the vendor maintains. Every server below is 
 | **Sentry** (official, `https://mcp.sentry.dev/mcp`) | Issues, events, stack traces, releases | `incident-comms`, `postmortem-generator` | *"Fetch Sentry issue WEB-3F1 with its latest event and run incident-comms for an internal update."* |
 | **Supabase** (official, Postgres, `https://mcp.supabase.com/mcp`) | Schemas, tables, query results | `sql-review`, `dashboard-spec` | *"List the tables in the analytics schema, then run sql-review on the weekly active accounts query."* |
 | **AWS Billing and Cost Management** (official, AWS Labs, local: `awslabs.billing-cost-management-mcp-server`) | Cost Explorer spend, budgets, anomalies, Savings Plans and RI coverage | `cloud-cost-review` | *"Fetch last month's cost by service and any cost anomalies, then run cloud-cost-review."* |
-| **Slack** (official, `https://mcp.slack.com/mcp`) | Channel history, threads, search | `incident-comms`, `exec-summary`, `decision-log` | *"Read the #inc-2041 channel since 09:00 and run decision-log on the decisions made."* |
+| **Slack** (official, `https://mcp.slack.com/mcp`) | Channel history, threads, search | `incident-comms`, `decision-log` | *"Read the #inc-2041 channel since 09:00 and run decision-log on the decisions made."* |
 
 ### Which pack holds each skill
 
@@ -42,7 +42,7 @@ Install a skill with `npx skilldrop-cli install <skill>`, or its whole pack with
 | `experience-design` | `design-system-spec`, `information-architecture` |
 | `sre-oncall` | `incident-comms`, `postmortem-generator`, `cloud-cost-review` |
 | `data-analytics` | `sql-review`, `dashboard-spec` |
-| `stakeholder-comms` | `exec-summary`, `decision-log` |
+| `stakeholder-comms` | `decision-log`, `guide-builder` |
 | `ai-engineering` | `agent-threat-model`, `ai-usage-policy` |
 
 ### Notes on the servers

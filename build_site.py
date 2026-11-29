@@ -149,8 +149,8 @@ NAV = [
 
 INSTALL_TABS = [
     ("a role pack", "npx skilldrop-cli install --pack solution-architect", f"{_pack_total('solution-architect')} skills a solution architect reaches for, core included, in one command."),
-    ("one skill", "npx skilldrop-cli install adr-generator --with-related", "--with-related also pulls the companions it hands off to."),
-    ("by hand", "cp -R packs/solution-architect/skills/adr-generator ~/.claude/skills/", "No CLI required. The folder is the whole install."),
+    ("one skill", "npx skilldrop-cli install design-doc --with-related", "--with-related also pulls the companions it hands off to."),
+    ("by hand", "cp -R packs/solution-architect/skills/design-doc ~/.claude/skills/", "No CLI required. The folder is the whole install."),
     ("stay current", "npx skilldrop-cli outdated && npx skilldrop-cli update", "Skills improve; cp -R never tells you. Files you edited are kept, with the new version beside them as .upstream."),
 ]
 

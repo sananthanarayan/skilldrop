@@ -10,7 +10,7 @@ This is the fallback shape. It's a superset of the most useful fields across all
 
 ## Type of artifact the user might want next
 {Best guess based on the source — and why}
-- {e.g. "Looks like a decision being captured → adr-generator"}
+- {e.g. "Looks like a decision being captured → an ADR"}
 - {e.g. "Looks like a runbook brief — service name + on-call mentioned"}
 
 ## Subject

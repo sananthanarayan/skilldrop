@@ -21,7 +21,7 @@ The cross-role toolkit every pack builds on: structured intake, document critiqu
 
 ### `brief-intake`
 
-Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake.
+Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 
 Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/core/skills/brief-intake/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/brief-intake/)
 
@@ -69,13 +69,11 @@ Tier **standard** · v0.2.0 · [SKILL.md](../../../packs/core/skills/context-gra
 - **Statuses, links and governed paths come from the script's output**, or are marked as read by hand when it couldn't run.
 - **No invented records, ids, dates, paths or commits.**
 
-**Hands off to:** `adr-generator` when a decision is live but unrecorded, or a record needs superseding, deprecating or correcting.
-
 **Not for:**
 
-- Writing a new ADR or fixing one: use `adr-generator`
+- Writing a new ADR or fixing one: that's writing a record, not reading the ones in force
 - How the code works now, with no decision history: use `codebase-tour`
-- Recovering the architecture from code with no records: use `reverse-architecture`
+- Recovering the architecture from code with no records: use `architecture-diagrams`
 - A record of business or product decisions for stakeholders: use `decision-log`
 
 ### `council-review`

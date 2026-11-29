@@ -48,7 +48,7 @@ Tier **standard** · v0.1.4 · [SKILL.md](../../../packs/design/skills/brand-kit
 
 Outline an architecture review or technical pitch deck — slide titles, key points per slide, and speaker notes. Does NOT generate PowerPoint/Keynote files; produces a structured outline the user can paste into any deck tool.
 
-Tier **light** · v0.1.1 · [SKILL.md](../../../packs/design/skills/slide-outliner/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/slide-outliner/)
+Tier **light** · v0.1.2 · [SKILL.md](../../../packs/design/skills/slide-outliner/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/slide-outliner/)
 
 **Use it when** the user is preparing for an architecture review, design review, sales pitch, partner meeting, or steering-committee presentation.
 
@@ -64,7 +64,7 @@ Tier **light** · v0.1.1 · [SKILL.md](../../../packs/design/skills/slide-outlin
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake.
+- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
 - `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.

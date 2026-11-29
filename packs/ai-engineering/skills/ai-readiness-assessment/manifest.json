@@ -15,8 +15,7 @@
     "agent-adoption-stage",
     "ai-adoption-rollout",
     "ai-usage-policy",
-    "ai-use-case-triage",
-    "strategy-analysis"
+    "ai-use-case-triage"
   ],
   "tags": [
     "ai-adoption",

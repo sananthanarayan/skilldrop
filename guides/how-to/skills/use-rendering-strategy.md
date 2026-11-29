@@ -62,7 +62,7 @@ A good result:
 ## Use something else when
 
 - Designing the whole system (services, data stores, rollout) — `design-doc`
-- Writing the chosen strategy up as a numbered decision record — `adr-generator`
+- Writing the chosen strategy up as a numbered decision record — record it in your repo's ADR format once it's chosen
 - Setting latency or availability targets for the app — `nfr-spec`
 - Diagnosing why a page is slow from a Lighthouse report — that is a page-speed review, not a rendering decision
 
@@ -70,4 +70,4 @@ A good result:
 
 - [SKILL.md](../../../packs/frontend/skills/rendering-strategy/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/rendering-strategy/)
-- Related: [adr-generator](use-adr-generator.md), [design-doc](use-design-doc.md), [nfr-spec](use-nfr-spec.md)
+- Related: [design-doc](use-design-doc.md), [nfr-spec](use-nfr-spec.md)

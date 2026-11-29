@@ -114,7 +114,7 @@ for the user or mention that it passed.
 - ❌ Ranking rival explanations for something that happened — `hypothesis-comparison`
 - ❌ Turning one thread or transcript into a brief for another skill — `brief-intake`
 - ❌ Pulling decisions and action items out of meeting notes — `decision-log`
-- ❌ A market or competitor analysis with a framework — `strategy-analysis`
+- ❌ A market or competitor analysis with a framework — that's analysis, not synthesis of sources
 - ❌ Reviewing a document someone else wrote — `doc-critique`
 
 ## Anti-patterns to avoid

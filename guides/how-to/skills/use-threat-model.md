@@ -65,4 +65,4 @@ A good result:
 
 - [SKILL.md](../../../packs/solution-architect/skills/threat-model/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/threat-model/)
-- Related: [design-doc](use-design-doc.md), [devils-advocate](use-devils-advocate.md), [postmortem-generator](use-postmortem-generator.md), [reverse-architecture](use-reverse-architecture.md), [sonar-review](use-sonar-review.md)
+- Related: [architecture-diagrams](use-architecture-diagrams.md), [design-doc](use-design-doc.md), [devils-advocate](use-devils-advocate.md), [postmortem-generator](use-postmortem-generator.md), [sonar-review](use-sonar-review.md)

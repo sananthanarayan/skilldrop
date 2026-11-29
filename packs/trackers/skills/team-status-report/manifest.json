@@ -13,8 +13,7 @@
   },
   "related": [
     "backlog-triage",
-    "decision-log",
-    "exec-summary"
+    "decision-log"
   ],
   "tags": [
     "status-report",
@@ -25,7 +24,11 @@
     "rag",
     "stakeholder-update"
   ],
-  "permissions": {"network": [], "commands": [], "files": "named-paths"},
+  "permissions": {
+    "network": [],
+    "commands": [],
+    "files": "named-paths"
+  },
   "model": {
     "tier": "light",
     "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 93% of checks in two tier trials, against standard's 93% and heavy's 93% and 93%, within 5 points of the best both times."

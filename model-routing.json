@@ -88,7 +88,7 @@
     },
     {
       "id": "downgrade-trivial",
-      "rule": "Downgrade one tier (never below 'light', never below the skill's declared floor) when the input is tiny and templated — e.g. a one-paragraph brief into adr-generator, a 3-line note into decision-log.",
+      "rule": "Downgrade one tier (never below 'light', never below the skill's declared floor) when the input is tiny and templated — e.g. a one-paragraph brief into design-doc, a 3-line note into decision-log.",
       "type": "heuristic_no_llm"
     },
     {
@@ -101,10 +101,6 @@
     "accessibility-audit": {
       "tier": "heavy",
       "rationale": "Adversarial review against WCAG success criteria — cheaper models fault alt-text presence over quality, under-call severity, miss focus-order/name-role-value issues, and claim AT passes from screenshots. Never downgrade."
-    },
-    "adr-generator": {
-      "tier": "standard",
-      "rationale": "Structures a decision into MADR/Nygard. Some judgment on title/consequences; not adversarial."
     },
     "agent-adoption-stage": {
       "tier": "light",
@@ -132,7 +128,7 @@
     },
     "agents-md-generator": {
       "tier": "standard",
-      "rationale": "Repo inspection plus synthesis against a fixed section order and line budget — the same shape as reverse-architecture. The judgment is the counterfactual test on each convention line, which is bounded; escalate via large-input on monorepos."
+      "rationale": "Repo inspection plus synthesis against a fixed section order and line budget — the same shape as codebase-tour. The judgment is the counterfactual test on each convention line, which is bounded; escalate via large-input on monorepos."
     },
     "ai-adoption-rollout": {
       "tier": "light",
@@ -161,10 +157,6 @@
     "architecture-diagrams": {
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 100% of checks in two tier trials, against standard's 93% and heavy's 93% and 93%, within 5 points of the best both times."
-    },
-    "audience-profile": {
-      "tier": "light",
-      "rationale": "Maps a fixed set of audience archetypes to structural rules. Lookup against a rubric, not synthesis."
     },
     "backlog-triage": {
       "tier": "standard",
@@ -278,10 +270,6 @@
     "exam-paper-check": {
       "tier": "standard",
       "rationale": "The arithmetic and the scheme-against-paper comparison come from the script; reading the questions for clarity and fairness is bounded judgment."
-    },
-    "exec-summary": {
-      "tier": "standard",
-      "rationale": "Compression to one page. Needs to keep the right signal; escalate on very long source docs."
     },
     "feature-implement-loop": {
       "tier": "light",
@@ -411,10 +399,6 @@
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 91% of checks in two tier trials, against standard's 92% and heavy's 90% and 87%, within 5 points of the best both times."
     },
-    "pr-description-writer": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 85% and 85% of checks in two tier trials, against standard's 85% and heavy's 77% and 85%, within 5 points of the best both times."
-    },
     "prd-draft": {
       "tier": "heavy",
       "rationale": "Measured (RFC-0073): on its held-out evals the heavy tier met 85% and 76% of checks in two tier trials, against standard's 68% and light's 68% and 68%, more than 5 points ahead both times; moved once its examples/ oracle shipped (RFC-0074)."
@@ -422,10 +406,6 @@
     "pre-merge-review": {
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 93% of checks in two tier trials, against standard's 86% and heavy's 93% and 93%, within 5 points of the best both times."
-    },
-    "prfaq": {
-      "tier": "standard",
-      "rationale": "Synthesizes a press release and FAQs from a product concept against a fixed format. The specificity discipline needs care but the template bounds it; escalate via ambiguous-input when the concept itself is contested."
     },
     "prompt-caching-advisor": {
       "tier": "heavy",
@@ -455,17 +435,9 @@
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 100% and 100% of checks in two tier trials, against standard's 100% and heavy's 100% and 100%, within 5 points of the best both times."
     },
-    "reverse-architecture": {
-      "tier": "standard",
-      "rationale": "Extracts architecture from code/IaC. Escalate to heavy on large codebases where cross-file inference is heavy."
-    },
     "risk-register": {
       "tier": "standard",
       "rationale": "Structured writing against a fixed format and scale, with a script doing the checks and counts. Scoring needs some judgment but is bounded by the written scale."
-    },
-    "role-shortlist": {
-      "tier": "standard",
-      "rationale": "Reads many postings against one resume and sorts them. Each comparison is bounded; the rule (no posting read, no verdict) is mechanical."
     },
     "rollout-plan": {
       "tier": "standard",
@@ -478,10 +450,6 @@
     "security-questionnaire-response": {
       "tier": "standard",
       "rationale": "Matches questions to evidence and writes short answers. The hard rule is mechanical: no evidence, no answer."
-    },
-    "service-blueprint": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 100% and 92% of checks in two tier trials, against standard's 92% and heavy's 85% and 92%, within 5 points of the best both times."
     },
     "skill-author": {
       "tier": "light",
@@ -503,10 +471,6 @@
       "tier": "standard",
       "rationale": "Maps controls against a fixed criteria set and a known Type I vs Type II evidence pattern. Judgment is needed on coverage and gap status, but the structure is bounded by the reference."
     },
-    "sonar-onboard": {
-      "tier": "light",
-      "rationale": "Scaffolds config from detected language + a template. Deterministic fill-in; little judgment."
-    },
     "sonar-review": {
       "tier": "standard",
       "rationale": "Formats Sonar API findings into a report. The hard analysis is Sonar's; this is synthesis. Escalate on very large diffs."
@@ -518,10 +482,6 @@
     "sql-review": {
       "tier": "heavy",
       "rationale": "Adversarial correctness review: finding join fan-out, NULL and timezone bugs means reasoning about data the query never shows, and a missed finding ships a wrong number. Never downgrade."
-    },
-    "strategy-analysis": {
-      "tier": "heavy",
-      "rationale": "Framework selection plus evidenced multi-factor judgment ending in a ranked, committal verdict. Cheaper models fill cells with generic filler, skip the TOWS crossings, and refuse to take a side. Never downgrade."
     },
     "subagent-design": {
       "tier": "heavy",

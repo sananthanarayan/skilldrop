@@ -17,6 +17,13 @@ plan stops at the code seam and names the migration as separate work.
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
 **Four rules come before the steps and outrank them:**
 
 - **Lead with the answer.** The first two lines say the approach and the first step, in plain words: ✅ *"Put an interface in front of `SmsGateway`, build the new client behind it dark, and move message types over one flag at a time. Start with characterisation tests for `SmsGateway.send` in a new test file."* — ❌ a title, a target table, or a paragraph of context first.
@@ -151,7 +158,7 @@ step, missing code means steps cite only the names given, a missing in-flight li
 - ❌ Listing or ranking the debt in the first place — `tech-debt-register`
 - ❌ Moving data, changing a schema or switching platforms with a backfill — `migration-plan`
 - ❌ Writing the code for one of the steps — `feature-implement-loop`
-- ❌ Deciding the target architecture or recording why — `adr-generator` or `design-doc`
+- ❌ Deciding the target architecture or recording why — `design-doc`
 - ❌ Reviewing a refactor PR that already exists — `pre-merge-review`
 - ❌ Splitting a feature into user stories — `user-story-splitter`
 

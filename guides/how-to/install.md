@@ -55,7 +55,7 @@ The pack's skills, `core` included, invoke as `/dev-team:<skill-name>`; `skilldr
 Name the skill instead of a pack:
 
 ```bash
-npx skilldrop-cli install prfaq
+npx skilldrop-cli install business-case
 ```
 
 Add `--with-related` to also take the skills it hands work to. To find one by what it's for, `npx skilldrop-cli search review my sql` lists the best matches, and `list` names every skill.

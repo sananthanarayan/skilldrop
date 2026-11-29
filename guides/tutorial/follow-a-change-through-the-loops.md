@@ -63,7 +63,7 @@ interview: re-briefing cannot fix a wrong problem.
 
 ## Decide how to build it
 
-### `nfr-spec` → `design-doc` + `architecture-diagrams` → `threat-model` → `council-review` → `adr-generator`
+### `nfr-spec` → `design-doc` + `architecture-diagrams` → `threat-model` → `council-review` → the ADR
 
 **constrain first, always.** [`nfr-spec`](../../packs/solution-architect/skills/nfr-spec/SKILL.md) before any
 structure: *limit decisions add ≤5ms p99; the limiter survives a Redis failure read-only.*
@@ -86,7 +86,7 @@ documented before launch.
 `PROCEED WITH CONDITIONS` as `PROCEED` is the most common failure here — the condition is
 part of the decision and must reach the ADR.
 
-**record last.** [`adr-generator`](../../packs/solution-architect/skills/adr-generator/SKILL.md) — *after* it is a
+**record last.** Have the agent write the ADR in your repo's format — *after* it is a
 decision, carrying the condition and the rejected options, one record per decision. An ADR
 written before the panel agrees is a proposal in an ADR's clothes.
 
@@ -160,7 +160,7 @@ Each decision is made by whoever fits **how expensive the mistake is to unwind**
 re-brief, months of code, a revert, live users. That is the whole model.
 
 Every skill above also runs standalone. You can invoke
-[`adr-generator`](../../packs/solution-architect/skills/adr-generator/SKILL.md) on its own and never touch the others;
+[`threat-model`](../../packs/solution-architect/skills/threat-model/SKILL.md) on its own and never touch the others;
 the order above is what makes each one's output the next one's input.
 
 Next: [Why loops](../explanation/loops.md) for the reasoning, or

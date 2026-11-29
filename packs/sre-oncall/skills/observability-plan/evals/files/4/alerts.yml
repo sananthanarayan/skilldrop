@@ -1,0 +1,16 @@
+groups:
+- name: checkout-api
+  rules:
+  - alert: HighCPU
+    expr: avg(rate(container_cpu_usage_seconds_total{app="checkout-api"}[5m])) > 0.7
+    for: 2m
+    labels: {severity: page}
+  - alert: PodRestarted
+    expr: increase(kube_pod_container_status_restarts_total{app="checkout-api"}[10m]) > 0
+    labels: {severity: page}
+  - alert: Any5xx
+    expr: sum(rate(http_requests_total{app="checkout-api",status=~"5.."}[1m])) > 0
+    labels: {severity: page}
+  - alert: DiskUsage
+    expr: node_filesystem_avail_bytes / node_filesystem_size_bytes < 0.2
+    labels: {severity: page}

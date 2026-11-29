@@ -73,7 +73,7 @@ catalogue you can host anywhere git runs:
 
 ```bash
 npx skilldrop-cli package ./skills-mirror --pack dev-team,design   # brings core along, plus loops whose skills are all included
-npx skilldrop-cli package ./skills-mirror --skills doc-critique,adr-generator
+npx skilldrop-cli package ./skills-mirror --skills doc-critique,design-doc
 npx skilldrop-cli scan --from ./skills-mirror                       # the supply-chain scan, before anyone reviews it
 ```
 

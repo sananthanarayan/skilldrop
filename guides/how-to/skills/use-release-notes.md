@@ -52,9 +52,9 @@ A good result:
 
 ## Use something else when
 
-- A single PR description — that's one change; use `pr-description-writer`
+- A single PR description — that's one change, not a release
 - Reviewing the changes for quality or risk — that's `devils-advocate` / `sonar-review`
-- A narrative about *why* the release matters strategically — feed the notes to `exec-summary`
+- A narrative about *why* the release matters strategically — that's a briefing for leadership, not release notes
 - Writing commit messages going forward — this skill reads history, it doesn't write it
 
 ## Where a loop runs it
@@ -65,4 +65,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/release-notes/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/release-notes/)
-- Related: [devils-advocate](use-devils-advocate.md), [exec-summary](use-exec-summary.md), [pr-description-writer](use-pr-description-writer.md), [sonar-review](use-sonar-review.md)
+- Related: [devils-advocate](use-devils-advocate.md), [sonar-review](use-sonar-review.md)

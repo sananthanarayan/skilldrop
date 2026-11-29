@@ -54,7 +54,7 @@ A good result:
 ## Use something else when
 
 - Measuring one feature's success — `success-metrics` (it declares org OKRs out of scope; this skill returns the favor)
-- No strategy exists to cascade — `strategy-analysis` or `prfaq` first
+- No strategy exists to cascade — settle the strategy first, with `business-case` for an invest-or-not call
 - Sprint/backlog prioritization — OKRs are aims, not a work queue
 - Individual performance goals — cascading OKRs to persons turns a steering tool into a rating tool, and both break
 
@@ -62,4 +62,4 @@ A good result:
 
 - [SKILL.md](../../../packs/product-manager/skills/okr-cascade/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/okr-cascade/)
-- Related: [prfaq](use-prfaq.md), [strategy-analysis](use-strategy-analysis.md), [success-metrics](use-success-metrics.md)
+- Related: [business-case](use-business-case.md), [success-metrics](use-success-metrics.md)

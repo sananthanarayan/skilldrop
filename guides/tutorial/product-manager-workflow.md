@@ -1,6 +1,6 @@
 ---
 title: From signal to signed-off PRD — the product manager workflow
-summary: A PM's full discovery-to-requirements session: sharpen the signal into a brief, test the narrative with a PR/FAQ, cascade OKRs, write the PRD, define metrics, critique before sharing.
+summary: A PM's full discovery-to-requirements session: sharpen the signal into a brief, test the idea with a business case, cascade OKRs, write the PRD, define metrics, critique before sharing.
 kind: tutorial
 stage: discover
 ---
@@ -29,17 +29,17 @@ A signal is not a requirement. Before writing anything, `brief-intake` interview
 
 ---
 
-## Test the narrative
+## Test whether it's worth building
 
-**Skill:** `prfaq`
+**Skill:** `business-case`
 
-The press release and FAQ format forces the question the PRD often skips: *does this narrative hold?* `prfaq` writes the customer-facing press release (what you would announce if it shipped) and a FAQ (the hard questions a sceptic would ask). If you cannot write a convincing press release, the PRD is not ready.
+The business case forces the question the PRD often skips: *is this worth building at all?* `business-case` puts the arithmetic behind every benefit, includes the option nobody argues for (doing nothing), and names the one assumption that would flip the recommendation. If the case can't be made, the PRD is not ready.
 
-**Say:** *"Write a PR/FAQ for this initiative: [paste brief]"*
+**Say:** *"Write a business case for this initiative: [paste brief]"*
 
-**Why prfaq comes before prd-draft:** A PRD is a specification investment — it takes time to write and creates expectation once shared. The PR/FAQ is cheap to write and tests the narrative before that investment is made. A narrative that fails the PR/FAQ test does not become a PRD; it goes back to the brief.
+**Why the business case comes before prd-draft:** A PRD is a specification investment — it takes time to write and creates expectation once shared. A business case is cheaper, and tests the idea before that investment is made. An idea that fails it does not become a PRD; it goes back to the brief.
 
-**Output:** Press release + FAQ. Review both. Anything the FAQ cannot answer is a gap in the brief.
+**Output:** A recommendation with its numbers. Anything the case can't support is a gap in the brief.
 
 ---
 
@@ -59,9 +59,9 @@ The press release and FAQ format forces the question the PRD often skips: *does 
 
 **Skill:** `prd-draft`
 
-The PRD is now grounded: the brief gives it requirements, the PR/FAQ has tested the narrative, and the OKR cascade gives it a business case. `prd-draft` assembles from these inputs — it does not re-derive them.
+The PRD is now grounded: the brief gives it requirements, the business case has tested the idea, and the OKR cascade ties it to the team's goals. `prd-draft` assembles from these inputs — it does not re-derive them.
 
-**Say:** *"Write a PRD for this initiative using this brief, this PR/FAQ, and these OKRs: [paste all three]"*
+**Say:** *"Write a PRD for this initiative using this brief, this business case, and these OKRs: [paste all three]"*
 
 **Output:** A complete PRD. Do not share it yet — it goes through metrics and critique first.
 
@@ -98,7 +98,7 @@ A PRD without metrics is a wish. `success-metrics` takes the PRD and the OKR cas
 ## The full sequence
 
 ```
-brief-intake → prfaq → okr-cascade → prd-draft → success-metrics → doc-critique
+brief-intake → business-case → okr-cascade → prd-draft → success-metrics → doc-critique
 ```
 
-The narrative is tested before the PRD is written. The PRD is critiqued before it is shared. The sequence saves review cycles — every gate catches something cheap to fix now and expensive to fix after the PRD has set expectations.
+The idea is tested before the PRD is written. The PRD is critiqued before it is shared. The sequence saves review cycles — every gate catches something cheap to fix now and expensive to fix after the PRD has set expectations.

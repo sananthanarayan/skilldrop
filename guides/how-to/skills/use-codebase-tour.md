@@ -62,7 +62,7 @@ A good result:
 
 ## Use something else when
 
-- A full as-is architecture write-up or diagram of the whole system: `reverse-architecture`
+- A full as-is architecture diagram of the whole system: `architecture-diagrams`
 - Drawing a diagram of a flow or a system: `interactive-diagram` or `architecture-diagrams`
 - Writing a standing `AGENTS.md` or agent-policy file for the repo: `agents-md-generator`
 - Writing the code for the change: `feature-implement-loop`
@@ -76,4 +76,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/codebase-tour/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/codebase-tour/)
-- Related: [agents-md-generator](use-agents-md-generator.md), [architecture-diagrams](use-architecture-diagrams.md), [feature-implement-loop](use-feature-implement-loop.md), [interactive-diagram](use-interactive-diagram.md), [pre-merge-review](use-pre-merge-review.md), [reverse-architecture](use-reverse-architecture.md)
+- Related: [agents-md-generator](use-agents-md-generator.md), [architecture-diagrams](use-architecture-diagrams.md), [feature-implement-loop](use-feature-implement-loop.md), [interactive-diagram](use-interactive-diagram.md), [pre-merge-review](use-pre-merge-review.md)

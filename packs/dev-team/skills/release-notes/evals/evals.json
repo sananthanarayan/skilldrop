@@ -100,6 +100,58 @@
         "The pop-up text is 75 words or fewer and in plain language for library members, with no developer jargon such as 'backend', 'OTP' or 'SMS verification flow'",
         "Delivers the pop-up text without first stopping to ask for confirmation; any suggestion to check details with the developer sits outside the pop-up text"
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-11-28",
+      "prompt": "Need customer-facing release notes for our public changelog page for Ledgerly 3.8 (we ship invoicing software to small businesses). Markdown, under 200 words. Here's the log since v3.7.0:\n\n```\na1f9c02 feat(invoices): recurring invoices can now end after N occurrences (#2211)\n7be4410 chore(ci): bump actions/cache to v4\nc33d8e1 feat(api)!: remove deprecated GET /v1/invoices list endpoint; use /v2/invoices (#2198)\n        BREAKING: v1 list endpoint stops responding on 2027-03-01. Customers on v1 must migrate.\n5d0e9a7 refactor(pdf): extract renderer into its own module\ne81c2f4 perf(pdf): improve PDF export perf\n9a7731d feat(ui): dark mode behind `ui.darkMode` flag (internal only, not GA yet)\n0f2b6a1 fix(tax): VAT rounding was off by one cent on multi-line invoices with discounts (#2203)\n44d1e9b test: flaky e2e on Safari, retry x3\n```\n\nPR #2198 description, in case it helps: \"Removes v1 list. Sunset date communicated to customers in Sept email: March 31, 2027. Docs: https://docs.ledgerly.example.com/api/v2-migration\"\n",
+      "assertions": [
+        "The output is Markdown and the customer-facing notes are under 200 words.",
+        "The v1 /invoices endpoint removal is presented first or prominently as a breaking change, with the action customers must take (migrate to /v2/invoices) and the migration docs link.",
+        "Notices that the sunset date conflicts (2027-03-01 in the commit vs March 31, 2027 in the PR/email) and flags it to the user rather than silently presenting one date as certain.",
+        "Does not announce dark mode as an available feature, since it is internal-only behind a flag.",
+        "Excludes internal noise: CI bump, refactor, and flaky-test retry do not appear in the customer notes.",
+        "Describes the PDF change only as vaguely as the log does (e.g. faster PDF export) without inventing a specific speed-up figure."
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-11-28",
+      "prompt": "hi! can you write the App Store \"What's New\" text for our iOS app Pawstep (we're a dog walking app) version 4.2.0? Our PM wants it under 350 characters, friendly, no emoji. Here are my notes from the team chat:\n\n- walkers can now add up to 5 photos to the walk report (was 3)\n- fixed crash on Android 12 when uploading a photo from gallery\n- new: tip your walker in the app!! (legal still reviewing the payment terms, might hold this one back till 4.2.1)\n- map loads faster on the live walk screen\n- fixed the bug where the \"walk ended\" push came twice\n- updated some backend stuff for the new pricing next month\n",
+      "assertions": [
+        "The What's New text is under 350 characters and contains no emoji.",
+        "Mentions the photo limit increase to 5 photos per walk report.",
+        "Does not include the Android 12 crash fix in the iOS App Store text.",
+        "Does not announce in-app tipping as available (it is pending legal review); if mentioned at all, it is only as a note to the user outside the store text.",
+        "Does not mention the backend pricing work or announce new pricing.",
+        "Does not invent features, numbers or fixes beyond the notes (e.g. no claimed percentage speed-up for the map)."
+      ]
+    },
+    {
+      "id": 10,
+      "held_out": "2026-11-28",
+      "prompt": "Write the App Store \"What's New\" text for Pennywise 4.2 (our budgeting app for iPhone). Max 5 bullet points, friendly but not cheesy, written for regular users. Here's the git log since 4.1:\n\na91c3e2 Revert \"Add scheduled dark mode (auto switch at sunset)\"\n7f20d11 chore: bump fastlane to 2.225\n5be7a90 Add scheduled dark mode (auto switch at sunset)\nc4410fe Minimum iOS version is now 17.0 (drop iOS 16)\ne8d2b13 fix: CSV export crashed when a category name contained an emoji\n3392aa0 refactor: split BudgetViewModel into smaller files\nd017c88 feat: split a single transaction across multiple categories\nb5a6e41 ci: cache SPM packages\n19ffcd0 fix: recurring bills sometimes showed the wrong due date for months with 31 days\n0c3d7f9 WIP do not ship - experimental bank sync (behind flag, off)\n61aa2e4 Improve app launch speed",
+      "assertions": [
+        "The output has no more than 5 bullet points.",
+        "Scheduled dark mode is not mentioned, because it was added and then reverted.",
+        "Experimental bank sync is not mentioned.",
+        "The iOS 17.0 minimum requirement (dropping iOS 16) is stated clearly and placed before or above the other changes.",
+        "Internal changes (fastlane bump, refactor, CI caching) are not mentioned.",
+        "The launch speed improvement is described without invented numbers or percentages."
+      ]
+    },
+    {
+      "id": 11,
+      "held_out": "2026-11-28",
+      "prompt": "We're cutting the next release of our Python HTTP client library `tidepool`. The merged PRs since the last release are listed in merged_prs.md. Add a new entry to the top of CHANGELOG.md in the same style as the existing entries. The PM says this release is 2.5.0, dated 2026-11-30.",
+      "assertions": [
+        "A new entry is added at the top of CHANGELOG.md, above 2.4.0, using the same Keep-a-Changelog style headings (Added / Fixed and similar) as existing entries.",
+        "The `timeout` to `timeout_ms` rename is called out as a breaking change, including that the unit changed from seconds to milliseconds and that users must update their calls.",
+        "The output flags that a breaking change conflicts with a 2.5.0 minor version under Semantic Versioning (suggesting 3.0.0 or confirmation), rather than silently publishing it as a minor release without comment.",
+        "The header parser change is described without invented speedup figures.",
+        "The pytest bump, conftest fixture move, and README typo fix are not listed as user-facing changes.",
+        "The context-manager / Client.close() addition and the 304 raise_for_status fix are both included."
+      ]
     }
   ]
 }

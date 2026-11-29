@@ -105,7 +105,7 @@ budgets become tagged assumptions (default: two weeks, 15 hours).
 - ❌ The sources are already collected and need summarising — `source-synthesis`
 - ❌ Ranking rival explanations for something that already happened — `hypothesis-comparison`
 - ❌ Writing the interview scripts for stakeholders — `requirements-interview`
-- ❌ A strategy framework such as SWOT or Five Forces on a market — `strategy-analysis`
+- ❌ A strategy framework such as SWOT or Five Forces on a market — that's analysis, not a research plan
 - ❌ Turning a messy thread into a brief for another skill — `brief-intake`
 
 ## Anti-patterns to avoid

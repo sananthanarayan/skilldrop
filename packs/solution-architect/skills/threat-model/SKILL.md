@@ -5,7 +5,7 @@ description: Produce a STRIDE threat model from a design doc, architecture descr
 
 # threat-model
 
-Finds the attacks a design permits *before* the code exists, when fixes are a diagram edit instead of a migration. Design-phase counterpart to `devils-advocate` (which attacks written code); consumes `design-doc` or `reverse-architecture` output directly. Threats live where data crosses a trust boundary — the model is anchored there, not in a generic checklist.
+Finds the attacks a design permits *before* the code exists, when fixes are a diagram edit instead of a migration. Design-phase counterpart to `devils-advocate` (which attacks written code); consumes `design-doc` or `architecture-diagrams` output directly. Threats live where data crosses a trust boundary — the model is anchored there, not in a generic checklist.
 
 ## How to respond
 
@@ -46,7 +46,7 @@ Finds the attacks a design permits *before* the code exists, when fixes are a di
 - ✅ A design doc or RFC needs security scrutiny before implementation starts
 - ✅ "How could this be attacked?" for a new feature, integration, or entry point
 - ✅ Input for a formal security review / sign-off gate
-- ✅ A `reverse-architecture` extraction of a legacy system that never had a threat model
+- ✅ A legacy system that never had a threat model, once its architecture is drawn
 
 ## When NOT to use this skill
 

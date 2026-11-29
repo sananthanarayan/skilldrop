@@ -1,7 +1,13 @@
 {
   "description": "Design-phase artifacts: diagrams, decision records, design docs, contracts, schemas, threat models, and the reviews that gate them.",
   "display_name": "Solution architect",
-  "keywords": ["architecture", "adr", "design-doc", "threat-model", "diagrams"],
+  "keywords": [
+    "architecture",
+    "adr",
+    "design-doc",
+    "threat-model",
+    "diagrams"
+  ],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/solution-architect/"
   },
@@ -13,14 +19,16 @@
   "first-value": {
     "audience-posture": "technical",
     "prerequisites": [],
-    "starter-task": "Record an architecture decision your team already made",
-    "starter-prompt": "Write an ADR: we're moving our session store from Redis to DynamoDB. We considered staying on Redis, DynamoDB, and Postgres; we chose DynamoDB for managed scaling and lower ops load.",
-    "verification": "adr-generator returns an ADR with context, the options considered with their trade-offs, the decision, and its consequences.",
-    "recovery": "If adr-generator does not activate, ask for it by name (\"use adr-generator\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
+    "starter-task": "Set the quality targets for a feature before it is designed",
+    "starter-prompt": "Set the non-functional requirements for a password-reset email flow: about 2,000 resets a day, peaks after a marketing send, users in the EU and US.",
+    "verification": "nfr-spec returns each non-functional category with a measurable target and how to verify it, an explicit not-applicable list, and tagged defaults where it had to assume.",
+    "recovery": "If nfr-spec does not activate, ask for it by name (\"use nfr-spec\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
   },
-  "requires": ["core"],
+  "requires": [
+    "core"
+  ],
   "journey": {
-    "when": "You have an agreed requirement and need to decide how to build it, then record that decision.",
+    "when": "You have an agreed requirement and need to decide how to build it, and have the decision reviewed.",
     "you_bring": [
       "the ratified requirement or PRD",
       "known constraints: traffic, data, compliance, existing systems",
@@ -53,13 +61,8 @@
         "you_do": "Put the design and threat model in front of the review panel.",
         "you_get": "Independent positions from each seat, the named cruxes, and a Chair's verdict that records dissent and what would change the decision.",
         "decide": "Gate G1: PROCEED or PROCEED WITH CONDITIONS moves on; REVISE sends you back to the design doc; SPLIT or RECONSIDER leaves the loop."
-      },
-      {
-        "skill": "adr-generator",
-        "you_do": "Ask for the ADR once the panel has agreed, including any conditions it set.",
-        "you_get": "An ADR in MADR or Nygard format with context, the options and why each was rejected, the decision and its consequences."
       }
     ],
-    "you_end_with": "NFR targets, a design doc with matching diagrams, a threat model, the panel's verdict, and an ADR that carries its conditions."
+    "you_end_with": "NFR targets, a design doc with matching diagrams, a threat model, and the panel's verdict with its conditions, ready to record as a decision in your repo's ADR format."
   }
 }

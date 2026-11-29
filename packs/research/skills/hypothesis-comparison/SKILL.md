@@ -13,7 +13,7 @@ hypothesis feels persuasive and proves nothing, so the matrix makes that visible
 is a ranked matrix, the evidence the ranking rests on, and the next observation to make.
 
 This skill explains a past or current observation. It does not choose between options going
-forward; for market position, use `strategy-analysis`. To gather
+forward; market position is a strategy question, not this. To gather
 the evidence in the first place, plan it with `research-plan` and summarise sources with
 `source-synthesis`.
 
@@ -122,7 +122,7 @@ generated per step 2 and tagged `[assumption]`. If the user supplied no evidence
 ## When NOT to use this skill
 
 - ❌ Choosing between technologies, vendors or approaches for the future — this ranks explanations, not options
-- ❌ Market or competitive position, SWOT, Five Forces — `strategy-analysis`
+- ❌ Market or competitive position, SWOT, Five Forces — a strategy framework, not a test of explanations
 - ❌ Planning what evidence to collect before you have any — `research-plan`
 - ❌ Summarising what a set of sources says — `source-synthesis`
 - ❌ Reviewing someone's written argument for weak spots — `doc-critique`

@@ -1,6 +1,6 @@
 # incident-comms message templates
 
-Paste-ready. Every message carries a next-update time — fill it or leave `[set HH:MM]`. Times in the customer's expected timezone (state it).
+Paste-ready. Every message carries the next-update time the team committed to; with none committed, leave the line out and say so in the reply. Times in the customer's expected timezone (state it).
 
 ---
 

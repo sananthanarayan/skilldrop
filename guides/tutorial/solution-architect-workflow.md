@@ -7,7 +7,7 @@ stage: design
 
 # From brief to committed design — the solution architect workflow
 
-Six skills, strictly ordered. Each skill takes the output of the one before it as its primary input — running them out of order produces a weaker artifact because the context it depends on does not exist yet.
+Five skills and a decision record, strictly ordered. Each step takes the output of the one before it as its primary input — running them out of order produces a weaker artifact because the context it depends on does not exist yet.
 
 Install everything up front:
 
@@ -43,7 +43,7 @@ Takes the brief and produces the system diagram — components, boundaries, data
 
 ## Commit decisions as ADRs
 
-**Skill:** `adr-generator`
+**Skill:** none. Ask the agent directly, in your repo's ADR format.
 
 Every significant decision made while designing the diagram becomes an Architecture Decision Record. An ADR names the decision, the alternatives considered, the forces that drove the choice, and the consequences. The design doc in step 4 references ADRs; without them the design doc is assertion without reasoning.
 
@@ -100,7 +100,7 @@ A finding from council is a revision, not a failure — the design goes back to 
 ## The full sequence
 
 ```
-brief-intake → architecture-diagrams → adr-generator → design-doc → threat-model → council-review
+brief-intake → architecture-diagrams → ADRs → design-doc → threat-model → council-review
 ```
 
-The sequence is not arbitrary. Each step produces context the next one reads. A design that skips `brief-intake` is solving the wrong problem. A design that skips `adr-generator` has no auditable reasoning. A design that skips `threat-model` has not been reviewed for exploitability. A design that skips `council-review` has not been committed — it is still a draft.
+The sequence is not arbitrary. Each step produces context the next one reads. A design that skips `brief-intake` is solving the wrong problem. A design that skips the ADRs has no auditable reasoning. A design that skips `threat-model` has not been reviewed for exploitability. A design that skips `council-review` has not been committed — it is still a draft.

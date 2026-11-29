@@ -9,6 +9,22 @@ Produces the words you send *while the incident is still burning* — when the r
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
+**What you hand over is ready to use as it stands.** No placeholders, brackets, "not
+supplied" or "TBD" markers inside it, and no notes to yourself or the author. What's missing
+goes in your reply, one line each, with who can supply it. Never name another skill, tool or
+template in the deliverable or the reply; say what needs doing instead.
+
+**Say only what the notes support.** Keep their numbers as they are (never soften "about
+3,000" to "a small number"), make no promise the team hasn't made (a next-update time,
+advice to retry, a support route), and when the notes say who may be named where, follow it.
+
 1. **Get the three facts that gate every message.** Before drafting: **who's affected and how** (in their terms, not yours), **what's confirmed vs suspected**, and **when the next update goes out**. Ask at most 2 questions, spent on impact scope and confirmed-vs-suspected — the cadence you can set yourself. If impact is still unknown, that *is* the message ("we're investigating reports of…"), not a reason to wait.
 
 2. **Pick the lifecycle stage** — the stage dictates structure (templates in [`templates/`](templates/)):
@@ -27,7 +43,7 @@ Produces the words you send *while the incident is still burning* — when the r
 
 6. **Stay blameless and external-safe.** No individual named, no vendor blamed ("our upstream provider" not "AWS is down" until it's both confirmed and yours to disclose), nothing that becomes a screenshot you regret. Assume every internal message gets forwarded and every customer message gets posted to social media — write the one you'd stand behind there.
 
-7. **Emit the requested message(s) ready to paste**, each with its channel labeled and the next-update timestamp filled or marked `[set HH:MM]`. When stage is "resolve", include the one-line handoff to `postmortem-generator`. Offer the matching internal/exec versions if the user asked for only one and the others clearly apply.
+7. **Emit the requested message(s) ready to paste**, each with its channel labeled. Use the next-update time the notes give; when they give none, commit to one only if the person said they can, and otherwise leave the time out and say so in your reply. When stage is "resolve", say in one line that a blameless review comes next. Offer the matching internal/exec versions if the user asked for only one and the others clearly apply.
 
 ## Useful references in this skill
 
@@ -37,7 +53,7 @@ Produces the words you send *while the incident is still burning* — when the r
 ## Quality bar
 
 - **First sentence is reader-facing impact**, not internal symptom. If a customer needs your architecture diagram to parse it, rewrite.
-- **Every message names the next-update time** (or marks it `[set HH:MM]`). The cadence promise is the entire contract; an update with no next-time is a dead end.
+- **Every message names the next-update time the team has committed to.** The cadence promise is the entire contract. When no time is committed, the message carries none, and the reply says so; a placeholder in a message someone pastes mid-incident gets published.
 - **Zero retractable claims.** No unconfirmed cause, no committed fix-ETA, no premature all-clear. The only time committed is the next update.
 - **Three audiences are genuinely different**, not one text with words swapped. Exec version is business impact + ask; customer version is impact + action; internal version arms the relayer.
 - **Blameless and forward-safe** — no person, no unconfirmed vendor blame, nothing you wouldn't want screenshotted.

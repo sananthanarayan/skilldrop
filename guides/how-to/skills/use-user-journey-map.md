@@ -60,11 +60,11 @@ A good result:
 
 - Screen-by-screen interaction or flow design — that's below this altitude; the map hands off to it
 - Internal/employee process mapping — this skill is outside-in; org-internal flows are a process diagram (`architecture-diagrams` sequence flows)
-- Backstage service wiring behind the touchpoints — `reverse-architecture` / `architecture-diagrams`
+- Backstage service wiring behind the touchpoints — `architecture-diagrams`
 - A committed feature needing requirements — `prd-draft`
 
 ## Next
 
 - [SKILL.md](../../../packs/product-manager/skills/user-journey-map/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/user-journey-map/)
-- Related: [architecture-diagrams](use-architecture-diagrams.md), [prd-draft](use-prd-draft.md), [reverse-architecture](use-reverse-architecture.md), [success-metrics](use-success-metrics.md), [user-story-splitter](use-user-story-splitter.md)
+- Related: [architecture-diagrams](use-architecture-diagrams.md), [prd-draft](use-prd-draft.md), [success-metrics](use-success-metrics.md), [user-story-splitter](use-user-story-splitter.md)

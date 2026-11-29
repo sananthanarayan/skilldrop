@@ -5,7 +5,7 @@
   { "query": "Add a budget line to this loop spec", "should_trigger": true },
 
   { "query": "Model our service's cloud infrastructure costs at 10x scale", "should_trigger": false },
-  { "query": "Which model tier should the adr-generator skill run on?", "should_trigger": false },
+  { "query": "Which model tier should the design-doc skill run on?", "should_trigger": false },
   { "query": "Design the loop with exit criteria for this automation", "should_trigger": false },
   { "query": "Design the eval golden set for our LLM judge", "should_trigger": false }
 ]

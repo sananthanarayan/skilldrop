@@ -12,7 +12,6 @@
     "optional": []
   },
   "related": [
-    "adr-generator",
     "design-doc",
     "nfr-spec"
   ],
@@ -22,12 +21,6 @@
       "when": "the routes have no stated freshness, latency or availability targets to decide against",
       "purpose": "Pin the freshness and time-to-first-byte targets each route's mode must meet.",
       "fallback": "If nfr-spec is absent, state each route's freshness tolerance and TTFB target inline, tagged [assumption] where the user gave none."
-    },
-    {
-      "to": "adr-generator",
-      "when": "the route table is agreed and the team wants it on record",
-      "purpose": "Record the rendering strategy, the options rejected and why, as a numbered decision.",
-      "fallback": "If adr-generator is absent, add a short decision note under the table: the decision, the alternative rejected (such as SSR everywhere) and the reason."
     }
   ],
   "tags": [

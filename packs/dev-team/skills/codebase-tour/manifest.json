@@ -16,8 +16,7 @@
     "architecture-diagrams",
     "feature-implement-loop",
     "interactive-diagram",
-    "pre-merge-review",
-    "reverse-architecture"
+    "pre-merge-review"
   ],
   "handoff": [
     {

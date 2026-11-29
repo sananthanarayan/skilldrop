@@ -59,7 +59,7 @@ A good result:
 
 ## Use something else when
 
-- Condensing a long document into a one-page summary for executives; use `exec-summary`
+- Condensing a long document into a one-page summary for executives; that's a summary of one document, not a status report
 - Cleaning up the backlog itself (duplicates, stale items, ordering); use `backlog-triage`
 - Recording a decision and its rationale; use `decision-log`
 
@@ -67,4 +67,4 @@ A good result:
 
 - [SKILL.md](../../../packs/trackers/skills/team-status-report/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/team-status-report/)
-- Related: [backlog-triage](use-backlog-triage.md), [decision-log](use-decision-log.md), [exec-summary](use-exec-summary.md)
+- Related: [backlog-triage](use-backlog-triage.md), [decision-log](use-decision-log.md)

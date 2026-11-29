@@ -52,7 +52,7 @@ A good result:
 
 ## Use something else when
 
-- Sorting a long list of openings into which to apply for. Use `role-shortlist`, then come back for the first choice.
+- Sorting a long list of openings into which to apply for. Narrow the list first, then come back for the first choice.
 - Rewriting the resume for the posting. Use `resume-tailor`.
 - Writing the cover letter. Use `cover-letter`.
 - Critiquing the resume as a document, with no job in mind. Use `doc-critique`.
@@ -61,4 +61,4 @@ A good result:
 
 - [SKILL.md](../../../packs/career/skills/job-fit-analysis/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/job-fit-analysis/)
-- Related: [cover-letter](use-cover-letter.md), [doc-critique](use-doc-critique.md), [resume-tailor](use-resume-tailor.md), [role-shortlist](use-role-shortlist.md)
+- Related: [cover-letter](use-cover-letter.md), [doc-critique](use-doc-critique.md), [resume-tailor](use-resume-tailor.md)

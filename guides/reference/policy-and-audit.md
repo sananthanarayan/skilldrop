@@ -73,7 +73,7 @@ tools, MCP servers and hooks follow permission rules instead.
 One JSON object per line:
 
 ```json
-{"ts":"2026-10-19T17:51:58.716Z","action":"install","kind":"skill","name":"adr-generator","version":"0.1.1",
+{"ts":"2026-10-19T17:51:58.716Z","action":"install","kind":"skill","name":"design-doc","version":"0.1.1",
  "source":"bundled","commit":null,"pinned":false,"target":"~/.claude/skills","actor":"p:9f32de76b1705082",
  "policy":"06e39fe160da496b","prev":"<sha-256 of the line before>"}
 ```

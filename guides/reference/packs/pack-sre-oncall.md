@@ -106,14 +106,14 @@ Tier **standard** · v0.1.5 · [SKILL.md](../../../packs/sre-oncall/skills/deliv
 
 Draft audience-segmented updates during a live incident — customer status-page posts, internal stakeholder updates, and exec notifications — each leading with user-facing impact, never speculative cause or ETA, always naming the next-update time.
 
-Tier **light** · v0.1.1 · [SKILL.md](../../../packs/sre-oncall/skills/incident-comms/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/incident-comms/)
+Tier **light** · v0.1.2 · [SKILL.md](../../../packs/sre-oncall/skills/incident-comms/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/incident-comms/)
 
 **Use it when** an incident is in progress and the user needs a status page post, customer notification, internal update, exec brief, or the resolved/all-clear message.
 
 **A good result:**
 
 - **First sentence is reader-facing impact**, not internal symptom. If a customer needs your architecture diagram to parse it, rewrite.
-- **Every message names the next-update time** (or marks it `[set HH:MM]`). The cadence promise is the entire contract; an update with no next-time is a dead end.
+- **Every message names the next-update time the team has committed to.** The cadence promise is the entire contract. When no time is committed, the message carries none, and the reply says so; a placeholder in a message someone pastes mid-incident gets published.
 - **Zero retractable claims.** No unconfirmed cause, no committed fix-ETA, no premature all-clear. The only time committed is the next update.
 - **Three audiences are genuinely different**, not one text with words swapped. Exec version is business impact + ask; customer version is impact + action; internal version arms the relayer.
 - **Blameless and forward-safe** — no person, no unconfirmed vendor blame, nothing you wouldn't want screenshotted.
@@ -132,7 +132,7 @@ Tier **light** · v0.1.1 · [SKILL.md](../../../packs/sre-oncall/skills/incident
 
 Design an observability plan for a service — user-journey SLIs, SLOs with error budgets, symptom-based burn-rate alerting (page vs ticket, every page actionable and runbook-linked), and a deliberate metrics/logs/traces split with a cardinality and cost budget.
 
-Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/sre-oncall/skills/observability-plan/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/observability-plan/)
+Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/sre-oncall/skills/observability-plan/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/observability-plan/)
 
 **Use it when** the user needs SLOs, alerting design, a monitoring/observability strategy, dashboards, or wants to fix alert fatigue and know what to measure.
 
@@ -229,7 +229,7 @@ Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/sre-oncall/skills/slo-s
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (adr-generator, design-doc, runbook-generator, exec-summary, slide-outliner) can consume without further intake.
+- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
 - `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.

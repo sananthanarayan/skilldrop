@@ -14,6 +14,19 @@ you never tick one for them.
 
 ## How to respond
 
+**The request's length and shape outrank everything below, the quality bar included.** When
+the person asks for a few bullets, one page, a short message, a single table or a set number of
+sentences, deliver exactly that: fit this skill's checks inside it, keep what the reader will
+use, and leave out the sections, headings, templates and placeholders they didn't ask for. If
+something left out would change their decision, say so in one line. Use the full structure below
+only when they ask for the full document or set no length.
+
+**Every answer argues for the candidate, truthfully.** Write each one as the strongest honest
+answer they could submit: specific, in their voice, ready to paste. A caveat about their record
+(a shorter tenure, a shared project) goes in your reply to them, never inside the answer as a
+disclaimer that weakens it. Where an answer needs a detail only they know, mark that one gap
+plainly and keep the rest of the answer complete.
+
 These four rules outrank the steps below.
 
 - **Answer first.** The reply opens with the questions that need the person's attention,

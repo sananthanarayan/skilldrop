@@ -69,7 +69,7 @@ class ToolsSystemTest(unittest.TestCase):
 
     def test_has_scripts(self):
         self.assertTrue(run_bench.has_scripts("context-graph"))
-        self.assertFalse(run_bench.has_scripts("adr-generator"))
+        self.assertFalse(run_bench.has_scripts("design-doc"))
 
     def test_a_changed_script_changes_the_cache_key(self):
         with workdir() as skill:
@@ -85,7 +85,7 @@ class ToolsSystemTest(unittest.TestCase):
         md = "# skill text"
         with mock.patch.object(run_bench, "BACKEND", "claude-cli"), mock.patch.object(run_bench, "TOOLS_ARM", True):
             self.assertEqual([a for a, _ in run_bench.arm_systems("context-graph", md)], ["skill", "baseline", "tools"])
-            self.assertEqual([a for a, _ in run_bench.arm_systems("adr-generator", md)], ["skill", "baseline"])
+            self.assertEqual([a for a, _ in run_bench.arm_systems("design-doc", md)], ["skill", "baseline"])
         with mock.patch.object(run_bench, "BACKEND", "claude-cli"), mock.patch.object(run_bench, "TOOLS_ARM", False):
             self.assertEqual([a for a, _ in run_bench.arm_systems("context-graph", md)], ["skill", "baseline"])
 
@@ -169,7 +169,7 @@ class EstimateTest(unittest.TestCase):
 
     def test_fixture_files_and_git_history_count(self):
         self.assertGreater(run_bench.fixture_tokens("context-graph", 16), 1000)
-        self.assertEqual(run_bench.fixture_tokens("adr-generator", 999), 0)
+        self.assertEqual(run_bench.fixture_tokens("design-doc", 999), 0)
 
 
 class DepsTest(unittest.TestCase):

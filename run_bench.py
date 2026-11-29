@@ -62,7 +62,7 @@ rough estimate and spends nothing, and every response is cached under .bench-cac
 or a resumed run pays only for what is new.
 
   python3 run_bench.py --dry-run
-  python3 run_bench.py --backend claude-cli --skills md-to-xlsx,adr-generator --trials 3
+  python3 run_bench.py --backend claude-cli --skills md-to-xlsx,design-doc --trials 3
   python3 run_bench.py --backend claude-cli --budget 60 --publish docs/benchmarks/latest.json
 
 Limits to keep in mind when reading the numbers: one or two evals per skill, so a per-skill
@@ -1263,13 +1263,17 @@ def write_results(a, rows, floor, summary, md, spent, models, extra_pub):
 
 def held_out_filter(evals, a):
     """--held-out keeps the evals written without reading the skill or loop. --held-out-through
-    also drops those dated after the given day, so a second trial runs on the first trial's evals."""
+    also drops those dated after the given day, so a second trial runs on the first trial's evals;
+    --held-out-since keeps only those dated on or after it, the fresh evals a revision is measured on."""
     through = getattr(a, "held_out_through", None)
-    if a.held_out or through:
+    since = getattr(a, "held_out_since", None)
+    if a.held_out or through or since:
         evals = [(n, e) for n, e in evals if e.get("held_out")]
     if through:
         # held_out is a date (2026-10-18), or true on the oldest evals, which count as dated before any day
         evals = [(n, e) for n, e in evals if not isinstance(e["held_out"], str) or e["held_out"] <= through]
+    if since:
+        evals = [(n, e) for n, e in evals if isinstance(e["held_out"], str) and e["held_out"] >= since]
     return evals
 
 
@@ -1397,6 +1401,9 @@ def main():
     ap.add_argument("--held-out-through", metavar="YYYY-MM-DD",
                     help="run only held-out evals dated on or before this day, to repeat an earlier trial on the "
                          "evals it had (implies --held-out)")
+    ap.add_argument("--held-out-since", metavar="YYYY-MM-DD",
+                    help="run only held-out evals dated on or after this day, to measure a revision on the fresh "
+                         "evals written for it (implies --held-out)")
     ap.add_argument("--evals", help="comma-separated eval ids to run within each skill, e.g. 6,7 for new held-out "
                     "evals only (default: all)")
     ap.add_argument("--models", default="standard",

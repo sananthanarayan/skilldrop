@@ -15,9 +15,9 @@ The repo ships as the npm package **`skilldrop-cli`** (command: `skilldrop`): a 
 ```bash
 npx skilldrop-cli install --pack product-manager        # Claude Code, user scope (~/.claude/skills)
 npx skilldrop-cli install --pack dev-team --project     # .claude/skills — also read by GitHub Copilot CLI
-npx skilldrop-cli install prfaq --ide cursor            # .cursor/skills — discovered natively
+npx skilldrop-cli install business-case --ide cursor           # .cursor/skills — discovered natively
 npx skilldrop-cli install --pack sre-oncall --ide kiro  # .kiro/skills — Kiro IDE + Kiro CLI, discovered natively
-npx skilldrop-cli install adr-generator --dest .agents/skills   # Codex + Copilot CLI
+npx skilldrop-cli install design-doc --dest .agents/skills   # Codex + Copilot CLI
 npx skilldrop-cli loops                                 # every loop, its stages and gates
 npx skilldrop-cli install --loop release                # a loop + every stage skill it sequences (RFC-0028)
 npx skilldrop-cli install --loop --pack sre-oncall      # every loop that pack declares
@@ -91,7 +91,7 @@ Then take the whole catalogue, or your role's pack:
 # …and one plugin for every other pack: run `npx skilldrop-cli packs` for the list
 ```
 
-Every skill then invokes as `/<plugin>:<name>` (for example `/skilldrop:prfaq`). The whole-catalogue plugin is the repo root itself: its `plugin.json` lists each `packs/<pack>/skills/` folder, and `agents/` sits at the root. It is the same copy-install premise, expressed in Claude's own plugin format.
+Every skill then invokes as `/<plugin>:<name>` (for example `/skilldrop:business-case`). The whole-catalogue plugin is the repo root itself: its `plugin.json` lists each `packs/<pack>/skills/` folder, and `agents/` sits at the root. It is the same copy-install premise, expressed in Claude's own plugin format.
 
 ## How the pack plugins are built
 
