@@ -67,9 +67,9 @@ A finding from any reviewer is a blocking issue. The report shows which reviewer
 
 ## Document
 
-**Skill:** `release-notes`
+**Skill:** none. Ask the agent directly, or let the `release` loop draft it.
 
-`release-notes` writes the entry for what shipped — user-facing language, no implementation detail, grounded in the diff and the acceptance criteria from step 1.
+The agent writes the entry for what shipped — user-facing language, no implementation detail, grounded in the diff and the acceptance criteria from step 1.
 
 **Say:** *"Write release notes for this change: [paste the story and a summary of what was built]"*
 
@@ -80,7 +80,7 @@ The output is a changelog entry ready to paste. It does not describe how the fea
 ## The full run
 
 ```
-user-story-splitter → [for each slice] feature-implement-loop → pre-merge-review → release-notes
+user-story-splitter → [for each slice] feature-implement-loop → pre-merge-review → the release notes
 ```
 
 The review panel is the gate between implementation and merge. A story that does not pass all three lenses does not ship — not because the rule says so, but because the three lenses catch different things and none of them is redundant.

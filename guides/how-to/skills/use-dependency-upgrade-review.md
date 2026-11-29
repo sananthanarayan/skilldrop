@@ -64,7 +64,7 @@ A good result:
 ## Use something else when
 
 - Reviewing a PR whose substance is the repo's own code change: use `pre-merge-review`
-- Writing the release notes or changelog for this project's next version: use `release-notes`
+- Writing the release notes or changelog for this project's next version: that's writing, not reviewing a bump
 - Planning a multi-step framework or runtime migration (a major framework version across many services): use `migration-plan`
 - Scanning installed skills for supply-chain patterns: that is the `skilldrop scan` command
 - Choosing which library to adopt in the first place: this reviews a version change, not a selection
@@ -73,4 +73,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/dependency-upgrade-review/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/dependency-upgrade-review/)
-- Related: [migration-plan](use-migration-plan.md), [pre-merge-review](use-pre-merge-review.md), [release-notes](use-release-notes.md)
+- Related: [migration-plan](use-migration-plan.md), [pre-merge-review](use-pre-merge-review.md)

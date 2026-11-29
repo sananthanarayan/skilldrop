@@ -1,12 +1,12 @@
 ---
 rfc: 0091
-title: A check on a stronger model, one revision, and ten skills retired
+title: A check on a stronger model, one revision, and eleven skills retired
 status: implemented
 date: 2026-11-28
 author: sananthanarayan
 ---
 
-# RFC-0091: A check on a stronger model, one revision, and ten skills retired
+# RFC-0091: A check on a stronger model, one revision, and eleven skills retired
 
 ## Problem / use case
 
@@ -56,7 +56,7 @@ Share of pairs in which each judge preferred the skill (judge 1, judge 2), from
 | `application-form-answers` | 75%, 25% | 100%, 50% | 100%, 75% | kept |
 | `incident-comms` | 0%, 25% | 100%, 100% | 75%, 50% | kept |
 | `nfr-spec` | 0%, 75% | 50%, 50% | 50%, 75% | kept |
-| `release-notes` | 25%, 50% | 50%, 83% | 38%, 50% | held: a stage of `release` |
+| `release-notes` | 25%, 50% | 50%, 83% | 38%, 50% | retired, after `release` was measured |
 | `adr-generator` | 38%, 75% | 100%, 100% | 25%, 0% | retired |
 | `pr-description-writer` | 25%, 25% | 50%, 50% | 25%, 25% | retired |
 | `audience-profile` | 25%, 25% | 50%, 0% | — | retired |
@@ -68,7 +68,7 @@ Share of pairs in which each judge preferred the skill (judge 1, judge 2), from
 | `sonar-onboard` | 25%, 25% | 0%, 0% | — | retired |
 | `strategy-analysis` | 0%, 0% | 0%, 0% | — | retired |
 
-## The loop that used a retired skill
+## The loops that used a retired skill
 
 `service-blueprint` was the third stage of `clarify`. A loop's result is not its skills'
 results, so the loop was measured twice on its four held-out evals, two trials each: as
@@ -84,24 +84,37 @@ The loop did as well without the skill. `clarify` 0.2.0 keeps its third stage an
 the stage names no skill. `contracts/loop.schema.json` now allows a stage with an empty skill
 list, which means the loop does that stage itself.
 
-`release-notes` is a stage of `release`, the one loop on the lifecycle. It stays, with its
-second revision, until that loop is measured with and without it.
+`release-notes` was the third stage of `release`, the one loop on the lifecycle. The same
+comparison, on its four held-out evals with two trials each:
+
+| `release` | With `release-notes` | The loop writes the notes |
+|---|---|---|
+| Loop preferred to the plain agent (judges 1, 2) | 62%, 75% | 75%, 75% |
+| Loop preferred to its skills without it | 62%, 62% | 62%, 75% |
+| Assertions met by the loop | 87% | 78% |
+
+The blind judges preferred the loop at least as often without the skill. It met fewer of its
+own assertions, which the loop's author wrote. `release` 0.5.0 keeps its announce stage, with
+the skill's core rules as steps in LOOP.md: only what shipped, what breaks first, nothing the
+log doesn't say, and what the reader can now do.
 
 ## Decision
 
-- **Ten skills retired** in 1.20.0, each with a record in `catalogue.json`. Five name a skill
-  to use instead. `service-blueprint` points at the `clarify` loop. Four name none, because
+- **Eleven skills retired** in 1.20.0, each with a record in `catalogue.json`. Five name a skill
+  to use instead. `service-blueprint` and `release-notes` point at their loops. Four name none, because
   asking the agent directly is what beat them: `exec-summary`, `sonar-onboard`,
   `adr-generator` and `pr-description-writer`.
 - **Eleven skills kept** with their revisions.
 - **Three packs start from a different skill:** `decision-log` (stakeholder-comms),
   `business-case` (product-manager) and `nfr-spec` (solution-architect).
+- A retired skill whose name is also an ordinary phrase (`release-notes`) carries
+  `ordinary_phrase` in its record, so `validate.py` flags only references that mean the skill.
 - `run_bench.py --held-out-since <date>` runs only the held-out evals written on or after a
   day, which is how a revision is measured on its fresh evals.
 
 ## What it says
 
-- **None of the ten had a script.** The plain agent caught the same mismatched figures,
+- **None of the eleven had a script.** The plain agent caught the same mismatched figures,
   duplicate postings and missing facts, and kept closer to the format asked for.
 - **Most were at the bar, not clear of it, when admitted:** two pairs each, half of them won.
   Fresh evals moved them below it.

@@ -68,4 +68,4 @@ A good result:
 
 - [SKILL.md](../../../packs/converters/skills/md-to-docx/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/md-to-docx/)
-- Related: [brand-kit](use-brand-kit.md), [file-to-markdown](use-file-to-markdown.md), [guide-builder](use-guide-builder.md), [md-to-xlsx](use-md-to-xlsx.md), [output-hygiene](use-output-hygiene.md), [release-notes](use-release-notes.md), [md-to-pptx](use-md-to-pptx.md)
+- Related: [brand-kit](use-brand-kit.md), [file-to-markdown](use-file-to-markdown.md), [guide-builder](use-guide-builder.md), [md-to-xlsx](use-md-to-xlsx.md), [output-hygiene](use-output-hygiene.md), [md-to-pptx](use-md-to-pptx.md)

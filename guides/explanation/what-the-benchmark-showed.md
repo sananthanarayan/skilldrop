@@ -605,17 +605,17 @@ None of these skills was retired on this result alone. All 22 got one revision, 
 the request's length and shape win, and were measured again on `claude-sonnet-5-5`, the model
 they were admitted on, with fresh blind requests
 ([`revision-2026-11-28.json`](../../docs/benchmarks/revision-2026-11-28.json),
-[RFC-0091](../../docs/rfcs/0091-fable-check-and-ten-retired.md)):
+[RFC-0091](../../docs/rfcs/0091-fable-check-and-eleven-retired.md)):
 
 - **Eleven were kept.** Eight passed on the fresh requests straight away. Three more passed
   after a second revision that took placeholders and other skills' names out of their output.
-- **Ten were retired.** Each fell below the bar twice on `claude-sonnet-5-5`. None had a
+- **Eleven were retired.** Each fell below the bar twice on `claude-sonnet-5-5`. None had a
   script, and the plain agent caught the same errors in the material.
-- **One is held.** `release-notes` lost twice but is a stage of the `release` loop, which will
-  be measured with and without it first.
-- **A loop outlived its skill.** `clarify` was measured with and without its blueprint skill
-  on the same requests. Doing the trace itself, it met 83% of its checks against 81%, and the
-  judges preferred it to the plain agent as often.
+- **Two loops outlived a skill.** `clarify` and `release` each had a retired skill as a
+  stage, so each was measured with and without it on the same requests, two trials. Doing the
+  work itself, `clarify` met 83% of its checks against 81%, and the judges preferred it to the
+  plain agent as often. `release` writing its own notes was preferred to the plain agent in
+  75% and 75% of pairs against 62% and 75%, and met 78% of its own checks against 87%.
 
 The sample is small throughout: two requests and two trials per skill per round. What it shows
 is a direction. On a stronger model, a skill's fixed structure costs more than it adds unless

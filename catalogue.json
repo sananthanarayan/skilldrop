@@ -111,7 +111,6 @@
       "skills": [
         "runbook-generator",
         "observability-plan",
-        "release-notes",
         "incident-comms",
         "postmortem-generator",
         "launch-readiness",
@@ -388,6 +387,11 @@
     "service-blueprint": {
       "in": "1.20.0",
       "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The clarify loop, measured with and without it, did as well doing the trace itself: install the loop with `skilldrop install --loop clarify`."
+    },
+    "release-notes": {
+      "in": "1.20.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The release loop, measured with and without it, was preferred at least as often writing the notes itself: install the loop with `skilldrop install --loop release`, or ask your agent for the notes from the git range.",
+      "ordinary_phrase": true
     }
   }
 }

@@ -5,7 +5,7 @@ description: Give a merge verdict on a dependency-upgrade pull request (Dependab
 
 # dependency-upgrade-review
 
-A dependency bump is someone else's code entering the repo under a one-line title. This skill reads it the way a careful maintainer does: every release between the old and new version, every line of the lockfile, every pin, every place the code installs and runs, and the tests that would have caught a break. The verdict follows from those checks, not from a green badge. The reply is short: the verdict and what decides it come first, and the checks that found nothing take one line. Reviewing the repo's own code changes is `pre-merge-review`; writing the notes for a release of this project is `release-notes`; planning a framework migration across many PRs is `migration-plan`.
+A dependency bump is someone else's code entering the repo under a one-line title. This skill reads it the way a careful maintainer does: every release between the old and new version, every line of the lockfile, every pin, every place the code installs and runs, and the tests that would have caught a break. The verdict follows from those checks, not from a green badge. The reply is short: the verdict and what decides it come first, and the checks that found nothing take one line. Reviewing the repo's own code changes is `pre-merge-review`; writing the notes for a release of this project is a separate job; planning a framework migration across many PRs is `migration-plan`.
 
 ## How to respond
 
@@ -101,7 +101,7 @@ Steps 1 to 10 are the review. Step 11 is the reply, and most of what the review 
 ## When NOT to use this skill
 
 - ❌ Reviewing a PR whose substance is the repo's own code change: use `pre-merge-review`
-- ❌ Writing the release notes or changelog for this project's next version: use `release-notes`
+- ❌ Writing the release notes or changelog for this project's next version: that's writing, not reviewing a bump
 - ❌ Planning a multi-step framework or runtime migration (a major framework version across many services): use `migration-plan`
 - ❌ Scanning installed skills for supply-chain patterns: that is the `skilldrop scan` command
 - ❌ Choosing which library to adopt in the first place: this reviews a version change, not a selection

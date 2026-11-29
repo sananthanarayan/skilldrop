@@ -742,8 +742,15 @@ def main():
     if retired:
         # A retired loop's name can be an ordinary word ("adopt") or another thing's name (the
         # `apply` stage, `terraform apply`), so it counts only where it reads as the loop.
-        skill_names = [r for r in retired if r not in loop_retired]
+        # A retired skill whose name is also an ordinary phrase ("release-notes" is a file name, a
+        # subagent's name and half of "release-notes-from-prs") counts only where it reads as the
+        # skill: in backticks, after "Run" or "use", before "skill", or as a skills/ folder.
+        ordinary = {r for r in retired if r not in loop_retired and retired[r].get("ordinary_phrase")}
+        skill_names = [r for r in retired if r not in loop_retired and r not in ordinary]
         pats = []
+        for r in sorted(ordinary):
+            e = re.escape(r)
+            pats.append(r"(?:`(" + e + r")`|(?:[Rr]un|[Uu]se) (" + e + r")(?![\w-])|(?<![\w-])(" + e + r") skill\b|skills/(" + e + r")(?![\w-]))")
         if skill_names:
             pats.append(r"(?<![\w-])(" + "|".join(map(re.escape, skill_names)) + r")(?![\w-])")
         for r in sorted(loop_retired):

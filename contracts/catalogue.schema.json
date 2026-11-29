@@ -40,6 +40,7 @@
           "in": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "The skilldrop-cli version that removed it." },
           "kind": { "enum": ["skill", "loop"], "description": "RFC-0074. What was retired; a record without it is a skill." },
           "why": { "type": "string", "description": "One sentence, shown by outdated, update, doctor, diff, info and install." },
+          "ordinary_phrase": { "type": "boolean", "description": "The name is also an ordinary phrase or file name, so validate.py counts a reference only where it reads as the skill." },
           "instead": { "type": "string", "description": "A skill that covers the same job, when one does. Omit it when the agent without a skill does as well." }
         }
       }

@@ -10,12 +10,13 @@ Bullets say what a user can now do, not which files moved.
 
 ## 1.20.0 — 2026-11-28
 
-- **Ten skills are retired after losing twice to the plain agent** ([RFC-0091](docs/rfcs/0091-fable-check-and-ten-retired.md)). A check on `claude-fable-5-2` showed 22 instruction-only skills falling behind a stronger model. Each got one revision and fresh blind requests on `claude-sonnet-5-5`, the model they were admitted on. Ten fell below the bar a second time (both blind judges preferring the skill in at least half its pairs):
+- **Eleven skills are retired after losing twice to the plain agent** ([RFC-0091](docs/rfcs/0091-fable-check-and-eleven-retired.md)). A check on `claude-fable-5-2` showed 22 instruction-only skills falling behind a stronger model. Each got one revision and fresh blind requests on `claude-sonnet-5-5`, the model they were admitted on. Eleven fell below the bar a second time (both blind judges preferring the skill in at least half its pairs):
   - `audience-profile`: use `slide-outliner`;
   - `prfaq` and `strategy-analysis`: use `business-case`;
   - `role-shortlist`: use `job-fit-analysis`;
   - `reverse-architecture`: use `architecture-diagrams`;
   - `service-blueprint`: use the `clarify` loop, which now does the trace itself;
+  - `release-notes`: use the `release` loop, which now writes the notes itself, or ask your agent;
   - `exec-summary`, `sonar-onboard`, `adr-generator` and `pr-description-writer`: ask your agent directly, which is what beat them.
 
   Installed copies keep working. `skilldrop outdated` and `doctor` tell you if you have one, and `skilldrop info <name>` says why it went.
@@ -23,6 +24,7 @@ Bullets say what a user can now do, not which files moved.
 - **`incident-comms`, `nfr-spec` and `application-form-answers` hand over work that is ready to use.** No placeholders or "TBD" in a message you paste mid-incident, no empty not-applicable rows, no invented cost figures, and no disclaimer inside a form answer that weakens it. What's missing is listed in the reply.
 - **`clarify` 0.2.0 traces complaints to their cause without a separate skill.** Measured with and without `service-blueprint` on the same requests, the loop met 83% of its checks doing the trace itself against 81% with the skill, and both judges preferred it to the plain agent as often (75% and 88% of pairs).
 - **`shift-roster` 0.2.2 rejects an impossible head count.** A shift that asked for an absurdly large number of people in a role (a typo with twenty extra digits) made the check hang; it now says which shift and what the limit is. Found by the fuzzer.
+- **`release` 0.5.0 writes the release notes itself.** Measured with and without `release-notes` on the same requests, both judges preferred the loop to the plain agent at least as often without the skill (75% and 75% of pairs, against 62% and 75%).
 - **The stakeholder-comms, product-manager and solution-architect packs start from different skills:** `decision-log`, `business-case` and `nfr-spec`.
 
 ## 1.19.0 — 2026-11-28

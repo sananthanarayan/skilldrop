@@ -14,7 +14,7 @@ Build-and-ship: story splitting, implementation with adversarial review, test pl
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack dev-team` |
-| Skills | 18 plus 5 from core |
+| Skills | 17 plus 5 from core |
 | Loops | modernize, release |
 | How-to | [Use the Dev team pack](../../how-to/packs/use-the-dev-team-pack.md) |
 
@@ -186,7 +186,7 @@ Tier **standard** · v0.2.1 · [SKILL.md](../../../packs/dev-team/skills/depende
 **Not for:**
 
 - Reviewing a PR whose substance is the repo's own code change: use `pre-merge-review`
-- Writing the release notes or changelog for this project's next version: use `release-notes`
+- Writing the release notes or changelog for this project's next version: that's writing, not reviewing a bump
 - Planning a multi-step framework or runtime migration (a major framework version across many services): use `migration-plan`
 - Scanning installed skills for supply-chain patterns: that is the `skilldrop scan` command
 - Choosing which library to adopt in the first place: this reviews a version change, not a selection
@@ -343,30 +343,6 @@ Tier **standard** · v0.2.1 · [SKILL.md](../../../packs/dev-team/skills/refacto
 - Reviewing a refactor PR that already exists — `pre-merge-review`
 - Splitting a feature into user stories — `user-story-splitter`
 
-### `release-notes`
-
-Write release notes from a git log, a list of merged PRs or rough notes about what changed — for the audience and in the format the user names (a customer changelog page, an email, an in-app "what's new", store text, a CHANGELOG.md entry). Says nothing the input doesn't, writes a vague change only as far as it was described, puts breaking changes and anything the reader must do first, and keeps internal noise and working notes out of the text.
-
-Tier **light** · v0.2.2 · [SKILL.md](../../../packs/dev-team/skills/release-notes/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/release-notes/)
-
-**Use it when** the user wants release notes, a changelog entry, "what's in this release", a deploy announcement, or to summarise changes since the last tag.
-
-**A good result:**
-
-- **Nothing in the notes goes beyond the input.** No invented feature, behaviour, symptom, figure, date, version, PR number or count.
-- **Reverted and superseded changes don't appear;** the final state does.
-- **Breaking changes and required actions come first,** found from the text as well as the markers, with an action that fits how the audience gets the release.
-- **Internal noise is absent from customer text.**
-- **The format, length and tone are the ones the user asked for,** and the notes carry no working notes.
-- **Vague items are left out or kept vague, and named once to the user.**
-
-**Not for:**
-
-- A single PR description — that's one change, not a release
-- Reviewing the changes for quality or risk — that's `devils-advocate` / `sonar-review`
-- A narrative about *why* the release matters strategically — that's a briefing for leadership, not release notes
-- Writing commit messages going forward — this skill reads history, it doesn't write it
-
 ### `rollout-plan`
 
 Plan the progressive release of a code change behind a feature flag or canary — the exposure ladder (internal, beta cohort, 1%, 5%, 25%, 50%, 100%, or what the traffic supports), and for each step who is exposed, decision and guardrail metrics with a baseline and a threshold against a control cohort, the minimum traffic and time before the numbers mean anything, a promote / hold / roll back rule set in advance, who watches and what aborts automatically; then what turning the flag off does not undo, and who removes the flag by when.
@@ -522,7 +498,7 @@ Take merged code to live users through a planned, reversible rollout — plan th
 |---|---|---|
 | plan | `migration-plan`, `rollout-plan` | — |
 | ready | `launch-readiness` | G3 review: PROCEED / PROCEED WITH CONDITIONS / REVISE / BLOCKED |
-| announce | `release-notes` | — |
+| announce |  | — |
 | go | `council-review` | G3.1 human: PROCEED / PROCEED WITH CONDITIONS / REVISE / RECONSIDER / BLOCKED |
 
 Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/dev-team/loops/release/LOOP.md)

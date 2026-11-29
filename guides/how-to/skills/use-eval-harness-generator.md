@@ -27,7 +27,7 @@ It is part of the API builder pack: [`--pack api-builder`](../packs/use-the-api-
 Say it the way you would to a colleague. Requests like these route to it:
 
 - "Write eval cases for this SKILL.md so I can put them in its evals folder"
-- "Generate trigger queries and pass/fail criteria for the release-notes skill"
+- "Generate trigger queries and pass/fail criteria for the guide-builder skill"
 - "I'm about to edit a skill — build me a regression set from its SKILL.md first"
 - "Check this skill behaves as documented: draft eval cases covering its anti-patterns"
 

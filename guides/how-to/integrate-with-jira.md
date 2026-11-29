@@ -66,10 +66,10 @@ PROJ-101: [title]
 PROJ-108: [title]
 PROJ-115: [title]
 
-Run release-notes.
+Write the release notes for customers.
 ```
 
-`release-notes` groups changes by type and writes a changelog entry. Copy the result into your release ticket or Confluence release page.
+The agent groups changes by type and writes a changelog entry. Copy the result into your release ticket or Confluence release page.
 
 ## Using the Jira MCP
 

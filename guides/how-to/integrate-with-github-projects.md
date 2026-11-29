@@ -44,7 +44,7 @@ This keeps the review panel's findings tied to the PR and auditable.
 
 ## Release notes from merged PRs
 
-At the end of a release cycle, fetch the merged PR list and pass it to `release-notes`:
+At the end of a release cycle, fetch the merged PR list and ask for the release notes:
 
 ```
 Here are the PRs merged to main since the last release:
@@ -52,7 +52,7 @@ Here are the PRs merged to main since the last release:
 $(gh pr list --state merged --base main --limit 20 --json number,title,body \
   --template '{{range .}}#{{.number}} {{.title}}{{"\n"}}{{end}}')
 
-Run release-notes.
+Write the release notes for customers.
 ```
 
 The skill groups changes by type (features, fixes, internal) and formats a changelog entry.

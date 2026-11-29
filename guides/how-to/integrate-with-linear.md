@@ -64,10 +64,10 @@ ENG-188: [title]
 ENG-195: [title]
 ENG-204: [title]
 
-Run release-notes.
+Write the release notes for customers.
 ```
 
-`release-notes` groups and formats a changelog entry. Paste it into your Linear release project or changelog document.
+The agent groups and formats a changelog entry. Paste it into your Linear release project or changelog document.
 
 ## Using the Linear MCP
 

@@ -452,7 +452,7 @@ The README groups skills into these categories. Prefer adding to one of them ove
 3. **Planning & delivery** — SDLC steps around the code itself (`prd-draft`, `user-story-splitter`, `test-plan-generator`, `migration-plan`).
 4. **Dev workflow** — skills that act on code (`devils-advocate`, `feature-implement-loop`, `council-review`).
 5. **Diagrams** — visual artifacts (`architecture-diagrams`, `figma-diagrams`, `user-journey-map`).
-6. **Documentation** — written technical artifacts (`design-doc`, `runbook-generator`, `release-notes`).
+6. **Documentation** — written technical artifacts (`design-doc`, `runbook-generator`, `guide-builder`).
 7. **Agent engineering** — designing agentic systems themselves (`agent-loop-design`, `subagent-design`, `agent-budget`, `agent-threat-model`, `agents-md-generator`).
 8. **AI adoption & observability** — measuring and gating AI itself (`llm-eval-harness`, `judge-audit`).
 9. **Stakeholder communication** — non-technical audiences (`slide-outliner`, `decision-log`, `incident-comms`).

@@ -68,4 +68,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/launch-readiness/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/launch-readiness/)
-- Related: [migration-plan](use-migration-plan.md), [observability-plan](use-observability-plan.md), [runbook-generator](use-runbook-generator.md), [nfr-spec](use-nfr-spec.md), [release-notes](use-release-notes.md), [council-review](use-council-review.md), [pre-merge-review](use-pre-merge-review.md)
+- Related: [migration-plan](use-migration-plan.md), [observability-plan](use-observability-plan.md), [runbook-generator](use-runbook-generator.md), [nfr-spec](use-nfr-spec.md), [council-review](use-council-review.md), [pre-merge-review](use-pre-merge-review.md)

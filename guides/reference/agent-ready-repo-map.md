@@ -39,7 +39,7 @@ The `devils-advocate` pair does different jobs. For the other six, pick the one 
 | Trackers | `trackers` (Jira, Linear, GitHub Projects) | `atlassian`, `linear`, `github` |
 | Writing skills | `skill-engineering` | `agent-skill-engineering` |
 | Figma | `figma-diagrams` in `solution-architect` | `figma` |
-| Documentation | `release-notes`, `guide-builder` | `product-documentation` |
+| Documentation | `guide-builder` | `product-documentation` |
 
 ## In one catalogue only
 

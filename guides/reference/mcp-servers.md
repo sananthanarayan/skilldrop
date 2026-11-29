@@ -20,7 +20,7 @@ Prefer the official server, the one the vendor maintains. Every server below is 
 
 | MCP server | What it fetches | Skills and loops | Starter prompt |
 |---|---|---|---|
-| **GitHub** (official, `https://api.githubcopilot.com/mcp/`) | Pull requests, diffs, issues, releases, Actions runs | `pre-merge-review`, `release-notes`, `backlog-triage`, `tracker-brief-sync`, the `release` loop | *"Fetch PR #482 in acme/web with its diff and run pre-merge-review."* |
+| **GitHub** (official, `https://api.githubcopilot.com/mcp/`) | Pull requests, diffs, issues, releases, Actions runs | `pre-merge-review`, `backlog-triage`, `tracker-brief-sync`, the `release` loop | *"Fetch PR #482 in acme/web with its diff and run pre-merge-review."* |
 | **Atlassian** (official, Jira and Confluence, `https://mcp.atlassian.com/v2/mcp`) | Jira issues, epics and sprints; Confluence pages | `bug-triage`, `backlog-triage`, `team-status-report`, `user-story-splitter`, `prd-draft` | *"Fetch every open bug in project PAY created this week and run backlog-triage."* |
 | **Linear** (official, `https://mcp.linear.app/mcp`) | Issues, projects, cycles | `bug-triage`, `backlog-triage`, `team-status-report`, `user-story-splitter`, `prd-draft` | *"Fetch the current cycle for team ENG and run team-status-report."* |
 | **Figma** (official, `https://mcp.figma.com/mcp`) | Frames, components, variables, layout | `figma-diagrams`, `design-system-spec`, `information-architecture` | *"Fetch the components and variables in this Figma file and run design-system-spec."* |
@@ -35,7 +35,7 @@ Install a skill with `npx skilldrop-cli install <skill>`, or its whole pack with
 
 | Pack | Skills from the table above |
 |---|---|
-| `dev-team` | `pre-merge-review`, `release-notes`, `bug-triage`, `user-story-splitter`, the `release` loop |
+| `dev-team` | `pre-merge-review`, `bug-triage`, `user-story-splitter`, the `release` loop |
 | `trackers` | `backlog-triage`, `tracker-brief-sync`, `team-status-report` |
 | `product-manager` | `prd-draft` |
 | `solution-architect` | `figma-diagrams` |

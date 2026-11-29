@@ -16,7 +16,7 @@ being folded into either neighbour.
 |---|---|---|---|---|
 | 1 | `plan` | generate | [`migration-plan`](../../skills/migration-plan/SKILL.md), [`rollout-plan`](../../skills/rollout-plan/SKILL.md) | — |
 | 2 | `ready` | verify | [`launch-readiness`](../../skills/launch-readiness/SKILL.md) | **G3** review |
-| 3 | `announce` | generate | [`release-notes`](../../skills/release-notes/SKILL.md) | — |
+| 3 | `announce` | generate | — (the loop does it) | — |
 | 4 | `go` | gate | [`council-review`](../../../core/skills/council-review/SKILL.md) | **G3.1** human |
 
 ## How to run this loop
@@ -31,9 +31,15 @@ being folded into either neighbour.
    checks rollback, detection, response, measured targets, data and privacy, comms and
    exposure, each with evidence. `REVISE` returns to `plan`, and the report names which gap to
    close and which skill closes it. A missing rollback is `BLOCKED` on its own.
-3. **Announce only once it is ready.** `release-notes` drafts the notes for each audience
-   you name from the git range, with nothing the log doesn't say. Writing them before G3 risks announcing a launch that
-   then does not happen.
+3. **Announce only once it is ready.** Draft the notes for each audience you name, from the
+   git range or the list of changes, in the channel and length asked for:
+   - only what shipped: a change reverted later in the range stays out, and a later commit
+     that narrows an earlier claim wins;
+   - anything that breaks or needs action goes first, with the step the reader takes;
+   - nothing the log doesn't say: no added symptom, cause, number, date or version;
+   - what the reader can now do, not what the code does, and no internal work.
+
+   Writing them before G3 risks announcing a launch that then does not happen.
 4. **A human decides at G3.1.** The release owner decides whether to ship *now*, given
    timing, freeze windows and on-call coverage. When that decision is contested, use
    `council-review`. `RECONSIDER` means it is ready but this is the wrong time, and the work

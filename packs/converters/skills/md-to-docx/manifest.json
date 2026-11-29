@@ -17,11 +17,9 @@
     "guide-builder",
     "md-to-xlsx",
     "output-hygiene",
-    "release-notes",
     "md-to-pptx"
   ],
   "handoff": [
-    
     {
       "to": "output-hygiene",
       "when": "the Markdown was written by an agent and is going to someone outside the team",
@@ -37,7 +35,11 @@
     "document",
     "export"
   ],
-  "permissions": {"network": [], "commands": [], "files": "named-paths"},
+  "permissions": {
+    "network": [],
+    "commands": [],
+    "files": "named-paths"
+  },
   "model": {
     "tier": "heavy",
     "rationale": "Measured (RFC-0073): on its held-out evals the heavy tier met 79% and 93% of checks in two tier trials, against standard's 64% and light's 71% and 79%, more than 5 points ahead both times."

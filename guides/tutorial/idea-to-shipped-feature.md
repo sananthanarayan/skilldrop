@@ -192,9 +192,9 @@ The team adds the lifecycle rule and re-gates:
 G3 PROCEED
 ```
 
-### `release-notes`
+### The release notes
 
-`release-notes` drafts the customer-facing note ("Export your account data as CSV from Settings") and the internal note listing the flag, the bucket rule and the alert.
+The loop drafts the customer-facing note ("Export your account data as CSV from Settings") and the internal note listing the flag, the bucket rule and the alert.
 
 ### The go/no-go call
 

@@ -17,7 +17,7 @@ The `release` loop ships in the `dev-team` pack. Install it with the skills its 
 npx skilldrop-cli install --loop release
 ```
 
-That installs the loop with `migration-plan`, `launch-readiness`, `release-notes` and `council-review`.
+That installs the loop with `migration-plan`, `rollout-plan`, `launch-readiness` and `council-review`.
 
 ## Start the loop on the merged change
 
@@ -41,7 +41,7 @@ A missing rollback is `BLOCKED` on its own, and the loop stops after three round
 
 ## Make the go/no-go call
 
-Once G3 passes, `release-notes` drafts the customer and internal notes, and the loop stops at G3.1 for you:
+Once G3 passes, the loop drafts the customer and internal notes, and the loop stops at G3.1 for you:
 
 ```text
 Go: ship it Monday after the freeze.

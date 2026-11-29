@@ -45,7 +45,7 @@ decision. That belongs to `council-review` or the release owner, not to this rep
       does not count.
    5. **Data and privacy.** New personal data, retention changes or new processors need a
       named sign-off, or `n/a — <reason>`.
-   6. **Comms.** User-facing notes are drafted (see `release-notes`), support is briefed, and
+   6. **Comms.** User-facing notes are drafted, support is briefed, and
       the status page owner is known if the launch is risky.
    7. **Exposure.** The first exposure is staged (flag, percentage or cohort), or there is a
       stated reason why all-at-once is safe.

@@ -60,7 +60,7 @@
 <text x="448.4" y="752" class="arrow">→</text>
 <rect x="465.4" y="738" width="187.7" height="20" rx="10" class="gate"/><text x="475.4" y="752" class="gatet">G3 · a review panel decides</text>
 <text x="658.1" y="752" class="arrow">→</text>
-<text x="675.1" y="752" class="mono">release-notes</text>
+<text x="675.1" y="752" class="mono"></text>
 <text x="97.0" y="780" class="arrow">→</text>
 <text x="114.0" y="780" class="mono">council-review</text>
 <text x="221.5" y="780" class="arrow">→</text>

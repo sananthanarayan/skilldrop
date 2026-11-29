@@ -4,7 +4,7 @@
     "should_trigger": true
   },
   {
-    "query": "Generate trigger queries and pass/fail criteria for the release-notes skill",
+    "query": "Generate trigger queries and pass/fail criteria for the guide-builder skill",
     "should_trigger": true
   },
   {

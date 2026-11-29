@@ -9,8 +9,7 @@ You turn a Markdown file into a `.docx` that opens cleanly in Word, Pages, Googl
 LibreOffice. The script does the mechanical conversion with the Python standard library, so
 there is nothing to install. Your job is the part around it: get the Markdown into a shape that
 converts well, run the script, and tell the user exactly what did not survive. Drafts often come
-from `guide-builder` or
-`release-notes`; a `brand.json` from `brand-kit` makes the document match the user's decks.
+from `guide-builder`; a `brand.json` from `brand-kit` makes the document match the user's decks.
 
 ## How to respond
 

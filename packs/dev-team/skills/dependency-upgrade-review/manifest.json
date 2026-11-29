@@ -13,8 +13,7 @@
   },
   "related": [
     "migration-plan",
-    "pre-merge-review",
-    "release-notes"
+    "pre-merge-review"
   ],
   "handoff": [
     {
