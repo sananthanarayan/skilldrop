@@ -8,6 +8,11 @@ cannot ship undocumented.
 Format: `## <version> — <YYYY-MM-DD>`, newest first, one bullet per user-visible change.
 Bullets say what a user can now do, not which files moved.
 
+## 1.21.0 — 2026-11-29
+
+- **Installing a pack from agent-ready-repo now tells you what else the pack carries** ([RFC-0092](docs/rfcs/0092-agentbundle-packs-say-what-they-carry.md)). Its skills often hand work to reviewer agents in the same pack. The install lists them with the command that installs them, or add `--with-agents` to install them in one go: `npx skilldrop-cli install --pack code-intelligence --from https://github.com/eugenelim/agent-ready-repo --project --with-agents`. Hooks, commands and shared libraries aren't installed, and the install now says so instead of leaving a skill quietly incomplete.
+- **`skilldrop scan` raises fewer false alarms.** A note to the writer inside a template comment is no longer flagged as a hidden instruction, and a security checklist that quotes an attack to describe it is listed in yellow, not raised in red. On agent-ready-repo's catalogue that takes red findings from seven to one, and the one left is a real download-and-run line. `skill-review` 0.2.1 carries the same change.
+
 ## 1.20.0 — 2026-11-28
 
 - **Eleven skills are retired after losing twice to the plain agent** ([RFC-0091](docs/rfcs/0091-fable-check-and-eleven-retired.md)). A check on `claude-fable-5-2` showed 22 instruction-only skills falling behind a stronger model. Each got one revision and fresh blind requests on `claude-sonnet-5-5`, the model they were admitted on. Eleven fell below the bar a second time (both blind judges preferring the skill in at least half its pairs):

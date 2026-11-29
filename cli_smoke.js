@@ -174,6 +174,24 @@ check("scan catches every labelled known-bad skill and raises no benign one", ()
   expect(!red.length, `the bundled catalogue now has red findings: ${red.join("; ")}`);
 });
 
+check("a pack from an agentbundle catalogue names its agents and what it can't install", () => {
+  // A throwaway catalogue in agent-ready-repo's shape: one pack with a skill, an agent and hooks.
+  const c = dir("apm-cat"), pk = path.join(c, "packs", "review");
+  const w = (p, body) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); };
+  w(path.join(pk, "pack.toml"), 'name = "review"\nversion = "0.1.0"\ndescription = "A reviewer and its skill."\n');
+  w(path.join(pk, ".apm", "skills", "second-look", "SKILL.md"), "---\nname: second-look\ndescription: Read a change again before it merges.\n---\n# second-look\n\nRead the change.\n");
+  w(path.join(pk, ".apm", "agents", "second-reader.md"), "---\nname: second-reader\ndescription: Reads a change a second time.\ntools: Read, Grep\n---\nRead the change and list what you would question.\n");
+  w(path.join(pk, ".apm", "hooks", "pre-pr.py"), "print('hook')\n");
+  const out = run(["install", "--pack", "review", "--from", c, "--dest", dir("apm-dest")]);
+  expect(out.includes("second-reader") && out.includes("--with-agents"), "the pack's agent was not named");
+  expect(out.includes("Not installed: this pack's hooks"), "the parts skilldrop can't install were not named");
+  const repo = gitRepo("repo-apm");
+  const withAgents = run(["install", "--pack", "review", "--from", c, "--project", "--with-agents"], { cwd: repo });
+  expect(exists(repo, ".claude", "skills", "second-look", "SKILL.md"), "the pack's skill was not installed");
+  expect(exists(repo, ".claude", "agents", "second-reader.md"), "--with-agents did not install the pack's agent");
+  expect(!exists(repo, ".claude", "hooks"), "a hook was installed");
+});
+
 check("an older CLI refuses to install once a newer one is out", () => {
   // A throwaway registry in its own process: spawnSync blocks this one, so it couldn't answer.
   const portFile = path.join(TMP, "registry-port");

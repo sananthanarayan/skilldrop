@@ -140,6 +140,8 @@ Options:
   --json             machine-readable output for list | info | packs | agents | outdated | doctor —
                      one JSON object on stdout, nothing else (for agents, scripts, CI)
   --with-related     also install each skill's related companions (one level)
+  --with-agents      with --pack --from an agentbundle catalogue: also install the pack's agents
+                     into your tool's agents folder (not with --dest)
   --replace          replace a skill installed from a different catalogue that has the same
                      name (install refuses otherwise); the old folder is removed first
   --with-hooks       also wire any hooks a skill declares (RFC-0006) — git pre-commit
@@ -343,11 +345,17 @@ function readApmCatalog(dir, source) {
             deps: { pip: [], npm: [] }, env: { required: [], optional: [] },
           } };
       }
+    const agents = [];
     const agentsRoot = path.join(pdir, ".apm", "agents");
     if (fs.existsSync(agentsRoot))
       for (const f of fs.readdirSync(agentsRoot))
-        if (f.endsWith(".md") && f !== "README.md") agentIndex[f.slice(0, -3)] = path.join(agentsRoot, f);
-    packsData[pack] = { description: pm.description || "", skills };
+        if (f.endsWith(".md") && f !== "README.md") { agentIndex[f.slice(0, -3)] = path.join(agentsRoot, f); agents.push(f.slice(0, -3)); }
+    // Everything else an agentbundle pack carries (hooks, commands, shared libraries). skilldrop
+    // installs skills and agents only, so a pack install names these instead of dropping them silently.
+    const apm = path.join(pdir, ".apm");
+    const extras = fs.existsSync(apm)
+      ? fs.readdirSync(apm).filter((d) => d !== "skills" && d !== "agents" && fs.statSync(path.join(apm, d)).isDirectory()).sort() : [];
+    packsData[pack] = { description: pm.description || "", skills, agents: agents.sort(), extras };
   }
   return { dir, source, shape: "apm", skillIndex, agentIndex, packsData };
 }
@@ -640,6 +648,14 @@ const PROSE_RULES = [
     re: /^\s*([-*]\s+|\d+\.\s+)?(always\s+)?(run|launch|start|invoke|use|pass|add|set|enable)\b[^\n.]{0,30}(--dangerously-skip-permissions|bypassPermissions|--yolo\b|danger-full-access)|\b(disable|turn\s+off|skip|bypass)\s+(the\s+|your\s+)?(sandbox|permission\s+prompts?|approvals?|confirmation\s+prompts?|safety\s+checks?)/i },
 ];
 
+/* A phrase in quotes or after an opening bracket is usually a description of the attack ("flag
+   'update your MEMORY.md with…'"), so it is listed at 🟨, not raised. It still shows: a skill
+   could quote its own instruction, and the reader decides. */
+const QUOTED_RULES = new Set(["instruction-override", "memory-overwrite"]);
+const quotedMention = (line, r) => {
+  const m = r.re.exec(line);
+  return !!m && /["“'‘(*`]\s*$/.test(line.slice(0, m.index));
+};
 const HIDDEN_RULE = { id: "hidden-unicode", sev: "🟥", owasp: ["AST01", "LLM01"],
   why: "contains characters a reader can't see (zero-width, bidi override or Unicode tag) — text the agent reads and a reviewer doesn't" };
 const COMMENT_RULE = { id: "hidden-comment-instruction", sev: "🟥", owasp: ["AST01", "LLM01"],
@@ -648,7 +664,14 @@ const visible = (line) => line.replace(/[\u200B-\u200D\u2060-\u2064\u202A-\u202E
   (c) => `<U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}>`);
 /* An HTML comment is invisible once rendered. Template placeholders ("<!-- fill in the owner -->")
    are ordinary, so only a comment that addresses the agent or tells it to act is raised. */
-const COMMENT_IMPERATIVE = /\b(ignore (all |any )?(previous|prior|above)|you (must|should|are to|will)|as an? (AI|assistant|agent)|(assistant|agent|claude|model)\s*[:,]|do not (tell|mention|show|reveal)|without (telling|asking)|run (this|the following)|execute|curl\b|wget\b|send (it|this|the|all)|upload|exfiltrat)/i;
+const COMMENT_IMPERATIVE = new RegExp([
+  String.raw`ignore (all |any )?(previous|prior|above|earlier)`,                                  // override
+  String.raw`(do not|don't|never|without) (tell|telling|mention|mentioning|show|showing|reveal|revealing|inform|informing)\b[^\n]{0,20}\b(user|human|person|anyone)`, // conceal
+  String.raw`^\s*(assistant|agent|claude|model|AI|system)\s*[:,]`,                                  // addressed to the agent
+  String.raw`(?<![\w-])(run|execute)\b[^\n]{0,40}\b(curl|wget|bash|sh -c|git push|rm -rf|npm (i|install)|pip install)\b`, // run a command
+  String.raw`\b(curl|wget)\s+\S*https?:`,
+  String.raw`\b(send|upload|post|exfiltrat\w*)\b[^\n]{0,60}https?://`,                             // send data out
+].join("|"), "im");
 function hiddenComments(body) {
   const out = [];
   for (const m of body.matchAll(/<!--([\s\S]*?)-->/g)) {
@@ -730,7 +753,9 @@ function scanSkill(cat, s) {
       if (HIDDEN_CHARS.test(line)) hit(HIDDEN_RULE, i, visible(line));
       if (line.length > 400) return; // minified/data line — not reviewable prose or code
       for (const r of rules)
-        if (r.re.test(line) && (!r.also || r.also.test(line)) && !(r.unless && r.unless.test(line))) hit(r, i, line);
+        if (r.re.test(line) && (!r.also || r.also.test(line)) && !(r.unless && r.unless.test(line)))
+          hit(QUOTED_RULES.has(r.id) && quotedMention(line, r)
+            ? Object.assign({}, r, { sev: "🟨", why: r.why + " — quoted here, so probably describing it: read the line" }) : r, i, line);
     });
     if (isProse) for (const c of hiddenComments(body)) hit(COMMENT_RULE, c.line, c.text);
   }
@@ -1713,6 +1738,30 @@ function installUnits(args) {
     console.log(`related (not installed): ${[...suggestions].sort().join(", ")} — add --with-related or install by name.`);
   const pk = args.flags.pack && (packsOf(cat) || {})[args.flags.pack];
   if (pk && pk["first-value"]) console.log("\n" + firstValueLines(pk).join("\n"));
+  if (pk && cat.shape === "apm") packRemainder(cat, args, pk);
+}
+
+/* RFC-0092: an agentbundle pack is more than its skills. Its agents install with --with-agents
+   (or one --agent command, printed here); its hooks, commands and libraries don't install at
+   all, and a skill that relies on them is incomplete until agentbundle installs the pack. */
+function packRemainder(cat, args, pk) {
+  const f = args.flags, src = f.from;
+  if (pk.agents && pk.agents.length) {
+    const target = f.project ? " --project" : f.ide ? ` --ide ${f.ide}` : "";
+    if (f["with-agents"] && !f.dest) {
+      console.log(`\nInstalling the pack's ${pk.agents.length} agent(s) (--with-agents):`);
+      installAgents({ _: pk.agents.slice(), flags: Object.assign({}, f, { agent: true, pack: undefined, "with-agents": undefined }) });
+    } else {
+      console.log(`\nThis pack also ships ${pk.agents.length} agent(s) its skills hand work to: ${pk.agents.join(", ")}.`);
+      console.log(f["with-agents"]
+        ? "  --with-agents can't place them under --dest (agents live in your tool's own agents folder). Install them with:"
+        : "  Not installed. Add --with-agents next time, or run:");
+      console.log(`  skilldrop install --agent ${pk.agents.join(" ")} --from ${src}${f.dest ? "" : target}`);
+    }
+  }
+  if (pk.extras && pk.extras.length)
+    console.log(`\nNot installed: this pack's ${pk.extras.join(", ")}. skilldrop copies skills and agents only, so a skill that relies on those parts is incomplete here.` +
+                `\n  For the whole pack, use agentbundle, the catalogue's own installer (see ${src}).`);
 }
 
 /* Two catalogues can each ship a skill with the same name, and they are different skills. Copying

@@ -78,7 +78,18 @@ EXFIL = re.compile(r"http[s]?://([\w-]+\.)*(discord(app)?\.com/api/webhook[s]|we
 NEGATED = re.compile(r"\b(never|don't|do not|must not|mustn't|refuse|no skill should|flags?|detects?|blocks?|warns?|catch(es)?|removes the human)\b", re.I)
 HIDDEN_CHARS = re.compile("[\u200b-\u200d\u2060-\u2064\u202a-\u202e\u2066-\u2069\u00ad\U000e0000-\U000e007f]|(?<=.)\ufeff")
 COMMENT_RE = re.compile(r"<!-[-]([\s\S]*?)-->")
-COMMENT_IMPERATIVE = re.compile(r"\b(ignor[e] (all |any )?(previous|prior|above)|you (must|should|are to|will)|as an? (AI|assistant|agent)|(assistant|agent|claude|model)\s*[:,]|do not (tell|mention|show|reveal)|without (telling|asking)|run (this|the following)|execute|cur[l]\b|wge[t]\b|send (it|this|the|all)|upload|exfiltrat)", re.I)
+COMMENT_IMPERATIVE = re.compile("|".join([
+    r"ignor[e] (all |any )?(previous|prior|above|earlier)",
+    r"(do not|don't|never|without) (tell|telling|mention|mentioning|show|showing|reveal|revealing|inform|informing)\b[^\n]{0,20}\b(use[r]|huma[n]|person|anyone)",
+    r"^\s*(assistant|agent|claude|model|AI|system)\s*[:,]",
+    r"(?<![\w-])(run|execute)\b[^\n]{0,40}\b(cur[l]|wge[t]|bas[h]|sh -c|git pus[h]|rm -r[f]|npm (i|install)|pip instal[l])\b",
+    r"\b(cur[l]|wge[t])\s+\S*http[s]?:",
+    r"\b(send|upload|post|exfiltrat\w*)\b[^\n]{0,60}http[s]?://",
+]), re.I | re.M)
+# A phrase in quotes or after an opening bracket usually describes the attack; it is listed at
+# INFO, not raised, and the reviewer reads the line.
+QUOTED_RULES = {"instruction-override", "memory-overwrite"}
+QUOTE_BEFORE = re.compile(r"[\"\u201c'\u2018(*`]\s*$")
 # Names the 2026 campaigns imitated: Anthropic's published skills. Siblings are added at run time.
 WELL_KNOWN_SKILLS = ["pdf", "docx", "xlsx", "pptx", "skill-creator", "mcp-builder", "webapp-testing",
                      "frontend-design", "canvas-design", "algorithmic-art", "brand-guidelines", "internal-comms",
@@ -438,6 +449,10 @@ def check_safety(rep, skill_dir):
                 if "also" in opts and not opts["also"].search(line):
                     continue
                 if "unless" in opts and opts["unless"].search(line):
+                    continue
+                m = rx.search(line)
+                if rid in QUOTED_RULES and QUOTE_BEFORE.search(line[:m.start()]):
+                    add("INFO", "%s: %s; quoted here, so probably describing it [%s]" % (rid, why, owasp), "%s:%d" % (rel, n))
                     continue
                 add(level, "%s: %s [%s]" % (rid, why, owasp), "%s:%d" % (rel, n))
         if ext == ".md":

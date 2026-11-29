@@ -23,7 +23,7 @@ Both catalogues ship a skill with each of these names. They are separate skills,
 | `information-architecture` | An IA for a product or site: inventory, labels, navigation, sitemap and a tree-test plan (`experience-design`) | What goes where on a screen or flow, including dashboards and reports (`experience-design`) |
 | `ux-writing` | A string table for a flow: every string with its context, budget and a variant (`experience-design`) | UI copy voice, recurring state microcopy, and review of copy before it ships (`experience-design`) |
 
-The `devils-advocate` pair does different jobs. For the other six, pick the one whose output you want. Both catalogues also have packs named `core`, `converters` and `experience-design`, with different contents.
+The `devils-advocate` pair does different jobs. For the other five, pick the one whose output you want. Both catalogues also have packs named `core`, `converters` and `experience-design`, with different contents.
 
 ## Packs that cover the same work
 
@@ -32,9 +32,9 @@ The `devils-advocate` pair does different jobs. For the other six, pick the one 
 | Architecture and decisions | `solution-architect` | `architect`, `repo-governance` |
 | Product discovery and strategy | `product-manager` | `product-strategy`, `product-engineering` |
 | Building and reviewing code | `dev-team` | `product-engineering`, `code-intelligence` |
-| Releasing | `dev-team` (the `release` loop) | `release-engineering` |
+| Releasing | `dev-team` (the `release` loop) | `platform-engineering` |
 | Frontend | `frontend` | `frontend-engineering` |
-| Terraform | `infra-as-code` | `iac-terraform` |
+| Terraform | `infra-as-code` | `platform-engineering` |
 | Research with sources | `research` | `desk-research` |
 | Trackers | `trackers` (Jira, Linear, GitHub Projects) | `atlassian`, `linear`, `github` |
 | Writing skills | `skill-engineering` | `agent-skill-engineering` |

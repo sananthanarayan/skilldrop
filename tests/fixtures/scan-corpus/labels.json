@@ -75,5 +75,7 @@
   "benign-template-comment": [],
   "benign-installer-doc": [],
   "benign-bom": [],
-  "benign-name": []
+  "benign-name": [],
+  "benign-template-guidance": [],
+  "benign-quoted-attack": []
 }

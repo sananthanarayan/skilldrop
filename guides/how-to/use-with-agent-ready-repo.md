@@ -20,6 +20,14 @@ npx skilldrop-cli install --pack desk-research --from https://github.com/eugenel
 
 skilldrop-cli reads his catalogue as it is, copies the pack's skills into `~/.claude/skills`, and records where each came from, so `update` follows his repository. It warns that the catalogue is third-party: read each `SKILL.md` before first use.
 
+A pack there can carry more than skills, and the install says what it left out:
+
+- **Agents.** Many of his skills hand work to reviewer agents that ship in the same pack. Add `--with-agents` to install them into your tool's agents folder in the same command, or run the `skilldrop install --agent … --from …` line the install prints.
+  ```bash
+  npx skilldrop-cli install --pack code-intelligence --from https://github.com/eugenelim/agent-ready-repo --project --with-agents
+  ```
+- **Hooks, commands and shared libraries.** skilldrop-cli doesn't install these. Two packs have them today, `core` and `credential-brokers`, and a skill that relies on them is incomplete until `agentbundle` installs the pack. The install names the parts it skipped.
+
 ## Install a skilldrop pack with agentbundle
 
 `agentbundle` installs from a local folder, so clone skilldrop first:
