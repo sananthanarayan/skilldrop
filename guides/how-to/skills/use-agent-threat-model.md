@@ -71,4 +71,4 @@ A good result:
 
 - [SKILL.md](../../../packs/ai-engineering/skills/agent-threat-model/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/agent-threat-model/)
-- Related: [agent-budget](use-agent-budget.md), [agent-loop-design](use-agent-loop-design.md), [devils-advocate](use-devils-advocate.md), [llm-eval-harness](use-llm-eval-harness.md), [postmortem-generator](use-postmortem-generator.md), [sonar-review](use-sonar-review.md), [subagent-design](use-subagent-design.md), [threat-model](use-threat-model.md)
+- Related: [agent-budget](use-agent-budget.md), [devils-advocate](use-devils-advocate.md), [llm-eval-harness](use-llm-eval-harness.md), [postmortem-generator](use-postmortem-generator.md), [sonar-review](use-sonar-review.md), [subagent-design](use-subagent-design.md), [threat-model](use-threat-model.md)

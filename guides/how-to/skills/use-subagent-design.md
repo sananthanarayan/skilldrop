@@ -60,7 +60,7 @@ A good result:
 
 ## Use something else when
 
-- Designing the loop that wraps the fan-out (caps, gates, exits) — `agent-loop-design`
+- Designing the loop that wraps the fan-out (caps, gates, exits) — that's a loop spec, a separate piece of work
 - Setting the spend policy — `agent-budget`
 - Running a multi-perspective review right now — `council-review` is the panel, ready-made
 - Implementing one story — `feature-implement-loop`
@@ -73,4 +73,4 @@ A good result:
 
 - [SKILL.md](../../../packs/ai-engineering/skills/subagent-design/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/subagent-design/)
-- Related: [agent-budget](use-agent-budget.md), [agent-loop-design](use-agent-loop-design.md), [council-review](use-council-review.md), [devils-advocate](use-devils-advocate.md), [feature-implement-loop](use-feature-implement-loop.md)
+- Related: [agent-budget](use-agent-budget.md), [council-review](use-council-review.md), [devils-advocate](use-devils-advocate.md), [feature-implement-loop](use-feature-implement-loop.md)

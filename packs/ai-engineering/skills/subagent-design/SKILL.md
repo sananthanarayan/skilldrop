@@ -5,7 +5,7 @@ description: Decide whether a task needs several agents and design them if it do
 
 # subagent-design
 
-Produces an **orchestration plan**: which subagents exist, what each one alone is for, how their outputs compose, and who checks the result — or a **fold plan** that takes an existing multi-agent system back toward one agent loop. The default answer to "should this be several agents?" is **no** — one context that fits is always simpler, and skills and tools loaded on demand now fix most of what used to force a split; fan out only when a plan survives step 1. Two skilldrop skills are ready-made instances of the patterns worth copying — `council-review` (a judge panel of independent perspectives) and `devils-advocate` (an adversarial verifier that isn't the generator) — cite them as patterns even where they aren't installed. Loop mechanics around the fan-out belong to `agent-loop-design`; what the fleet may spend belongs to `agent-budget`.
+Produces an **orchestration plan**: which subagents exist, what each one alone is for, how their outputs compose, and who checks the result — or a **fold plan** that takes an existing multi-agent system back toward one agent loop. The default answer to "should this be several agents?" is **no** — one context that fits is always simpler, and skills and tools loaded on demand now fix most of what used to force a split; fan out only when a plan survives step 1. Two skilldrop skills are ready-made instances of the patterns worth copying — `council-review` (a judge panel of independent perspectives) and `devils-advocate` (an adversarial verifier that isn't the generator) — cite them as patterns even where they aren't installed. What the fleet may spend belongs to `agent-budget`.
 
 ## How to respond
 
@@ -38,7 +38,7 @@ Produces an **orchestration plan**: which subagents exist, what each one alone i
 
 4. **Design the aggregation and verification stage.** Aggregation is code-shaped where possible (merge schemas, dedup by key) — an "aggregator agent" summarizing prose is a smell that the output contracts were too loose. Verification is a **separate stage with an adversarial job description** (`devils-advocate` framing): it tries to refute, and its verdict gates the result. The orchestrator trusts contracts, not content — a subagent's confident prose is not evidence; count only schema-valid outputs, and route contract violations to the failure path, never into the merge.
 
-5. **Attach the budget line and emit.** Per-agent tier (light/standard/heavy — the repo's routing abstraction; most fan-out workers are one tier below the orchestrator's instinct) and the fleet's cap per run, referencing an `agent-budget` spec or tagging the numbers `[assumption]`. Emit in one message: fan-out justification, role cards, topology (Mermaid `flowchart`) with the reason, aggregation + verification, budget line. Hand off: the loop around this fan-out → `agent-loop-design`; the full spend model → `agent-budget`; implementing a coding task through it → `feature-implement-loop`.
+5. **Attach the budget line and emit.** Per-agent tier (light/standard/heavy — the repo's routing abstraction; most fan-out workers are one tier below the orchestrator's instinct) and the fleet's cap per run, referencing an `agent-budget` spec or tagging the numbers `[assumption]`. Emit in one message: fan-out justification, role cards, topology (Mermaid `flowchart`) with the reason, aggregation + verification, budget line. Hand off: the full spend model → `agent-budget`; implementing a coding task through it → `feature-implement-loop`.
 
 ## Useful references in this skill
 
@@ -68,7 +68,7 @@ Produces an **orchestration plan**: which subagents exist, what each one alone i
 
 ## When NOT to use this skill
 
-- ❌ Designing the loop that wraps the fan-out (caps, gates, exits) — `agent-loop-design`
+- ❌ Designing the loop that wraps the fan-out (caps, gates, exits) — that's a loop spec, a separate piece of work
 - ❌ Setting the spend policy — `agent-budget`
 - ❌ Running a multi-perspective review right now — `council-review` is the panel, ready-made
 - ❌ Implementing one story — `feature-implement-loop`

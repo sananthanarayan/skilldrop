@@ -13,7 +13,7 @@
         "Cost-per-outcome gets a target and a comparison line against the manual alternative (e.g. engineer review time), addressing whether $900/week is bad",
         "Estimates are tagged [assumption] with a calibration step after ~20 runs",
         "Measurement includes per-stage spend logging, a review cadence, and an alert on rising cap-hit rate",
-        "Hand-offs route caps to agent-loop-design and per-agent tiers to subagent-design"
+        "Hand-offs route caps to the loop spec and per-agent tiers to subagent-design"
       ]
     },
     {

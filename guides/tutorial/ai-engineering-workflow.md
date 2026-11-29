@@ -42,9 +42,9 @@ Even a strong use case fails if the organisation is not ready to support it. `ai
 
 ## Design the loop
 
-**Skill:** `agent-loop-design`
+**Skill:** none. Ask the agent directly, or let the `ship-agent` loop write it.
 
-The agentic loop is the sequence of stages the agent runs: what it reads, what it writes, where it calls tools, and where a human must intervene before the loop continues. `agent-loop-design` produces the loop specification: stages, tools per stage, human gates, and the cap (maximum iterations before the loop stops and escalates).
+The agentic loop is the sequence of stages the agent runs: what it reads, what it writes, where it calls tools, and where a human must intervene before the loop continues. The agent writes the loop specification: stages, tools per stage, human gates, and the cap (maximum iterations before the loop stops and escalates).
 
 **Say:** *"Design the agent loop for this use case: [paste triage and readiness outputs]"*
 
@@ -108,7 +108,7 @@ readiness, work best as the skills on their own, in the order above.
 ## The full sequence
 
 ```
-ai-use-case-triage → ai-readiness-assessment → agent-loop-design → subagent-design → agent-threat-model → llm-eval-harness
+ai-use-case-triage → ai-readiness-assessment → the loop spec → subagent-design → agent-threat-model → llm-eval-harness
 ```
 
 The sequence front-loads the kills. A use case that fails triage does not consume a readiness assessment. A system that fails threat-modelling does not consume an eval build. The expensive work happens only after the cheap gates pass.

@@ -620,3 +620,20 @@ they were admitted on, with fresh blind requests
 The sample is small throughout: two requests and two trials per skill per round. What it shows
 is a direction. On a stronger model, a skill's fixed structure costs more than it adds unless
 it checks something the model misses.
+
+### Agent-design guidance, checked the same way
+
+On 29 November the two agent-design skills were checked against Anthropic's guidance on
+folding subagents into one agent loop, and each change was measured on fresh blind requests
+([RFC-0093](../../docs/rfcs/0093-agent-design-skills-and-the-router.md),
+[RFC-0094](../../docs/rfcs/0094-agent-loop-design-retired.md)).
+
+- **`subagent-design` kept the additions:** preferred in 3 and 4 of 4 pairs after one revision.
+- **A loop-design skill was retired.** It was preferred in 1 of 4 pairs by each judge, before
+  and after a revision. The `ship-agent` loop, measured with and without it, still beat the
+  plain agent in seven of eight pairs writing the loop spec itself.
+- **A model router was removed.** An agent that picked a model tier and ran each skill on a
+  subagent lost to running the skill directly in 17 of 18 pairs with each judge, and cost more.
+- **Two pieces of the guidance lost when applied as written:** a ten-task golden set lost to
+  replaying a team's own logged cases, and removing a team's planner lost to fixing each
+  failure in the design they had.

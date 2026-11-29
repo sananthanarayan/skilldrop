@@ -56,7 +56,7 @@ A good result:
 
 - Infra/cloud cost modeling (compute, storage, egress) — `capacity-cost-model`
 - Choosing a model tier for a single skilldrop skill — that's `model-routing.json`'s table, already decided
-- Designing the loop or the fan-out itself — `agent-loop-design` / `subagent-design`; this skill prices what they draw
+- Designing the loop or the fan-out itself — the fan-out is `subagent-design`; this skill prices what is drawn
 - Negotiating provider contracts or rate limits — procurement, not a spec
 
 ## Where a loop runs it
@@ -67,4 +67,4 @@ A good result:
 
 - [SKILL.md](../../../packs/ai-engineering/skills/agent-budget/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/agent-budget/)
-- Related: [agent-loop-design](use-agent-loop-design.md), [capacity-cost-model](use-capacity-cost-model.md), [llm-eval-harness](use-llm-eval-harness.md), [subagent-design](use-subagent-design.md)
+- Related: [capacity-cost-model](use-capacity-cost-model.md), [llm-eval-harness](use-llm-eval-harness.md), [subagent-design](use-subagent-design.md)

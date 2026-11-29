@@ -61,7 +61,7 @@ A good result:
 ## Use something else when
 
 - Threat-modelling a finished agent's tools and data for exfiltration paths — `agent-threat-model`
-- Designing the loop itself: stages, exit criteria, caps, human gates — `agent-loop-design`
+- Designing the loop itself: stages, exit criteria, caps, human gates — that's a loop spec, not a pairing
 - Deciding how to split work across subagents and what each one is told — `subagent-design`
 - Writing the organization's rules for which AI tools and data are allowed — `ai-usage-policy`
 - Setting up one tracker step by step (Jira, Linear, GitHub Projects) — that is the per-tracker integration guide in the skilldrop docs, not a plan
@@ -70,4 +70,4 @@ A good result:
 
 - [SKILL.md](../../../packs/ai-engineering/skills/mcp-pairing/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/mcp-pairing/)
-- Related: [agent-loop-design](use-agent-loop-design.md), [agent-threat-model](use-agent-threat-model.md), [ai-usage-policy](use-ai-usage-policy.md), [subagent-design](use-subagent-design.md)
+- Related: [agent-threat-model](use-agent-threat-model.md), [ai-usage-policy](use-ai-usage-policy.md), [subagent-design](use-subagent-design.md)

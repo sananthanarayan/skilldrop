@@ -50,7 +50,7 @@ The contract is [`contracts/loop.schema.json`](../../contracts/loop.schema.json)
 | `entrypoint` | `"LOOP.md"`. |
 | `kind` | `loop` advances toward a terminal; `wrapper` has a middle stage that is any generator, chosen at run time. Only a wrapper may use `"*"` in `skills`. |
 | `cap` | Bounds revision rounds. Default 3. |
-| `stages[].type` | `generate`, `verify` or `gate` — the three states [`agent-loop-design`](../../packs/ai-engineering/skills/agent-loop-design/SKILL.md) mandates. |
+| `stages[].type` | `generate`, `verify` or `gate` — the three states a loop has. |
 | `stages[].skills` | Real skill folder names. |
 
 ## Gates

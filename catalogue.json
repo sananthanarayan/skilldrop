@@ -58,7 +58,6 @@
         "threat-model",
         "agent-threat-model",
         "migration-plan",
-        "agent-loop-design",
         "subagent-design",
         "agent-budget",
         "terraform-module",
@@ -392,6 +391,10 @@
       "in": "1.20.0",
       "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The release loop, measured with and without it, was preferred at least as often writing the notes itself: install the loop with `skilldrop install --loop release`, or ask your agent for the notes from the git range.",
       "ordinary_phrase": true
+    },
+    "agent-loop-design": {
+      "in": "1.22.0",
+      "why": "Measured twice on fresh held-out evals against plain claude-sonnet-5-5, with one revision between: both blind judges preferred the agent without it (1 of 4 pairs each, both times). The ship-agent loop, measured with and without it, was preferred to the plain agent as often writing the loop spec itself: install it with `skilldrop install --loop ship-agent`, or ask your agent for the loop spec."
     }
   }
 }

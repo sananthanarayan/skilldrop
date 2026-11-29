@@ -303,7 +303,7 @@ this section.
    installed loop only when it moves, exactly as it does for a skill.
    The contract is **closed**: an unknown key is a failure, not a no-op.
 3. **Stages** carry `id`, `type` (`generate` / `verify` / `gate` — the three
-   `agent-loop-design` mandates), `intent`, and `skills` (real folder names; `*` means any
+   states a loop has), `intent`, and `skills` (real folder names; `*` means any
    generator and is legal only in a `wrapper`).
 4. **Gates** carry a repo-unique `id` (`G2`, `G2.1`) that reads in lifecycle order: the whole
    number is the loop's place (G3 `release`; G0, G1, G2 and G4 were retired with
@@ -453,7 +453,7 @@ The README groups skills into these categories. Prefer adding to one of them ove
 4. **Dev workflow** — skills that act on code (`devils-advocate`, `feature-implement-loop`, `council-review`).
 5. **Diagrams** — visual artifacts (`architecture-diagrams`, `figma-diagrams`, `user-journey-map`).
 6. **Documentation** — written technical artifacts (`design-doc`, `runbook-generator`, `guide-builder`).
-7. **Agent engineering** — designing agentic systems themselves (`agent-loop-design`, `subagent-design`, `agent-budget`, `agent-threat-model`, `agents-md-generator`).
+7. **Agent engineering** — designing agentic systems themselves (`subagent-design`, `agent-budget`, `agent-threat-model`, `agents-md-generator`).
 8. **AI adoption & observability** — measuring and gating AI itself (`llm-eval-harness`, `judge-audit`).
 9. **Stakeholder communication** — non-technical audiences (`slide-outliner`, `decision-log`, `incident-comms`).
 

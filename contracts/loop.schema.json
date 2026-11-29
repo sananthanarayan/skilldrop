@@ -28,7 +28,7 @@
       "minimum": 1,
       "maximum": 10,
       "default": 3,
-      "description": "Maximum revision rounds before the loop stops looping and emits its conditional or blocked terminal. Default 3, matching agent-loop-design's revision cap."
+      "description": "Maximum revision rounds before the loop stops looping and emits its conditional or blocked terminal. Default 3."
     },
     "stages": {
       "type": "array",
@@ -41,7 +41,7 @@
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
           "type": {
             "enum": ["generate", "verify", "gate"],
-            "description": "The three state types agent-loop-design mandates: 'Every loop has exactly these three state types.'"
+            "description": "The three state types every loop has."
           },
           "intent": { "type": "string", "description": "One line: what this stage is for." },
           "skills": {

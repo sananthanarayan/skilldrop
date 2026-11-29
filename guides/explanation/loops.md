@@ -12,7 +12,7 @@ Past fifty skills, a newcomer's first question stops being *"is there a skill fo
 and becomes *"what order do I do these in, and what stops me shipping something bad"*.
 
 skilldrop always had answers, but only as prose: a README paragraph about "two value streams",
-two hand-maintained Mermaid diagrams, a loop schema written inside `agent-loop-design`, and a
+two hand-maintained Mermaid diagrams, a loop schema written inside one skill's instructions, and a
 hand-off graph spread across every `SKILL.md`. None of it was machine-readable, installable,
 or checked. Loops make it all three.
 

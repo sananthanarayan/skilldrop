@@ -19,7 +19,7 @@ prose nothing enforces:
   comes out of either until it passes a review gate"*, drawn in
   `docs/knowledge-work-pipeline.mmd` and `docs/code-implement-verify.mmd` — both since
   retired, their content now generated into [`docs/loops/`](../loops/) from `loop.json`.
-- [`agent-loop-design`](../../packs/ai-engineering/skills/agent-loop-design/SKILL.md) already specifies the loop
+- `agent-loop-design` (retired in 1.22.0, RFC-0094) already specifies the loop
   schema — "every loop has exactly these three state types" (generate / verify / gate), with a
   revision cap defaulting to 3.
 - [`feature-implement-loop`](../../packs/dev-team/skills/feature-implement-loop/SKILL.md) is a working

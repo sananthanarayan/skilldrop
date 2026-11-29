@@ -11,7 +11,7 @@ Complements `threat-model`, which runs STRIDE on the system the agent lives in. 
 
 ## How to respond
 
-1. **Inventory the capability surface before scoring anything.** From the input — an agent description, MCP/tool config, system prompt, `agent-loop-design` output, or repo — extract four lists:
+1. **Inventory the capability surface before scoring anything.** From the input — an agent description, MCP/tool config, system prompt, loop spec, or repo — extract four lists:
    - **Data reach** — everything the agent can read, *transitively*. A filesystem tool reaches every secret in `.env`; a database tool reaches every tenant the credential permits. Reach is what the credential allows, not what the feature intends.
    - **Content sources** — everything that puts tokens into the context window: user messages, web fetches, retrieved documents, file contents, tool results, PR comments, email, calendar invites, subagent output.
    - **Tools** — every callable, including the ones that feel inert (`read_file`, `search`, `fetch`).

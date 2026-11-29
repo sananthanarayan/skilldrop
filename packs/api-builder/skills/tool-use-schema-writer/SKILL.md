@@ -110,7 +110,7 @@ If the user describes multiple functions, produce one JSON array with all tools 
 - **Omitting the `required` array.** Without `required`, all fields are optional — the model will skip non-optional parameters, causing runtime errors.
 - **Enum values without descriptions.** `"enum": ["asc", "desc"]` without explanation leaves the model guessing; it will sometimes pick the wrong value.
 
-For the agent loop that calls these tools, see `agent-loop-design`. For orchestrating multiple agents that each expose tool schemas, see `subagent-design`.
+For orchestrating multiple agents that each expose tool schemas, see `subagent-design`.
 
 ## Quality bar
 

@@ -75,7 +75,7 @@ that one attacks it.
 ## When NOT to use this skill
 
 - ❌ Threat-modelling a finished agent's tools and data for exfiltration paths — `agent-threat-model`
-- ❌ Designing the loop itself: stages, exit criteria, caps, human gates — `agent-loop-design`
+- ❌ Designing the loop itself: stages, exit criteria, caps, human gates — that's a loop spec, not a pairing
 - ❌ Deciding how to split work across subagents and what each one is told — `subagent-design`
 - ❌ Writing the organization's rules for which AI tools and data are allowed — `ai-usage-policy`
 - ❌ Setting up one tracker step by step (Jira, Linear, GitHub Projects) — that is the per-tracker integration guide in the skilldrop docs, not a plan

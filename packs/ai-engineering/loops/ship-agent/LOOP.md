@@ -16,7 +16,7 @@ check about itself.
 
 | # | Stage | Type | Skills | Gate |
 |---|---|---|---|---|
-| 1 | `design` | generate | [`agent-loop-design`](../../skills/agent-loop-design/SKILL.md), [`subagent-design`](../../skills/subagent-design/SKILL.md) | — |
+| 1 | `design` | generate | the loop itself, then [`subagent-design`](../../skills/subagent-design/SKILL.md) when the job fans out | — |
 | 2 | `budget` | generate | [`agent-budget`](../../skills/agent-budget/SKILL.md) | — |
 | 3 | `threat` | verify | [`agent-threat-model`](../../skills/agent-threat-model/SKILL.md) | **G12** review |
 | 4 | `evals` | generate | [`llm-eval-harness`](../../skills/llm-eval-harness/SKILL.md) | — |
@@ -24,9 +24,19 @@ check about itself.
 
 ## How to run this loop
 
-1. **Design the loop.** Run `agent-loop-design` on the job. Run `subagent-design` after it only
-   when the job fans out across agents; a single agent skips it. Save the spec as `design.md`.
-   Carry two things into every later stage: the tool and data list, and the done-condition.
+1. **Design the loop.** Write the spec yourself, for this job:
+   - the job, and a done-condition someone who didn't watch the run can check;
+   - what produces the work, what checks it (never the same step that produced it), and what
+     happens on a pass, a fail, and a fail at the cap;
+   - a cap on rounds and a cap on spend, as numbers the owner gave or choices left to them;
+   - a person's approval before anything irreversible or outward-facing, and what they are shown;
+   - where it goes when the cap is hit, when the check can't judge, and when the same failure
+     repeats.
+
+   Fix what the owner reported in the design they have before proposing a different one. Run
+   `subagent-design` after it only when the job fans out across agents; a single agent skips
+   it. Save the spec as `design.md`. Carry two things into every later stage: the tool and
+   data list, and the done-condition.
 2. **Cap the spend.** Run `agent-budget` on the design's stages. Each stage gets a tier, a token
    cap and an abort rule; a stage the design doesn't have gets no budget. Save it as
    `budget.md`.

@@ -8,6 +8,11 @@ cannot ship undocumented.
 Format: `## <version> — <YYYY-MM-DD>`, newest first, one bullet per user-visible change.
 Bullets say what a user can now do, not which files moved.
 
+## 1.22.0 — 2026-11-29
+
+- **`agent-loop-design` is retired** ([RFC-0094](docs/rfcs/0094-agent-loop-design-retired.md)). On fresh blind requests it was preferred to the plain agent in 1 of 4 pairs by each judge, and in 1 of 4 again after a revision. Use the `ship-agent` loop, or ask your agent for the loop spec. Installed copies keep working, and `skilldrop outdated` tells you if you have one.
+- **`ship-agent` 0.2.0 writes the loop spec itself.** Measured with and without the retired skill on the same requests, both judges still preferred the loop to the plain agent in seven of eight pairs. A run costs about 45% more this way ($0.38 against $0.26).
+
 ## 1.21.1 — 2026-11-29
 
 - **`subagent-design` 0.3.0 covers the rest of folding a multi-agent system into one agent** ([RFC-0093](docs/rfcs/0093-agent-design-skills-and-the-router.md)). It now says what the end-to-end eval must contain (a task for every chain of agents that runs together and every rule that must hold, built from the cases you already log), where each thing a subagent held goes (a skill, a tool, a check inside a tool, a lookup, or nothing), and who owns what when several teams contribute. Users with different access levels get a check inside each tool, not an agent each. On fresh blind requests both judges preferred it to the plain agent, in 3 and 4 of 4 pairs.

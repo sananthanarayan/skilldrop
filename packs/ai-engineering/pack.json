@@ -1,7 +1,13 @@
 {
   "description": "Adopt and build AI systems: readiness assessment, use-case triage, rollout and acceptable-use policy, plus agent loop design, subagent orchestration, spend budgets, agent security review, eval harnesses, and AI-usage reporting.",
   "display_name": "AI engineering",
-  "keywords": ["ai-adoption", "agents", "evals", "governance", "budgets"],
+  "keywords": [
+    "ai-adoption",
+    "agents",
+    "evals",
+    "governance",
+    "budgets"
+  ],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/ai-engineering/"
   },
@@ -18,7 +24,9 @@
     "verification": "ai-readiness-assessment scores six dimensions (data, tooling, skills, governance, process, culture) with evidence for each, and ranks the gaps that block adoption first.",
     "recovery": "If ai-readiness-assessment does not activate, ask for it by name and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
   },
-  "requires": ["core"],
+  "requires": [
+    "core"
+  ],
   "journey": {
     "when": "A team wants to adopt AI tools and needs to know whether it is ready, where to start, what the rules are, and how to roll out.",
     "you_bring": [

@@ -13,7 +13,7 @@ Adopt and build AI systems: readiness assessment, use-case triage, rollout and a
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack ai-engineering` |
-| Skills | 14 plus 5 from core |
+| Skills | 13 plus 5 from core |
 | Loops | ship-agent |
 | How-to | [Use the AI engineering pack](../../how-to/packs/use-the-ai-engineering-pack.md) |
 
@@ -43,7 +43,7 @@ Tier **light** · v0.1.4 · [SKILL.md](../../../packs/ai-engineering/skills/agen
 - Assessing organisational preconditions — data, policy ownership, incentives — that's [`ai-readiness-assessment`](../../../packs/ai-engineering/skills/ai-readiness-assessment/SKILL.md), a different axis (a team can be governance-ready and stuck at stage 1).
 - Planning how a tool reaches people — cohorts, enablement, comms — that's [`ai-adoption-rollout`](../../../packs/ai-engineering/skills/ai-adoption-rollout/SKILL.md).
 - Choosing which use cases to build — that's [`ai-use-case-triage`](../../../packs/ai-engineering/skills/ai-use-case-triage/SKILL.md).
-- Designing one specific loop or fleet — that's `agent-loop-design` / `subagent-design`, which this skill routes *to*.
+- Designing one specific loop or fleet — that's a loop spec or `subagent-design`, which this skill routes *to*.
 
 ### `agent-budget`
 
@@ -68,7 +68,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/ai-engineering/skills/a
 
 - Infra/cloud cost modeling (compute, storage, egress) — `capacity-cost-model`
 - Choosing a model tier for a single skilldrop skill — that's `model-routing.json`'s table, already decided
-- Designing the loop or the fan-out itself — `agent-loop-design` / `subagent-design`; this skill prices what they draw
+- Designing the loop or the fan-out itself — the fan-out is `subagent-design`; this skill prices what is drawn
 - Negotiating provider contracts or rate limits — procurement, not a spec
 
 ### `agent-config-review`
@@ -131,31 +131,6 @@ Tier **standard** · v0.2.1 · [SKILL.md](../../../packs/ai-engineering/skills/a
 - Writing the customer status page or stakeholder update — `incident-comms`
 - The blameless write-up once it's contained — `postmortem-generator`
 - A standing procedure for credential rotation or on-call — `runbook-generator`
-
-### `agent-loop-design`
-
-Design a supervised agent loop — the generate→verify→gate cycle, observable exit criteria, hard iteration cap, human gates at irreversible steps, and failure routes — as a loop spec a team can implement in any agent harness.
-
-Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/ai-engineering/skills/agent-loop-design/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/agent-loop-design/)
-
-**Use it when** the user wants to automate a recurring task with an AI agent loop, design a work loop / review loop / research loop, or asks "how do I stop my agent from running forever or shipping junk".
-
-**A good result:**
-
-- **The done-condition is observable** — a person who didn't watch the run can check it in minutes.
-- **Verifier ≠ generator**, structurally: different persona, prompt, or program — stated in the spec, not implied.
-- **Both caps are numbers.** "Reasonable number of iterations" is not a cap; 3 is.
-- **Every irreversible action has a human gate**, and every gate has a decision-shaped digest format.
-- **Generate consumes findings.** The spec shows the findings flowing into the next round's input.
-- **All three failure routes are specified** — cap-hit, can't-judge, systemic — each with a destination.
-- **The Mermaid renders** and contains only generate/verify/gate states plus the human-gate and escalate exits — no "polish"/"reflect" states without a verdict.
-
-**Not for:**
-
-- Implementing one feature right now — run `feature-implement-loop`; it *is* the loop
-- Splitting one task across parallel agents — `subagent-design`
-- Deciding what the loop may spend — `agent-budget`
-- One-off tasks — a loop for something that runs once is ceremony
 
 ### `agent-threat-model`
 
@@ -360,7 +335,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/ai-engineering/skills/m
 **Not for:**
 
 - Threat-modelling a finished agent's tools and data for exfiltration paths — `agent-threat-model`
-- Designing the loop itself: stages, exit criteria, caps, human gates — `agent-loop-design`
+- Designing the loop itself: stages, exit criteria, caps, human gates — that's a loop spec, not a pairing
 - Deciding how to split work across subagents and what each one is told — `subagent-design`
 - Writing the organization's rules for which AI tools and data are allowed — `ai-usage-policy`
 - Setting up one tracker step by step (Jira, Linear, GitHub Projects) — that is the per-tracker integration guide in the skilldrop docs, not a plan
@@ -387,7 +362,7 @@ Tier **heavy** · v0.3.0 · [SKILL.md](../../../packs/ai-engineering/skills/suba
 
 **Not for:**
 
-- Designing the loop that wraps the fan-out (caps, gates, exits) — `agent-loop-design`
+- Designing the loop that wraps the fan-out (caps, gates, exits) — that's a loop spec, a separate piece of work
 - Setting the spend policy — `agent-budget`
 - Running a multi-perspective review right now — `council-review` is the panel, ready-made
 - Implementing one story — `feature-implement-loop`
@@ -400,7 +375,7 @@ Take an AI agent from an idea to a launch a person signed: the loop spec with it
 
 | Stage | Skills | Gate |
 |---|---|---|
-| design | `agent-loop-design`, `subagent-design` | — |
+| design | `subagent-design` | — |
 | budget | `agent-budget` | — |
 | threat | `agent-threat-model` | G12 review: PROCEED / PROCEED WITH CONDITIONS / REVISE / RECONSIDER / BLOCKED |
 | evals | `llm-eval-harness` | — |

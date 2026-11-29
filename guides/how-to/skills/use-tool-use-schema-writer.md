@@ -51,4 +51,4 @@ A good result:
 
 - [SKILL.md](../../../packs/api-builder/skills/tool-use-schema-writer/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/tool-use-schema-writer/)
-- Related: [agent-loop-design](use-agent-loop-design.md), [subagent-design](use-subagent-design.md)
+- Related: [subagent-design](use-subagent-design.md)

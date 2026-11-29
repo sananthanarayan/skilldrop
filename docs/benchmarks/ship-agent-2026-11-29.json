@@ -1,0 +1,55 @@
+{
+ "date": "2026-11-29",
+ "model": "claude-sonnet-5-5",
+ "judges": [
+  "claude-sonnet-5-5",
+  "claude-opus-5-5"
+ ],
+ "backend": "claude-cli",
+ "loop": "ship-agent",
+ "note": "The loop on its four held-out evals, two trials, measured as shipped (0.1.1, design stage runs agent-loop-design) and with the loop writing the loop spec itself (0.2.0).",
+ "with_agent_loop_design": {
+  "evals": 4,
+  "runs": 8,
+  "loops": 1,
+  "held_out_evals": 4,
+  "errors": 0,
+  "skipped": 0,
+  "loop": 0.7544642857142857,
+  "cost_loop": 0.2618815375,
+  "stages": 0.5691964285714286,
+  "cost_stages": 0.202394275,
+  "baseline": 0.6205357142857143,
+  "cost_baseline": 0.0880915875,
+  "win_pairwise": 0.875,
+  "win_loop_vs_stages": 0.625,
+  "win_stages_vs_baseline": 1.0,
+  "win_pairwise2": 1.0,
+  "win_loop_vs_stages2": 0.625,
+  "win_stages_vs_baseline2": 1.0
+ },
+ "loop_writes_the_spec": {
+  "evals": 4,
+  "runs": 8,
+  "loops": 1,
+  "held_out_evals": 4,
+  "errors": 0,
+  "skipped": 0,
+  "loop": 0.6875,
+  "cost_loop": 0.3791452125,
+  "stages": 0.5870535714285714,
+  "cost_stages": 0.2515179875,
+  "baseline": 0.6205357142857143,
+  "cost_baseline": 0.0880915875,
+  "win_pairwise": 0.875,
+  "win_loop_vs_stages": 0.75,
+  "win_stages_vs_baseline": 1.0,
+  "win_pairwise2": 0.875,
+  "win_loop_vs_stages2": 0.625,
+  "win_stages_vs_baseline2": 1.0
+ },
+ "spent": {
+  "with": 9.1,
+  "without": 10.46
+ }
+}

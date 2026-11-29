@@ -174,11 +174,11 @@
 <text x="462.0" y="1626" class="h">Ship an AI agent</text>
 <text x="462.0" y="1650" class="muted"><tspan class="startl">Start here when</tspan> Someone is building an agent</text>
 <text x="462.0" y="1668" class="muted">with tools.</text>
-<text x="462.0" y="1696" class="mono">agent-loop-design / subagent-design</text>
+<text x="462.0" y="1696" class="mono">subagent-design</text>
+<text x="576.8" y="1696" class="arrow">→</text>
+<text x="593.8" y="1696" class="mono">agent-budget</text>
 <text x="467.0" y="1724" class="arrow">→</text>
-<text x="484.0" y="1724" class="mono">agent-budget</text>
-<text x="576.8" y="1724" class="arrow">→</text>
-<text x="593.8" y="1724" class="mono">agent-threat-model</text>
+<text x="484.0" y="1724" class="mono">agent-threat-model</text>
 <text x="467.0" y="1752" class="arrow">→</text>
 <rect x="484.0" y="1738" width="193.9" height="20" rx="10" class="gate"/><text x="494.0" y="1752" class="gatet">G12 · a review panel decides</text>
 <text x="467.0" y="1780" class="arrow">→</text>

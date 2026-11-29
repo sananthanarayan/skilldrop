@@ -55,5 +55,4 @@ Fleet cap per run: {tokens/currency} `[source: agent-budget spec | assumption]` 
 
 ## Hand-offs
 
-- Loop wrapping this fan-out (caps, gates, exits) → `agent-loop-design`
 - Full spend model → `agent-budget`

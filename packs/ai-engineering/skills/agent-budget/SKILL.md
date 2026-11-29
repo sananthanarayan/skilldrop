@@ -5,7 +5,7 @@ description: Write the spend spec for an agentic workflow — per-stage model ti
 
 # agent-budget
 
-An unbudgeted agent loop is a runaway-cost incident with an architecture diagram. This skill produces the **budget spec** that governs an agentic workflow: what each stage may spend, on which tier of model, what happens at the cap, and — the number that actually matters — what one *outcome* costs. Pairs with `agent-loop-design` (the caps land in its loop spec) and `subagent-design` (the fleet line lands in its role cards); the tier vocabulary is this repo's own light/standard/heavy routing abstraction, so the spec ports across providers. Infra spend (compute, storage, egress) is `capacity-cost-model`'s domain — this skill budgets the tokens.
+An unbudgeted agent loop is a runaway-cost incident with an architecture diagram. This skill produces the **budget spec** that governs an agentic workflow: what each stage may spend, on which tier of model, what happens at the cap, and — the number that actually matters — what one *outcome* costs. Pairs with a loop spec (the caps land there) and `subagent-design` (the fleet line lands in its role cards); the tier vocabulary is this repo's own light/standard/heavy routing abstraction, so the spec ports across providers. Infra spend (compute, storage, egress) is `capacity-cost-model`'s domain — this skill budgets the tokens.
 
 ## How to respond
 
@@ -19,7 +19,7 @@ An unbudgeted agent loop is a runaway-cost incident with an architecture diagram
 
 5. **Make cost-per-outcome the governing metric.** Total tokens is noise; **spend ÷ successful outcomes** is the number with meaning — a loop that gets cheaper per run but passes fewer runs got more expensive. Give it a target and a review threshold, and put beside it the **comparison line**: what the same outcome costs today (an hour of an engineer's time, the manual process) — a $4 triaged ticket is expensive against 60 seconds of a human's glance and cheap against twenty minutes of one; without the line, nobody can say which.
 
-6. **Add measurement and emit.** Spend logged per run per stage (tagged by stage name, feeding the loop spec's telemetry row); weekly review of cost-per-outcome and cap-hit counts by a named role; alert on cap-hit rate rising (the leading indicator of drift — inputs grew, a prompt regressed, or a model changed under you) and on any run breaching the run-level cap (that's an incident, not a line item). Emit the spec in one message: stage table, run cap, degradation ladder, cost-per-outcome with comparison line, measurement plan. Flag every `[assumption]` estimate as the calibration backlog — after ~20 real runs, expected values stop being guesses. Hand off: the caps → `agent-loop-design`'s loop spec; per-agent tiers → `subagent-design`'s role cards; the verifier's quality gate → `llm-eval-harness`.
+6. **Add measurement and emit.** Spend logged per run per stage (tagged by stage name, feeding the loop spec's telemetry row); weekly review of cost-per-outcome and cap-hit counts by a named role; alert on cap-hit rate rising (the leading indicator of drift — inputs grew, a prompt regressed, or a model changed under you) and on any run breaching the run-level cap (that's an incident, not a line item). Emit the spec in one message: stage table, run cap, degradation ladder, cost-per-outcome with comparison line, measurement plan. Flag every `[assumption]` estimate as the calibration backlog — after ~20 real runs, expected values stop being guesses. Hand off: the caps → the loop spec; per-agent tiers → `subagent-design`'s role cards; the verifier's quality gate → `llm-eval-harness`.
 
 ## Useful references in this skill
 
@@ -40,14 +40,14 @@ An unbudgeted agent loop is a runaway-cost incident with an architecture diagram
 
 - ✅ "What should this agent workflow be allowed to spend?" — at design time, the cheap time
 - ✅ A surprise token bill arrived — retrofit caps and a degradation ladder
-- ✅ An `agent-loop-design` or `subagent-design` spec needs its budget line filled in
+- ✅ A loop spec or a `subagent-design` plan needs its budget line filled in
 - ✅ "Is this automation actually cheaper than doing it by hand?" — build the comparison line
 
 ## When NOT to use this skill
 
 - ❌ Infra/cloud cost modeling (compute, storage, egress) — `capacity-cost-model`
 - ❌ Choosing a model tier for a single skilldrop skill — that's `model-routing.json`'s table, already decided
-- ❌ Designing the loop or the fan-out itself — `agent-loop-design` / `subagent-design`; this skill prices what they draw
+- ❌ Designing the loop or the fan-out itself — the fan-out is `subagent-design`; this skill prices what is drawn
 - ❌ Negotiating provider contracts or rate limits — procurement, not a spec
 
 ## Anti-patterns to avoid
