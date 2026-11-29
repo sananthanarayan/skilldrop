@@ -10,8 +10,7 @@ and the task input, it:
   4. resolves the final tier to a concrete model via the active provider's map,
   5. prints the decision AND every signal that fired, so the choice is auditable.
 
-This is the same routing the model-router agent does, but as a standalone CLI —
-so any tool (Cursor, Codex, Kiro, a CI step, a git hook) can shell out to it for
+It is a standalone CLI, so any tool (Cursor, Codex, Kiro, a CI step, a git hook) can shell out to it for
 free instead of spending a model on the decision.
 
 Usage:

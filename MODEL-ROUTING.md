@@ -26,7 +26,7 @@ Shipped providers (Claude Code and Codex are filled in; the rest are templates y
 
 | Provider key | Tool | Models | How you select a model |
 |---|---|---|---|
-| `claude-code` | Claude Code | ✅ `claude-haiku-5-5` / `claude-sonnet-5-5` / `claude-opus-5-5` | `/model <id>`, or the router agent (automatic) |
+| `claude-code` | Claude Code | ✅ `claude-haiku-5-5` / `claude-sonnet-5-5` / `claude-opus-5-5` | `/model <id>` |
 | `cursor` | Cursor | ⬜ fill in | Model dropdown in the chat/composer pane |
 | `openai-codex` | OpenAI Codex CLI | ✅ `gpt-6-luna` / `gpt-6.2-sol` / `gpt-6.2-astra` | `--model` flag / config |
 | `kiro` | Kiro | ⬜ fill in | Model picker, or pin in the custom-agent/steering def |
@@ -76,11 +76,7 @@ The declared tier is the **starting point**. These rules adjust it from cheap si
 
 **Manual (any tool):** look up the skill's tier here → look up your tool's model for that tier in `model-routing.json` → set that model → invoke the skill. Three lookups, zero runtime cost.
 
-**Automated (Claude Code only, today):** hand the work to the router agent —
-
-> Use the model-router agent to run `decision-log` on these meeting notes: …
-
-It prints its decision (`Routing decision-log → light / claude-haiku-5-5 (declared tier: light)`), then runs the skill on a subagent at the resolved model and returns the artifact. Other tools don't have a subagent-with-model-override primitive yet, so they use the manual path — but they read the **same table**, so the routing decisions are identical.
+**There is no automatic dispatcher.** One shipped through 1.21.0: an agent on the lightest model that picked the tier and ran the skill on a subagent. Measured on 29 November against running the skill directly on the session's model (nine skills, two trials, two blind judges), the direct run was preferred in 17 of 18 pairs by each judge, cost 42% less in total and took under half the time, so it was removed ([RFC-0093](docs/rfcs/0093-agent-design-skills-and-the-router.md)). Pick the model yourself: `route.py` prints the tier and the model.
 
 ## `route.py` — pure-rules engine (no API key, no network, instant)
 
@@ -113,11 +109,9 @@ decision-log: light → heavy
 
 Tuning is just editing the weights/keyword lists at the top — no engine changes. Two keyword groups firing together can lift `light → heavy`; if that's too aggressive for your taste, lower `MAX_STEP_UP` or the group weights. That's the intended knob.
 
-The `model-router` agent runs `route.py` when it's present (free + deterministic) instead of eyeballing the input — so the agent and the CLI agree by construction.
-
 ## Implementing automation in another tool
 
-The router agent is just one implementation of a simple spec. The shortest path in **any** tool is to shell out to `route.py` — it already does steps 1–3 with zero cost:
+The shortest path in **any** tool is to shell out to `route.py` — it already does steps 1–3 with zero cost:
 
 ```bash
 TIER=$(python3 route.py --skill design-doc --input brief.md --json | jq -r .final_tier)

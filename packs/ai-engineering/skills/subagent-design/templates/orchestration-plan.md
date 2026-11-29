@@ -46,6 +46,13 @@ Fleet cap per run: {tokens/currency} `[source: agent-budget spec | assumption]` 
 | Order | Subagent | Why fold it now (calls in sequence, shares data, used together) | Becomes (skill / tool / subagent called as a tool) | End-to-end eval: before → after (each task run ×2) | Keep or fold |
 |---|---|---|---|---|---|
 
+**End-to-end eval:** owner {one central team} · tasks: {one per production chain of agents, one per rule that must hold} · each run ×2 · tracked: {routing accuracy now → right skill or tool after the fold; rubric score; latency; cost} · tasks that flipped: {list}
+
+**After the fold:**
+
+| What the subagent held | Goes to (skill / tool / check inside a tool / lookup / code / nothing) | Owner |
+|---|---|---|
+
 ## Hand-offs
 
 - Loop wrapping this fan-out (caps, gates, exits) → `agent-loop-design`

@@ -9,7 +9,7 @@
 | Primitive | Where it lives | Install path |
 |---|---|---|
 | Skills (49) | `skills/<name>/` — `SKILL.md` + `manifest.json` | `cp -R`, `pack.py`, or `skilldrop install` |
-| Subagents (2) | `agents/devils-advocate.md`, `agents/code-quality.md` — Claude Code frontmatter + portable body. Plus `.claude/agents/model-router.md` (repo-internal) | **Manual copy only** — the CLI does not install agents |
+| Subagents (2) | `agents/devils-advocate.md`, `agents/code-quality.md` — Claude Code frontmatter + portable body. | **Manual copy only** — the CLI does not install agents |
 | Hooks | Neutral `hooks` array in `manifest.json`; vocabulary `session-start`, `pre-commit-review`, `on-demand` (RFC-0006) | `skilldrop install --with-hooks` → Claude Code `settings.json` + `.git/hooks/pre-commit` |
 | Slash commands | **None.** Skills are invoked as `/<skill-name>` where the tool derives commands from skills; skilldrop ships no first-class command files | n/a |
 

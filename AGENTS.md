@@ -340,7 +340,7 @@ Skills install à la carte — never assume a referenced sibling is present in t
 
 ## Non-interactive invocation
 
-Skills cap clarifying questions at 2, and some hard-block on a missing anchor (a goal, a decision, a persona). In non-interactive contexts — a subagent dispatched by `model-router`, CI, a one-shot headless run — there is no user to ask. The convention:
+Skills cap clarifying questions at 2, and some hard-block on a missing anchor (a goal, a decision, a persona). In non-interactive contexts — a dispatched subagent, CI, a one-shot headless run — there is no user to ask. The convention:
 
 - **Questions degrade to tagged assumptions.** Derive the most defensible answer from the input, tag it `[assumption]`, and state it at the top of the output as the first thing to confirm.
 - **Blockers degrade to a structured `BLOCKED` output**, not a guess. When the missing anchor is one whose fabrication would corrupt the artifact (inventing the company's OKRs, the feature's goal, the customer), emit `BLOCKED: need <X>` naming exactly what's missing and what to rerun with — the same shape as `feature-implement-loop`'s `BLOCKED` status. A useful refusal beats a confident fabrication.
@@ -475,7 +475,6 @@ The repo ships a **cost-aware, provider-neutral model-selection layer**: each sk
 - [`model-routing.json`](model-routing.json) — **source of truth.** Per-skill tier + rationale, the `providers` tier→model map, `active_provider`, and mechanical escalation rules (large input, ambiguity, user override, never-downgrade-heavy).
 - [`route.py`](route.py) — **pure-rules engine.** No API key, no network, instant. Keyword + length signals with small, transparent weights you tune at the top of the file. Resolves tier + concrete model from `model-routing.json`. Usable from any tool, CI, or a git hook (`python3 route.py --skill <name> --input <file>`).
 - [`MODEL-ROUTING.md`](MODEL-ROUTING.md) — human-readable view + how to point it at a non-Claude tool.
-- [`.claude/agents/model-router.md`](.claude/agents/model-router.md) — the **Claude Code implementation** of the spec (a dispatcher pinned to the lightest model) that runs `route.py`, resolves the active provider's model, and runs a skill on a subagent at that model. Other tools call the same `route.py` or consult the table directly.
 
 Tier rule of thumb: **light** = mechanical mapping/extraction; **standard** = most generation (the default); **heavy** = adversarial reasoning / weighted judgment, never downgraded — and ships an `examples/` input→output oracle so the judgment has a behavioral contract, not just a structural one (`validate.py` enforces it, RFC-0016). Tiers are abstract — **never put a vendor model name in a skill's `model.tier`**; the provider map is the only place concrete models live.
 

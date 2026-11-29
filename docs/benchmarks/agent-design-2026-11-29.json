@@ -1,0 +1,50 @@
+{
+ "date": "2026-11-29",
+ "model": "claude-sonnet-5-5",
+ "judges": [
+  "claude-sonnet-5-5",
+  "claude-opus-5-5"
+ ],
+ "backend": "claude-cli",
+ "note": "Share of blind pairs in which each judge preferred the skill, on two fresh held-out evals per round, two trials. Round 1 is the revision made from Anthropic's article on folding subagents; round 2 is one further revision from the judges' reasons, on new evals.",
+ "skills": [
+  {
+   "skill": "subagent-design",
+   "round1": {
+    "version": "0.3.0 draft",
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "round2": {
+    "version": "0.3.0",
+    "judge1": 0.75,
+    "judge2": 1.0,
+    "pairs": 4
+   },
+   "decision": "shipped as 0.3.0"
+  },
+  {
+   "skill": "agent-loop-design",
+   "round1": {
+    "version": "0.2.0 draft",
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "round1_shipped_version": {
+    "version": "0.1.2",
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "round2": {
+    "version": "0.2.0 draft, revised",
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "decision": "the revision is not shipped; the skill has lost twice and stays at 0.1.2 until the ship-agent loop, which uses it, is measured without it"
+  }
+ ]
+}

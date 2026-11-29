@@ -24,8 +24,8 @@
         "standard": "claude-sonnet-5-5",
         "heavy": "claude-opus-5-5"
       },
-      "select_via": "`/model <model-id>` in the session, or hand the skill to the model-router agent for automatic dispatch.",
-      "automation": ".claude/agents/model-router.md"
+      "select_via": "`/model <model-id>` in the session before invoking the skill. route.py prints the tier and model to pick.",
+      "automation": null
     },
     "cursor": {
       "label": "Cursor",

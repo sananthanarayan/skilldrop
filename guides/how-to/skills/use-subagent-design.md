@@ -45,7 +45,8 @@ If another skill answers instead, ask for this one by name: "use subagent-design
 A good result:
 
 - **The fan-out is justified by one of the four reasons, by name, after the single-loop fix was tried** — or the plan says "one agent" and means it.
-- **A fold plan goes one subagent at a time**, tightly coupled ones first, each kept only if the folded version scores worse on an end-to-end eval run more than once.
+- **A fold plan goes one subagent at a time**, most-used and tightly coupled ones first, each kept only if the folded version scores worse on an end-to-end eval run more than once, with a task per production chain and per rule that must hold.
+- **A fold plan says where each thing goes and who owns it:** skill, tool, a check inside a tool, a lookup, or nothing; one central owner for the system prompt and the end-to-end eval.
 - **Every mission is one sentence with no "and".** Two jobs, two cards.
 - **Every output contract is typed.** A reader could write the JSON schema from the card.
 - **Isolation lines are explicit** — each card says what the agent is denied and why.

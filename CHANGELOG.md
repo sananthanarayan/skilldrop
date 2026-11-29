@@ -8,6 +8,11 @@ cannot ship undocumented.
 Format: `## <version> — <YYYY-MM-DD>`, newest first, one bullet per user-visible change.
 Bullets say what a user can now do, not which files moved.
 
+## 1.21.1 — 2026-11-29
+
+- **`subagent-design` 0.3.0 covers the rest of folding a multi-agent system into one agent** ([RFC-0093](docs/rfcs/0093-agent-design-skills-and-the-router.md)). It now says what the end-to-end eval must contain (a task for every chain of agents that runs together and every rule that must hold, built from the cases you already log), where each thing a subagent held goes (a skill, a tool, a check inside a tool, a lookup, or nothing), and who owns what when several teams contribute. Users with different access levels get a check inside each tool, not an agent each. On fresh blind requests both judges preferred it to the plain agent, in 3 and 4 of 4 pairs.
+- **The `model-router` agent is removed.** Measured against running a skill directly on the session's model, the direct run was preferred in 17 of 18 pairs by each judge, cost less in total and took under half the time. `route.py` still tells you which tier and model a skill needs; pick it with `/model`.
+
 ## 1.21.0 — 2026-11-29
 
 - **Installing a pack from agent-ready-repo now tells you what else the pack carries** ([RFC-0092](docs/rfcs/0092-agentbundle-packs-say-what-they-carry.md)). Its skills often hand work to reviewer agents in the same pack. The install lists them with the command that installs them, or add `--with-agents` to install them in one go: `npx skilldrop-cli install --pack code-intelligence --from https://github.com/eugenelim/agent-ready-repo --project --with-agents`. Hooks, commands and shared libraries aren't installed, and the install now says so instead of leaving a skill quietly incomplete.
