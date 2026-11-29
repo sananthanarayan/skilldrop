@@ -28,7 +28,7 @@ Cursor reads `.cursor/skills/` natively, so the CLI copies the skill there and n
 npx skilldrop-cli install architecture-diagrams --ide cursor
 ```
 
-The skill lands in `.cursor/skills/`, and Cursor uses it when your request matches its description. A `.cursor/rules/architecture-diagrams.mdc` pointer left by skilldrop before 1.19 is removed.
+The skill lands in `.cursor/skills/`, and Cursor uses it when your request matches its description. A `.cursor/rules/architecture-diagrams.mdc` pointer left by skilldrop before 1.20 is removed.
 
 ## Copy a skill into Kiro
 

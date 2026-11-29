@@ -62,7 +62,7 @@ mkdir -p .cursor/skills
 cp -R packs/solution-architect/skills/architecture-diagrams .cursor/skills/
 ```
 
-For every project, use `--dest ~/.cursor/skills`. Versions of skilldrop before 1.19 also wrote a pointer rule at `.cursor/rules/<skill>.mdc`; `install`, `update` and `uninstall` now remove that rule if skilldrop wrote it, and leave any rule you wrote yourself ([RFC-0089](../../docs/rfcs/0089-native-cursor-and-gemini.md)). On a Cursor version too old to read `.cursor/skills/`, update Cursor.
+For every project, use `--dest ~/.cursor/skills`. Versions of skilldrop before 1.20 also wrote a pointer rule at `.cursor/rules/<skill>.mdc`; `install`, `update` and `uninstall` now remove that rule if skilldrop wrote it, and leave any rule you wrote yourself ([RFC-0089](../../docs/rfcs/0089-native-cursor-and-gemini.md)). On a Cursor version too old to read `.cursor/skills/`, update Cursor.
 
 ## Kiro (IDE and CLI)
 
