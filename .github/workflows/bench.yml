@@ -4,7 +4,7 @@
 # (RFC-0095). Here it runs to the end, under a dollar budget, and uploads its results.
 #
 # Needs an ANTHROPIC_API_KEY repository secret, billed at API rates; without it the run prints a
-# notice and passes. Claude Code is installed from .github/tools/bench/package-lock.json, so
+# notice and passes. Claude Code is installed from .github/bench-tools/package-lock.json, so
 # every byte is checked against a hash, and with --ignore-scripts nothing it ships runs at
 # install: the platform package's own binary is called directly.
 name: bench
@@ -54,8 +54,8 @@ jobs:
 
       - name: Install Claude Code, locked by hash
         run: |
-          npm ci --prefix .github/tools/bench --ignore-scripts --no-audit --no-fund
-          echo "$GITHUB_WORKSPACE/.github/tools/bench/node_modules/@anthropic-ai/claude-code-linux-x64" >> "$GITHUB_PATH"
+          npm ci --prefix .github/bench-tools --ignore-scripts --no-audit --no-fund
+          echo "$GITHUB_WORKSPACE/.github/bench-tools/node_modules/@anthropic-ai/claude-code-linux-x64" >> "$GITHUB_PATH"
 
       - name: Run the benchmark
         env:

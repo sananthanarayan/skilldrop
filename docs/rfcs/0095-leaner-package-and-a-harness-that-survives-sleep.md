@@ -38,7 +38,7 @@ hour after it was published; the cause was never confirmed.
 - **A row that failed part-way is counted as an error,** not summarised.
 - **`.github/workflows/bench.yml`** runs the benchmark on a GitHub runner, started by hand,
   under a dollar budget, and uploads the results. Claude Code installs from a hash-locked file
-  in `.github/tools/bench/` with install scripts off. It needs an `ANTHROPIC_API_KEY`
+  in `.github/bench-tools/` with install scripts off. It needs an `ANTHROPIC_API_KEY`
   repository secret and skips with a notice without one.
 
 ## Not verified
