@@ -1,0 +1,92 @@
+# The benchmark, run on a GitHub runner instead of a laptop — started by hand, never a merge gate.
+#
+# A full measurement takes hours. Run from a laptop, it stalls whenever the machine sleeps
+# (RFC-0095). Here it runs to the end, under a dollar budget, and uploads its results.
+#
+# Needs an ANTHROPIC_API_KEY repository secret, billed at API rates; without it the run prints a
+# notice and passes. Claude Code is installed from .github/tools/bench/package-lock.json, so
+# every byte is checked against a hash, and with --ignore-scripts nothing it ships runs at
+# install: the platform package's own binary is called directly.
+name: bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      skills:
+        description: "Comma-separated skill names (blank = every skill)"
+        required: false
+        default: ""
+      loops:
+        description: "Comma-separated loop names, or all (blank = measure skills)"
+        required: false
+        default: ""
+      since:
+        description: "Only held-out evals dated on or after YYYY-MM-DD (blank = every held-out eval)"
+        required: false
+        default: ""
+      trials:
+        description: "Runs per eval per arm"
+        required: false
+        default: "2"
+      budget:
+        description: "Dollar cap for this run"
+        required: false
+        default: "20"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Install Claude Code, locked by hash
+        run: |
+          npm ci --prefix .github/tools/bench --ignore-scripts --no-audit --no-fund
+          echo "$GITHUB_WORKSPACE/.github/tools/bench/node_modules/@anthropic-ai/claude-code-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Run the benchmark
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SKILLS: ${{ inputs.skills }}
+          LOOPS: ${{ inputs.loops }}
+          SINCE: ${{ inputs.since }}
+          TRIALS: ${{ inputs.trials }}
+          BUDGET: ${{ inputs.budget }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "::notice::ANTHROPIC_API_KEY is not set, so the benchmark was skipped."
+            exit 0
+          fi
+          claude --version
+          args=(--backend claude-cli --second-judge claude-opus-5-5 --allow-bash --trials "$TRIALS" --budget "$BUDGET" --out bench-out)
+          if [ -n "${LOOPS:-}" ]; then args+=(--loops "$LOOPS"); fi
+          if [ -n "${SKILLS:-}" ]; then args+=(--skills "$SKILLS"); fi
+          if [ -n "${SINCE:-}" ]; then args+=(--held-out-since "$SINCE"); else args+=(--held-out); fi
+          python3 run_bench.py "${args[@]}" | tee bench-out.md
+          {
+            echo '### Benchmark'
+            sed -n '1,40p' bench-out.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: hashFiles('bench-out/results.json') != ''
+        with:
+          name: bench-results
+          path: |
+            bench-out/
+            bench-out.md
+          retention-days: 90

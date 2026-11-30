@@ -139,15 +139,34 @@ ALLOW_BASH = False  # set from --allow-bash
 VIEWER = os.path.join(ROOT, "packs", "converters", "skills", "file-to-markdown", "scripts", "to_markdown.py")
 
 
+WAIT_SLICE = 15  # seconds between wall-clock checks while a run is in flight
+
+
 def run_group(argv, user, cwd, timeout, env=None):
     """Run argv in its own process group and return its stdout. On timeout the whole group is
     killed: killing only `claude` leaves a command it started (a network call the sandbox never
     answers, say) holding the output pipe open, and the wait for it never ends."""
     p = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                          cwd=cwd, env=env, start_new_session=(os.name != "nt"))
+    # The deadline is on the wall clock, checked in short waits. communicate(timeout=) alone counts
+    # on a clock that stops while a laptop sleeps, so a call cut off by sleep (its connection dead
+    # on wake) sat for hours inside a 15-minute limit.
+    deadline = time.time() + timeout
     try:
-        out, _ = p.communicate(input=user, timeout=timeout)
-        return out
+        try:
+            out, _ = p.communicate(input=user, timeout=min(WAIT_SLICE, timeout))
+            return out
+        except subprocess.TimeoutExpired:
+            pass
+        while True:
+            left = deadline - time.time()
+            if left <= 0:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            try:
+                out, _ = p.communicate(timeout=min(WAIT_SLICE, left))
+                return out
+            except subprocess.TimeoutExpired:
+                continue
     except subprocess.TimeoutExpired:
         if os.name != "nt":
             try:
@@ -1131,7 +1150,10 @@ def summarize_loops(rows, floor, models, labels):
     out = {"kind": "loops", "floor": mean([met(f["grades"]) for f in floor_ok]) if floor_ok else None,
            "models": {}, "loops": []}
     for m in models:
-        done = [r for r in rows if r["model"] == m and "pairwise" in r]
+        # A row that failed part-way (one pair judged, then a call errored) has some keys and not
+        # others; counting it as done crashed the report after every other call had been paid for.
+        done = [r for r in rows if r["model"] == m and "error" not in r and "skipped" not in r
+                and all(key in r for key, _, _ in LOOP_PAIRS)]
         d = {"label": labels[m], "evals": len(by_eval(done, m, lambda r: 0, "loop")), "runs": len(done),
              "loops": len({r["loop"] for r in done}),
              "held_out_evals": len(by_eval([r for r in done if r.get("held_out")], m, lambda r: 0, "loop")),
@@ -1259,6 +1281,19 @@ def write_results(a, rows, floor, summary, md, spent, models, extra_pub):
             json.dump({"date": time.strftime("%Y-%m-%d"), "backend": BACKEND, "judge_model": a.judge_model,
                        "trials": a.trials, **extra_pub, **summary}, f, indent=1)
             f.write("\n")
+
+
+def keep_awake():
+    """On macOS, hold the machine awake for as long as this process lives. A measurement runs for
+    hours, and a sleeping laptop freezes every call in flight and outlives the harness's own
+    limits (RFC-0095). `caffeinate -w` exits with us; elsewhere this does nothing."""
+    if sys.platform != "darwin" or not shutil.which("caffeinate") or os.environ.get("SKILLDROP_BENCH_NO_CAFFEINATE"):
+        return
+    try:
+        subprocess.Popen(["caffeinate", "-dimsu", "-w", str(os.getpid())],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
 
 
 def held_out_filter(evals, a):
@@ -1435,6 +1470,7 @@ def main():
     a = ap.parse_args()
 
     global BACKEND, SECOND_JUDGE, TOOLS_ARM, ALLOW_BASH
+    keep_awake()
     BACKEND, SECOND_JUDGE, TOOLS_ARM, ALLOW_BASH = a.backend, a.second_judge, a.tools_arm, a.allow_bash
     if ALLOW_BASH and BACKEND != "claude-cli":
         sys.exit("--allow-bash needs --backend claude-cli: through the API there is no shell")

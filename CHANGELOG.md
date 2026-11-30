@@ -8,6 +8,10 @@ cannot ship undocumented.
 Format: `## <version> — <YYYY-MM-DD>`, newest first, one bullet per user-visible change.
 Bullets say what a user can now do, not which files moved.
 
+## 1.22.1 — 2026-11-30
+
+- **The npm package is about a third of the size in files** ([RFC-0095](docs/rfcs/0095-leaner-package-and-a-harness-that-survives-sleep.md)). It no longer carries each skill's eval fixtures and eval prompts, which an install never copied anyway: 829 files, down from 2,289. Installing, searching and validating work as before.
+
 ## 1.22.0 — 2026-11-29
 
 - **`agent-loop-design` is retired** ([RFC-0094](docs/rfcs/0094-agent-loop-design-retired.md)). On fresh blind requests it was preferred to the plain agent in 1 of 4 pairs by each judge, and in 1 of 4 again after a revision. Use the `ship-agent` loop, or ask your agent for the loop spec. Installed copies keep working, and `skilldrop outdated` tells you if you have one.

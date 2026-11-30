@@ -187,6 +187,18 @@ class ReadingTest(unittest.TestCase):
         s = run_bench.summarize_loops([r], [], ["m"], {"m": "standard"})
         self.assertEqual(s["loops"][0]["reading"], "mixed")
 
+    def test_a_row_that_failed_part_way_is_counted_as_an_error_not_summarised(self):
+        # A call errored after the first pair was judged: the row has "pairwise" and no
+        # "stages_vs_baseline". Summarising it raised KeyError after the whole run was paid for.
+        good = row("alpha", 1, 4, 2, 1, "loop", "loop", "stages")
+        broken = {k: v for k, v in row("alpha", 2, 4, 2, 1, "loop", "loop", "stages").items()
+                  if k in ("loop", "eval", "model", "trial", "held_out", "arms", "pairwise")}
+        broken["error"] = "claude -p timed out after 900 seconds"
+        s = run_bench.summarize_loops([good, broken], [], ["m"], {"m": "standard"})
+        self.assertEqual(s["models"]["m"]["runs"], 1)
+        self.assertEqual(s["models"]["m"]["errors"], 1)
+        self.assertEqual(len(s["loops"]), 1)
+
     def test_no_held_out_eval_is_called_a_smoke_test(self):
         s = run_bench.summarize_loops([row("alpha", 1, 4, 2, 1, "loop", "loop", "stages", two=False)], [], ["m"],
                                       {"m": "standard"})

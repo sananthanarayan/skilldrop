@@ -52,6 +52,16 @@ updates:
     labels:
       - dependencies
 
+  # Claude Code for the benchmark workflow (.github/tools/bench), locked by hash.
+  - package-ecosystem: npm
+    directory: /.github/tools/bench
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+    labels:
+      - dependencies
+
   - package-ecosystem: pip
     directory: /.github/tools
     schedule:

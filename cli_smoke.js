@@ -192,6 +192,20 @@ check("a pack from an agentbundle catalogue names its agents and what it can't i
   expect(!exists(repo, ".claude", "hooks"), "a hook was installed");
 });
 
+check("the npm package ships no eval fixtures and no eval prompts", () => {
+  // Fixtures are bait on purpose (a script that reads credentials, a base64 line piped to a
+  // shell), and nothing an installed CLI does reads them (RFC-0095). eval_queries.json stays:
+  // search reads it.
+  const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+  const r = spawnSync(npm, ["pack", "--dry-run", "--json"], { cwd: ROOT, encoding: "utf8", shell: process.platform === "win32" });
+  if (r.status !== 0 || !r.stdout) return; // no npm here: the release workflow runs this check too
+  const files = JSON.parse(r.stdout)[0].files.map((f) => f.path);
+  const bad = files.filter((f) => /\/evals\/files\//.test(f) || /\/evals\/evals\.json$/.test(f));
+  expect(!bad.length, `the package would ship ${bad.length} eval file(s), e.g. ${bad.slice(0, 3).join(", ")}`);
+  expect(files.some((f) => /\/evals\/eval_queries\.json$/.test(f)), "eval_queries.json is missing, and search reads it");
+  expect(files.some((f) => f.endsWith("/SKILL.md")), "the package has no skills in it");
+});
+
 check("an older CLI refuses to install once a newer one is out", () => {
   // A throwaway registry in its own process: spawnSync blocks this one, so it couldn't answer.
   const portFile = path.join(TMP, "registry-port");
