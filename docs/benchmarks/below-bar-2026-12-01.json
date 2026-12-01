@@ -1,0 +1,377 @@
+{
+ "date": "2026-12-01",
+ "model": "claude-sonnet-5-5",
+ "judges": [
+  "claude-sonnet-5-5",
+  "claude-opus-5-5"
+ ],
+ "backend": "claude-cli",
+ "trials": 2,
+ "note": "The 52 skills that were below the bar on the one-trial catalogue run of 1 December (latest.json), run a second time on the same held-out evals. Shares are of blind pairs in which each judge preferred the skill (a tie counts half). The run stopped at its dollar cap with 7 of 300 runs skipped and one timed out, so three skills have fewer than four pairs.",
+ "skills": [
+  {
+   "skill": "accessibility-audit",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "agent-adoption-stage",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "agent-config-review",
+   "judge1": 0.5,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "agents-md-generator",
+   "judge1": 0.25,
+   "judge2": 0.25,
+   "pairs": 8,
+   "below_bar": true
+  },
+  {
+   "skill": "ai-readiness-assessment",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "ai-usage-policy",
+   "judge1": 0.333,
+   "judge2": 0.083,
+   "pairs": 12,
+   "below_bar": true
+  },
+  {
+   "skill": "api-contract-draft",
+   "judge1": 0.25,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "architecture-diagrams",
+   "judge1": 0.25,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "brief-intake",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "bug-triage",
+   "judge1": 0.5,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "bundle-size-review",
+   "judge1": 0.25,
+   "judge2": 0.5,
+   "pairs": 12,
+   "below_bar": true
+  },
+  {
+   "skill": "cap-table",
+   "judge1": 0.5,
+   "judge2": 0.5,
+   "pairs": 4,
+   "below_bar": false
+  },
+  {
+   "skill": "capacity-cost-model",
+   "judge1": 0.5,
+   "judge2": 0.5,
+   "pairs": 4,
+   "below_bar": false
+  },
+  {
+   "skill": "cloud-cost-review",
+   "judge1": 0.25,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "council-review",
+   "judge1": 0.25,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "dashboard-spec",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "delivery-metrics-report",
+   "judge1": 0.0,
+   "judge2": 0.5,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "design-doc",
+   "judge1": 0.25,
+   "judge2": 0.167,
+   "pairs": 12,
+   "below_bar": true
+  },
+  {
+   "skill": "design-system-spec",
+   "judge1": 0.0,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "doc-critique",
+   "judge1": 0.25,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "eval-harness-generator",
+   "judge1": 0.0,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "event-contract-draft",
+   "judge1": 0.25,
+   "judge2": 0.125,
+   "pairs": 8,
+   "below_bar": true
+  },
+  {
+   "skill": "furniture-layout",
+   "judge1": 0.273,
+   "judge2": 0.364,
+   "pairs": 11,
+   "below_bar": true
+  },
+  {
+   "skill": "incident-comms",
+   "judge1": 0.75,
+   "judge2": 0.5,
+   "pairs": 12,
+   "below_bar": false
+  },
+  {
+   "skill": "information-architecture",
+   "judge1": 0.5,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "launch-readiness",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "mcp-pairing",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "md-to-confluence",
+   "judge1": 0.25,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "md-to-xlsx",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "migration-plan",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "nfr-spec",
+   "judge1": 0.417,
+   "judge2": 0.667,
+   "pairs": 12,
+   "below_bar": true
+  },
+  {
+   "skill": "okr-cascade",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "postmortem-generator",
+   "judge1": 0.333,
+   "judge2": 0.417,
+   "pairs": 12,
+   "below_bar": true
+  },
+  {
+   "skill": "prd-draft",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "research-plan",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "risk-register",
+   "judge1": 0.0,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "run-of-show",
+   "judge1": 0.625,
+   "judge2": 0.25,
+   "pairs": 8,
+   "below_bar": true
+  },
+  {
+   "skill": "runbook-generator",
+   "judge1": 0.0,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "seating-plan",
+   "judge1": 0.233,
+   "judge2": 0.5,
+   "pairs": 15,
+   "below_bar": true
+  },
+  {
+   "skill": "skill-author",
+   "judge1": 0.0,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "skill-review",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "slo-spec",
+   "judge1": 0.25,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "soc2-evidence-map",
+   "judge1": 0.0,
+   "judge2": 0.5,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "sonar-review",
+   "judge1": 0.25,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "source-synthesis",
+   "judge1": 0.5,
+   "judge2": 0.583,
+   "pairs": 12,
+   "below_bar": false
+  },
+  {
+   "skill": "success-metrics",
+   "judge1": 0.0,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "team-status-report",
+   "judge1": 0.5,
+   "judge2": 0.25,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "threat-model",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 4,
+   "below_bar": true
+  },
+  {
+   "skill": "tool-use-schema-writer",
+   "judge1": 0.25,
+   "judge2": 0.625,
+   "pairs": 8,
+   "below_bar": true
+  },
+  {
+   "skill": "tracker-brief-sync",
+   "judge1": 0.0,
+   "judge2": 0.333,
+   "pairs": 3,
+   "below_bar": true
+  },
+  {
+   "skill": "user-journey-map",
+   "judge1": 0.0,
+   "judge2": 0.0,
+   "pairs": 2,
+   "below_bar": true
+  },
+  {
+   "skill": "ux-writing",
+   "judge1": 0.0,
+   "judge2": 0.5,
+   "pairs": 2,
+   "below_bar": true
+  }
+ ]
+}

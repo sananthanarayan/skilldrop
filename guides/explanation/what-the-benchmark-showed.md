@@ -480,9 +480,9 @@ On 5 November the 11 loops from before 1.3.0 ran the same way, on two held-out e
 
 Every earlier run held a compound command such as `python3 x.py; echo $?` for an approval a
 headless run can't give. On 5 November all 300 held-out evals ran again on standard
-(`claude-sonnet-5-5`) with `--allow-bash`, one trial and two judges, for $87.04. That run is now
-the published one: [`latest.json`](../../docs/benchmarks/latest.json), which the evals page
-renders. The 23 October run it replaces is kept as
+(`claude-sonnet-5-5`) with `--allow-bash`, one trial and two judges, for $87.04. It was the published
+run until 1 December and is kept as
+[`full-sonnet-5-5-2026-11-05.json`](../../docs/benchmarks/full-sonnet-5-5-2026-11-05.json). The 23 October run it replaced is kept as
 [`full-sonnet-5-2026-10-23.json`](../../docs/benchmarks/full-sonnet-5-2026-10-23.json).
 
 | | Assertions met, skill | Without | Preferred blind, judge 1 | Judge 2 |
@@ -637,3 +637,32 @@ folding subagents into one agent loop, and each change was measured on fresh bli
 - **Two pieces of the guidance lost when applied as written:** a ten-task golden set lost to
   replaying a team's own logged cases, and removing a team's planner lost to fixing each
   failure in the design they had.
+
+## The catalogue on 1 December
+
+After 28 skills had been retired and 23 admitted or revised, the page was stale: it still
+listed retired skills and left out the ones admitted since. On 1 December every held-out eval
+ran again on `claude-sonnet-5-5` with scripts free to run, one trial and two judges, for
+$116.69. That run is now the published one:
+[`latest.json`](../../docs/benchmarks/latest.json), which the evals page renders.
+
+| | Assertions met, skill | Without | Preferred blind, judge 1 | Judge 2 |
+|---|---|---|---|---|
+| All 111 skills, 350 evals | 84% | 78% | 48% (43 to 54) | 44% (38 to 49) |
+
+| Per skill | Skills | Preferred, judge 1 | Checks met |
+|---|---|---|---|
+| Skills that ship a script | 50 | 54% | 84% |
+| Skills that are instructions alone | 61 | 36% | 84% |
+
+- **One trial is not enough to judge one skill.** 59 skills met the bar (both judges prefer the
+  skill in at least half its pairs) and 52 did not. Against the 5 November run, 20 of those 52
+  had passed then or been admitted since on two trials, and nine that were below then passed
+  now. Most skills have two pairs per judge in a one-trial run.
+- **A second trial settled it for most.** The 52 ran again on the same evals for $50.46
+  ([`below-bar-2026-12-01.json`](../../docs/benchmarks/below-bar-2026-12-01.json)). Four met
+  the bar over two trials; 48 stayed below it, and 15 of those lost every pair with both
+  judges.
+- **Nothing was retired on this run.** These are the evals each skill already had, not fresh
+  ones, and the rule is one revision and a measurement on new blind requests before a skill
+  goes.

@@ -1,5 +1,5 @@
 {
- "date": "2026-11-05",
+ "date": "2026-12-01",
  "backend": "claude-cli",
  "judge_model": "claude-sonnet-5-5",
  "trials": 1,
@@ -10,20 +10,28 @@
   "behaviour-equivalence",
   "brand-kit",
   "bundle-size-review",
+  "cap-table",
   "cloud-cost-review",
   "codebase-tour",
   "content-design",
   "context-graph",
+  "contract-check",
   "cover-letter",
   "delivery-metrics-report",
   "dependency-upgrade-review",
   "event-contract-draft",
+  "exam-paper-check",
   "feedback-synthesis",
   "figma-diagrams",
   "file-to-markdown",
+  "floor-plan-layout",
+  "furniture-layout",
   "hypothesis-comparison",
   "interactive-diagram",
   "judge-audit",
+  "lease-check",
+  "locale-check",
+  "manuscript-check",
   "md-to-confluence",
   "md-to-docx",
   "md-to-pptx",
@@ -34,6 +42,9 @@
   "resume-tailor",
   "risk-register",
   "rollout-plan",
+  "run-of-show",
+  "seating-plan",
+  "shift-roster",
   "skill-review",
   "slo-spec",
   "source-synthesis",
@@ -41,37 +52,38 @@
   "team-status-report",
   "terraform-plan-review",
   "tracker-brief-sync",
+  "vesting-schedule",
   "web-performance-review"
  ],
  "models": {
   "claude-sonnet-5-5": {
    "label": "standard",
-   "evals": 300,
-   "runs": 300,
-   "skill": 0.8423809523809531,
-   "baseline": 0.7642222222222229,
-   "lift": 0.07815873015873012,
+   "evals": 350,
+   "runs": 350,
+   "skill": 0.8422925170068026,
+   "baseline": 0.7829047619047619,
+   "lift": 0.059387755102040814,
    "lift_ci": [
-    0.05557936507936507,
-    0.09966269841269841
+    0.04164285714285715,
+    0.07857823129251701
    ],
-   "win": 0.44333333333333336,
+   "win": 0.4828571428571429,
    "win_ci": [
-    0.39,
-    0.49666666666666665
+    0.43142857142857144,
+    0.5371428571428571
    ],
    "second_judge": "claude-opus-5-5",
-   "win2": 0.42,
+   "win2": 0.44,
    "win2_ci": [
-    0.36666666666666664,
-    0.4766666666666667
+    0.38857142857142857,
+    0.4942857142857143
    ],
-   "judges_agree": 245,
-   "judges_decided": 298,
-   "cost_skill": 0.08057721200000004,
-   "cost_baseline": 0.059745694666666606,
-   "out_tokens_skill": 3481.0233333333335,
-   "out_tokens_baseline": 2590.0,
+   "judges_agree": 271,
+   "judges_decided": 350,
+   "cost_skill": 0.10354046257142857,
+   "cost_baseline": 0.07109598171428572,
+   "out_tokens_skill": 4555.114285714286,
+   "out_tokens_baseline": 3299.1485714285714,
    "truncated": 0,
    "refused": 0,
    "trial_range": 0.0,
@@ -79,151 +91,131 @@
    "skipped": 0,
    "by_kind": {
     "held_out": {
-     "evals": 300,
+     "evals": 350,
      "skills": 111,
-     "skill": 0.8423809523809531,
-     "baseline": 0.7642222222222229,
-     "lift": 0.07815873015873012,
+     "skill": 0.8422925170068026,
+     "baseline": 0.7829047619047619,
+     "lift": 0.059387755102040814,
      "lift_ci": [
-      0.05557936507936507,
-      0.09966269841269841
+      0.04164285714285715,
+      0.07857823129251701
      ],
-     "win": 0.44333333333333336,
+     "win": 0.4828571428571429,
      "win_ci": [
-      0.39,
-      0.49666666666666665
+      0.43142857142857144,
+      0.5371428571428571
      ],
-     "win2": 0.42,
+     "win2": 0.44,
      "win2_ci": [
-      0.36666666666666664,
-      0.4766666666666667
+      0.38857142857142857,
+      0.4942857142857143
      ]
     }
    }
   }
  },
  "routing": [],
- "floor": 0.14207142857142863,
+ "floor": 0.1266360544217687,
  "skills": [
   {
    "skill": "accessibility-audit",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.6309523809523809,
-   "baseline_met": 0.7023809523809523,
+   "skill_met": 0.7023809523809523,
+   "baseline_met": 0.8452380952380952,
    "preferred": 0.0,
-   "cost_skill": 0.07934019999999999,
-   "cost_baseline": 0.05158975
-  },
-  {
-   "skill": "adr-generator",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.8452380952380952,
-   "baseline_met": 0.7619047619047619,
-   "preferred": 0.5,
-   "cost_skill": 0.0668483,
-   "cost_baseline": 0.0410555
+   "cost_skill": 0.0805538,
+   "cost_baseline": 0.051165850000000006
   },
   {
    "skill": "agent-adoption-stage",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8571428571428571,
+   "skill_met": 0.7857142857142857,
    "baseline_met": 0.7142857142857142,
    "preferred": 0.0,
-   "cost_skill": 0.057496900000000004,
-   "cost_baseline": 0.042016700000000004
+   "cost_skill": 0.07007595,
+   "cost_baseline": 0.0475366
   },
   {
    "skill": "agent-budget",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.6071428571428572,
-   "baseline_met": 0.7619047619047619,
-   "preferred": 0.0,
-   "cost_skill": 0.1127527,
-   "cost_baseline": 0.06839945
+   "skill_met": 0.7738095238095238,
+   "baseline_met": 0.9166666666666667,
+   "preferred": 0.5,
+   "cost_skill": 0.13137565,
+   "cost_baseline": 0.07544115
   },
   {
    "skill": "agent-config-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.875,
+   "skill_met": 0.75,
    "baseline_met": 0.6875,
-   "preferred": 1.0,
-   "cost_skill": 0.10829165,
-   "cost_baseline": 0.0499221
+   "preferred": 0.5,
+   "cost_skill": 0.12288345000000002,
+   "cost_baseline": 0.06448155
   },
   {
    "skill": "agent-incident-response",
    "model": "claude-sonnet-5-5",
    "evals": 4,
-   "skill_met": 0.71875,
-   "baseline_met": 0.5,
-   "preferred": 1.0,
-   "cost_skill": 0.103712675,
-   "cost_baseline": 0.06629375
-  },
-  {
-   "skill": "agent-loop-design",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7857142857142857,
-   "baseline_met": 0.7142857142857143,
-   "preferred": 0.5,
-   "cost_skill": 0.05643105000000001,
-   "cost_baseline": 0.05563335
+   "skill_met": 0.78125,
+   "baseline_met": 0.5625,
+   "preferred": 0.75,
+   "cost_skill": 0.09403837500000001,
+   "cost_baseline": 0.06724959999999999
   },
   {
    "skill": "agent-threat-model",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
+   "skill_met": 0.7738095238095238,
    "baseline_met": 0.9166666666666667,
-   "preferred": 0.5,
-   "cost_skill": 0.0654412,
-   "cost_baseline": 0.038144700000000004
+   "preferred": 1.0,
+   "cost_skill": 0.069121,
+   "cost_baseline": 0.0370343
   },
   {
    "skill": "agents-md-generator",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 1.0,
-   "baseline_met": 0.9166666666666667,
-   "preferred": 0.5,
-   "cost_skill": 0.06831385,
-   "cost_baseline": 0.046850800000000005
+   "evals": 4,
+   "skill_met": 0.9583333333333334,
+   "baseline_met": 0.9583333333333334,
+   "preferred": 0.0,
+   "cost_skill": 0.05587735,
+   "cost_baseline": 0.0489947
   },
   {
    "skill": "ai-adoption-rollout",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7142857142857142,
-   "baseline_met": 0.7142857142857142,
+   "evals": 4,
+   "skill_met": 0.7797619047619048,
+   "baseline_met": 0.8154761904761905,
    "preferred": 0.5,
-   "cost_skill": 0.1164715,
-   "cost_baseline": 0.06836144999999999
+   "cost_skill": 0.10264582500000001,
+   "cost_baseline": 0.076532
   },
   {
    "skill": "ai-readiness-assessment",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.8571428571428571,
-   "baseline_met": 0.8571428571428571,
+   "baseline_met": 0.7857142857142857,
    "preferred": 0.0,
-   "cost_skill": 0.05187465,
-   "cost_baseline": 0.04734105
+   "cost_skill": 0.051972050000000006,
+   "cost_baseline": 0.04368655
   },
   {
    "skill": "ai-usage-policy",
    "model": "claude-sonnet-5-5",
    "evals": 6,
    "skill_met": 0.8958333333333334,
-   "baseline_met": 0.7589285714285715,
+   "baseline_met": 0.7559523809523809,
    "preferred": 0.16666666666666666,
-   "cost_skill": 0.057124150000000005,
-   "cost_baseline": 0.057315899999999996
+   "cost_skill": 0.05634271666666666,
+   "cost_baseline": 0.055466416666666664
   },
   {
    "skill": "ai-use-case-triage",
@@ -231,129 +223,129 @@
    "evals": 2,
    "skill_met": 0.7738095238095238,
    "baseline_met": 0.7857142857142857,
-   "preferred": 0.0,
-   "cost_skill": 0.06243115,
-   "cost_baseline": 0.04785350000000001
+   "preferred": 0.5,
+   "cost_skill": 0.0670862,
+   "cost_baseline": 0.0469996
   },
   {
    "skill": "api-contract-draft",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.7619047619047619,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.6904761904761905,
    "preferred": 0.0,
-   "cost_skill": 0.15363025,
-   "cost_baseline": 0.07013035
+   "cost_skill": 0.15053225,
+   "cost_baseline": 0.0714577
   },
   {
    "skill": "application-form-answers",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9375,
-   "baseline_met": 0.75,
-   "preferred": 0.5,
-   "cost_skill": 0.05817605,
-   "cost_baseline": 0.04716585
+   "evals": 6,
+   "skill_met": 0.8402777777777778,
+   "baseline_met": 0.7986111111111112,
+   "preferred": 1.0,
+   "cost_skill": 0.0577676,
+   "cost_baseline": 0.04084906666666667
   },
   {
    "skill": "architecture-diagrams",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
+   "skill_met": 0.8571428571428572,
    "baseline_met": 0.9285714285714286,
    "preferred": 0.0,
-   "cost_skill": 0.0464007,
-   "cost_baseline": 0.06361810000000001
-  },
-  {
-   "skill": "audience-profile",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7571428571428571,
-   "baseline_met": 0.5857142857142856,
-   "preferred": 0.5,
-   "cost_skill": 0.04697985,
-   "cost_baseline": 0.0321017
+   "cost_skill": 0.05850074999999999,
+   "cost_baseline": 0.07576915
   },
   {
    "skill": "backlog-triage",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.9285714285714286,
-   "baseline_met": 0.8452380952380952,
-   "preferred": 0.0,
-   "cost_skill": 0.0736237,
-   "cost_baseline": 0.040852299999999994
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.07278085000000001,
+   "cost_baseline": 0.041831900000000005
   },
   {
    "skill": "behaviour-equivalence",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.875,
+   "skill_met": 0.9375,
    "baseline_met": 0.5625,
    "preferred": 1.0,
-   "cost_skill": 0.07151805,
-   "cost_baseline": 0.0595748
+   "cost_skill": 0.08151139999999998,
+   "cost_baseline": 0.05894475
   },
   {
    "skill": "brand-kit",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 1.0,
-   "baseline_met": 0.8,
+   "baseline_met": 0.7285714285714285,
    "preferred": 0.5,
-   "cost_skill": 0.08447995,
-   "cost_baseline": 0.06794385
+   "cost_skill": 0.093352,
+   "cost_baseline": 0.06719130000000001
   },
   {
    "skill": "brief-intake",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7738095238095238,
-   "baseline_met": 0.7619047619047619,
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.9166666666666667,
    "preferred": 0.0,
-   "cost_skill": 0.0489843,
-   "cost_baseline": 0.035071899999999996
+   "cost_skill": 0.05958315,
+   "cost_baseline": 0.0405025
   },
   {
    "skill": "bug-triage",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.8333333333333333,
-   "preferred": 0.0,
-   "cost_skill": 0.058744700000000004,
-   "cost_baseline": 0.04354315
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.8452380952380952,
+   "preferred": 0.5,
+   "cost_skill": 0.0742785,
+   "cost_baseline": 0.038483250000000004
   },
   {
    "skill": "bundle-size-review",
    "model": "claude-sonnet-5-5",
    "evals": 6,
-   "skill_met": 0.75,
+   "skill_met": 0.625,
    "baseline_met": 0.5,
-   "preferred": 0.6666666666666666,
-   "cost_skill": 0.08419428333333333,
-   "cost_baseline": 0.10217426666666667
+   "preferred": 0.3333333333333333,
+   "cost_skill": 0.08814065,
+   "cost_baseline": 0.10080281666666667
   },
   {
    "skill": "business-case",
    "model": "claude-sonnet-5-5",
+   "evals": 4,
+   "skill_met": 0.9226190476190477,
+   "baseline_met": 0.8869047619047619,
+   "preferred": 0.75,
+   "cost_skill": 0.099703825,
+   "cost_baseline": 0.056129824999999994
+  },
+  {
+   "skill": "cap-table",
+   "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 1.0,
-   "preferred": 1.0,
-   "cost_skill": 0.09093105,
-   "cost_baseline": 0.0513485
+   "skill_met": 0.7142857142857142,
+   "baseline_met": 0.7142857142857142,
+   "preferred": 0.5,
+   "cost_skill": 0.08147955,
+   "cost_baseline": 0.063891
   },
   {
    "skill": "capacity-cost-model",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.6428571428571428,
-   "baseline_met": 0.7857142857142857,
-   "preferred": 1.0,
-   "cost_skill": 0.12080835000000001,
-   "cost_baseline": 0.0741216
+   "skill_met": 0.7857142857142857,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.15115225,
+   "cost_baseline": 0.07083374999999999
   },
   {
    "skill": "cloud-cost-review",
@@ -361,19 +353,19 @@
    "evals": 2,
    "skill_met": 0.7857142857142857,
    "baseline_met": 0.5714285714285714,
-   "preferred": 0.5,
-   "cost_skill": 0.11776110000000001,
-   "cost_baseline": 0.05298355
+   "preferred": 0.0,
+   "cost_skill": 0.11529930000000001,
+   "cost_baseline": 0.04898015000000001
   },
   {
    "skill": "codebase-tour",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.875,
-   "baseline_met": 0.625,
-   "preferred": 1.0,
-   "cost_skill": 0.14835985,
-   "cost_baseline": 0.06811489999999999
+   "skill_met": 0.9375,
+   "baseline_met": 0.75,
+   "preferred": 0.5,
+   "cost_skill": 0.14137129999999998,
+   "cost_baseline": 0.07304545
   },
   {
    "skill": "content-design",
@@ -381,139 +373,149 @@
    "evals": 2,
    "skill_met": 0.9166666666666667,
    "baseline_met": 0.8333333333333333,
-   "preferred": 0.0,
-   "cost_skill": 0.0685297,
-   "cost_baseline": 0.042193499999999995
+   "preferred": 0.5,
+   "cost_skill": 0.07652935,
+   "cost_baseline": 0.0374929
   },
   {
    "skill": "context-graph",
    "model": "claude-sonnet-5-5",
    "evals": 14,
-   "skill_met": 0.7716836734693876,
-   "baseline_met": 0.7206632653061226,
-   "preferred": 0.5714285714285714,
-   "cost_skill": 0.07078871428571427,
-   "cost_baseline": 0.05691462857142857
+   "skill_met": 0.7844387755102041,
+   "baseline_met": 0.6543367346938777,
+   "preferred": 0.6428571428571429,
+   "cost_skill": 0.06931792857142857,
+   "cost_baseline": 0.057952357142857146
+  },
+  {
+   "skill": "contract-check",
+   "model": "claude-sonnet-5-5",
+   "evals": 2,
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 0.8571428571428571,
+   "preferred": 1.0,
+   "cost_skill": 0.0878136,
+   "cost_baseline": 0.0536161
   },
   {
    "skill": "council-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7142857142857143,
-   "baseline_met": 0.6428571428571428,
+   "skill_met": 0.7142857142857142,
+   "baseline_met": 0.7142857142857143,
    "preferred": 0.5,
-   "cost_skill": 0.06335595,
-   "cost_baseline": 0.040070600000000005
+   "cost_skill": 0.07396559999999999,
+   "cost_baseline": 0.04347035
   },
   {
    "skill": "cover-letter",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.8571428571428571,
+   "skill_met": 1.0,
+   "baseline_met": 0.7857142857142857,
    "preferred": 0.5,
-   "cost_skill": 0.07398605,
-   "cost_baseline": 0.048563
+   "cost_skill": 0.07318425,
+   "cost_baseline": 0.04742905
   },
   {
    "skill": "dashboard-spec",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8333333333333333,
-   "baseline_met": 0.8452380952380952,
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.9285714285714286,
    "preferred": 0.0,
-   "cost_skill": 0.0803249,
-   "cost_baseline": 0.05847714999999999
+   "cost_skill": 0.0907933,
+   "cost_baseline": 0.0637204
   },
   {
    "skill": "data-contract",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.7619047619047619,
-   "preferred": 0.5,
-   "cost_skill": 0.0813249,
-   "cost_baseline": 0.04467195
+   "evals": 4,
+   "skill_met": 0.9226190476190477,
+   "baseline_met": 0.875,
+   "preferred": 0.75,
+   "cost_skill": 0.07992579999999999,
+   "cost_baseline": 0.051019675
   },
   {
    "skill": "decision-log",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7571428571428571,
-   "baseline_met": 0.8285714285714285,
-   "preferred": 0.0,
-   "cost_skill": 0.0364139,
-   "cost_baseline": 0.0307093
+   "skill_met": 0.8571428571428572,
+   "baseline_met": 0.8571428571428572,
+   "preferred": 0.5,
+   "cost_skill": 0.0399016,
+   "cost_baseline": 0.02919765
   },
   {
    "skill": "delivery-metrics-report",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7738095238095238,
-   "baseline_met": 0.7023809523809523,
-   "preferred": 0.5,
-   "cost_skill": 0.0804052,
-   "cost_baseline": 0.0584545
+   "skill_met": 0.6904761904761905,
+   "baseline_met": 0.6309523809523809,
+   "preferred": 0.0,
+   "cost_skill": 0.060604099999999994,
+   "cost_baseline": 0.05056315000000001
   },
   {
    "skill": "dependency-upgrade-review",
    "model": "claude-sonnet-5-5",
    "evals": 4,
-   "skill_met": 0.78125,
-   "baseline_met": 0.5625,
+   "skill_met": 0.84375,
+   "baseline_met": 0.625,
    "preferred": 0.75,
-   "cost_skill": 0.09033669999999999,
-   "cost_baseline": 0.063855225
+   "cost_skill": 0.09500995,
+   "cost_baseline": 0.0623797
   },
   {
    "skill": "design-doc",
    "model": "claude-sonnet-5-5",
    "evals": 6,
    "skill_met": 0.9047619047619048,
-   "baseline_met": 0.8422619047619047,
-   "preferred": 0.5,
-   "cost_skill": 0.08241295,
-   "cost_baseline": 0.07394503333333334
+   "baseline_met": 0.8660714285714285,
+   "preferred": 0.16666666666666666,
+   "cost_skill": 0.07751158333333333,
+   "cost_baseline": 0.07309991666666667
   },
   {
    "skill": "design-system-spec",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.6785714285714286,
-   "preferred": 0.5,
-   "cost_skill": 0.08300835,
-   "cost_baseline": 0.059232650000000005
+   "skill_met": 0.6785714285714286,
+   "baseline_met": 0.6666666666666666,
+   "preferred": 0.0,
+   "cost_skill": 0.09261989999999999,
+   "cost_baseline": 0.0633213
   },
   {
    "skill": "devils-advocate",
    "model": "claude-sonnet-5-5",
    "evals": 6,
-   "skill_met": 0.8492063492063493,
-   "baseline_met": 0.7767857142857143,
-   "preferred": 0.6666666666666666,
-   "cost_skill": 0.06294135000000001,
-   "cost_baseline": 0.04118803333333333
+   "skill_met": 0.9007936507936508,
+   "baseline_met": 0.873015873015873,
+   "preferred": 1.0,
+   "cost_skill": 0.0669183,
+   "cost_baseline": 0.04522148333333333
   },
   {
    "skill": "doc-critique",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.9285714285714286,
-   "preferred": 0.0,
-   "cost_skill": 0.05411105,
-   "cost_baseline": 0.03211795
+   "skill_met": 0.8571428571428572,
+   "baseline_met": 1.0,
+   "preferred": 0.5,
+   "cost_skill": 0.0563844,
+   "cost_baseline": 0.032289649999999996
   },
   {
    "skill": "dpia",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8452380952380952,
+   "skill_met": 0.9166666666666667,
    "baseline_met": 0.8333333333333333,
-   "preferred": 0.0,
-   "cost_skill": 0.12665140000000003,
-   "cost_baseline": 0.09315785000000001
+   "preferred": 1.0,
+   "cost_skill": 0.1128152,
+   "cost_baseline": 0.08693429999999999
   },
   {
    "skill": "eval-harness-generator",
@@ -521,159 +523,209 @@
    "evals": 2,
    "skill_met": 0.9285714285714286,
    "baseline_met": 0.9285714285714286,
-   "preferred": 0.5,
-   "cost_skill": 0.0717151,
-   "cost_baseline": 0.06359214999999999
+   "preferred": 0.0,
+   "cost_skill": 0.07230215,
+   "cost_baseline": 0.06327864999999999
   },
   {
    "skill": "event-contract-draft",
    "model": "claude-sonnet-5-5",
    "evals": 4,
-   "skill_met": 0.8125,
+   "skill_met": 0.59375,
    "baseline_met": 0.65625,
-   "preferred": 0.25,
-   "cost_skill": 0.257719075,
-   "cost_baseline": 0.10322074999999999
+   "preferred": 0.5,
+   "cost_skill": 0.26813525000000005,
+   "cost_baseline": 0.10527837500000001
   },
   {
-   "skill": "exec-summary",
+   "skill": "exam-paper-check",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7571428571428571,
-   "baseline_met": 0.7,
+   "evals": 4,
+   "skill_met": 0.8928571428571428,
+   "baseline_met": 0.8214285714285714,
    "preferred": 0.5,
-   "cost_skill": 0.051467700000000005,
-   "cost_baseline": 0.04457095
+   "cost_skill": 0.10904267499999999,
+   "cost_baseline": 0.0574696
   },
   {
    "skill": "feature-implement-loop",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.8452380952380952,
-   "baseline_met": 0.9285714285714286,
+   "baseline_met": 0.8452380952380952,
    "preferred": 0.5,
-   "cost_skill": 0.07893349999999999,
-   "cost_baseline": 0.06185759999999999
+   "cost_skill": 0.07419165,
+   "cost_baseline": 0.0541031
   },
   {
    "skill": "feedback-synthesis",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 1.0,
-   "baseline_met": 0.875,
+   "baseline_met": 0.8125,
    "preferred": 1.0,
-   "cost_skill": 0.24484475,
-   "cost_baseline": 0.0897955
+   "cost_skill": 0.31354625,
+   "cost_baseline": 0.0967649
   },
   {
    "skill": "figma-diagrams",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.9166666666666667,
-   "baseline_met": 0.8333333333333334,
+   "baseline_met": 0.75,
    "preferred": 0.5,
-   "cost_skill": 0.04651995,
-   "cost_baseline": 0.039107199999999995
+   "cost_skill": 0.0473866,
+   "cost_baseline": 0.04093305
   },
   {
    "skill": "file-to-markdown",
    "model": "claude-sonnet-5-5",
    "evals": 4,
-   "skill_met": 0.7931547619047619,
-   "baseline_met": 0.8392857142857143,
-   "preferred": 0.25,
-   "cost_skill": 0.0512185,
-   "cost_baseline": 0.060597225
+   "skill_met": 0.9375,
+   "baseline_met": 0.7410714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.052718975,
+   "cost_baseline": 0.06402655
+  },
+  {
+   "skill": "floor-plan-layout",
+   "model": "claude-sonnet-5-5",
+   "evals": 2,
+   "skill_met": 0.6904761904761905,
+   "baseline_met": 0.6309523809523809,
+   "preferred": 1.0,
+   "cost_skill": 0.1568551,
+   "cost_baseline": 0.1857497
+  },
+  {
+   "skill": "furniture-layout",
+   "model": "claude-sonnet-5-5",
+   "evals": 6,
+   "skill_met": 0.7440476190476191,
+   "baseline_met": 0.8482142857142857,
+   "preferred": 0.16666666666666666,
+   "cost_skill": 0.4445739166666667,
+   "cost_baseline": 0.30249370000000003
   },
   {
    "skill": "guide-builder",
    "model": "claude-sonnet-5-5",
-   "evals": 6,
-   "skill_met": 1.0,
-   "baseline_met": 0.7996031746031745,
-   "preferred": 0.5,
-   "cost_skill": 0.04942658333333333,
-   "cost_baseline": 0.04958528333333334
+   "evals": 8,
+   "skill_met": 0.9300595238095238,
+   "baseline_met": 0.8110119047619048,
+   "preferred": 0.625,
+   "cost_skill": 0.046657075,
+   "cost_baseline": 0.045294
   },
   {
    "skill": "hypothesis-comparison",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.75,
-   "baseline_met": 0.9285714285714286,
-   "preferred": 0.0,
-   "cost_skill": 0.08817425,
-   "cost_baseline": 0.03450425
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.6785714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.0869901,
+   "cost_baseline": 0.0362569
   },
   {
    "skill": "incident-comms",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.9166666666666667,
-   "preferred": 0.5,
-   "cost_skill": 0.0502183,
-   "cost_baseline": 0.0388948
+   "evals": 6,
+   "skill_met": 0.8650793650793651,
+   "baseline_met": 0.8373015873015873,
+   "preferred": 0.8333333333333334,
+   "cost_skill": 0.048185933333333326,
+   "cost_baseline": 0.03498813333333333
   },
   {
    "skill": "information-architecture",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.8452380952380952,
-   "baseline_met": 0.9285714285714286,
-   "preferred": 0.0,
-   "cost_skill": 0.09027010000000002,
-   "cost_baseline": 0.04327645
+   "baseline_met": 0.9166666666666667,
+   "preferred": 0.5,
+   "cost_skill": 0.11280295,
+   "cost_baseline": 0.042334750000000004
   },
   {
    "skill": "interactive-diagram",
    "model": "claude-sonnet-5-5",
    "evals": 10,
-   "skill_met": 0.7375,
-   "baseline_met": 0.7125,
-   "preferred": 0.7,
-   "cost_skill": 0.12315365999999998,
-   "cost_baseline": 0.14938493
+   "skill_met": 0.825,
+   "baseline_met": 0.725,
+   "preferred": 0.5,
+   "cost_skill": 0.14253822,
+   "cost_baseline": 0.16096258000000002
   },
   {
    "skill": "job-fit-analysis",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.9285714285714286,
-   "baseline_met": 0.7321428571428572,
-   "preferred": 0.5,
-   "cost_skill": 0.0487557,
-   "cost_baseline": 0.03628445
+   "baseline_met": 0.7857142857142857,
+   "preferred": 1.0,
+   "cost_skill": 0.0497394,
+   "cost_baseline": 0.036376
   },
   {
    "skill": "judge-audit",
    "model": "claude-sonnet-5-5",
    "evals": 10,
-   "skill_met": 0.7589285714285714,
-   "baseline_met": 0.6196428571428572,
-   "preferred": 0.8,
-   "cost_skill": 0.077174,
-   "cost_baseline": 0.06426409
+   "skill_met": 0.6571428571428571,
+   "baseline_met": 0.6321428571428571,
+   "preferred": 0.6,
+   "cost_skill": 0.08523603,
+   "cost_baseline": 0.061125019999999995
   },
   {
    "skill": "launch-readiness",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8452380952380952,
+   "skill_met": 0.7738095238095238,
    "baseline_met": 0.7619047619047619,
    "preferred": 0.0,
-   "cost_skill": 0.04698215,
-   "cost_baseline": 0.0344545
+   "cost_skill": 0.049113649999999995,
+   "cost_baseline": 0.03529645
+  },
+  {
+   "skill": "lease-check",
+   "model": "claude-sonnet-5-5",
+   "evals": 2,
+   "skill_met": 0.8571428571428572,
+   "baseline_met": 0.7857142857142857,
+   "preferred": 1.0,
+   "cost_skill": 0.13903635,
+   "cost_baseline": 0.059424199999999996
   },
   {
    "skill": "llm-eval-harness",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7142857142857143,
-   "baseline_met": 0.7857142857142857,
+   "skill_met": 0.8571428571428572,
+   "baseline_met": 0.8571428571428571,
    "preferred": 0.5,
-   "cost_skill": 0.07087349999999999,
-   "cost_baseline": 0.0430596
+   "cost_skill": 0.06823345,
+   "cost_baseline": 0.04556835
+  },
+  {
+   "skill": "locale-check",
+   "model": "claude-sonnet-5-5",
+   "evals": 4,
+   "skill_met": 0.8125,
+   "baseline_met": 0.78125,
+   "preferred": 0.75,
+   "cost_skill": 0.107028275,
+   "cost_baseline": 0.098946275
+  },
+  {
+   "skill": "manuscript-check",
+   "model": "claude-sonnet-5-5",
+   "evals": 4,
+   "skill_met": 0.8928571428571428,
+   "baseline_met": 0.7857142857142857,
+   "preferred": 0.75,
+   "cost_skill": 0.0750524,
+   "cost_baseline": 0.058353449999999994
   },
   {
    "skill": "mcp-pairing",
@@ -682,78 +734,78 @@
    "skill_met": 0.875,
    "baseline_met": 0.6875,
    "preferred": 0.0,
-   "cost_skill": 0.10499045,
-   "cost_baseline": 0.058354350000000006
+   "cost_skill": 0.11691664999999998,
+   "cost_baseline": 0.05843335
   },
   {
    "skill": "md-to-confluence",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9375,
-   "baseline_met": 0.5625,
+   "skill_met": 0.6875,
+   "baseline_met": 0.625,
    "preferred": 0.5,
-   "cost_skill": 0.0803537,
-   "cost_baseline": 0.05758805
+   "cost_skill": 0.08141775,
+   "cost_baseline": 0.0562375
   },
   {
    "skill": "md-to-docx",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 1.0,
-   "baseline_met": 0.5714285714285714,
-   "preferred": 1.0,
-   "cost_skill": 0.06508694999999999,
-   "cost_baseline": 0.1845969
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.0717285,
+   "cost_baseline": 0.12229704999999999
   },
   {
    "skill": "md-to-pptx",
    "model": "claude-sonnet-5-5",
    "evals": 4,
-   "skill_met": 0.875,
-   "baseline_met": 0.53125,
-   "preferred": 0.5,
-   "cost_skill": 0.05924404999999999,
-   "cost_baseline": 0.09597694999999999
+   "skill_met": 0.84375,
+   "baseline_met": 0.5,
+   "preferred": 0.75,
+   "cost_skill": 0.06315235,
+   "cost_baseline": 0.095649425
   },
   {
    "skill": "md-to-xlsx",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 1.0,
-   "baseline_met": 0.9285714285714286,
-   "preferred": 0.5,
-   "cost_skill": 0.0595281,
-   "cost_baseline": 0.07958785
+   "baseline_met": 1.0,
+   "preferred": 0.0,
+   "cost_skill": 0.0569558,
+   "cost_baseline": 0.0901846
   },
   {
    "skill": "migration-plan",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.7738095238095238,
+   "skill_met": 0.6904761904761905,
+   "baseline_met": 0.6904761904761905,
    "preferred": 0.0,
-   "cost_skill": 0.06795675,
-   "cost_baseline": 0.05554145
+   "cost_skill": 0.0674563,
+   "cost_baseline": 0.054830000000000004
   },
   {
    "skill": "nfr-spec",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.8452380952380952,
-   "baseline_met": 0.6071428571428572,
-   "preferred": 0.5,
-   "cost_skill": 0.07601015,
-   "cost_baseline": 0.05569315
+   "evals": 6,
+   "skill_met": 0.8373015873015873,
+   "baseline_met": 0.6984126984126985,
+   "preferred": 0.16666666666666666,
+   "cost_skill": 0.14375496666666668,
+   "cost_baseline": 0.07233245
   },
   {
    "skill": "observability-plan",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.8333333333333333,
+   "evals": 4,
+   "skill_met": 0.8869047619047619,
+   "baseline_met": 0.8869047619047619,
    "preferred": 0.5,
-   "cost_skill": 0.08291585,
-   "cost_baseline": 0.06680219999999999
+   "cost_skill": 0.10589505,
+   "cost_baseline": 0.07521167499999999
   },
   {
    "skill": "okr-cascade",
@@ -762,38 +814,28 @@
    "skill_met": 0.8452380952380952,
    "baseline_met": 0.7738095238095238,
    "preferred": 0.0,
-   "cost_skill": 0.07950205,
-   "cost_baseline": 0.05693975
+   "cost_skill": 0.0717711,
+   "cost_baseline": 0.05787965
   },
   {
    "skill": "output-hygiene",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8452380952380952,
-   "baseline_met": 0.9166666666666667,
-   "preferred": 1.0,
-   "cost_skill": 0.04830340000000001,
-   "cost_baseline": 0.03805955
+   "skill_met": 0.9285714285714286,
+   "baseline_met": 1.0,
+   "preferred": 0.5,
+   "cost_skill": 0.06169885,
+   "cost_baseline": 0.0364072
   },
   {
    "skill": "postmortem-generator",
    "model": "claude-sonnet-5-5",
    "evals": 6,
-   "skill_met": 0.9513888888888888,
-   "baseline_met": 0.8273809523809524,
+   "skill_met": 0.9305555555555555,
+   "baseline_met": 0.8511904761904762,
    "preferred": 0.3333333333333333,
-   "cost_skill": 0.06466338333333334,
-   "cost_baseline": 0.05815583333333333
-  },
-  {
-   "skill": "pr-description-writer",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.8452380952380952,
-   "baseline_met": 0.8452380952380952,
-   "preferred": 0.5,
-   "cost_skill": 0.04463515,
-   "cost_baseline": 0.0325718
+   "cost_skill": 0.06927351666666666,
+   "cost_baseline": 0.060486116666666666
   },
   {
    "skill": "prd-draft",
@@ -802,78 +844,58 @@
    "skill_met": 0.8452380952380952,
    "baseline_met": 0.8452380952380952,
    "preferred": 0.0,
-   "cost_skill": 0.069921,
-   "cost_baseline": 0.05328835
+   "cost_skill": 0.0917827,
+   "cost_baseline": 0.0539269
   },
   {
    "skill": "pre-merge-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.9285714285714286,
+   "skill_met": 0.8571428571428571,
+   "baseline_met": 0.7857142857142857,
    "preferred": 0.5,
-   "cost_skill": 0.0514383,
-   "cost_baseline": 0.04087205000000001
-  },
-  {
-   "skill": "prfaq",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.8333333333333333,
-   "baseline_met": 0.9166666666666667,
-   "preferred": 0.5,
-   "cost_skill": 0.06336765,
-   "cost_baseline": 0.05150364999999999
+   "cost_skill": 0.0513081,
+   "cost_baseline": 0.0378603
   },
   {
    "skill": "prompt-caching-advisor",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.8,
-   "baseline_met": 0.6333333333333333,
+   "baseline_met": 0.7166666666666667,
    "preferred": 0.5,
-   "cost_skill": 0.047075950000000005,
-   "cost_baseline": 0.03411095
+   "cost_skill": 0.0505342,
+   "cost_baseline": 0.04231525
   },
   {
    "skill": "refactor-plan",
    "model": "claude-sonnet-5-5",
-   "evals": 4,
-   "skill_met": 0.84375,
-   "baseline_met": 0.53125,
-   "preferred": 1.0,
-   "cost_skill": 0.16398485,
-   "cost_baseline": 0.098248775
-  },
-  {
-   "skill": "release-notes",
-   "model": "claude-sonnet-5-5",
    "evals": 6,
-   "skill_met": 0.9285714285714285,
-   "baseline_met": 0.8363095238095237,
+   "skill_met": 0.7847222222222222,
+   "baseline_met": 0.6815476190476191,
    "preferred": 0.8333333333333334,
-   "cost_skill": 0.03927415,
-   "cost_baseline": 0.03602495
+   "cost_skill": 0.15619745,
+   "cost_baseline": 0.0900842
   },
   {
    "skill": "rendering-strategy",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 1.0,
-   "baseline_met": 0.9375,
-   "preferred": 0.0,
-   "cost_skill": 0.11603675,
-   "cost_baseline": 0.0626658
+   "skill_met": 0.875,
+   "baseline_met": 0.875,
+   "preferred": 1.0,
+   "cost_skill": 0.1035491,
+   "cost_baseline": 0.0679893
   },
   {
    "skill": "requirements-interview",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 1.0,
-   "baseline_met": 1.0,
+   "skill_met": 0.9166666666666667,
+   "baseline_met": 0.7857142857142857,
    "preferred": 0.5,
-   "cost_skill": 0.081692,
-   "cost_baseline": 0.05016635
+   "cost_skill": 0.085087,
+   "cost_baseline": 0.0537374
   },
   {
    "skill": "research-plan",
@@ -882,88 +904,88 @@
    "skill_met": 0.7142857142857142,
    "baseline_met": 0.9285714285714286,
    "preferred": 0.0,
-   "cost_skill": 0.0772137,
-   "cost_baseline": 0.04688495
+   "cost_skill": 0.0787968,
+   "cost_baseline": 0.05006185
   },
   {
    "skill": "resume-tailor",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 1.0,
-   "baseline_met": 0.9375,
+   "baseline_met": 1.0,
    "preferred": 1.0,
-   "cost_skill": 0.0680674,
-   "cost_baseline": 0.0442983
-  },
-  {
-   "skill": "reverse-architecture",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.8571428571428572,
-   "preferred": 0.5,
-   "cost_skill": 0.05249829999999999,
-   "cost_baseline": 0.04385535
+   "cost_skill": 0.06744245,
+   "cost_baseline": 0.0445428
   },
   {
    "skill": "risk-register",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9166666666666667,
-   "baseline_met": 0.8333333333333333,
+   "skill_met": 0.75,
+   "baseline_met": 0.7619047619047619,
    "preferred": 0.0,
-   "cost_skill": 0.13952595,
-   "cost_baseline": 0.06564224999999999
-  },
-  {
-   "skill": "role-shortlist",
-   "model": "claude-sonnet-5-5",
-   "evals": 4,
-   "skill_met": 0.9017857142857143,
-   "baseline_met": 0.7678571428571428,
-   "preferred": 0.5,
-   "cost_skill": 0.043628425,
-   "cost_baseline": 0.03765595
+   "cost_skill": 0.1522691,
+   "cost_baseline": 0.0700153
   },
   {
    "skill": "rollout-plan",
    "model": "claude-sonnet-5-5",
    "evals": 4,
-   "skill_met": 0.875,
-   "baseline_met": 0.65625,
-   "preferred": 0.5,
-   "cost_skill": 0.18841570000000002,
-   "cost_baseline": 0.091961475
+   "skill_met": 0.9375,
+   "baseline_met": 0.625,
+   "preferred": 1.0,
+   "cost_skill": 0.184309175,
+   "cost_baseline": 0.07622185000000001
+  },
+  {
+   "skill": "run-of-show",
+   "model": "claude-sonnet-5-5",
+   "evals": 4,
+   "skill_met": 0.84375,
+   "baseline_met": 0.875,
+   "preferred": 0.75,
+   "cost_skill": 0.251716,
+   "cost_baseline": 0.2054395
   },
   {
    "skill": "runbook-generator",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9166666666666667,
+   "skill_met": 1.0,
    "baseline_met": 1.0,
-   "preferred": 0.5,
-   "cost_skill": 0.07757385,
-   "cost_baseline": 0.06300305
+   "preferred": 0.0,
+   "cost_skill": 0.08088709999999999,
+   "cost_baseline": 0.058736800000000006
+  },
+  {
+   "skill": "seating-plan",
+   "model": "claude-sonnet-5-5",
+   "evals": 8,
+   "skill_met": 0.90625,
+   "baseline_met": 0.890625,
+   "preferred": 0.25,
+   "cost_skill": 0.2088329375,
+   "cost_baseline": 0.1305567375
   },
   {
    "skill": "security-questionnaire-response",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.8333333333333333,
-   "baseline_met": 0.5952380952380952,
+   "baseline_met": 0.9166666666666667,
    "preferred": 1.0,
-   "cost_skill": 0.06984455,
-   "cost_baseline": 0.04852279999999999
+   "cost_skill": 0.07124255,
+   "cost_baseline": 0.048097
   },
   {
-   "skill": "service-blueprint",
+   "skill": "shift-roster",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9166666666666667,
-   "baseline_met": 0.8333333333333333,
-   "preferred": 0.5,
-   "cost_skill": 0.08360065,
-   "cost_baseline": 0.03812095
+   "evals": 6,
+   "skill_met": 0.9583333333333334,
+   "baseline_met": 0.9791666666666666,
+   "preferred": 0.6666666666666666,
+   "cost_skill": 0.3642475166666667,
+   "cost_baseline": 0.16635131666666667
   },
   {
    "skill": "skill-author",
@@ -972,228 +994,208 @@
    "skill_met": 1.0,
    "baseline_met": 0.9166666666666667,
    "preferred": 0.0,
-   "cost_skill": 0.1582548,
-   "cost_baseline": 0.05920565
+   "cost_skill": 0.17945845,
+   "cost_baseline": 0.06569844999999999
   },
   {
    "skill": "skill-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9166666666666667,
-   "baseline_met": 0.8452380952380952,
-   "preferred": 0.5,
-   "cost_skill": 0.04616375,
-   "cost_baseline": 0.0323668
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.0,
+   "cost_skill": 0.04740445,
+   "cost_baseline": 0.03162075
   },
   {
    "skill": "slide-outliner",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.7285714285714285,
-   "preferred": 0.5,
-   "cost_skill": 0.056176199999999996,
-   "cost_baseline": 0.0370148
+   "evals": 4,
+   "skill_met": 0.9642857142857143,
+   "baseline_met": 0.8142857142857143,
+   "preferred": 0.75,
+   "cost_skill": 0.054634325,
+   "cost_baseline": 0.03989275
   },
   {
    "skill": "slo-spec",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.8125,
-   "baseline_met": 0.75,
-   "preferred": 0.0,
-   "cost_skill": 0.14634195,
-   "cost_baseline": 0.1529799
+   "baseline_met": 0.8125,
+   "preferred": 0.5,
+   "cost_skill": 0.14154044999999998,
+   "cost_baseline": 0.10593565
   },
   {
    "skill": "soc2-evidence-map",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.6071428571428572,
-   "baseline_met": 0.75,
+   "skill_met": 0.6666666666666666,
+   "baseline_met": 0.6666666666666666,
    "preferred": 0.0,
-   "cost_skill": 0.12423165,
-   "cost_baseline": 0.0616533
-  },
-  {
-   "skill": "sonar-onboard",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9166666666666667,
-   "baseline_met": 0.75,
-   "preferred": 0.5,
-   "cost_skill": 0.09535779999999999,
-   "cost_baseline": 0.05139065000000001
+   "cost_skill": 0.13305499999999998,
+   "cost_baseline": 0.0648225
   },
   {
    "skill": "sonar-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8452380952380952,
-   "baseline_met": 0.8333333333333333,
-   "preferred": 0.5,
-   "cost_skill": 0.0498029,
-   "cost_baseline": 0.03252265
+   "skill_met": 0.7619047619047619,
+   "baseline_met": 0.7619047619047619,
+   "preferred": 0.0,
+   "cost_skill": 0.0492175,
+   "cost_baseline": 0.0329729
   },
   {
    "skill": "source-synthesis",
    "model": "claude-sonnet-5-5",
    "evals": 6,
-   "skill_met": 0.7857142857142857,
-   "baseline_met": 0.7886904761904763,
-   "preferred": 0.6666666666666666,
-   "cost_skill": 0.051906633333333334,
-   "cost_baseline": 0.0560568
+   "skill_met": 0.8065476190476191,
+   "baseline_met": 0.7648809523809524,
+   "preferred": 0.5,
+   "cost_skill": 0.05656518333333333,
+   "cost_baseline": 0.05560266666666667
   },
   {
    "skill": "sql-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8452380952380952,
+   "skill_met": 0.7738095238095238,
    "baseline_met": 0.9285714285714286,
-   "preferred": 0.0,
-   "cost_skill": 0.0731399,
-   "cost_baseline": 0.04096995
-  },
-  {
-   "skill": "strategy-analysis",
-   "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.8452380952380952,
    "preferred": 0.5,
-   "cost_skill": 0.051924200000000004,
-   "cost_baseline": 0.0329901
+   "cost_skill": 0.07720935,
+   "cost_baseline": 0.03809175
   },
   {
    "skill": "subagent-design",
    "model": "claude-sonnet-5-5",
-   "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.7738095238095238,
-   "preferred": 0.0,
-   "cost_skill": 0.0497434,
-   "cost_baseline": 0.056454300000000006
+   "evals": 6,
+   "skill_met": 0.9047619047619048,
+   "baseline_met": 0.8055555555555555,
+   "preferred": 0.5,
+   "cost_skill": 0.05797123333333334,
+   "cost_baseline": 0.04774495
   },
   {
    "skill": "success-metrics",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8571428571428571,
-   "baseline_met": 0.7857142857142857,
+   "skill_met": 0.7857142857142857,
+   "baseline_met": 0.6428571428571428,
    "preferred": 0.0,
-   "cost_skill": 0.0528874,
-   "cost_baseline": 0.0327089
+   "cost_skill": 0.0559124,
+   "cost_baseline": 0.0343274
   },
   {
    "skill": "team-status-report",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.9285714285714286,
-   "baseline_met": 0.7857142857142857,
-   "preferred": 0.0,
-   "cost_skill": 0.057252599999999994,
-   "cost_baseline": 0.0339321
+   "baseline_met": 0.9285714285714286,
+   "preferred": 0.5,
+   "cost_skill": 0.05231490000000001,
+   "cost_baseline": 0.031884
   },
   {
    "skill": "tech-debt-register",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8571428571428571,
-   "baseline_met": 1.0,
-   "preferred": 0.0,
-   "cost_skill": 0.08216375000000001,
-   "cost_baseline": 0.0445354
+   "skill_met": 0.7857142857142857,
+   "baseline_met": 0.8571428571428571,
+   "preferred": 0.5,
+   "cost_skill": 0.07744410000000002,
+   "cost_baseline": 0.0470013
   },
   {
    "skill": "terraform-module",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.8452380952380952,
-   "preferred": 0.5,
-   "cost_skill": 0.13955104999999998,
-   "cost_baseline": 0.0588013
+   "skill_met": 1.0,
+   "baseline_met": 0.9166666666666667,
+   "preferred": 1.0,
+   "cost_skill": 0.13147195,
+   "cost_baseline": 0.0638865
   },
   {
    "skill": "terraform-plan-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.5357142857142857,
+   "skill_met": 0.6904761904761905,
    "baseline_met": 0.7738095238095238,
    "preferred": 0.5,
-   "cost_skill": 0.044519500000000004,
-   "cost_baseline": 0.0288524
+   "cost_skill": 0.03981865,
+   "cost_baseline": 0.028730900000000004
   },
   {
    "skill": "test-plan-generator",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.7619047619047619,
-   "baseline_met": 0.7619047619047619,
+   "skill_met": 0.6904761904761905,
+   "baseline_met": 0.6904761904761905,
    "preferred": 0.5,
-   "cost_skill": 0.05665354999999999,
-   "cost_baseline": 0.04805295
+   "cost_skill": 0.055484450000000005,
+   "cost_baseline": 0.053539649999999994
   },
   {
    "skill": "threat-model",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.8571428571428571,
-   "baseline_met": 0.7857142857142857,
+   "skill_met": 0.7857142857142857,
+   "baseline_met": 0.7142857142857142,
    "preferred": 0.0,
-   "cost_skill": 0.0669362,
-   "cost_baseline": 0.03933825
+   "cost_skill": 0.0645633,
+   "cost_baseline": 0.0392439
   },
   {
    "skill": "token-budget-estimator",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.6904761904761905,
-   "baseline_met": 0.8333333333333333,
-   "preferred": 0.0,
-   "cost_skill": 0.0479688,
-   "cost_baseline": 0.041644549999999995
+   "skill_met": 0.6309523809523809,
+   "baseline_met": 0.7023809523809523,
+   "preferred": 0.5,
+   "cost_skill": 0.0698515,
+   "cost_baseline": 0.05217875
   },
   {
    "skill": "tool-use-schema-writer",
    "model": "claude-sonnet-5-5",
    "evals": 4,
    "skill_met": 1.0,
-   "baseline_met": 0.8705357142857143,
+   "baseline_met": 0.8392857142857143,
    "preferred": 0.25,
-   "cost_skill": 0.0432681,
-   "cost_baseline": 0.041525400000000004
+   "cost_skill": 0.045027725000000005,
+   "cost_baseline": 0.041877225
   },
   {
    "skill": "tracker-brief-sync",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.8571428571428571,
-   "preferred": 0.5,
-   "cost_skill": 0.08020454999999999,
-   "cost_baseline": 0.042523
+   "skill_met": 0.8571428571428571,
+   "baseline_met": 0.7857142857142857,
+   "preferred": 0.0,
+   "cost_skill": 0.0868181,
+   "cost_baseline": 0.04084135
   },
   {
    "skill": "user-journey-map",
    "model": "claude-sonnet-5-5",
    "evals": 2,
    "skill_met": 0.9166666666666667,
-   "baseline_met": 0.8333333333333333,
+   "baseline_met": 0.9166666666666667,
    "preferred": 0.0,
-   "cost_skill": 0.0607565,
-   "cost_baseline": 0.0472668
+   "cost_skill": 0.06421189999999999,
+   "cost_baseline": 0.04575855
   },
   {
    "skill": "user-story-splitter",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.9285714285714286,
-   "baseline_met": 0.6071428571428572,
+   "skill_met": 0.8452380952380952,
+   "baseline_met": 0.6785714285714286,
    "preferred": 0.5,
-   "cost_skill": 0.10315405,
-   "cost_baseline": 0.038463250000000004
+   "cost_skill": 0.09503194999999999,
+   "cost_baseline": 0.03760840000000001
   },
   {
    "skill": "ux-writing",
@@ -1202,18 +1204,28 @@
    "skill_met": 0.8333333333333333,
    "baseline_met": 0.8333333333333333,
    "preferred": 0.0,
-   "cost_skill": 0.09162325,
-   "cost_baseline": 0.0434738
+   "cost_skill": 0.1072873,
+   "cost_baseline": 0.04669705
+  },
+  {
+   "skill": "vesting-schedule",
+   "model": "claude-sonnet-5-5",
+   "evals": 4,
+   "skill_met": 0.8035714285714286,
+   "baseline_met": 0.8333333333333333,
+   "preferred": 0.5,
+   "cost_skill": 0.077013975,
+   "cost_baseline": 0.038943625
   },
   {
    "skill": "web-performance-review",
    "model": "claude-sonnet-5-5",
    "evals": 2,
-   "skill_met": 0.625,
-   "baseline_met": 0.5625,
+   "skill_met": 0.75,
+   "baseline_met": 0.4375,
    "preferred": 0.5,
-   "cost_skill": 0.0656321,
-   "cost_baseline": 0.06660195
+   "cost_skill": 0.07265975,
+   "cost_baseline": 0.06069865
   }
  ]
 }
