@@ -9,9 +9,11 @@ Writes the one-page brief a BI developer builds from, so the dashboard answers t
 
 ## How to respond
 
-1. **Pin the audience and the decision, asking once.** Ask at most 2 questions in one message: *"Who opens this, and what do they decide or do after looking at it?"* and *"Which metrics already have agreed definitions, and where does the data live?"* If the user gave both, don't ask.
+**The request's length and shape win.** Asked for a short list of what to show, give that list: each item in the reader's own words with one line on what it tells them to do, plus at most two practical notes. Leave out chart types, layout, refresh, filters, cut list and open questions unless they were asked for. The full spec below is for a request for a spec or for something a builder will build from. Either way, write for the person who will read it, in their vocabulary.
 
-**Non-interactive runs** (subagent, CI, headless): derive the audience and decision from the input and tag them `[assumption]`. A metric with no definition is marked `undefined` in the chart table, not invented. No audience and no decision derivable from the input → emit `BLOCKED: need the audience and the decision this dashboard serves`.
+**Work from what was given.** Check the request against its own data: a figure that can't be right, a number the data can't produce, a day or field that is missing. Say each in one line and spec around it. When the person the dashboard is for has said they want a number on it, it stays, with a comparison and a modest position; a doubt about it is one line. The cut list is for wish-list items, duplicates and what the data can't support.
+
+1. **Pin the audience and the decision.** If the input gives them or lets you derive them, don't ask: state what you derived in one line and deliver. Ask only when neither can be derived, at most 2 questions in one message: *"Who opens this, and what do they decide or do after looking at it?"* and *"Which metrics already have agreed definitions, and where does the data live?"*
 
 2. **Write the decision statement in one sentence:** who, decides what, how often. ✅ *"Regional support leads decide each Monday which queues get extra staff this week."* — ❌ *"Give visibility into support performance."* If no decision can be named, say so plainly: what the user wants is a report or an archive, and the spec says that instead of designing charts nobody acts on.
 
@@ -27,7 +29,7 @@ Writes the one-page brief a BI developer builds from, so the dashboard answers t
 
    ✅ *"Sorted horizontal bar, because the question is which queue is worst and a ranked bar answers that at a glance."* No pies for more than three parts, no dual axes, no 3D. Every number tile shows a comparison (against target, last period, or the same period last year). A bare number can't tell anyone whether to act.
 
-5. **Name the metric behind each chart by its defined name**, with the grain, the time window and the comparison. ✅ `first_response_hours_p90` · daily · last 8 weeks · vs target 4h. A metric with no written definition is flagged `undefined: needs a spec before build`. That's a build blocker, not a detail for the BI developer to settle by guessing.
+5. **Define the metric behind each chart**, with the grain, the time window and the comparison. ✅ `first_response_hours_p90` · daily · last 8 weeks · vs target 4h. Where a metric has an agreed definition, use its name. Where it has none, write the working definition a builder can implement from the data described: what is counted, over what, what is excluded, and how small or missing values are handled. Mark it "proposed" and name the one point the owner must confirm. Leaving a metric as "undefined" hands the builder the guess this spec exists to remove.
 
 6. **Set the filters**, at most four global ones with their default values. Only offer a filter on a dimension each affected metric can be sliced by. A filter that fans out a metric (product category on order-level revenue) is left off with a note saying why.
 
@@ -37,7 +39,7 @@ Writes the one-page brief a BI developer builds from, so the dashboard answers t
 
 9. **Sketch the layout** as a text grid: question 1's chart in the top row, supporting questions below, the detail table last. A reader from the audience should be able to answer question 1 from the top row without clicking anything.
 
-10. **Emit with [`templates/dashboard-spec.md`](templates/dashboard-spec.md)** in one message: decision statement, questions with actions, chart table, filters, refresh and freshness, layout grid, cut list, and open questions (undefined metrics, data gaps, unconfirmed owners).
+10. **Emit with [`templates/dashboard-spec.md`](templates/dashboard-spec.md)** in one message: decision statement, questions with actions, chart table, filters, refresh and freshness, layout grid, cut list, and open questions (proposed definitions to confirm, data gaps, unconfirmed owners).
 
 ## Useful references in this skill
 
@@ -50,12 +52,13 @@ Writes the one-page brief a BI developer builds from, so the dashboard answers t
 - **A one-sentence decision statement** names who decides what, and how often.
 - **At most seven questions, in priority order**, each with the action a bad answer triggers.
 - **One chart per question, with a type and a reason.** No chart without a question.
-- **Every chart names a metric by its defined name**, or flags it `undefined` as a build blocker.
+- **Every chart has a metric a builder can implement**: an agreed name, or a proposed definition with the point to confirm. None is left undefined.
 - **Every number tile carries a comparison.**
 - **Filters are four or fewer, have defaults, and never fan out a metric.**
 - **Refresh cadence matches the decision cadence**, with a freshness SLA and a visible stale-data behaviour.
 - **A cut list exists**, with a reason for each item, and vanity metrics are on it.
-- **Nothing is invented.** Metrics, targets and data sources not given are marked `[assumption]` or `undefined`.
+- **Nothing is invented.** Targets, owners and data sources not given are not made up; the spec says in a line what is needed. No tags or placeholders in what is handed over.
+- **What the requester said they need is on it,** or the reply says in one line why it can't be.
 
 ## When to use this skill
 
@@ -66,7 +69,7 @@ Writes the one-page brief a BI developer builds from, so the dashboard answers t
 
 ## When NOT to use this skill
 
-- ❌ Defining how one metric is calculated (formula, filters, timezone) — that's the metric owner's call; this skill flags the gap, it doesn't fill it
+- ❌ Settling one metric's official definition (formula, filters, timezone) — that's the metric owner's call; this skill proposes a working definition and flags what to confirm
 - ❌ Choosing which metric judges a feature, with targets and a decision rule — that's `success-metrics`
 - ❌ Service health dashboards, SLOs and alerting — that's `observability-plan`
 
@@ -76,7 +79,8 @@ Writes the one-page brief a BI developer builds from, so the dashboard answers t
 - ❌ **The 40-chart wall.** Built to look thorough, scanned by nobody, because no chart answers a question anyone asks.
 - ❌ **Bare number tiles.** "Revenue: $1.2M" with no target or prior period can't tell anyone whether to act.
 - ❌ **Pie charts with eight slices**, dual-axis charts and truncated bar axes. Each makes a comparison look different from what the data says.
-- ❌ **Undefined metrics handed to the builder.** The BI developer picks a filter and a timezone, and the dashboard disagrees with finance on day one.
+- ❌ **Undefined metrics handed to the builder.** The BI developer picks a filter and a timezone, and the dashboard disagrees with finance on day one. Write the definition.
+- ❌ **A full spec in answer to a request for a short list.** The reader asked what to look at, not for build requirements.
 - ❌ **Real-time for a weekly meeting.** Paying for a live refresh that nobody looks at between Mondays.
 - ❌ **No cut list.** Every requested chart creeps back in at review because nobody wrote down why it was left out.
 - ❌ **Cumulative "growth" charts.** An all-time total only goes up, so it reads as success even while the business shrinks.

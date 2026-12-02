@@ -1,6 +1,6 @@
 {
   "name": "soc2-evidence-map",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Map an organisation's controls to the SOC 2 Trust Services Criteria in scope (Security always, plus Availability, Confidentiality, Processing Integrity or Privacy if chosen), and for each control list the evidence an auditor will ask for, the system it lives in, the owner, how often it is produced, and the gaps — distinguishing Type I (designed and in place at a date) from Type II (operating over a period, sampled from a full population) — as a table and a CSV the team can work from. Use when the user is preparing for a SOC 2 audit or readiness assessment, says \"SOC 2 evidence\", \"map our controls to the TSC\", \"what will the auditor ask for\", \"SOC 2 gap analysis\".",
   "entrypoint": "SKILL.md",
   "deps": {
@@ -12,7 +12,6 @@
     "optional": []
   },
   "related": [
-    "ai-usage-policy",
     "dpia",
     "nfr-spec",
     "risk-register",

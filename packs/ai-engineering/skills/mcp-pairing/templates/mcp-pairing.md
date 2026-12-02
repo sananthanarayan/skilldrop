@@ -1,6 +1,6 @@
 # MCP pairing — {loop, workflow or task}
 
-**Tools in use:** {only the tools the user named} · **Assumptions:** {each tagged [assumption]}
+**Tools in use:** {only the tools the user named} · **Assumptions:** {one line}
 
 ## The plan
 

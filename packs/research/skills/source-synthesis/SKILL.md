@@ -112,10 +112,10 @@ for the user or mention that it passed.
 
 - ❌ Deciding what to research, which sources to look for and when to stop — `research-plan`
 - ❌ Ranking rival explanations for something that happened — `hypothesis-comparison`
-- ❌ Turning one thread or transcript into a brief for another skill — `brief-intake`
+- ❌ Turning one thread or transcript into a brief — that's structuring one input, not synthesis of sources
 - ❌ Pulling decisions and action items out of meeting notes — `decision-log`
 - ❌ A market or competitor analysis with a framework — that's analysis, not synthesis of sources
-- ❌ Reviewing a document someone else wrote — `doc-critique`
+- ❌ Reviewing a document someone else wrote — that's a review, not synthesis of sources
 
 ## Anti-patterns to avoid
 

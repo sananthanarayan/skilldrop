@@ -44,17 +44,11 @@
         "you_get": "A guide in the length and voice its reader needs, with steps in an order that works and nothing invented."
       },
       {
-        "skill": "doc-critique",
-        "you_do": "Run it on the guide before it goes out.",
-        "you_get": "A verdict and severity-tagged findings, each with a suggested fix.",
-        "decide": "Ship, ship with the listed changes, or rewrite."
-      },
-      {
         "skill": "output-hygiene",
-        "you_do": "Run it on the final version.",
+        "you_do": "Read the guide through before it goes out, or ask your agent to review it, and settle the changes. Then run this on the final version.",
         "you_get": "The text with machine artifacts stripped and any prose tells quoted with rewrites."
       }
     ],
-    "you_end_with": "A decision log with owners and dates, and a reviewed guide ready to send."
+    "you_end_with": "A decision log with owners and dates, and a guide that has been read through and cleaned, ready to send."
   }
 }

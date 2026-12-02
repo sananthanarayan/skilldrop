@@ -5,11 +5,18 @@ description: Define how a feature's success will be measured before it's built �
 
 # success-metrics
 
-Answers "how will we know it worked?" *before* build, when the answer can still change what gets built — and makes the measurement honest by pre-committing the decision rule, naming the counter-metric that catches gaming, and writing the instrumentation plan so launch day isn't the day someone discovers no event fires. Expands the one-line success criteria in a `prd-draft` into the full measurement design.
+Answers "how will we know it worked?" *before* build, when the answer can still change what gets built — and makes the measurement honest by pre-committing the decision rule, naming the counter-metric that catches gaming, and writing the instrumentation plan so launch day isn't the day someone discovers no event fires. Expands the one-line success criteria in a PRD into the full measurement design.
 
 ## How to respond
 
-1. **Extract the goal** from the PRD, brief, or conversation. Ask at most 2 questions, spent on **baseline** ("what's the number today, and where does it live?") and **decision authority** ("who acts if the target is missed?"). No goal articulated yet → stop and route to `prd-draft`; metrics for an unstated goal measure noise. Non-interactive run (no user to ask): a stated-but-vague goal gets sharpened and tagged `[assumption]`; no goal at all → emit `BLOCKED: need the feature's goal` — never invent one.
+**These rules come before the steps and outrank them:**
+
+- **The request's length, shape and reader win.** "A few bullets" is a few bullets and "one page" is one page, already cut to fit. For a reader who doesn't work with data, write plain sentences: what to count, the number before the change, what would count as working, what must not get worse. The steps are fitted inside that. Event names, the instrumentation table and tags appear only when someone will build tracking from the plan.
+- **Ready to use as it stands.** No placeholder targets, bracketed notes or template wording. Use the goal, numbers and dates the input gives. Where it gives no target, say what to measure first and how the target follows from it. What is missing goes in the reply, one line each.
+- **Check the input's own numbers and dates.** A baseline quoted two ways, a judging window shorter than the wait it has to cover, something else happening in the same period: say what does not agree and build on the figure that holds. Count every date forward yourself: the last enrolment plus the full follow-up gives the readout.
+- **A comparison group is sized.** When the plan needs a holdout or a test, give a rough sample size and how long it takes to fill at the volumes in the input, with the arithmetic in one line, labelled rough for whoever owns the data to confirm. A split chosen without sizing is a guess.
+
+1. **Extract the goal** from the PRD, brief, or conversation. Ask at most 2 questions, spent on **baseline** ("what's the number today, and where does it live?") and **decision authority** ("who acts if the target is missed?"). What the change is meant to do, as the request puts it, is a goal. None at all → stop and say the goal has to be written first, in a PRD; metrics for an unstated goal measure noise. Non-interactive run (no user to ask): a stated-but-vague goal gets sharpened and tagged `[assumption]`; no goal at all → emit `BLOCKED: need the feature's goal` — never invent one.
 
 2. **Pick exactly one primary metric.** More than one primary means none — when they diverge, nobody pre-agreed which wins. The primary is an **outcome the user experiences or the business banks**, not an output the team ships. ✅ *"Median support-ticket handle time"* — ❌ *"Number of dashboard features launched"* — ❌ *"Dashboard page views"* (attention is not outcome). Every other contender becomes a secondary, guardrail, or gets cut.
 
@@ -23,7 +30,7 @@ Answers "how will we know it worked?" *before* build, when the answer can still 
 
 7. **Pre-commit the decision rule.** One sentence, agreed before launch, naming the action: ✅ *"If primary improvement < 10% at day 60 with ≥70% agent adoption, we run the iteration review; < 10% with low adoption, we fix adoption first; guardrail breach at any point pauses rollout"*. Without it, every result becomes an argument and every miss becomes "directionally positive."
 
-8. **Emit with [`templates/metrics-plan.md`](templates/metrics-plan.md)** in one message: metric tree (primary → leading → guardrails/counter), the three numbers, instrumentation table, decision rule, and review cadence.
+8. **Emit in one message.** A request that sets no shape gets [`templates/metrics-plan.md`](templates/metrics-plan.md): metric tree (primary → leading → guardrails/counter), the three numbers, instrumentation table, decision rule, and review cadence. A request that sets one gets that shape, holding the primary, its before number, what must not get worse and the rule for what happens next.
 
 ## Useful references in this skill
 
@@ -33,7 +40,8 @@ Answers "how will we know it worked?" *before* build, when the answer can still 
 
 - **Exactly one primary metric**, and it's an outcome, not an output or a vanity count. The doc states why it was chosen over the runner-up.
 - **Baseline, target, timeframe all present** — or "measure baseline" is explicitly milestone 1. No target hangs in the air.
-- **Every metric maps to a named event** marked exists/must-build. A metric without an event is fiction with a chart placeholder.
+- **Every metric maps to a named event** marked exists/must-build, when tracking will be built from the plan. A metric without an event is fiction with a chart placeholder.
+- **It fits the length and shape asked for,** every date and figure in it was recounted, and any comparison group is sized.
 - **The counter-metric names the gaming path.** "Could this number improve while the user's life gets worse?" has a written answer.
 - **The decision rule is action-shaped and pre-committed** — who does what at which threshold — not "we'll review the data".
 - **Guardrails have current values and alert thresholds**, so "don't degrade X" is checkable, not sentimental.
@@ -47,10 +55,10 @@ Answers "how will we know it worked?" *before* build, when the answer can still 
 
 ## When NOT to use this skill
 
-- ❌ No goal exists yet — `prd-draft` first; metrics can't rescue an unstated goal
+- ❌ No goal exists yet — write the PRD first; metrics can't rescue an unstated goal
 - ❌ Org/quarterly OKR setting — this skill measures one feature, not a company
 - ❌ Analyzing results after the fact — this designs the measurement; analysis is a conversation with the data
-- ❌ A/B-test statistics (power, sample size) — name the need, hand to the data team; don't improvise math
+- ❌ Full experiment analysis (sequential testing, variance reduction) — give the rough sizing and leave the rest to the data team
 
 ## Anti-patterns to avoid
 

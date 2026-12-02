@@ -23,7 +23,7 @@ It is not legal or audit advice, and every document it produces says so once, at
 | 2 | `assess` | generate | [`dpia`](../../skills/dpia/SKILL.md) | — |
 | 3 | `evidence` | generate | [`soc2-evidence-map`](../../skills/soc2-evidence-map/SKILL.md) | — |
 | 4 | `check` | verify | [`risk-register`](../../skills/risk-register/SKILL.md) | **G8** mechanical |
-| 5 | `sign-off` | gate | [`doc-critique`](../../../core/skills/doc-critique/SKILL.md) | **G8.1** human |
+| 5 | `sign-off` | gate | — (the loop does it) | **G8.1** human |
 
 ## How to run this loop
 
@@ -60,8 +60,11 @@ It is not legal or audit advice, and every document it produces says so once, at
    The exit code is the verdict: `0` is `READY`, `1` is `NOT READY`, `2` is `BLOCKED`.
    `NOT READY` returns to `register` to fix what the script names, then runs `check` again.
    Report its warnings to the person; don't edit scores to silence them.
-6. **Critique, then put the decision to the owner at G8.1.** Run `doc-critique` on the
-   summary the owner will read. Then show them:
+6. **Check the summary, then put the decision to the owner at G8.1.** Reread the summary
+   the owner will read against the register, the DPIA and the evidence map. Recount every
+   total, score and date. Each risk keeps one name and one rating throughout, and nothing
+   is claimed that those sources don't say. Fix what is wrong, the most damaging first.
+   Then show them:
    - the residual heat map from the script, as printed;
    - every risk they are asked to accept;
    - the evidence gaps and their dates;

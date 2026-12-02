@@ -51,15 +51,15 @@ A session takes about 1–3 hours.
    You get: Every non-functional category set to a measurable target, an explicit n/a, or a tagged default.
 2. **`design-doc`**: Give it the requirement and the NFR targets.
    You get: A design doc with problem, goals and non-goals, options considered, the recommended approach, risks and rollout.
-3. **`architecture-diagrams`**: Ask for diagrams of the recommended approach from the design doc.
-   You get: Mermaid, PlantUML or C4 diagrams that must agree with the doc.
-4. **`threat-model`**: Hand it the design doc and diagrams.
+3. **`interactive-diagram`**: Ask for an architecture diagram of the recommended approach from the design doc.
+   You get: One self-contained interactive HTML diagram where every box and arrow cites the words in the doc it came from, and anything inferred is drawn dashed as an assumption.
+4. **`threat-model`**: Hand it the design doc and the diagram.
    You get: A STRIDE threat model with assets and trust boundaries, attack scenarios at each boundary crossing, and ranked, verifiable mitigations.
 5. **`council-review`**: Put the design and threat model in front of the review panel.
    You get: Independent positions from each seat, the named cruxes, and a Chair's verdict that records dissent and what would change the decision.
    **You decide:** Gate G1: PROCEED or PROCEED WITH CONDITIONS moves on; REVISE sends you back to the design doc; SPLIT or RECONSIDER leaves the loop.
 
-You end with: NFR targets, a design doc with matching diagrams, a threat model, and the panel's verdict with its conditions, ready to record as a decision in your repo's ADR format.
+You end with: NFR targets, a design doc with a diagram drawn from it, a threat model, and the panel's verdict with its conditions, ready to record as a decision in your repo's ADR format.
 
 ## Next
 

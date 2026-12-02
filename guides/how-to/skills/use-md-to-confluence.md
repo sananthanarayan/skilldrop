@@ -46,12 +46,12 @@ If another skill answers instead, ask for this one by name: "use md-to-confluenc
 
 A good result:
 
-- **The right page, said out loud.** Every publish is preceded by the page id, title, space, current version and last editor from a live check, and a yes.
+- **The right page, said out loud.** Every publish is preceded by the page id, title, space, current version and last editor from a live check, and a yes: the person's own instruction naming that page, or their answer.
 - **No silent overwrite.** Updates carry `--expected-version`; a newer version stops the run.
-- **Nothing lost silently.** Each `WARN` is fixed in the source or named in the reply; rollback steps in HTML are rewritten, not dropped.
+- **Nothing lost silently.** Each `WARN` is fixed in the source or named in the reply; a footnote marker with no note and a link with no target are named, not removed.
 - **Images are listed by attachment name**, with any missing file or name clash called out before publishing.
 - **Code survives byte for byte**, including a `]]>` inside it; the script checks the page is well-formed.
-- **Tokens never appear** in a command, a file or the reply.
+- **Tokens never appear** in a file or the reply.
 - **Facts untouched.** Restructuring Markdown never changes a command, threshold, name or date.
 
 ## See a worked example
@@ -61,11 +61,11 @@ A good result:
 ## Use something else when
 
 - A Word file to edit with tracked changes; use `md-to-docx`
-- Jira epics and issues from a PRD; use `tracker-brief-sync`
-- Writing the runbook itself; use `runbook-generator`, then convert
+- Jira epics and issues from a PRD; that's tracker work, not a page
+- Writing the runbook itself; write it first, then convert
 
 ## Next
 
 - [SKILL.md](../../../packs/converters/skills/md-to-confluence/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/md-to-confluence/)
-- Related: [md-to-docx](use-md-to-docx.md), [runbook-generator](use-runbook-generator.md), [tracker-brief-sync](use-tracker-brief-sync.md)
+- Related: [md-to-docx](use-md-to-docx.md)

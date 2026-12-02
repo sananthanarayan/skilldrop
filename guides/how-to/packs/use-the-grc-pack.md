@@ -61,9 +61,6 @@ Bring:
 4. **`security-questionnaire-response`**: When a customer sends a security questionnaire, give it the form and your policies, audit report and earlier answers.
    You get: The customer's form filled in, with the document behind each answer, the questions your evidence doesn't cover marked as needing input, and conflicts and stale evidence flagged.
    **You decide:** What the security owner confirms, corrects or declines to answer before it is sent.
-5. **`doc-critique`**: Run it on the DPIA or the evidence map before it goes to the DPO or the auditor.
-   You get: A verdict and severity-tagged findings with a fix for each.
-   **You decide:** Send it, fix it, or go back for missing facts.
 
 You end with: A risk register you can keep up to date, a DPIA draft ready for the DPO, and an evidence map that tells each control owner what to collect before the audit.
 

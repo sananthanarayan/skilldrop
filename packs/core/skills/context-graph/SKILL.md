@@ -10,7 +10,7 @@ plainly when nothing was written down. It reads every decision record (ADRs, RFC
 decisions), builds the graph between them and the code they govern, and checks that graph against
 the repository as it is today. Writing a new or corrected record is a separate job. Explaining how
 the code works now, with no decision history, is `codebase-tour`. Recovering the architecture from
-the code itself is `architecture-diagrams`.
+the code itself is a diagramming job, not this one.
 
 ## How to respond
 
@@ -107,7 +107,7 @@ the code itself is `architecture-diagrams`.
 
 - ❌ Writing a new ADR or fixing one: that's writing a record, not reading the ones in force
 - ❌ How the code works now, with no decision history: use `codebase-tour`
-- ❌ Recovering the architecture from code with no records: use `architecture-diagrams`
+- ❌ Recovering the architecture from code with no records: that's a diagram of the code as it is
 - ❌ A record of business or product decisions for stakeholders: use `decision-log`
 
 ## Anti-patterns to avoid

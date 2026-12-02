@@ -52,7 +52,7 @@ A good result:
 ## Use something else when
 
 - Planning how to carry out one large change. Use `migration-plan`.
-- Sorting incoming bug reports. Use `bug-triage`.
+- Sorting incoming bug reports. That's triage, not a debt register.
 - Cleaning up a tracker backlog of mixed work. Use `backlog-triage`.
 - Business or delivery risks that are not about the code. Use `risk-register`.
 
@@ -60,4 +60,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/tech-debt-register/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/tech-debt-register/)
-- Related: [backlog-triage](use-backlog-triage.md), [bug-triage](use-bug-triage.md), [migration-plan](use-migration-plan.md), [risk-register](use-risk-register.md)
+- Related: [backlog-triage](use-backlog-triage.md), [migration-plan](use-migration-plan.md), [risk-register](use-risk-register.md)

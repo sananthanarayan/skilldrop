@@ -1,0 +1,9 @@
+id,risk,category,likelihood,impact,inherent_score,controls,res_likelihood,res_impact,residual_score,owner,treatment,due_date,next_review,status
+R-01,"KES weakens against USD, imported panels and inverters cost more than budget",Financial,4,3,12,"60% of equipment contract hedged with forward to Mar 2027",4,2,8,Achieng Odhiambo,reduce,2026-09-30,2027-01-15,open
+R-02,"Transformer for Ndoveni delivered late by Voltera, commissioning slips",Schedule,4,5,16,"Weekly expediting call with supplier",3,4,12,Brian Mutua,reduce,2026-12-15,2026-12-10,open
+R-03,"Land dispute at Muthaa - family claims part of the wayleave, line crew denied access",Community,3,4,12,"MoU with ward administrator; community liaison officer on site",2,4,8,Faith Kilonzo,reduce,2026-11-15,2026-10-15,open
+R-04,"Donor verification visit postponed so grant tranche 3 (USD 420k) is paid late, cash gap",Financial,3,4,12,"Bridge facility term sheet with bank (not signed)",3,3,9,Wanjiru Kamau,reduce,2026-12-20,2026-12-18,open
+R-05,"battery theft / vandalism at powerhouse",Security,3,3,9,"Night guard; fence at Kalimbu only",2,3,6,Faith Kilonzo,reduce,2027-01-31,2026-12-01,open
+R-06,"Regulator approves tariff below the modelled KES 68/kWh, revenue below plan",Regulatory,3,5,15,"Tariff application filed 14 Aug",3,5,15,Achieng Odhiambo,,,2027-01-20,open
+R-07,"Member of public touches LV line or tampers with meter - electrocution",HSE,2,3,6,"Signage",2,3,6,HSE,reduce,,2026-11-30,open
+R-08,"Installer subcontractor (Jua Works) insolvent mid-contract",Commercial,2,4,8,"10% retention; performance bond",2,3,6,Brian Mutua,transfer,2027-01-31,2027-02-01,open

@@ -7,7 +7,7 @@ stage: design
 
 # From brief to committed design — the solution architect workflow
 
-Five skills and a decision record, strictly ordered. Each step takes the output of the one before it as its primary input — running them out of order produces a weaker artifact because the context it depends on does not exist yet.
+Three skills, a brief, a diagram and a decision record, strictly ordered. Each step takes the output of the one before it as its primary input — running them out of order produces a weaker artifact because the context it depends on does not exist yet.
 
 Install everything up front:
 
@@ -19,11 +19,11 @@ npx skilldrop-cli install --pack solution-architect
 
 ## Capture the brief
 
-**Skill:** `brief-intake`
+**Skill:** none. Ask the agent directly.
 
-Before any diagram is drawn, the requirements need to be structured. `brief-intake` interviews the stakeholder (or you, acting as one) and produces a brief: the problem being solved, the constraints, the non-goals, and the open questions. A design that skips this step is solving a problem the architect assumed, not the problem that exists.
+Before any diagram is drawn, the requirements need to be structured. The agent interviews the stakeholder (or you, acting as one) and writes a brief: the problem being solved, the constraints, the non-goals, and the open questions. A design that skips this step is solving a problem the architect assumed, not the problem that exists.
 
-**Say:** *"Run brief-intake for this system: [describe the initiative]"*
+**Say:** *"Interview me and write a structured brief for this system: [describe the initiative]"*
 
 **Output:** A structured brief. This is the input every subsequent skill reads.
 
@@ -31,13 +31,13 @@ Before any diagram is drawn, the requirements need to be structured. `brief-inta
 
 ## Visualise the system
 
-**Skill:** `architecture-diagrams`
+**Skill:** none. Ask the agent directly.
 
-Takes the brief and produces the system diagram — components, boundaries, data flows, and the external dependencies. The diagram is not a deliverable; it is a thinking tool. Gaps in the diagram are gaps in the design.
+The agent takes the brief and draws the system diagram — components, boundaries, data flows, and the external dependencies. The diagram is not a deliverable; it is a thinking tool. Gaps in the diagram are gaps in the design.
 
-**Say:** *"Draw architecture diagrams for the system described in this brief: [paste brief]"*
+**Say:** *"Draw architecture diagrams, as Mermaid, for the system described in this brief: [paste brief]"*
 
-**Output:** Mermaid or PlantUML diagrams. Review them before moving on — anything that looks wrong is a decision waiting to be made explicit.
+**Output:** Mermaid diagrams. Review them before moving on — anything that looks wrong is a decision waiting to be made explicit.
 
 ---
 
@@ -100,7 +100,7 @@ A finding from council is a revision, not a failure — the design goes back to 
 ## The full sequence
 
 ```
-brief-intake → architecture-diagrams → ADRs → design-doc → threat-model → council-review
+brief → diagrams → ADRs → design-doc → threat-model → council-review
 ```
 
-The sequence is not arbitrary. Each step produces context the next one reads. A design that skips `brief-intake` is solving the wrong problem. A design that skips the ADRs has no auditable reasoning. A design that skips `threat-model` has not been reviewed for exploitability. A design that skips `council-review` has not been committed — it is still a draft.
+The sequence is not arbitrary. Each step produces context the next one reads. A design that skips the brief is solving the wrong problem. A design that skips the ADRs has no auditable reasoning. A design that skips `threat-model` has not been reviewed for exploitability. A design that skips `council-review` has not been committed — it is still a draft.

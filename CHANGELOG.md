@@ -8,6 +8,18 @@ cannot ship undocumented.
 Format: `## <version> — <YYYY-MM-DD>`, newest first, one bullet per user-visible change.
 Bullets say what a user can now do, not which files moved.
 
+## 1.23.0 — 2026-12-02
+
+- **Twenty-four skills are retired after losing twice to the plain agent** ([RFC-0096](docs/rfcs/0096-forty-eight-below-the-bar-twenty-four-retired.md)). The catalogue was re-measured on 1 December against plain `claude-sonnet-5-5`; 48 skills stayed below the bar on two trials (both blind judges preferring the skill in at least half its pairs). Each got one revision from the judges' reasons and two fresh blind requests. Twenty-four fell below the bar again:
+  - `brief-intake` and `doc-critique`: use the `ship-a-draft` loop, which now collects the brief and critiques the draft itself;
+  - `launch-readiness`: use the `release` loop, which now judges readiness itself;
+  - `agent-adoption-stage`, `agents-md-generator`, `ai-readiness-assessment`, `ai-usage-policy`, `api-contract-draft`, `architecture-diagrams`, `bug-triage`, `cloud-cost-review`, `delivery-metrics-report`, `design-system-spec`, `furniture-layout`, `okr-cascade`, `postmortem-generator`, `prd-draft`, `runbook-generator`, `seating-plan`, `slo-spec`, `sonar-review`, `team-status-report`, `tool-use-schema-writer` and `tracker-brief-sync`: ask your agent directly, which is what beat them.
+
+  Installed copies keep working, and `skilldrop outdated` tells you if you have one. The catalogue now has 87 skills in 24 packs; the `interior-designer` pack is removed, because `furniture-layout` was its only skill.
+- **Twenty-four skills passed after their revision and ship it:** `accessibility-audit`, `agent-config-review`, `bundle-size-review`, `council-review`, `dashboard-spec`, `design-doc`, `eval-harness-generator`, `event-contract-draft`, `information-architecture`, `mcp-pairing`, `md-to-confluence`, `md-to-xlsx`, `migration-plan`, `nfr-spec`, `research-plan`, `risk-register`, `run-of-show`, `skill-author`, `skill-review`, `soc2-evidence-map`, `success-metrics`, `threat-model`, `user-journey-map` and `ux-writing`. Most now put the length, shape and reader you asked for ahead of their own template: a request for a few bullets gets a few bullets. Run `skilldrop update` to get them.
+- **Five loops do a stage themselves that a retired skill used to do:** `ship-a-draft` 0.4.0, `measure` 0.3.0, `comply` 0.2.0, `modernize` 0.3.0 and `release` 0.6.0. Each was measured with and without the retired skill on the same requests, and both judges preferred it to the plain agent at least as often without.
+- **`md-to-xlsx` writes times and durations as real values and keeps a total row out of the filter**, with `--sum-total "Column"` to write the sum as a formula. **`run-of-show` draws one room per page** with `--room NAME`. **`risk-register` checks against your organisation's own rating bands** with `--bands`. **`md-to-confluence` keeps footnotes and collapsible sections**, and publishes without asking again when you named the page and said to publish.
+
 ## 1.22.1 — 2026-11-30
 
 - **The npm package is about a third of the size in files** ([RFC-0095](docs/rfcs/0095-leaner-package-and-a-harness-that-survives-sleep.md)). It no longer carries each skill's eval fixtures and eval prompts, which an install never copied anyway: 829 files, down from 2,289. Installing, searching and validating work as before.

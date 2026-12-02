@@ -13,7 +13,7 @@ For frontend engineers and the people who review their pages: read a Lighthouse 
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack frontend` |
-| Skills | 3 plus 5 from core |
+| Skills | 3 plus 3 from core |
 | Loops | none |
 | How-to | [Use the Frontend pack](../../how-to/packs/use-the-frontend-pack.md) |
 
@@ -23,7 +23,7 @@ For frontend engineers and the people who review their pages: read a Lighthouse 
 
 Find what makes a JavaScript bundle heavy and what can safely come out, from the bundler's stats file (webpack stats.json, an esbuild metafile, or the rollup-plugin-visualizer raw-data JSON that Vite builds use) read together with the repo around it (package.json, .browserslistrc, the lockfile, the bundler config and the source files that import the heavy modules). Gives each entry's first-load JavaScript in the exact bytes the stats record, kept apart from lazy chunks; finds whole-library imports, CommonJS packages that can't be tree-shaken, packages bundled twice and polyfills the browser targets don't need; names the import chain that pulls each module in before suggesting a removal; and, given before and after stats, says what grew, why, whether it lands in the first load and which per-entry budget would have caught it.
 
-Tier **standard** · v0.2.3 · [SKILL.md](../../../packs/frontend/skills/bundle-size-review/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/bundle-size-review/)
+Tier **standard** · v0.2.4 · [SKILL.md](../../../packs/frontend/skills/bundle-size-review/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/bundle-size-review/)
 
 **Use it when** the user says "why is our bundle so big", "what can we cut from the bundle", "review this stats.json", "why is lodash or moment in our bundle", "the bundle grew in this PR", or "set a bundle size budget".
 
@@ -33,14 +33,15 @@ Tier **standard** · v0.2.3 · [SKILL.md](../../../packs/frontend/skills/bundle-
 
 - **The first line answers the question** in the person's terms, with the exact byte figures from the stats.
 - **The repo was read:** targets, versions and importing files are cited by file name; nothing is called absent without having been looked for.
-- **Each fix is an exact edit to a named file;** files are changed only when the user asked for changes.
+- **Each fix is an exact edit to a named file;** files are changed when the user asked for the fix or the check, and only then.
+- **Every saving and after-fix figure adds up** from the stats' own bytes, in the kind of bytes the stats record.
 - **The guard is real configuration** for a tool that exists, with no invented flag, script or key.
 - **One unit system,** bytes with kB = 1000, and the kind of size (module, emitted, post-bundle, compressed) is named once.
 - **Compressed figures are measured or absent,** never estimated into the lead.
 - **Initial and lazy are kept apart,** and a lazy chunk is never ranked above an initial-chunk fix.
 - **Every suggested removal names its import chain** and is valid for the installed version; no downgrades, no APIs the installed major lacks.
 - **Duplicates name both paths, both versions and who asks for which range,** and a major-version override is flagged as a change to test.
-- **A per-entry budget closes the reply,** with a threshold that passes the good build and fails the bad one.
+- **A per-entry budget closes the reply,** with a threshold, a real number in the enforcing tool's unit, that passes the good build and fails the bad one.
 
 **Hands off to:** `web-performance-review` when the user's real question is why the page is slow for users, with a Lighthouse or PageSpeed report in hand.
 
@@ -117,8 +118,6 @@ Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/frontend/skills/web-per
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

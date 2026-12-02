@@ -59,7 +59,7 @@ journey
 
 ## Hand-off
 
-- Target #1 → verify with session recordings first (`[assumption-based]` — 5 recordings would confirm the drop), then `prd-draft` for the empty-state experience
+- Target #1 → verify with session recordings first (`[assumption-based]` — 5 recordings would confirm the drop), then a PRD for the empty-state experience
 - Target #2 → `user-story-splitter` (install-feedback states are already story-shaped)
 - Fix measurement → `success-metrics`: candidate first-success event is "real data visible in first session"
 - Backstage causes implicated: agent packaging (Helm defaults), security-review process → platform team, security team

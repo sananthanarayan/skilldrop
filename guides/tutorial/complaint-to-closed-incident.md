@@ -51,7 +51,7 @@ You decide whether it is specific enough to act on. Here it is: the threshold is
 
 ## Respond, document and learn
 
-Running the service uses four skills in order: `observability-plan`, `runbook-generator`, `incident-comms` and `postmortem-generator`. This incident starts mid-way, so the first two come after the fix.
+Running the service uses two skills, `observability-plan` and `incident-comms`, and two documents you ask the agent for directly: the runbook and the postmortem. This incident starts mid-way, so the plan and the runbook come after the fix.
 
 ### Contain it and tell people
 
@@ -74,32 +74,36 @@ Logs confirm the threshold is $500 (the fraud-check API is called only for order
 
 ### Write the runbook
 
-With the root cause confirmed, generate a runbook for this class of incident:
+With the root cause confirmed, ask the agent for a runbook for this class of incident:
 
 ```
 Context: fraud-check API timeout causing payment 500s on orders >$500.
 Root cause: third-party API latency drift exceeding our 2s timeout.
 Mitigation: raise timeout threshold; escalate to vendor.
-Run runbook-generator to produce a living runbook for this incident class.
+Write a runbook for this incident class: detection signals, threshold
+confirmation steps, immediate mitigation, the vendor escalation path, and
+verification steps to confirm recovery.
 ```
 
-The skill produces a runbook covering: detection signals, threshold confirmation steps, immediate mitigation, vendor escalation path, and verification steps to confirm recovery.
+The agent writes the runbook with those five parts.
 
 ### Run the postmortem
 
-After the incident is resolved, run the postmortem:
+After the incident is resolved, ask for the postmortem:
 
 ```
 Incident closed at 11:03 UTC. Root cause: third-party fraud-check API
 latency drift. Mitigation: timeout threshold raised from 2s to 8s.
-Customer impact: ~2 hours, ~40 affected orders. Run postmortem-generator.
+Customer impact: ~2 hours, ~40 affected orders. Write a blameless
+postmortem: timeline, root cause, contributing factors and action items.
+End with a runbook delta: what the existing runbook is missing.
 ```
 
-The postmortem draft covers timeline, root cause analysis, contributing factors (no alerting on third-party API latency), action items, and — critically — a **runbook delta**: a diff of what the existing runbook is missing.
+The postmortem draft covers timeline, root cause analysis, contributing factors (no alerting on third-party API latency), action items, and — critically — the **runbook delta**: what the existing runbook is missing.
 
 ### Feed the delta back into the runbook
 
-You decide when the incident is closed: when the postmortem changes a procedure, not when the errors stop. Run `runbook-generator` again with the delta:
+You decide when the incident is closed: when the postmortem changes a procedure, not when the errors stop. Give the agent the runbook again, with the delta:
 
 ```
 Existing runbook: [paste]. Runbook delta from postmortem: add vendor

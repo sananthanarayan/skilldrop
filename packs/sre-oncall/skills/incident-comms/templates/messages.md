@@ -79,4 +79,4 @@ Postmortem owner: {role}, due {date}.
 {SEV} resolved at {HH:MM}, total customer-facing window {duration}. Impact: {final
 quantified impact}. {SLA/credit implications if any}. Postmortem to follow by {date}.
 ```
-Handoff: feed the timeline and impact into `postmortem-generator`.
+Handoff: feed the timeline and impact into the postmortem.

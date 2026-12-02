@@ -8,34 +8,34 @@ kind: how-to
 
 Put a skilldrop skill where your coding agent reads it, by copying its folder from a clone of the repo or with one flag on the [CLI](install.md).
 
-Every skill is a plain folder at `packs/<pack>/skills/<skill-name>/`, so this works for any pack; the examples use `architecture-diagrams` from the `solution-architect` pack. Paths, scopes and per-tool details are on [Install targets and dependencies](../reference/install-targets.md).
+Every skill is a plain folder at `packs/<pack>/skills/<skill-name>/`, so this works for any pack; the examples use `design-doc` from the `solution-architect` pack. Paths, scopes and per-tool details are on [Install targets and dependencies](../reference/install-targets.md).
 
 ## Copy a skill into Claude Code
 
 Copy the skill folder itself, not its pack folder, into your user skills folder:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R packs/solution-architect/skills/architecture-diagrams ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R packs/solution-architect/skills/design-doc ~/.claude/skills/
 ```
 
-Every project now has the skill: invoke it with `/architecture-diagrams` or describe the task. Copy into `.claude/skills/` instead to share it with the repo.
+Every project now has the skill: invoke it with `/design-doc` or describe the task. Copy into `.claude/skills/` instead to share it with the repo.
 
 ## Install into Cursor
 
 Cursor reads `.cursor/skills/` natively, so the CLI copies the skill there and nothing else:
 
 ```bash
-npx skilldrop-cli install architecture-diagrams --ide cursor
+npx skilldrop-cli install design-doc --ide cursor
 ```
 
-The skill lands in `.cursor/skills/`, and Cursor uses it when your request matches its description. A `.cursor/rules/architecture-diagrams.mdc` pointer left by skilldrop before 1.20 is removed.
+The skill lands in `.cursor/skills/`, and Cursor uses it when your request matches its description. A `.cursor/rules/design-doc.mdc` pointer left by skilldrop before 1.20 is removed.
 
 ## Copy a skill into Kiro
 
 Kiro IDE and Kiro CLI read the same skills folder:
 
 ```bash
-mkdir -p .kiro/skills && cp -R packs/solution-architect/skills/architecture-diagrams .kiro/skills/
+mkdir -p .kiro/skills && cp -R packs/solution-architect/skills/design-doc .kiro/skills/
 ```
 
 Kiro matches the skill by its `name` and `description`; copy into `~/.kiro/skills/` to reach every project.
@@ -79,10 +79,10 @@ npx skilldrop-cli install --pack dev-team --local
 For Continue, Cline, Aider or another tool without a skills folder, copy the skill into the repo:
 
 ```bash
-npx skilldrop-cli install architecture-diagrams --dest skills
+npx skilldrop-cli install design-doc --dest skills
 ```
 
-Attach `skills/architecture-diagrams/SKILL.md` to your prompt (`@file` in Continue and Cline, `/add` in Aider) and tell the agent to follow it.
+Attach `skills/design-doc/SKILL.md` to your prompt (`@file` in Continue and Cline, `/add` in Aider) and tell the agent to follow it.
 
 ## Install a skill's dependencies
 

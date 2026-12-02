@@ -77,7 +77,7 @@ do what you say it does? A false finding costs the reader more than a missed nit
 - ❌ For greenfield prototype or spike code that's about to be thrown away.
 - ❌ For one-line or trivial changes.
 - ❌ As a substitute for human code review — it's a pre-pass.
-- ❌ For *evaluating the choice of approach* before code exists. That's a design conversation: `design-doc`, then `doc-critique`.
+- ❌ For *evaluating the choice of approach* before code exists. That's a design conversation: `design-doc`, then a review of that document.
 - ❌ For code in a language you can't reason about line by line. Refuse rather than fabricate findings.
 
 ## Anti-patterns to avoid

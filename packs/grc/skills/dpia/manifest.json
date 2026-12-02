@@ -1,6 +1,6 @@
 {
   "name": "dpia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draft a data protection impact assessment (DPIA) for one processing activity in the structure GDPR Article 35(7) requires — a systematic description of the processing and its purposes, necessity and proportionality, risks to the rights and freedoms of individuals, and the measures to address them — with a data inventory (categories, special category data, data subjects, sources, recipients, transfers outside the EEA, retention), the lawful basis per purpose, a likelihood × severity risk table scored for harm to people, residual risk, a view on prior consultation, and the open questions for the DPO. Use when the user needs a DPIA or PIA, is launching something that processes personal data in a new or risky way, or asks \"do we need a DPIA\", \"write the DPIA for…\", \"privacy impact assessment\".",
   "entrypoint": "SKILL.md",
   "deps": {
@@ -13,7 +13,6 @@
   },
   "related": [
     "agent-threat-model",
-    "ai-usage-policy",
     "risk-register",
     "soc2-evidence-map",
     "threat-model"

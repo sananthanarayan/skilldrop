@@ -7,27 +7,28 @@ description: Draft the contract for an event or message interface (Kafka topics,
 
 Produces the contract for an asynchronous interface before producer and consumers build
 against it: an AsyncAPI 3.0 document and a one-page decisions record. Request/response HTTP
-APIs are `api-contract-draft`; a dataset's schema and quality SLAs for analytics readers are
+APIs are a separate contract; a dataset's schema and quality SLAs for analytics readers are
 `data-contract`; the system design that decides events are the right tool is `design-doc`.
 
 ## How to respond
 
-**Four rules come before the steps and outrank them:**
+**These rules come before the steps and outrank them:**
 
-- **Answer what was asked, first.** Open with the answer, the decision or the artifact, in plain words. Scores, matrices, frameworks and tags come after it, and anything that doesn't change the answer is cut.
-- **Use only what you were given.** Don't add facts, names, numbers, incidents, history, steps or sections the input doesn't contain. What you need and don't have is left out of the artifact and listed once at the end under "To confirm".
-- **Deliver from what you have.** When the request gives you something to work on, state your assumptions in a line and produce the result. When it gives you nothing to work on, ask for it in one or two plain sentences and say what you will do once you have it.
-- **Write for someone who has never heard of this skill.** No skill names, no paths or scripts from this folder, no internal terms, and nothing about how the run was set up. A next step is one plain sentence at the end that describes the work.
-- **For this skill:** When the request asks for something an event contract can't promise (global order, exactly-once, "change it in place", "include it just in case"), the first lines say no, why, and what the contract offers instead. Building the unsafe version quietly is the failure this skill exists to prevent.
+- **Answer what was asked, first.** Open with the answer, the decision or the artifact, in plain words. Anything that doesn't change the answer is cut.
+- **Stated decisions stand.** When the person says what to do (rename this field, change this type, rewrite this file in that format), do exactly that. A concern, such as a breaking change for live consumers, is one or two lines with the safer path offered, not applied in its place. The one exception is a promise no event contract can keep (global order, exactly-once, "include it just in case"): the first lines say no, why, and what the contract offers instead.
+- **Their files, their place, their format.** An existing doc is updated in place, in its own format, with a backup beside it. A new contract is saved in the project (its docs folder, else the working directory), never in a temporary or outside path, and the reply gives the path.
+- **Document what exists; propose what doesn't.** For an interface that is already built, the contract describes what the producer sends today plus the change requested. A field or mechanism the steps call for that the producer doesn't have yet (an event id, a revision, a signature scheme, new event types) is listed as a recommended addition with its reason, not written in as required. Remove a field only when asked, or when it must never travel on an event (step 7); a field with no known consumer is listed for the person to confirm.
+- **Facts are theirs; the design is yours.** Don't invent team names, dates, volumes or retention; what is missing is listed once under "To confirm". Do bring the delivery design: when the input's retries, ordering or failure handling are weak, propose the stronger one (publishing in commit order, backoff over a realistic window, dead-letter and replay) and say what you changed. Name a cause for a reported symptom only if it can produce that symptom; otherwise say the input doesn't explain it and what to check.
+- **Write for someone who has never heard of this skill.** No skill names, no paths or scripts from this folder, no internal terms, and nothing about how the run was set up. Never bend a name or a field to satisfy a checker.
 
 1. **Size the reply to the ask.** A question about one rule ("is ordering guaranteed if we key
    by paymentId?") gets a direct answer in a few lines: yes or no, why, the fix. No AsyncAPI
    document. A request to define events gets the full contract (step 11).
 
 2. **When the user brings a draft, keep it theirs.** Their payload, event names or spec are the
-   starting point, not a sketch to redo. Keep their names, fields and shapes. Change one only
-   when it breaks a rule below: a float for money, personal data no consumer uses, a card
-   number, a command for a name, no event id. List each change: *"`price` (float) →
+   starting point, not a sketch to redo. Keep their names, fields and shapes. In a draft
+   nothing is built on yet, change one only when it breaks a rule below: a float for money, a
+   card number, a command for a name, no event id. List each change: *"`price` (float) →
    `priceMinor` + `currency`: floats lose pennies when summed"*. Anything you'd change that
    breaks no rule goes under "Also worth considering", unapplied. ❌ Renaming their
    events, dropping their fields and reshaping the payload, then answering their question
@@ -78,7 +79,8 @@ APIs are `api-contract-draft`; a dataset's schema and quality SLAs for analytics
      a timestamp inside the signature so receivers reject replays; state the retry schedule,
      its cap, and where deliveries that keep failing go.
 
-7. **Minimise the data.** Every field names the consumer that uses it; no consumer, no field.
+7. **Minimise the data.** Every field names the consumer that uses it; no consumer, no field
+   in a new contract, and a question under "To confirm" in a draft the person brought.
    ❌ `customerEmail` "just in case": it sits in every consumer's log and replay for the whole
    retention window and cannot be recalled. Personal data a consumer does need stays and gets
    `x-pii` naming that consumer (✅ `deliveryAddress` for fulfilment). Card numbers never go on
@@ -100,10 +102,11 @@ APIs are `api-contract-draft`; a dataset's schema and quality SLAs for analytics
    confirm", not a made-up team. Broker specifics in [`reference.md`](reference.md).
 
 10. **Write the contract.** Start from
-    [`templates/asyncapi-skeleton.json`](templates/asyncapi-skeleton.json); emit JSON (the
-    check below reads JSON only). Channel facts go in `x-partition-key`, `x-ordering`,
+    [`templates/asyncapi-skeleton.json`](templates/asyncapi-skeleton.json); emit JSON, or
+    YAML when their doc or request is YAML (the check below reads JSON only, so check a JSON
+    copy kept outside their project). Channel facts go in `x-partition-key`, `x-ordering`,
     `x-delivery`, `x-retention`, `x-replay`, `x-dead-letter`; consumer duties in
-    `info.description`. Then run the check and fix every FAIL:
+    `info.description`. Then run the check and fix every FAIL the rules above allow you to fix:
 
     ```bash
     # Claude Code
@@ -131,8 +134,8 @@ APIs are `api-contract-draft`; a dataset's schema and quality SLAs for analytics
     3. **Decisions**: a table of decision, choice, why (shape in [`reference.md`](reference.md)).
     4. **What consumers must do**: numbered, at most 6: dedupe, ignore unknown fields, revision
        check, no cross-key order, DLQ duty, the migration they owe and by when.
-    5. **The AsyncAPI document**, saved as `asyncapi.json` when files can be written, inline
-       otherwise; then one line on the check result. When it's saved, show each event in the
+    5. **The AsyncAPI document**, saved in their project when files can be written, inline
+       otherwise; then one line on what was validated, or that it was not. When it's saved, show each event in the
        reply as a short field table (field, type, required, who uses it), not as JSON. Never
        paste part of the document: show all of it, or point to the file.
     6. **To confirm**: each open item with who can answer it.
@@ -155,13 +158,14 @@ happens in it that others react to`.
 ## Quality bar
 
 - **Every event name is a past-tense fact** in the producer's domain, one type per schema.
-- **Every message has the full envelope, required**, with a stable event id for deduplication.
+- **In a new contract every message has the full envelope, required**, with a stable event id for deduplication; for an interface already built, what is missing is a recommended addition.
+- **Stated decisions are followed, and the file is where the person's files are**, in their format.
 - **Every channel names its key, the order it gives and the order it doesn't.** No global order.
 - **Each consumer's idempotency is stated**: dedupe on id, revision check, or a natural key.
 - **Every field has a consumer**; personal data that stays is marked; nothing "just in case".
 - **Breaking changes go through a new field or version** with a deprecation date that came from the input or is listed as open.
 - **Retention, replay and dead-letter are stated per channel**, with the DLQ owner named or open.
-- **The check result is reported only if it ran**, and the document has no FAIL.
+- **The check result is reported only if it ran**, and a new contract has no FAIL.
 - **Nothing invented**: no team names, dates, volumes or retention the input didn't give, except as `[assumption]`.
 - **Every question asked is answered in its own line first,** before the contract.
 - **The user's draft stays theirs:** each change to their names, fields or shapes is listed with the rule it fixes, and nothing else is changed.
@@ -177,7 +181,7 @@ happens in it that others react to`.
 
 ## When NOT to use this skill
 
-- ❌ A request/response HTTP API — `api-contract-draft`
+- ❌ A request/response HTTP API — that's an API contract, not an event contract
 - ❌ A table, dataset or analytics stream's schema, freshness and quality SLAs — `data-contract`
 - ❌ Deciding whether the system should be event-driven at all, or its components — `design-doc`
 

@@ -48,8 +48,8 @@ A good result:
 - **Evidence is specific to the report type:** Type I names design evidence; Type II names the population, its source system, and the per-sample record.
 - **Criteria IDs appear only where reference.md gives them;** anything else is described in words.
 - **System, owner and frequency are filled for every row,** or the blank is itself a gap.
-- **Status is honest:** a control with no record, or one that started mid-period, is not `in place`.
-- **Proposed controls are marked `proposed`,** never presented as existing.
+- **Status is honest:** a control with no record, one nobody has checked, or one that started mid-period, is not `in place`.
+- **Proposed controls are marked `proposed`,** never presented as existing or mixed into a tracker of existing controls.
 
 ## See a worked example
 
@@ -58,10 +58,10 @@ A good result:
 ## Use something else when
 
 - Finding security threats in a system design: use `threat-model`
-- Scoring business risks for a risk committee: use `risk-register`; SOC 2's risk assessment criteria expect one, and this map can point to it
+- Scoring business risks for a risk committee: use `risk-register`; SOC 2's risk assessment criteria expect one, and this map says in plain words when it is missing
 - A GDPR assessment of one processing activity: use `dpia`
 - Writing the security or reliability targets for a service: use `nfr-spec`
-- A policy for staff use of AI tools: use `ai-usage-policy`
+- A policy for staff use of AI tools: that's an AI usage policy, not an evidence map
 
 ## Where a loop runs it
 
@@ -71,4 +71,4 @@ A good result:
 
 - [SKILL.md](../../../packs/grc/skills/soc2-evidence-map/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/soc2-evidence-map/)
-- Related: [ai-usage-policy](use-ai-usage-policy.md), [dpia](use-dpia.md), [nfr-spec](use-nfr-spec.md), [risk-register](use-risk-register.md), [threat-model](use-threat-model.md)
+- Related: [dpia](use-dpia.md), [nfr-spec](use-nfr-spec.md), [risk-register](use-risk-register.md), [threat-model](use-threat-model.md)

@@ -13,60 +13,17 @@ Design-phase artifacts: diagrams, decision records, design docs, contracts, sche
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack solution-architect` |
-| Skills | 9 plus 5 from core |
+| Skills | 7 plus 3 from core |
 | Loops | none |
 | How-to | [Use the Solution architect pack](../../how-to/packs/use-the-solution-architect-pack.md) |
 
 ## Skills
 
-### `api-contract-draft`
-
-Draft an OpenAPI 3.1 contract from a feature brief or story — resource-oriented paths, a full error catalog (RFC 9457), pagination/idempotency/versioning decided not deferred, examples on every operation, plus a decisions log so review argues choices instead of YAML.
-
-Tier **light** · v0.1.3 · [SKILL.md](../../../packs/solution-architect/skills/api-contract-draft/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/api-contract-draft/)
-
-**Use it when** the user wants to design an API, draft an OpenAPI/Swagger spec, define request/response shapes, or agree a contract between frontend/backend or two teams before code.
-
-**A good result:**
-
-- **The YAML validates.** OpenAPI 3.1, parseable, refs resolve. A contract that doesn't lint is a sketch.
-- **Every operation enumerates its 4xx set** with stable `code` values a client can switch on. "400: Bad Request" alone is an unwritten error contract.
-- **Every decision in the log has a rationale**, and every deviation from `reference.md` conventions is logged as a decision — silent deviation is how two services end up with three pagination styles.
-- **Examples look like production data.** `"id": "string"` in an example means nobody pictured a real call.
-- **No float money, no naked timestamps, no stringly-typed enums.** The three classic contract regrets, all preventable at draft time.
-- **Unsafe operations state their idempotency story.** A reviewer can answer "what happens on retry?" for every POST.
-
-**Not for:**
-
-- Documenting an API that already exists — that's `guide-builder` (reference archetype)
-- Choosing REST vs GraphQL vs gRPC — this skill starts after that choice is made
-- An event, message or webhook contract — that's `event-contract-draft`
-- Reviewing a contract someone else drafted — `doc-critique` or `council-review`
-- Generating server/client code from the spec — hand the frozen contract to the codegen tool
-
-### `architecture-diagrams`
-
-Generate architecture diagrams (Mermaid, PlantUML, C4) from a written description of a system. Supports AWS/Azure/GCP cloud topologies, microservice landscapes, sequence flows, container diagrams, and ER models.
-
-Tier **light** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/architecture-diagrams/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/architecture-diagrams/)
-
-**Use it when** Use whenever the user asks for an architecture diagram, system sketch, flow diagram, or visualization of a design.
-
-**A good result:**
-
-- **Fit on one screen.** If you have more than ~15 nodes, split into two diagrams (e.g., "Context" and "Container") rather than cramming everything in.
-- **Show direction of data flow,** not just connections. Arrows should mean something.
-- **Label every arrow** that crosses a trust boundary or a network hop.
-- **Use subgraphs / groups** to make zones explicit (VPC, public/private subnets, account boundaries, on-prem vs cloud).
-- **Be valid syntax.** Mentally trace through the Mermaid/PlantUML once before responding. Common breakers: unescaped `(` `)` `<` `>` inside labels, missing `end` for subgraphs, mixing graph types.
-
-**Hands off to:** `figma-diagrams` when the diagram needs to live where designers work.
-
 ### `data-contract`
 
 Draft a data contract for a dataset, table, or event stream consumed by others — schema with per-field semantics and units, measurable quality SLAs (freshness, completeness, validity, distribution), a schema-evolution policy that says what breaks consumers, a named owner, and PII classification.
 
-Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/data-contract/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/data-contract/)
+Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/solution-architect/skills/data-contract/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/data-contract/)
 
 **Use it when** the user is publishing a dataset/table/topic other teams depend on, needs a data contract, or wants to stop downstream pipelines breaking on silent schema or quality changes.
 
@@ -81,7 +38,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skil
 
 **Not for:**
 
-- A synchronous REST/RPC API or webhook — that's `api-contract-draft`
+- A synchronous REST/RPC API or webhook — that's an API contract, not a data contract
 - The physical schema migration (expand/backfill/contract) — that's `migration-plan`
 - System-wide NFRs for a service — that's `nfr-spec`; this is one data asset's guarantee
 - A private dataset with exactly one consumer inside the same team — a comment in the code may suffice
@@ -90,7 +47,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skil
 
 Generate a Google-style engineering design doc (problem, goals/non-goals, options considered, recommended approach, risks, rollout) from a feature brief or short description.
 
-Tier **light** · v0.1.4 · [SKILL.md](../../../packs/solution-architect/skills/design-doc/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/design-doc/)
+Tier **light** · v0.1.5 · [SKILL.md](../../../packs/solution-architect/skills/design-doc/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/design-doc/)
 
 **Use it when** the user wants to draft a design doc, technical proposal, or one-pager for an engineering review.
 
@@ -101,13 +58,11 @@ Tier **light** · v0.1.4 · [SKILL.md](../../../packs/solution-architect/skills/
 - **Risks have mitigations.** A bare list of "things that could go wrong" is anxiety, not engineering.
 - **Rollout criteria are concrete.** "We'll monitor closely" is not a criterion. "Roll forward to 100% if p99 < 80ms for 48h after 10% rollout" is.
 
-**Hands off to:** `architecture-diagrams` when the design is written and needs rendering.
-
 ### `event-contract-draft`
 
 Draft the contract for an event or message interface (Kafka topics, SNS/SQS, EventBridge, Pub/Sub, RabbitMQ, webhooks) as an AsyncAPI 3.0 document plus a short decisions page — past-tense event names, a required envelope with event id for deduplication, the partition key and the ordering it does and doesn't give, at-least-once delivery and how consumers stay idempotent, data minimisation with PII marked, additive-only versioning with dated deprecation, and retention, replay and dead-letter handling.
 
-Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/solution-architect/skills/event-contract-draft/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/event-contract-draft/)
+Tier **standard** · v0.1.4 · [SKILL.md](../../../packs/solution-architect/skills/event-contract-draft/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/event-contract-draft/)
 
 **Use it when** the user wants to define events, design a Kafka topic or message schema, write an AsyncAPI spec, agree what a producer publishes and what consumers must do, or version an event safely.
 
@@ -116,13 +71,14 @@ Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/solution-architect/skil
 **A good result:**
 
 - **Every event name is a past-tense fact** in the producer's domain, one type per schema.
-- **Every message has the full envelope, required**, with a stable event id for deduplication.
+- **In a new contract every message has the full envelope, required**, with a stable event id for deduplication; for an interface already built, what is missing is a recommended addition.
+- **Stated decisions are followed, and the file is where the person's files are**, in their format.
 - **Every channel names its key, the order it gives and the order it doesn't.** No global order.
 - **Each consumer's idempotency is stated**: dedupe on id, revision check, or a natural key.
 - **Every field has a consumer**; personal data that stays is marked; nothing "just in case".
 - **Breaking changes go through a new field or version** with a deprecation date that came from the input or is listed as open.
 - **Retention, replay and dead-letter are stated per channel**, with the DLQ owner named or open.
-- **The check result is reported only if it ran**, and the document has no FAIL.
+- **The check result is reported only if it ran**, and a new contract has no FAIL.
 - **Nothing invented**: no team names, dates, volumes or retention the input didn't give, except as `[assumption]`.
 - **Every question asked is answered in its own line first,** before the contract.
 - **The user's draft stays theirs:** each change to their names, fields or shapes is listed with the rule it fixes, and nothing else is changed.
@@ -132,7 +88,7 @@ Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/solution-architect/skil
 
 **Not for:**
 
-- A request/response HTTP API — `api-contract-draft`
+- A request/response HTTP API — that's an API contract, not an event contract
 - A table, dataset or analytics stream's schema, freshness and quality SLAs — `data-contract`
 - Deciding whether the system should be event-driven at all, or its components — `design-doc`
 
@@ -140,7 +96,7 @@ Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/solution-architect/skil
 
 Work with Figma and FigJam files via the Figma REST API — read existing file structure, list frames/pages, post comments, and produce FigJam-importable diagram specs.
 
-Tier **light** · v0.1.4 · [SKILL.md](../../../packs/solution-architect/skills/figma-diagrams/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/figma-diagrams/)
+Tier **light** · v0.1.5 · [SKILL.md](../../../packs/solution-architect/skills/figma-diagrams/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/figma-diagrams/)
 
 **Use it when** the user mentions a Figma URL, asks to inspect/audit a Figma file, wants to comment on a design programmatically, or wants their architecture diagram in Figma.
 
@@ -157,7 +113,7 @@ Tier **light** · v0.1.4 · [SKILL.md](../../../packs/solution-architect/skills/
 
 Turn a codebase, a system description, a process or a database schema into one self-contained interactive HTML diagram (architecture, workflow, data flow, lifecycle, ERD, sequence, class, tree, timeline or waterfall) where every box and arrow cites the file and line or the words it came from, anything inferred is drawn dashed as an assumption, and each cited line is checked against the repository before the page is written. Laid out automatically, opens offline with no CDN, and exports SVG, PNG and Mermaid.
 
-Tier **standard** · v0.2.5 · [SKILL.md](../../../packs/solution-architect/skills/interactive-diagram/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/interactive-diagram/)
+Tier **standard** · v0.2.6 · [SKILL.md](../../../packs/solution-architect/skills/interactive-diagram/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/interactive-diagram/)
 
 **Use it when** the user asks to "visualize", "map" or "make an interactive diagram of" a repo, a request path, a pipeline, an approval process, a set of tables, an incident's events or a slow trace, or wants a diagram they can click through and share as one file.
 
@@ -174,8 +130,8 @@ Tier **standard** · v0.2.5 · [SKILL.md](../../../packs/solution-architect/skil
 
 **Not for:**
 
-- A Mermaid, PlantUML or C4 diagram to paste into a doc — use `architecture-diagrams`
-- An as-is architecture diagram in C4 levels from infrastructure files — use `architecture-diagrams`
+- A Mermaid, PlantUML or C4 diagram to paste into a doc — that's diagram text, not an interactive page
+- An as-is architecture diagram in C4 levels from infrastructure files — that's a C4 diagram in text, not an interactive page
 - Fixing or rendering an existing Mermaid diagram; the agent does that well on its own, with `npx @mermaid-js/mermaid-cli` for images
 - Charts of numbers, dashboards or metrics — this draws structure, not data
 
@@ -183,7 +139,7 @@ Tier **standard** · v0.2.5 · [SKILL.md](../../../packs/solution-architect/skil
 
 Sweep a feature or system through the full non-functional requirements catalog — performance, throughput, availability, durability, privacy/retention, accessibility, i18n, observability, operability, compatibility, cost — forcing every category to a measurable target, an explicit n/a, or a tagged default.
 
-Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/nfr-spec/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/nfr-spec/)
+Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/solution-architect/skills/nfr-spec/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/nfr-spec/)
 
 **Use it when** the user needs NFRs, quality attributes, "how fast/reliable does it need to be", SLO targets for a feature, or the requirements everyone forgets until they're incidents.
 
@@ -200,8 +156,8 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skil
 
 **Not for:**
 
-- Functional requirements — that's `prd-draft`
-- Security threat depth — one posture line here, the analysis is `threat-model`
+- Functional requirements — that's the PRD
+- Security threat depth — the testable controls go here, the analysis is `threat-model`
 - Designing the architecture that meets the targets — `design-doc`
 - Writing the verification tests themselves — hand the methods to `test-plan-generator`
 - Sizing the infrastructure and its cost — that's `capacity-cost-model`
@@ -210,7 +166,7 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skil
 
 Produce a STRIDE threat model from a design doc, architecture description, or feature spec — assets and trust boundaries first, threats anchored to boundary crossings with concrete attack scenarios, severity-ranked with verifiable mitigations.
 
-Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skills/threat-model/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/threat-model/)
+Tier **heavy** · v0.1.1 · [SKILL.md](../../../packs/solution-architect/skills/threat-model/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/threat-model/)
 
 **Use it when** the user asks to threat-model a design, run a security review of an architecture, ask "how could this be attacked", or needs security sign-off input before build.
 
@@ -225,17 +181,15 @@ Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/solution-architect/skills/
 
 **Not for:**
 
-- Reviewing written code for vulnerabilities — that's `devils-advocate` (its security lens) or `sonar-review`
+- Reviewing written code for vulnerabilities — that's `devils-advocate` (its security lens)
 - Compliance attestation (SOC2, PCI evidence) — this models attacks, it doesn't certify controls
-- Incident analysis after an exploit — that's `postmortem-generator`
+- Incident analysis after an exploit — that's a postmortem
 - Pen-testing a live system — this is paper analysis; it tells the pen test where to aim
 
 ## Included from core
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

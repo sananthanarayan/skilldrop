@@ -1,0 +1,15 @@
+id,control,owner,system,frequency,note
+C01,SSO with MFA enforced for all staff and contractors,Sanne de Wit,Google Workspace,continuous,
+C02,New joiner access granted only from an approved onboarding ticket,Sanne de Wit,Jira (IT project),per joiner,
+C03,Leaver access removed within 1 business day of last working day,Sanne de Wit,PeopleDesk + Jira,per leaver,
+C04,"Quarterly user access review of AWS, GitHub and production database",Sanne de Wit (reviewer: Jeroen Bakker),Google Sheets,quarterly,
+C05,Laptop disk encryption and screen lock enforced by MDM,Sanne de Wit,FleetWarden,continuous,
+C06,Every change to main needs a pull request approved by a second engineer,Lotte Visser,GitHub,per change,
+C07,Production deploys only through the CI pipeline,Lotte Visser,GitHub Actions,per deploy,
+C08,Weekly dependency and container scan; criticals fixed within 14 days,Lotte Visser,Dependabot + Trivy,weekly,
+C09,Annual external penetration test,Lotte Visser,external firm,annual,
+C10,Daily database backups; restore test twice a year,Lotte Visser,AWS RDS,daily / semi-annual,
+C11,Security incidents logged and reviewed in a post-mortem,Jeroen Bakker,Jira + Notion,per incident,
+C12,Annual security review of subprocessors,,?,annual,nobody picked this up after Ruben left
+C13,Security awareness training at onboarding and yearly,Marit Jansen,e-learning,annual,
+C14,Data classification policy; NDA signed by all staff and contractors,Marit Jansen,PeopleDesk,per joiner,

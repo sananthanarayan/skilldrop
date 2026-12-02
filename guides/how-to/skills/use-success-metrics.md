@@ -45,20 +45,20 @@ A good result:
 
 - **Exactly one primary metric**, and it's an outcome, not an output or a vanity count. The doc states why it was chosen over the runner-up.
 - **Baseline, target, timeframe all present** — or "measure baseline" is explicitly milestone 1. No target hangs in the air.
-- **Every metric maps to a named event** marked exists/must-build. A metric without an event is fiction with a chart placeholder.
+- **Every metric maps to a named event** marked exists/must-build, when tracking will be built from the plan. A metric without an event is fiction with a chart placeholder.
+- **It fits the length and shape asked for,** every date and figure in it was recounted, and any comparison group is sized.
 - **The counter-metric names the gaming path.** "Could this number improve while the user's life gets worse?" has a written answer.
 - **The decision rule is action-shaped and pre-committed** — who does what at which threshold — not "we'll review the data".
 - **Guardrails have current values and alert thresholds**, so "don't degrade X" is checkable, not sentimental.
 
 ## Use something else when
 
-- No goal exists yet — `prd-draft` first; metrics can't rescue an unstated goal
+- No goal exists yet — write the PRD first; metrics can't rescue an unstated goal
 - Org/quarterly OKR setting — this skill measures one feature, not a company
 - Analyzing results after the fact — this designs the measurement; analysis is a conversation with the data
-- A/B-test statistics (power, sample size) — name the need, hand to the data team; don't improvise math
+- Full experiment analysis (sequential testing, variance reduction) — give the rough sizing and leave the rest to the data team
 
 ## Next
 
 - [SKILL.md](../../../packs/product-manager/skills/success-metrics/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/success-metrics/)
-- Related: [prd-draft](use-prd-draft.md)

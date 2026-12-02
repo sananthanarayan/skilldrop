@@ -64,7 +64,7 @@ A good result:
 - Writing a new Terraform module: use `terraform-module`
 - Planning a data or platform migration end to end, with cutover and rollback: use `migration-plan`
 - Estimating what the new infrastructure will cost: use `capacity-cost-model`
-- Writing the step-by-step apply and rollback procedure for on-call: use `runbook-generator`
+- Writing the step-by-step apply and rollback procedure for on-call: that's a runbook, not a plan review
 
 ## Where a loop runs it
 
@@ -75,4 +75,4 @@ A good result:
 
 - [SKILL.md](../../../packs/infra-as-code/skills/terraform-plan-review/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/terraform-plan-review/)
-- Related: [capacity-cost-model](use-capacity-cost-model.md), [migration-plan](use-migration-plan.md), [pre-merge-review](use-pre-merge-review.md), [runbook-generator](use-runbook-generator.md), [terraform-module](use-terraform-module.md)
+- Related: [capacity-cost-model](use-capacity-cost-model.md), [migration-plan](use-migration-plan.md), [pre-merge-review](use-pre-merge-review.md), [terraform-module](use-terraform-module.md)

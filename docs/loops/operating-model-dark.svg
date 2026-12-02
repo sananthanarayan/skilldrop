@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 2374" width="820" height="2374" role="img" aria-labelledby="om-title om-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 2346" width="820" height="2346" role="img" aria-labelledby="om-title om-desc">
 <title id="om-title">How work moves through skilldrop</title>
-<desc id="om-desc">Five lifecycle stages, in order. Stage 1, discover, in the product-manager pack: Find the problem worth solving. Start here when a request, a complaint or a strategy question arrives. Gates: none; its skills, in order, with no loop. Ends with a requirement someone agreed to. Stage 2, design, in the solution-architect pack: Decide how to build it. Start here when the problem is agreed, but not the approach. Gates: none; its skills, in order, with no loop. Ends with a recorded decision (ADR). Stage 3, build, in the dev-team pack: Build it. Start here when the work is clear enough to write down. Bug fixes start here. Gates: none; its skills, in order, with no loop. Ends with merged code. Stage 4, release, in the dev-team pack: Ship it. Start here when a merged change needs to reach users safely. Gates: G3 where a review panel decides, G3.1 where you decide. Ends with a live, reversible rollout. Stage 5, operate, in the sre-oncall pack: Run it. Start here when the service is live, or something just broke. Gates: none; its skills, in order, with no loop. Ends with a postmortem and runbook changes. Outside the lifecycle, ship-a-draft, in the core pack: Wrap any draft. Gates: G5 where a review panel decides. Outside the lifecycle, research, in the research pack: Answer a why question. Gates: G7 where a review panel decides. Outside the lifecycle, comply, in the grc pack: Sign off a risky change. Gates: G8 where a script decides, G8.1 where you decide. Outside the lifecycle, measure, in the data-analytics pack: Trust a dashboard's numbers. Gates: G9 where a review panel decides, G9.1 where you decide. Outside the lifecycle, modernize, in the dev-team pack: Replace legacy code safely. Gates: G10 where a script decides, G10.1 where you decide. Outside the lifecycle, ship-agent, in the ai-engineering pack: Ship an AI agent. Gates: G12 where a review panel decides, G12.1 where you decide. Outside the lifecycle, provision, in the infra-as-code pack: Change infrastructure safely. Gates: G13 where a review panel decides, G13.1 where you decide. Outside the lifecycle, clarify, in the experience-design pack: Fix a confusing service. Gates: G14 where a review panel decides. Packs for any stage: solution-architect, product-manager, sre-oncall, stakeholder-comms, design, api-builder, converters, trackers, frontend, skill-engineering, career, civil-architect, operations-manager, event-planner, interior-designer, startup-legal, educator.</desc>
+<desc id="om-desc">Five lifecycle stages, in order. Stage 1, discover, in the product-manager pack: Find the problem worth solving. Start here when a request, a complaint or a strategy question arrives. Gates: none; its skills, in order, with no loop. Ends with a requirement someone agreed to. Stage 2, design, in the solution-architect pack: Decide how to build it. Start here when the problem is agreed, but not the approach. Gates: none; its skills, in order, with no loop. Ends with a recorded decision (ADR). Stage 3, build, in the dev-team pack: Build it. Start here when the work is clear enough to write down. Bug fixes start here. Gates: none; its skills, in order, with no loop. Ends with merged code. Stage 4, release, in the dev-team pack: Ship it. Start here when a merged change needs to reach users safely. Gates: G3 where a review panel decides, G3.1 where you decide. Ends with a live, reversible rollout. Stage 5, operate, in the sre-oncall pack: Run it. Start here when the service is live, or something just broke. Gates: none; its skills, in order, with no loop. Ends with a postmortem and runbook changes. Outside the lifecycle, ship-a-draft, in the core pack: Wrap any draft. Gates: G5 where a review panel decides. Outside the lifecycle, research, in the research pack: Answer a why question. Gates: G7 where a review panel decides. Outside the lifecycle, comply, in the grc pack: Sign off a risky change. Gates: G8 where a script decides, G8.1 where you decide. Outside the lifecycle, measure, in the data-analytics pack: Trust a dashboard's numbers. Gates: G9 where a review panel decides, G9.1 where you decide. Outside the lifecycle, modernize, in the dev-team pack: Replace legacy code safely. Gates: G10 where a script decides, G10.1 where you decide. Outside the lifecycle, ship-agent, in the ai-engineering pack: Ship an AI agent. Gates: G12 where a review panel decides, G12.1 where you decide. Outside the lifecycle, provision, in the infra-as-code pack: Change infrastructure safely. Gates: G13 where a review panel decides, G13.1 where you decide. Outside the lifecycle, clarify, in the experience-design pack: Fix a confusing service. Gates: G14 where a review panel decides. Packs for any stage: solution-architect, product-manager, sre-oncall, stakeholder-comms, design, api-builder, converters, trackers, frontend, skill-engineering, career, civil-architect, operations-manager, event-planner, startup-legal, educator.</desc>
 <style>.s,text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}.title{font-size:24px;font-weight:700;fill:#ececf1;}.sub{font-size:14px;fill:#a3a3ad;}.label{font-size:11px;font-weight:700;letter-spacing:.08em;}.h{font-size:19px;font-weight:700;fill:#ececf1;}.muted{font-size:13px;fill:#b3b3bc;}.mono,.chip{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;font-size:12px;fill:#d4d4dc;}.chip{font-size:11px;}.arrow{font-size:13px;fill:#6b6b75;}.gate{fill:#FBE3A2;stroke:#D9971E;stroke-width:1.2;}.gatet{font-size:11.5px;font-weight:700;fill:#6B4500;}.ends{font-size:13px;fill:#ececf1;}.endsl,.startl{font-weight:700;}.startl{fill:#d0d0d8;}.card{fill:#1d1d23;stroke:#2f2f38;}.dashed{fill:#18181d;stroke:#4a4a55;stroke-dasharray:5 4;}.rail{stroke:#34344a;stroke-width:3;}.num{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle;}.section{font-size:11px;font-weight:700;letter-spacing:.08em;fill:#a3a3ad;}.pack{fill:#1d1d23;stroke:#3a3a44;}.foot{font-size:11.5px;fill:#8a8a94;}</style>
-<rect width="820" height="2374" rx="16" fill="#16161b"/>
+<rect width="820" height="2346" rx="16" fill="#16161b"/>
 <text x="22" y="48" class="title">How work moves through skilldrop</text>
 <text x="22" y="74" class="sub">Start at the stage your work is in. Each loop stops at its gold gates, where a script,</text>
 <text x="22" y="94" class="sub">a review panel or you decide whether the work moves on.</text>
@@ -19,8 +19,6 @@
 <text x="92" y="166" class="h">Find the problem worth solving</text>
 <text x="92" y="190" class="muted"><tspan class="startl">Start here when</tspan> A request, a complaint or a strategy question arrives.</text>
 <text x="92.0" y="218" class="mono">feedback-synthesis / requirements-interview / user-journey-map</text>
-<text x="550.8" y="218" class="arrow">→</text>
-<text x="567.8" y="218" class="mono">prd-draft</text>
 <text x="92" y="246" class="ends"><tspan class="endsl">Ends with</tspan> a requirement someone agreed to</text>
 <rect x="72" y="290" width="724" height="156" rx="12" class="card"/>
 <rect x="72" y="302" width="4" height="132" rx="2" fill="#6f9dff"/>
@@ -30,11 +28,11 @@
 <text x="92" y="368" class="muted"><tspan class="startl">Start here when</tspan> The problem is agreed, but not the approach.</text>
 <text x="92.0" y="396" class="mono">context-graph / nfr-spec</text>
 <text x="272.7" y="396" class="arrow">→</text>
-<text x="289.7" y="396" class="mono">design-doc / architecture-diagrams</text>
-<text x="543.6" y="396" class="arrow">→</text>
-<text x="560.6" y="396" class="mono">threat-model</text>
-<text x="653.4" y="396" class="arrow">→</text>
-<text x="670.4" y="396" class="mono">council-review</text>
+<text x="289.7" y="396" class="mono">design-doc</text>
+<text x="367.9" y="396" class="arrow">→</text>
+<text x="384.9" y="396" class="mono">threat-model</text>
+<text x="477.7" y="396" class="arrow">→</text>
+<text x="494.7" y="396" class="mono">council-review</text>
 <text x="92" y="424" class="ends"><tspan class="endsl">Ends with</tspan> a recorded decision (ADR)</text>
 <rect x="72" y="468" width="724" height="156" rx="12" class="card"/>
 <rect x="72" y="480" width="4" height="132" rx="2" fill="#3dbb7c"/>
@@ -42,11 +40,11 @@
 <rect x="706.3" y="480" width="69.7" height="20" rx="10" fill="#3dbb7c" fill-opacity=".08" stroke="#3dbb7c" stroke-opacity=".35"/><text x="714.3" y="494" class="chip" fill="#3dbb7c">dev-team</text>
 <text x="92" y="522" class="h">Build it</text>
 <text x="92" y="546" class="muted"><tspan class="startl">Start here when</tspan> The work is clear enough to write down. Bug fixes start here.</text>
-<text x="92.0" y="574" class="mono">user-story-splitter / bug-triage / codebase-tour</text>
-<text x="448.4" y="574" class="arrow">→</text>
-<text x="465.4" y="574" class="mono">feature-implement-loop</text>
-<text x="631.4" y="574" class="arrow">→</text>
-<text x="648.4" y="574" class="mono">pre-merge-review</text>
+<text x="92.0" y="574" class="mono">user-story-splitter / codebase-tour</text>
+<text x="353.2" y="574" class="arrow">→</text>
+<text x="370.2" y="574" class="mono">feature-implement-loop</text>
+<text x="536.2" y="574" class="arrow">→</text>
+<text x="553.2" y="574" class="mono">pre-merge-review</text>
 <text x="92" y="602" class="ends"><tspan class="endsl">Ends with</tspan> merged code</text>
 <rect x="72" y="646" width="724" height="184" rx="12" class="card"/>
 <rect x="72" y="658" width="4" height="160" rx="2" fill="#f06ba1"/>
@@ -56,15 +54,15 @@
 <text x="92" y="724" class="muted"><tspan class="startl">Start here when</tspan> A merged change needs to reach users safely.</text>
 <text x="92.0" y="752" class="mono">migration-plan / rollout-plan</text>
 <text x="309.3" y="752" class="arrow">→</text>
-<text x="326.3" y="752" class="mono">launch-readiness</text>
-<text x="448.4" y="752" class="arrow">→</text>
-<rect x="465.4" y="738" width="187.7" height="20" rx="10" class="gate"/><text x="475.4" y="752" class="gatet">G3 · a review panel decides</text>
-<text x="658.1" y="752" class="arrow">→</text>
-<text x="675.1" y="752" class="mono"></text>
+<text x="326.3" y="752" class="mono"></text>
+<text x="331.3" y="752" class="arrow">→</text>
+<rect x="348.3" y="738" width="187.7" height="20" rx="10" class="gate"/><text x="358.3" y="752" class="gatet">G3 · a review panel decides</text>
+<text x="541.0" y="752" class="arrow">→</text>
+<text x="558.0" y="752" class="mono"></text>
+<text x="563.0" y="752" class="arrow">→</text>
+<text x="580.0" y="752" class="mono">council-review</text>
 <text x="97.0" y="780" class="arrow">→</text>
-<text x="114.0" y="780" class="mono">council-review</text>
-<text x="221.5" y="780" class="arrow">→</text>
-<rect x="238.5" y="766" width="125.6" height="20" rx="10" class="gate"/><text x="248.5" y="780" class="gatet">G3.1 · you decide</text>
+<rect x="114.0" y="766" width="125.6" height="20" rx="10" class="gate"/><text x="124.0" y="780" class="gatet">G3.1 · you decide</text>
 <text x="92" y="808" class="ends"><tspan class="endsl">Ends with</tspan> a live, reversible rollout</text>
 <rect x="72" y="852" width="724" height="156" rx="12" class="card"/>
 <rect x="72" y="864" width="4" height="132" rx="2" fill="#2bb4c8"/>
@@ -74,29 +72,25 @@
 <text x="92" y="930" class="muted"><tspan class="startl">Start here when</tspan> The service is live, or something just broke.</text>
 <text x="92.0" y="958" class="mono">observability-plan</text>
 <text x="228.8" y="958" class="arrow">→</text>
-<text x="245.8" y="958" class="mono">runbook-generator</text>
-<text x="375.2" y="958" class="arrow">→</text>
-<text x="392.2" y="958" class="mono">incident-comms</text>
-<text x="499.7" y="958" class="arrow">→</text>
-<text x="516.7" y="958" class="mono">postmortem-generator</text>
+<text x="245.8" y="958" class="mono">incident-comms</text>
 <text x="92" y="986" class="ends"><tspan class="endsl">Ends with</tspan> a postmortem and runbook changes</text>
 <text x="72" y="1038" class="section">OUTSIDE THE LIFECYCLE</text>
-<rect x="72.0" y="1052" width="354.0" height="258" rx="12" class="card dashed"/>
+<rect x="72.0" y="1052" width="354.0" height="230" rx="12" class="card dashed"/>
 <text x="92.0" y="1078" class="label" fill="#b5b0ab">SHIP-A-DRAFT</text>
 <rect x="363.2" y="1064" width="42.8" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="371.2" y="1078" class="chip" fill="#b5b0ab">core</text>
 <text x="92.0" y="1106" class="h">Wrap any draft</text>
 <text x="92.0" y="1130" class="muted"><tspan class="startl">Start here when</tspan> Before and after any generator,</text>
 <text x="92.0" y="1148" class="muted">at any stage.</text>
-<text x="92.0" y="1176" class="mono">brief-intake</text>
-<text x="184.8" y="1176" class="arrow">→</text>
-<text x="201.8" y="1176" class="mono">any generator</text>
+<text x="92.0" y="1176" class="mono"></text>
+<text x="97.0" y="1176" class="arrow">→</text>
+<text x="114.0" y="1176" class="mono">any generator</text>
+<text x="214.2" y="1176" class="arrow">→</text>
+<text x="231.2" y="1176" class="mono"></text>
 <text x="97.0" y="1204" class="arrow">→</text>
-<text x="114.0" y="1204" class="mono">doc-critique</text>
+<rect x="114.0" y="1190" width="187.7" height="20" rx="10" class="gate"/><text x="124.0" y="1204" class="gatet">G5 · a review panel decides</text>
 <text x="97.0" y="1232" class="arrow">→</text>
-<rect x="114.0" y="1218" width="187.7" height="20" rx="10" class="gate"/><text x="124.0" y="1232" class="gatet">G5 · a review panel decides</text>
-<text x="97.0" y="1260" class="arrow">→</text>
-<text x="114.0" y="1260" class="mono">output-hygiene</text>
-<text x="92.0" y="1288" class="ends"><tspan class="endsl">Ends with</tspan> a document ready for its reader</text>
+<text x="114.0" y="1232" class="mono">output-hygiene</text>
+<text x="92.0" y="1260" class="ends"><tspan class="endsl">Ends with</tspan> a document ready for its reader</text>
 <rect x="442.0" y="1052" width="354.0" height="230" rx="12" class="card dashed"/>
 <text x="462.0" y="1078" class="label" fill="#b5b0ab">RESEARCH</text>
 <rect x="706.3" y="1064" width="69.7" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="714.3" y="1078" class="chip" fill="#b5b0ab">research</text>
@@ -111,130 +105,129 @@
 <text x="467.0" y="1232" class="arrow">→</text>
 <rect x="484.0" y="1218" width="187.7" height="20" rx="10" class="gate"/><text x="494.0" y="1232" class="gatet">G7 · a review panel decides</text>
 <text x="462.0" y="1260" class="ends"><tspan class="endsl">Ends with</tspan> an answer the evidence carries</text>
-<rect x="72.0" y="1326" width="354.0" height="230" rx="12" class="card dashed"/>
-<text x="92.0" y="1352" class="label" fill="#b5b0ab">COMPLY</text>
-<rect x="369.9" y="1338" width="36.1" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="377.9" y="1352" class="chip" fill="#b5b0ab">grc</text>
-<text x="92.0" y="1380" class="h">Sign off a risky change</text>
-<text x="92.0" y="1404" class="muted"><tspan class="startl">Start here when</tspan> A launch, a vendor or new</text>
-<text x="92.0" y="1422" class="muted">personal data.</text>
-<text x="92.0" y="1450" class="mono">risk-register</text>
-<text x="192.2" y="1450" class="arrow">→</text>
-<text x="209.2" y="1450" class="mono">dpia</text>
-<text x="243.4" y="1450" class="arrow">→</text>
-<text x="260.4" y="1450" class="mono">soc2-evidence-map</text>
+<rect x="72.0" y="1298" width="354.0" height="230" rx="12" class="card dashed"/>
+<text x="92.0" y="1324" class="label" fill="#b5b0ab">COMPLY</text>
+<rect x="369.9" y="1310" width="36.1" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="377.9" y="1324" class="chip" fill="#b5b0ab">grc</text>
+<text x="92.0" y="1352" class="h">Sign off a risky change</text>
+<text x="92.0" y="1376" class="muted"><tspan class="startl">Start here when</tspan> A launch, a vendor or new</text>
+<text x="92.0" y="1394" class="muted">personal data.</text>
+<text x="92.0" y="1422" class="mono">risk-register</text>
+<text x="192.2" y="1422" class="arrow">→</text>
+<text x="209.2" y="1422" class="mono">dpia</text>
+<text x="243.4" y="1422" class="arrow">→</text>
+<text x="260.4" y="1422" class="mono">soc2-evidence-map</text>
+<text x="97.0" y="1450" class="arrow">→</text>
+<text x="114.0" y="1450" class="mono">risk-register</text>
+<text x="214.2" y="1450" class="arrow">→</text>
+<rect x="231.2" y="1436" width="150.4" height="20" rx="10" class="gate"/><text x="241.2" y="1450" class="gatet">G8 · a script decides</text>
+<text x="386.6" y="1450" class="arrow">→</text>
+<text x="403.6" y="1450" class="mono"></text>
 <text x="97.0" y="1478" class="arrow">→</text>
-<text x="114.0" y="1478" class="mono">risk-register</text>
-<text x="214.2" y="1478" class="arrow">→</text>
-<rect x="231.2" y="1464" width="150.4" height="20" rx="10" class="gate"/><text x="241.2" y="1478" class="gatet">G8 · a script decides</text>
-<text x="97.0" y="1506" class="arrow">→</text>
-<text x="114.0" y="1506" class="mono">doc-critique</text>
-<text x="206.8" y="1506" class="arrow">→</text>
-<rect x="223.8" y="1492" width="125.6" height="20" rx="10" class="gate"/><text x="233.8" y="1506" class="gatet">G8.1 · you decide</text>
-<text x="92.0" y="1534" class="ends"><tspan class="endsl">Ends with</tspan> a risk position its owner signed</text>
-<rect x="442.0" y="1326" width="354.0" height="212" rx="12" class="card dashed"/>
-<text x="462.0" y="1352" class="label" fill="#b5b0ab">MEASURE</text>
-<rect x="666.1" y="1338" width="109.9" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="674.1" y="1352" class="chip" fill="#b5b0ab">data-analytics</text>
-<text x="462.0" y="1380" class="h">Trust a dashboard's numbers</text>
-<text x="462.0" y="1404" class="muted"><tspan class="startl">Start here when</tspan> Someone asks for a dashboard.</text>
-<text x="462.0" y="1432" class="mono">dashboard-spec</text>
-<text x="569.5" y="1432" class="arrow">→</text>
-<text x="586.5" y="1432" class="mono">sql-review</text>
+<rect x="114.0" y="1464" width="125.6" height="20" rx="10" class="gate"/><text x="124.0" y="1478" class="gatet">G8.1 · you decide</text>
+<text x="92.0" y="1506" class="ends"><tspan class="endsl">Ends with</tspan> a risk position its owner signed</text>
+<rect x="442.0" y="1298" width="354.0" height="212" rx="12" class="card dashed"/>
+<text x="462.0" y="1324" class="label" fill="#b5b0ab">MEASURE</text>
+<rect x="666.1" y="1310" width="109.9" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="674.1" y="1324" class="chip" fill="#b5b0ab">data-analytics</text>
+<text x="462.0" y="1352" class="h">Trust a dashboard's numbers</text>
+<text x="462.0" y="1376" class="muted"><tspan class="startl">Start here when</tspan> Someone asks for a dashboard.</text>
+<text x="462.0" y="1404" class="mono">dashboard-spec</text>
+<text x="569.5" y="1404" class="arrow">→</text>
+<text x="586.5" y="1404" class="mono">sql-review</text>
+<text x="467.0" y="1432" class="arrow">→</text>
+<rect x="484.0" y="1418" width="187.7" height="20" rx="10" class="gate"/><text x="494.0" y="1432" class="gatet">G9 · a review panel decides</text>
+<text x="676.7" y="1432" class="arrow">→</text>
+<text x="693.7" y="1432" class="mono"></text>
 <text x="467.0" y="1460" class="arrow">→</text>
-<rect x="484.0" y="1446" width="187.7" height="20" rx="10" class="gate"/><text x="494.0" y="1460" class="gatet">G9 · a review panel decides</text>
-<text x="467.0" y="1488" class="arrow">→</text>
-<text x="484.0" y="1488" class="mono">doc-critique</text>
-<text x="576.8" y="1488" class="arrow">→</text>
-<rect x="593.8" y="1474" width="125.6" height="20" rx="10" class="gate"/><text x="603.8" y="1488" class="gatet">G9.1 · you decide</text>
-<text x="462.0" y="1516" class="ends"><tspan class="endsl">Ends with</tspan> a spec with signed-off metrics</text>
-<rect x="72.0" y="1572" width="354.0" height="342" rx="12" class="card dashed"/>
-<text x="92.0" y="1598" class="label" fill="#b5b0ab">MODERNIZE</text>
-<rect x="336.3" y="1584" width="69.7" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="344.3" y="1598" class="chip" fill="#b5b0ab">dev-team</text>
-<text x="92.0" y="1626" class="h">Replace legacy code safely</text>
-<text x="92.0" y="1650" class="muted"><tspan class="startl">Start here when</tspan> A legacy component is being</text>
-<text x="92.0" y="1668" class="muted">rewritten or moved.</text>
-<text x="92.0" y="1696" class="mono">codebase-tour / context-graph</text>
+<rect x="484.0" y="1446" width="125.6" height="20" rx="10" class="gate"/><text x="494.0" y="1460" class="gatet">G9.1 · you decide</text>
+<text x="462.0" y="1488" class="ends"><tspan class="endsl">Ends with</tspan> a spec with signed-off metrics</text>
+<rect x="72.0" y="1544" width="354.0" height="342" rx="12" class="card dashed"/>
+<text x="92.0" y="1570" class="label" fill="#b5b0ab">MODERNIZE</text>
+<rect x="336.3" y="1556" width="69.7" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="344.3" y="1570" class="chip" fill="#b5b0ab">dev-team</text>
+<text x="92.0" y="1598" class="h">Replace legacy code safely</text>
+<text x="92.0" y="1622" class="muted"><tspan class="startl">Start here when</tspan> A legacy component is being</text>
+<text x="92.0" y="1640" class="muted">rewritten or moved.</text>
+<text x="92.0" y="1668" class="mono">codebase-tour / context-graph</text>
+<text x="97.0" y="1696" class="arrow">→</text>
+<text x="114.0" y="1696" class="mono">refactor-plan / migration-plan</text>
 <text x="97.0" y="1724" class="arrow">→</text>
-<text x="114.0" y="1724" class="mono">refactor-plan / migration-plan</text>
+<text x="114.0" y="1724" class="mono">behaviour-equivalence</text>
 <text x="97.0" y="1752" class="arrow">→</text>
-<text x="114.0" y="1752" class="mono">behaviour-equivalence</text>
+<text x="114.0" y="1752" class="mono">feature-implement-loop</text>
 <text x="97.0" y="1780" class="arrow">→</text>
-<text x="114.0" y="1780" class="mono">feature-implement-loop</text>
+<text x="114.0" y="1780" class="mono">behaviour-equivalence</text>
 <text x="97.0" y="1808" class="arrow">→</text>
-<text x="114.0" y="1808" class="mono">behaviour-equivalence</text>
+<rect x="114.0" y="1794" width="156.6" height="20" rx="10" class="gate"/><text x="124.0" y="1808" class="gatet">G10 · a script decides</text>
+<text x="275.6" y="1808" class="arrow">→</text>
+<text x="292.6" y="1808" class="mono"></text>
 <text x="97.0" y="1836" class="arrow">→</text>
-<rect x="114.0" y="1822" width="156.6" height="20" rx="10" class="gate"/><text x="124.0" y="1836" class="gatet">G10 · a script decides</text>
-<text x="97.0" y="1864" class="arrow">→</text>
-<text x="114.0" y="1864" class="mono">launch-readiness</text>
-<text x="236.1" y="1864" class="arrow">→</text>
-<rect x="253.1" y="1850" width="131.8" height="20" rx="10" class="gate"/><text x="263.1" y="1864" class="gatet">G10.1 · you decide</text>
-<text x="92.0" y="1892" class="ends"><tspan class="endsl">Ends with</tspan> a cutover a person accepted</text>
-<rect x="442.0" y="1572" width="354.0" height="286" rx="12" class="card dashed"/>
-<text x="462.0" y="1598" class="label" fill="#b5b0ab">SHIP-AGENT</text>
-<rect x="666.1" y="1584" width="109.9" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="674.1" y="1598" class="chip" fill="#b5b0ab">ai-engineering</text>
-<text x="462.0" y="1626" class="h">Ship an AI agent</text>
-<text x="462.0" y="1650" class="muted"><tspan class="startl">Start here when</tspan> Someone is building an agent</text>
-<text x="462.0" y="1668" class="muted">with tools.</text>
-<text x="462.0" y="1696" class="mono">subagent-design</text>
-<text x="576.8" y="1696" class="arrow">→</text>
-<text x="593.8" y="1696" class="mono">agent-budget</text>
+<rect x="114.0" y="1822" width="131.8" height="20" rx="10" class="gate"/><text x="124.0" y="1836" class="gatet">G10.1 · you decide</text>
+<text x="92.0" y="1864" class="ends"><tspan class="endsl">Ends with</tspan> a cutover a person accepted</text>
+<rect x="442.0" y="1544" width="354.0" height="286" rx="12" class="card dashed"/>
+<text x="462.0" y="1570" class="label" fill="#b5b0ab">SHIP-AGENT</text>
+<rect x="666.1" y="1556" width="109.9" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="674.1" y="1570" class="chip" fill="#b5b0ab">ai-engineering</text>
+<text x="462.0" y="1598" class="h">Ship an AI agent</text>
+<text x="462.0" y="1622" class="muted"><tspan class="startl">Start here when</tspan> Someone is building an agent</text>
+<text x="462.0" y="1640" class="muted">with tools.</text>
+<text x="462.0" y="1668" class="mono">subagent-design</text>
+<text x="576.8" y="1668" class="arrow">→</text>
+<text x="593.8" y="1668" class="mono">agent-budget</text>
+<text x="467.0" y="1696" class="arrow">→</text>
+<text x="484.0" y="1696" class="mono">agent-threat-model</text>
 <text x="467.0" y="1724" class="arrow">→</text>
-<text x="484.0" y="1724" class="mono">agent-threat-model</text>
+<rect x="484.0" y="1710" width="193.9" height="20" rx="10" class="gate"/><text x="494.0" y="1724" class="gatet">G12 · a review panel decides</text>
 <text x="467.0" y="1752" class="arrow">→</text>
-<rect x="484.0" y="1738" width="193.9" height="20" rx="10" class="gate"/><text x="494.0" y="1752" class="gatet">G12 · a review panel decides</text>
+<text x="484.0" y="1752" class="mono">llm-eval-harness</text>
+<text x="606.1" y="1752" class="arrow">→</text>
+<text x="623.1" y="1752" class="mono">agent-config-review</text>
 <text x="467.0" y="1780" class="arrow">→</text>
-<text x="484.0" y="1780" class="mono">llm-eval-harness</text>
-<text x="606.1" y="1780" class="arrow">→</text>
-<text x="623.1" y="1780" class="mono">agent-config-review</text>
-<text x="467.0" y="1808" class="arrow">→</text>
-<rect x="484.0" y="1794" width="131.8" height="20" rx="10" class="gate"/><text x="494.0" y="1808" class="gatet">G12.1 · you decide</text>
-<text x="462.0" y="1836" class="ends"><tspan class="endsl">Ends with</tspan> a launch its owner signed</text>
-<rect x="72.0" y="1930" width="354.0" height="258" rx="12" class="card dashed"/>
-<text x="92.0" y="1956" class="label" fill="#b5b0ab">PROVISION</text>
-<rect x="302.8" y="1942" width="103.2" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="310.8" y="1956" class="chip" fill="#b5b0ab">infra-as-code</text>
-<text x="92.0" y="1984" class="h">Change infrastructure safely</text>
-<text x="92.0" y="2008" class="muted"><tspan class="startl">Start here when</tspan> New or changed Terraform is</text>
-<text x="92.0" y="2026" class="muted">about to be applied.</text>
-<text x="92.0" y="2054" class="mono">terraform-module</text>
-<text x="214.1" y="2054" class="arrow">→</text>
-<text x="231.1" y="2054" class="mono">terraform-plan-review</text>
+<rect x="484.0" y="1766" width="131.8" height="20" rx="10" class="gate"/><text x="494.0" y="1780" class="gatet">G12.1 · you decide</text>
+<text x="462.0" y="1808" class="ends"><tspan class="endsl">Ends with</tspan> a launch its owner signed</text>
+<rect x="72.0" y="1902" width="354.0" height="258" rx="12" class="card dashed"/>
+<text x="92.0" y="1928" class="label" fill="#b5b0ab">PROVISION</text>
+<rect x="302.8" y="1914" width="103.2" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="310.8" y="1928" class="chip" fill="#b5b0ab">infra-as-code</text>
+<text x="92.0" y="1956" class="h">Change infrastructure safely</text>
+<text x="92.0" y="1980" class="muted"><tspan class="startl">Start here when</tspan> New or changed Terraform is</text>
+<text x="92.0" y="1998" class="muted">about to be applied.</text>
+<text x="92.0" y="2026" class="mono">terraform-module</text>
+<text x="214.1" y="2026" class="arrow">→</text>
+<text x="231.1" y="2026" class="mono">terraform-plan-review</text>
+<text x="97.0" y="2054" class="arrow">→</text>
+<rect x="114.0" y="2040" width="193.9" height="20" rx="10" class="gate"/><text x="124.0" y="2054" class="gatet">G13 · a review panel decides</text>
 <text x="97.0" y="2082" class="arrow">→</text>
-<rect x="114.0" y="2068" width="193.9" height="20" rx="10" class="gate"/><text x="124.0" y="2082" class="gatet">G13 · a review panel decides</text>
+<text x="114.0" y="2082" class="mono">terraform-plan-review</text>
 <text x="97.0" y="2110" class="arrow">→</text>
-<text x="114.0" y="2110" class="mono">terraform-plan-review</text>
-<text x="97.0" y="2138" class="arrow">→</text>
-<rect x="114.0" y="2124" width="131.8" height="20" rx="10" class="gate"/><text x="124.0" y="2138" class="gatet">G13.1 · you decide</text>
-<text x="92.0" y="2166" class="ends"><tspan class="endsl">Ends with</tspan> an apply a person approved</text>
-<rect x="442.0" y="1930" width="354.0" height="202" rx="12" class="card dashed"/>
-<text x="462.0" y="1956" class="label" fill="#b5b0ab">CLARIFY</text>
-<rect x="645.9" y="1942" width="130.1" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="653.9" y="1956" class="chip" fill="#b5b0ab">experience-design</text>
-<text x="462.0" y="1984" class="h">Fix a confusing service</text>
-<text x="462.0" y="2008" class="muted"><tspan class="startl">Start here when</tspan> A confusing page and form, and</text>
-<text x="462.0" y="2026" class="muted">the calls they cause.</text>
-<text x="462.0" y="2054" class="mono">content-design</text>
-<text x="569.5" y="2054" class="arrow">→</text>
-<text x="586.5" y="2054" class="mono">ux-writing</text>
-<text x="664.7" y="2054" class="arrow">→</text>
-<text x="681.7" y="2054" class="mono"></text>
-<text x="467.0" y="2082" class="arrow">→</text>
-<rect x="484.0" y="2068" width="193.9" height="20" rx="10" class="gate"/><text x="494.0" y="2082" class="gatet">G14 · a review panel decides</text>
-<text x="462.0" y="2110" class="ends"><tspan class="endsl">Ends with</tspan> words that reach the complaints</text>
-<text x="72" y="2222" class="section">PACKS FOR ANY STAGE</text>
-<rect x="72.0" y="2236" width="151.8" height="24" rx="12" class="pack"/><text x="82.0" y="2252" class="mono">solution-architect</text>
-<rect x="231.8" y="2236" width="129.8" height="24" rx="12" class="pack"/><text x="241.8" y="2252" class="mono">product-manager</text>
-<rect x="369.6" y="2236" width="93.2" height="24" rx="12" class="pack"/><text x="379.6" y="2252" class="mono">sre-oncall</text>
-<rect x="470.8" y="2236" width="144.4" height="24" rx="12" class="pack"/><text x="480.8" y="2252" class="mono">stakeholder-comms</text>
-<rect x="623.2" y="2236" width="63.9" height="24" rx="12" class="pack"/><text x="633.2" y="2252" class="mono">design</text>
-<rect x="695.1" y="2236" width="100.5" height="24" rx="12" class="pack"/><text x="705.1" y="2252" class="mono">api-builder</text>
-<rect x="72.0" y="2268" width="93.2" height="24" rx="12" class="pack"/><text x="82.0" y="2284" class="mono">converters</text>
-<rect x="173.2" y="2268" width="78.6" height="24" rx="12" class="pack"/><text x="183.2" y="2284" class="mono">trackers</text>
-<rect x="259.8" y="2268" width="78.6" height="24" rx="12" class="pack"/><text x="269.8" y="2284" class="mono">frontend</text>
-<rect x="346.3" y="2268" width="144.4" height="24" rx="12" class="pack"/><text x="356.3" y="2284" class="mono">skill-engineering</text>
-<rect x="498.8" y="2268" width="63.9" height="24" rx="12" class="pack"/><text x="508.8" y="2284" class="mono">career</text>
-<rect x="570.7" y="2268" width="129.8" height="24" rx="12" class="pack"/><text x="580.7" y="2284" class="mono">civil-architect</text>
-<rect x="72.0" y="2300" width="151.8" height="24" rx="12" class="pack"/><text x="82.0" y="2316" class="mono">operations-manager</text>
-<rect x="231.8" y="2300" width="115.2" height="24" rx="12" class="pack"/><text x="241.8" y="2316" class="mono">event-planner</text>
-<rect x="354.9" y="2300" width="144.4" height="24" rx="12" class="pack"/><text x="364.9" y="2316" class="mono">interior-designer</text>
-<rect x="507.4" y="2300" width="115.2" height="24" rx="12" class="pack"/><text x="517.4" y="2316" class="mono">startup-legal</text>
-<rect x="630.5" y="2300" width="78.6" height="24" rx="12" class="pack"/><text x="640.5" y="2316" class="mono">educator</text>
-<text x="72" y="2352" class="foot">Generated from each loop.json by build_loops.py. Codes like G3 are what a loop prints when it stops at a gate.</text>
+<rect x="114.0" y="2096" width="131.8" height="20" rx="10" class="gate"/><text x="124.0" y="2110" class="gatet">G13.1 · you decide</text>
+<text x="92.0" y="2138" class="ends"><tspan class="endsl">Ends with</tspan> an apply a person approved</text>
+<rect x="442.0" y="1902" width="354.0" height="202" rx="12" class="card dashed"/>
+<text x="462.0" y="1928" class="label" fill="#b5b0ab">CLARIFY</text>
+<rect x="645.9" y="1914" width="130.1" height="20" rx="10" fill="#b5b0ab" fill-opacity=".08" stroke="#b5b0ab" stroke-opacity=".35"/><text x="653.9" y="1928" class="chip" fill="#b5b0ab">experience-design</text>
+<text x="462.0" y="1956" class="h">Fix a confusing service</text>
+<text x="462.0" y="1980" class="muted"><tspan class="startl">Start here when</tspan> A confusing page and form, and</text>
+<text x="462.0" y="1998" class="muted">the calls they cause.</text>
+<text x="462.0" y="2026" class="mono">content-design</text>
+<text x="569.5" y="2026" class="arrow">→</text>
+<text x="586.5" y="2026" class="mono">ux-writing</text>
+<text x="664.7" y="2026" class="arrow">→</text>
+<text x="681.7" y="2026" class="mono"></text>
+<text x="467.0" y="2054" class="arrow">→</text>
+<rect x="484.0" y="2040" width="193.9" height="20" rx="10" class="gate"/><text x="494.0" y="2054" class="gatet">G14 · a review panel decides</text>
+<text x="462.0" y="2082" class="ends"><tspan class="endsl">Ends with</tspan> words that reach the complaints</text>
+<text x="72" y="2194" class="section">PACKS FOR ANY STAGE</text>
+<rect x="72.0" y="2208" width="151.8" height="24" rx="12" class="pack"/><text x="82.0" y="2224" class="mono">solution-architect</text>
+<rect x="231.8" y="2208" width="129.8" height="24" rx="12" class="pack"/><text x="241.8" y="2224" class="mono">product-manager</text>
+<rect x="369.6" y="2208" width="93.2" height="24" rx="12" class="pack"/><text x="379.6" y="2224" class="mono">sre-oncall</text>
+<rect x="470.8" y="2208" width="144.4" height="24" rx="12" class="pack"/><text x="480.8" y="2224" class="mono">stakeholder-comms</text>
+<rect x="623.2" y="2208" width="63.9" height="24" rx="12" class="pack"/><text x="633.2" y="2224" class="mono">design</text>
+<rect x="695.1" y="2208" width="100.5" height="24" rx="12" class="pack"/><text x="705.1" y="2224" class="mono">api-builder</text>
+<rect x="72.0" y="2240" width="93.2" height="24" rx="12" class="pack"/><text x="82.0" y="2256" class="mono">converters</text>
+<rect x="173.2" y="2240" width="78.6" height="24" rx="12" class="pack"/><text x="183.2" y="2256" class="mono">trackers</text>
+<rect x="259.8" y="2240" width="78.6" height="24" rx="12" class="pack"/><text x="269.8" y="2256" class="mono">frontend</text>
+<rect x="346.3" y="2240" width="144.4" height="24" rx="12" class="pack"/><text x="356.3" y="2256" class="mono">skill-engineering</text>
+<rect x="498.8" y="2240" width="63.9" height="24" rx="12" class="pack"/><text x="508.8" y="2256" class="mono">career</text>
+<rect x="570.7" y="2240" width="129.8" height="24" rx="12" class="pack"/><text x="580.7" y="2256" class="mono">civil-architect</text>
+<rect x="72.0" y="2272" width="151.8" height="24" rx="12" class="pack"/><text x="82.0" y="2288" class="mono">operations-manager</text>
+<rect x="231.8" y="2272" width="115.2" height="24" rx="12" class="pack"/><text x="241.8" y="2288" class="mono">event-planner</text>
+<rect x="354.9" y="2272" width="115.2" height="24" rx="12" class="pack"/><text x="364.9" y="2288" class="mono">startup-legal</text>
+<rect x="478.1" y="2272" width="78.6" height="24" rx="12" class="pack"/><text x="488.1" y="2288" class="mono">educator</text>
+<text x="72" y="2324" class="foot">Generated from each loop.json by build_loops.py. Codes like G3 are what a loop prints when it stops at a gate.</text>
 </svg>

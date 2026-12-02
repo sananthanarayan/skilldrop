@@ -45,7 +45,7 @@ example-skill: 1 file(s) changed in 'https://github.com/acme/skills' without a v
 A kept edit is reported like this:
 
 ```text
-updated runbook-generator 0.1.0 -> 0.2.0 (bundled)
+updated design-doc 0.1.0 -> 0.2.0 (bundled)
   kept your edits in SKILL.md — new version at SKILL.md.upstream
 ```
 

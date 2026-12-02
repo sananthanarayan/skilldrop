@@ -41,6 +41,34 @@
         "Delivers the list without stopping to ask questions first",
         "Uses plain kitchen language and keeps it short"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I manage the Rosslyn plant for Umvoti Mouldings (injection moulding, 14 machines, three shifts). Our production dashboard has grown to 22 tiles and in the 07:30 production meeting nobody looks at it; we end up reading numbers off the whiteboard. That meeting is where the shift managers and I decide which machines get the maintenance crew that day and which lines run overtime. The MD's instruction is: keep all 22 tiles, put them on one screen, make it real-time. Please write me a spec for what the dashboard should be, which I can hand to Thandi Mokoena, our BI developer. The current tiles and notes on the data are in current-dashboard.md.",
+      "assertions": [
+        "Anchors the dashboard on the 07:30 meeting's decision (which machines get the maintenance crew and which lines run overtime), cuts the 22 tiles down to a small prioritised set, and lists explicitly which tiles are removed or moved elsewhere.",
+        "Removes the tiles that do not serve that decision and names them, including 'Total parts produced since 2019' (48.2M), LinkedIn followers, Website visits and Weather, giving the reason rather than dropping them silently.",
+        "Deals with the OEE conflict: the MES shows 71% and finance 64% for the same period because finance counts planned downtime as available time; the spec writes down one definition or marks the choice as a decision to be made before build, rather than charting 'OEE' undefined.",
+        "Catches the scrap timing problem: the previous day's scrap sheets are uploaded at about 10:00, so at 07:30 the newest scrap data is from two days earlier, not 'yesterday'; the spec relabels the chart, changes the capture time or otherwise handles it.",
+        "Pushes back on 'all 22 tiles, real-time' with the data's actual cadence: only the MES updates every 5 minutes, while ERP is a nightly batch finishing about 02:00, maintenance syncs hourly and HR is weekly, and it states a refresh expectation per source or per chart.",
+        "Does not invent a scrap-rate target (the notes say none was set), an OEE target, downtime thresholds or data sources not listed in current-dashboard.md; missing targets are shown as open items.",
+        "Is usable by Thandi Mokoena as a build spec: every retained chart states what it shows, how its metric is defined, where the data comes from and how often it refreshes, rather than offering general dashboard advice or a visual mock-up only."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "BI team wants requirements by tomorrow for a weekly dashboard. I'm membership manager at Kletterwerk (3 climbing gyms in Germany: Leipzig, Dresden, Halle). Every Monday the three gym managers and I decide which gym gets that week's promo budget. Data we have: door check-ins (live), memberships from the billing system (nightly export), class bookings (nightly). Active members: Leipzig 1,820, Dresden 1,240, Halle 610, so 3,870 in total. Churn is 'about 4% a month' but billing counts paused memberships as cancelled, fyi. My boss Henrik wants 'total members ever' and app downloads big at the top. Quick spec please, one page max.",
+      "assertions": [
+        "Builds the spec around the Monday decision (which of Leipzig, Dresden and Halle gets the week's promo budget), so the leading charts compare the three gyms on measures that inform that choice.",
+        "Cuts or demotes 'total members ever' and app downloads, explaining to the person (who has to answer to Henrik) that they do not help choose between gyms, rather than placing them at the top as requested or dropping them without a word.",
+        "Defines churn explicitly and flags that the 'about 4% a month' figure counts paused memberships as cancelled, so the metric must separate or exclude pauses before it is charted.",
+        "Catches that the member counts do not add up: 1,820 + 1,240 + 610 is 3,670, not 3,870.",
+        "States freshness per source: check-ins are live but memberships and class bookings come from nightly exports, so on Monday the membership and churn figures are as of the previous night.",
+        "Does not invent targets or thresholds, the size of the promo budget, an app-download data source, or other data sources (for example a CRM or survey scores) that the person did not list.",
+        "Fits on about one page (roughly 450 words or fewer, or one compact table plus a few lines), as asked."
+      ]
     }
   ]
 }

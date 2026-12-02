@@ -20,10 +20,12 @@ Supported: ATX and setext headings, paragraphs, bold, italic, strikethrough, inl
 links (inline, reference-style, autolinks, bare URLs), nested ordered/unordered lists, task
 lists (ac:task-list), GFM pipe tables with a header row, blockquotes, callouts
 (> **Note:** / > **Warning:** / > [!NOTE] ...) as info/tip/note/warning macros, fenced and
-indented code as the code macro, images as page attachments, horizontal rules, and an
-optional table-of-contents macro. Dropped with a WARN line: raw HTML blocks, inline HTML
-tags (text kept), footnotes, in-page #anchor links (text kept), data: images, YAML front
-matter (its title: is used).
+indented code as the code macro, images as page attachments, horizontal rules, footnotes
+(numbered links to a notes list at the end, each with a link back), <details> blocks (the
+expand macro, summary as its title), and an optional table-of-contents macro. Dropped or
+changed with a WARN line: other raw HTML blocks, inline HTML tags (text kept), a footnote
+marker with no definition (kept as text), in-page #anchor links and links to local files
+(text kept), data: images, YAML front matter (its title: is used).
 
 Exit codes: 0 done; 1 error; 2 refused for safety (nothing was written to Confluence).
 """
@@ -49,7 +51,9 @@ LIST_RE = re.compile(r"^( *)([-*+]|\d{1,9}[.)])(?:[ \t]+(.*)|[ \t]*$)")
 QUOTE_RE = re.compile(r"^ {0,3}> ?(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
 HTML_BLOCK_RE = re.compile(r"^ {0,3}<(?:[A-Za-z][A-Za-z0-9-]*|/[A-Za-z]|!--)")
-FOOTNOTE_DEF_RE = re.compile(r"^ {0,3}\[\^[^\]]+\]:")
+FOOTNOTE_DEF_RE = re.compile(r"^ {0,3}\[\^([^\]]+)\]:[ \t]*(.*)$")
+DETAILS_OPEN_RE = re.compile(r"^ {0,3}<details\b[^>]*>", re.I)
+DETAILS_HEAD_RE = re.compile(r"^\s*<details\b[^>]*>\s*(?:<summary\b[^>]*>(.*?)</summary>)?[ \t]*\n?", re.I | re.S)
 REF_DEF_RE = re.compile(r"""^ {0,3}\[([^\]^][^\]]*)\]:\s*<?(\S+?)>?(?:\s+["'(](.*)["')])?\s*$""")
 INLINE_TAG_RE = re.compile(r"<!--.*?-->|</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>", re.S)
 CALLOUT_RE = re.compile(
@@ -70,8 +74,12 @@ CODE_ALIASES = {"python": "py", "python3": "py", "javascript": "js", "node": "js
                 "ps1": "powershell", "pwsh": "powershell", "rb": "ruby", "erlang": "erl", "golang": "go",
                 "kt": "kotlin", "patch": "diff", "plaintext": "text", "txt": "text", "jsonc": "json"}
 # Characters XML 1.0 can't hold, and the two private-use stash markers, removed by translate().
-XML_BAD = {c: None for c in [*range(0, 9), 11, 12, *range(14, 32), 0xFFFE, 0xFFFF, 0xE000, 0xE001]}
+XML_BAD = {c: None for c in [*range(0, 9), 11, 12, *range(14, 32), 0xFFFE, 0xFFFF, 0xE000, 0xE001,
+                             0xE002, 0xE003]}
 STASH_OPEN, STASH_CLOSE = "\ue000", "\ue001"
+# A footnote reference waits as \ue002<index>\ue003 until every definition has been read.
+FN_OPEN, FN_CLOSE = "\ue002", "\ue003"
+FN_RE = re.compile("%s(\\d+)%s" % (FN_OPEN, FN_CLOSE))
 ENTITY_RE = re.compile(r"&(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});")
 
 
@@ -105,6 +113,8 @@ class Ctx:
         self.headings = []  # (level, plain text)
         self.attachments = {}  # filename -> {"src", "path", "found"}
         self.task_id = 0
+        self.fn_refs = []  # (label, line) for each footnote reference, in reading order
+        self.fn_defs = {}  # label -> the definition's lines
         self.warnings = []
         self.counts = {"tables": 0, "code": 0, "callouts": 0, "task_lists": 0, "images_remote": 0}
 
@@ -161,6 +171,10 @@ def link(label_html, url, title, ctx):
     if re.match(r"^\s*(javascript|vbscript|data|file):", u, re.I):
         ctx.warn("unsafe link target dropped, text kept: %s" % u[:60])
         return label_html
+    if not re.match(r"^(?:[a-z][a-z0-9+.-]*:|/|www\.)", u, re.I):
+        ctx.warn("link to the local file %s kept as plain text (it would not open from Confluence); "
+                 "put the page's full address in the Markdown to keep it a link" % u[:60])
+        return label_html
     t = (' title="%s"' % esc(title)) if title else ""
     return '<a href="%s"%s>%s</a>' % (esc(u), t, label_html)
 
@@ -176,10 +190,10 @@ def inline(text, ctx):
     text = re.sub(r"\\([\\`*_{}\[\]()#+\-.!|<>~])", lambda m: put(esc(m.group(1))), text)
 
     def footnote(m):
-        ctx.warn("footnote reference %s dropped (footnotes are not supported)" % m.group(0))
-        return ""
+        ctx.fn_refs.append((m.group(1), ctx.line))
+        return put("%s%d%s" % (FN_OPEN, len(ctx.fn_refs) - 1, FN_CLOSE))
 
-    text = re.sub(r"\[\^[^\]]+\]", footnote, text)
+    text = re.sub(r"\[\^([^\]]+)\]", footnote, text)
     text = re.sub(r"<((?:https?://|mailto:)[^>\s]+)>",
                   lambda m: put('<a href="%s">%s</a>' % (esc(m.group(1)), esc(m.group(1)))), text)
     text = re.sub(r'!\[([^\]]*)\]\(\s*<?((?:[^()\s>]|\([^()\s]*\))+)>?(?:\s+"([^"]*)")?\s*\)',
@@ -223,7 +237,7 @@ def inline(text, ctx):
 
 
 def plain(fragment):
-    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+    return html.unescape(re.sub(r"<[^>]+>", "", FN_RE.sub("", fragment))).strip()
 
 
 # ---------------------------------------------------------------- blocks
@@ -391,13 +405,25 @@ def render_blocks(lines, ctx, tight=False):
             out.append(html_list)
             continue
 
-        if FOOTNOTE_DEF_RE.match(line):
-            start = ctx.line
+        m = FOOTNOTE_DEF_RE.match(line)
+        if m:
+            start, label, body = ctx.line, m.group(1), [sub(line, m.group(2))]
             i += 1
             while i < n and lines[i].strip() and (lines[i].startswith("    ") or lines[i].startswith("\t")):
+                body.append(sub(lines[i], lines[i].strip()))
                 i += 1
-            ctx.warn("footnote definition dropped (footnotes are not supported)", start)
+            if label in ctx.fn_defs:
+                ctx.warn("footnote [^%s] is defined twice; the first definition is used" % label, start)
+            else:
+                ctx.fn_defs[label] = body
             continue
+
+        if DETAILS_OPEN_RE.match(line):
+            macro, j = render_details(lines, i, ctx)
+            if macro is not None:
+                out.append(macro)
+                i = j
+                continue
 
         if HTML_BLOCK_RE.match(line):
             start = ctx.line
@@ -434,6 +460,75 @@ def render_blocks(lines, ctx, tight=False):
         rendered = inline(text, ctx).replace("\x01", "<br />")
         out.append(rendered if tight else "<p>%s</p>" % rendered)
     return "".join(out)
+
+
+def render_details(lines, i, ctx):
+    """A <details> block as the expand macro. Returns (None, i) when it has no closing tag on a
+    line of its own end, so the caller treats it as any other raw HTML block."""
+    depth, j, n, fence = 0, i, len(lines), None
+    while j < n:
+        fm = FENCE_RE.match(lines[j])
+        if fence is None and fm and depth:
+            fence = fm.group(2)[0] * len(fm.group(2))
+        elif fence is not None:
+            if re.match(r"^ {0,3}%s+\s*$" % re.escape(fence), lines[j]):
+                fence = None
+        else:
+            depth += len(re.findall(r"<details\b", lines[j], re.I)) - len(re.findall(r"</details\s*>", lines[j], re.I))
+            if depth <= 0:
+                break
+        j += 1
+    if j >= n or not re.search(r"</details\s*>\s*$", lines[j], re.I):
+        return None, i
+    text = "\n".join(lines[i:j + 1])
+    text = text[:re.search(r"</details\s*>\s*\Z", text, re.I).start()].rstrip()
+    head = DETAILS_HEAD_RE.match(text)
+    title = " ".join(plain(INLINE_TAG_RE.sub("", head.group(1) or "")).split())
+    first = getattr(lines[i], "ln", 0) + head.group(0).count("\n")
+    inner = [L(t, first + k) for k, t in enumerate(text[head.end():].split("\n"))]
+    body = render_blocks(inner, ctx)
+    param = ('<ac:parameter ac:name="title">%s</ac:parameter>' % esc(title)) if title else ""
+    return ('<ac:structured-macro ac:name="expand" ac:schema-version="1">%s<ac:rich-text-body>%s'
+            "</ac:rich-text-body></ac:structured-macro>" % (param, body or "<p />")), j + 1
+
+
+def anchor(name):
+    return ('<ac:structured-macro ac:name="anchor" ac:schema-version="1">'
+            '<ac:parameter ac:name="">%s</ac:parameter></ac:structured-macro>' % name)
+
+
+def anchor_link(name, text):
+    return ('<ac:link ac:anchor="%s"><ac:plain-text-link-body>%s</ac:plain-text-link-body></ac:link>'
+            % (name, cdata(text)))
+
+
+def place_footnotes(body, ctx):
+    """Turn the waiting footnote references into numbered links and add the notes list."""
+    numbers, seen = {}, {}
+
+    def ref(m, number_new=True):
+        label, line = ctx.fn_refs[int(m.group(1))]
+        if label not in ctx.fn_defs or (label not in numbers and not number_new):
+            ctx.warn("footnote marker [^%s] has no definition; kept as text" % label, line)
+            return esc("[^%s]" % label)
+        n = numbers.setdefault(label, len(numbers) + 1)
+        seen[label] = seen.get(label, 0) + 1
+        return "%s<sup>%s</sup>" % (anchor("fnref-%d-%d" % (n, seen[label])), anchor_link("fn-%d" % n, str(n)))
+
+    body = FN_RE.sub(ref, body)
+    if not ctx.fn_defs:
+        return body
+    for label in ctx.fn_defs:
+        if label not in numbers:
+            ctx.warn("footnote [^%s] is never referenced; kept at the end of the notes" % label,
+                     getattr(ctx.fn_defs[label][0], "ln", 0))
+            numbers[label] = len(numbers) + 1
+    items = []
+    for label, n in sorted(numbers.items(), key=lambda kv: kv[1]):
+        text = FN_RE.sub(lambda m: ref(m, False), render_blocks(ctx.fn_defs[label], ctx, tight=True))
+        back = (" " + anchor_link("fnref-%d-1" % n, "\u21a9")) if seen.get(label) else ""
+        items.append("<li>%s%s%s</li>" % (anchor("fn-%d" % n), text, back))
+    return body + "<hr /><ol>%s</ol>" % "".join(items)
 
 
 def render_list(lines, i, ctx):
@@ -536,7 +631,7 @@ def convert(src, base_dir, toc=False, keep_h1=False, title=None):
     ctx = Ctx(base_dir, refs)
     if offset:
         ctx.warn("YAML front matter dropped (lines 1-%d)%s" % (offset, "; its title: is used" if fm_title else ""), 0)
-    body = render_blocks(lines, ctx)
+    body = place_footnotes(render_blocks(lines, ctx), ctx)
 
     first_h1 = ctx.headings[0][1] if ctx.headings and ctx.headings[0][0] == 1 and body.startswith("<h1>") else None
     page_title = title or fm_title or first_h1

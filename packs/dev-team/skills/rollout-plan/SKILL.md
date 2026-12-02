@@ -8,7 +8,7 @@ description: Plan the progressive release of a code change behind a feature flag
 Plans how a code path already behind a flag or canary reaches users: in what steps, judged
 by which numbers, decided by which rule, and undone how. The plan's unit is **exposure of a
 code path to users**. Moving data or changing a schema is a migration and belongs to
-`migration-plan`; whether the change may go live at all is `launch-readiness`'s go/no-go.
+`migration-plan`; whether the change may go live at all is a separate go/no-go decision.
 This plan starts once both of those are settled, or names them as open.
 
 ## How to respond
@@ -137,10 +137,10 @@ or canary that gates it`.
 ## When NOT to use this skill
 
 - ❌ Schema changes, backfills, datastore or provider swaps, dual-writes: `migration-plan`
-- ❌ "Are we ready to launch?" go/no-go: `launch-readiness`
+- ❌ "Are we ready to launch?" go/no-go: that's a readiness check, not a ramp
 - ❌ SLOs, alerts and dashboards for the service: `observability-plan`
 - ❌ Defining what success means for the feature: `success-metrics`
-- ❌ The on-call procedure for the service as a whole: `runbook-generator`
+- ❌ The on-call procedure for the service as a whole: that's a runbook, not a rollout plan
 - ❌ A change with no flag, canary or staged deploy: there is nothing to ramp; plan the gate first
 
 ## Anti-patterns to avoid

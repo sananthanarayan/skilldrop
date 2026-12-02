@@ -13,7 +13,7 @@ Terraform you can hand to another team and plans you can trust before apply: reu
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack infra-as-code` |
-| Skills | 2 plus 5 from core |
+| Skills | 2 plus 3 from core |
 | Loops | provision |
 | How-to | [Use the Infrastructure as code pack](../../how-to/packs/use-the-infra-as-code-pack.md) |
 
@@ -52,7 +52,7 @@ Tier **light** · v0.1.2 · [SKILL.md](../../../packs/infra-as-code/skills/terra
 
 Review a terraform plan before apply, from the plan text or terraform show -json output. Flags every destroy and replace with the attribute forcing it, changes to stateful resources such as databases, buckets and volumes, IAM and security-group widening, drift nobody made in code, and changes outside the intended scope, then gives a SAFE TO APPLY, APPLY WITH CARE or DO NOT APPLY verdict with reasons.
 
-Tier **heavy** · v0.1.2 · [SKILL.md](../../../packs/infra-as-code/skills/terraform-plan-review/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/terraform-plan-review/)
+Tier **heavy** · v0.1.3 · [SKILL.md](../../../packs/infra-as-code/skills/terraform-plan-review/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/terraform-plan-review/)
 
 **Use it when** the user pastes a plan, says "review this terraform plan", "is this plan safe to apply", "why is terraform replacing my database", or "check the plan before I apply".
 
@@ -69,7 +69,7 @@ Tier **heavy** · v0.1.2 · [SKILL.md](../../../packs/infra-as-code/skills/terra
 - **No invented resources or attributes.** Every address and attribute in the review appears in the plan the user supplied.
 - **No secret values are echoed** from the plan, even when the plan contains them.
 
-**Hands off to:** `migration-plan` when a stateful resource must be replaced and its data moved; `runbook-generator` when the plan is approved and the apply needs a step-by-step procedure.
+**Hands off to:** `migration-plan` when a stateful resource must be replaced and its data moved.
 
 **Not for:**
 
@@ -77,7 +77,7 @@ Tier **heavy** · v0.1.2 · [SKILL.md](../../../packs/infra-as-code/skills/terra
 - Writing a new Terraform module: use `terraform-module`
 - Planning a data or platform migration end to end, with cutover and rollback: use `migration-plan`
 - Estimating what the new infrastructure will cost: use `capacity-cost-model`
-- Writing the step-by-step apply and rollback procedure for on-call: use `runbook-generator`
+- Writing the step-by-step apply and rollback procedure for on-call: that's a runbook, not a plan review
 
 ## Loops
 
@@ -97,8 +97,6 @@ Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/infra-as-code/loops/pr
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

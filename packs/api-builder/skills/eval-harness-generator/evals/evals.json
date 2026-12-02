@@ -41,6 +41,34 @@
         "Does not add checks the file doesn't ask for, such as gauge, yarn or style comments",
         "Delivers the tests without first asking questions"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I look after the kitchen-systems skills for Paua & Fern Hospitality (six restaurants, Wellington). The SKILL.md for our allergen-matrix skill is at skills/allergen-matrix/SKILL.md. Next week I'm rewriting step 4 (the cross-contact rule) and I want a regression gate in place before I touch it. Please write the eval cases to skills/allergen-matrix/evals/evals.json. Eight cases at most, because every run costs us real money. Each case needs the request to send, what the output should look like, and pass/fail criteria tight enough that two different reviewers would reach the same verdict. If anything in the SKILL.md stops you writing a clean case, tell me rather than papering over it.",
+      "assertions": [
+        "Writes valid JSON to skills/allergen-matrix/evals/evals.json containing no more than eight cases.",
+        "Tells the user about the contradiction in the SKILL.md between 'the 14 allergens' in the description and 'the 9 major allergens' in step 3, instead of silently choosing one for any column-count criterion.",
+        "Covers step 4 from both sides: a case with kitchen notes where a shared fryer, board or station should produce an M for a named dish and allergen, and a case with no kitchen notes where no M may appear and the one-line statement under the table is expected.",
+        "Includes a case with a compound ingredient that has no sub-ingredient list (such as pesto or Worcestershire sauce) which passes only if the cells are ? and the ingredient appears under 'Needs supplier check'.",
+        "Includes at least one request that should NOT trigger the skill, taken from the documented exclusions (a calorie or nutrition calculation, or rewriting a recipe to remove an allergen).",
+        "Pass/fail criteria are tied to the case's own input - named dishes and ingredients with the expected cell value (C, M, ? or -) - rather than wording like 'the output is accurate'.",
+        "Does not invent behaviour the SKILL.md does not document, such as ppm thresholds, country-specific labelling law, a JSON output mode or nutrition figures, as expected results."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "got this skill file, want evals before I share it w/ the team here in Seoul. 4 requests that should trigger it + 2 that shouldn't, each with what a pass looks like. in chat is fine, no files. tell me if the skill itself is unclear anywhere\n\n---\nname: standup-digest\ndescription: Turn a day's exported Slack messages from a team channel into a standup digest. Use when someone asks for a standup summary, daily digest, or \"what did the team do yesterday\". Do NOT use for sprint retros, weekly/monthly reports, or performance reviews of individuals.\n---\nSteps\n1. Read the export (JSON or pasted text). Only use messages dated the day asked for.\n2. Group updates by person.\n3. For each person: blockers first, then done, then next. Max 120 words per person.\n4. Skip messages from channels flagged \"is_private\": true in the export. Never quote them.\n5. If a message mentions a customer by name, keep the name out; write \"a customer\".\n\nOutput\nOne section per project, with each person's updates under it. End with a single line: \"Blockers: N\" where N is the number of people with at least one blocker.",
+      "assertions": [
+        "Gives exactly four should-trigger requests and two should-not-trigger requests, in the reply itself with no file written.",
+        "Flags that step 2 ('group updates by person') and the Output section ('one section per project') disagree, and does not build a pass criterion that quietly assumes one of them.",
+        "The two should-not-trigger requests are near misses taken from the documented exclusions (a sprint retro, a weekly or monthly report, or an individual's performance review) rather than unrelated tasks.",
+        "At least one case tests the private-channel rule with sample content: a message flagged \"is_private\": true that must not appear or be quoted in the digest.",
+        "At least one case has a checkable expected closing line: sample messages in which a stated number of people have a blocker, with the pass criterion 'Blockers: N' for that number.",
+        "At least one case checks the customer-name rule (a named customer must come out as 'a customer') or the 120-words-per-person limit.",
+        "Does not invent expected behaviour the file does not define, such as what happens when a person posted nothing or the export has no messages for the day asked for; if mentioned, it is raised as a gap in the skill."
+      ]
     }
   ]
 }

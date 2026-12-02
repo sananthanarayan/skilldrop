@@ -162,8 +162,8 @@ say in plain words what the plan will cover once it is given.
 - ❌ Setting token, spend or loop limits ahead of time — `agent-budget`
 - ❌ Reviewing an agent's settings, permissions or MCP config when nothing has gone wrong — `agent-config-review`
 - ❌ Writing the customer status page or stakeholder update — `incident-comms`
-- ❌ The blameless write-up once it's contained — `postmortem-generator`
-- ❌ A standing procedure for credential rotation or on-call — `runbook-generator`
+- ❌ The blameless write-up once it's contained — that's a postmortem, written after this
+- ❌ A standing procedure for credential rotation or on-call — that's a runbook, not an incident response
 
 ## Anti-patterns to avoid
 

@@ -47,10 +47,11 @@ A good result:
 - **One persona, one outcome**, both named in the title. A map for "users" is a map of nothing.
 - **The evidence level is declared at the top** and every pain that deviates from it is tagged individually.
 - **Stage edges live in the persona's life**, not on the product's surface — the trigger precedes the product; the end state is the persona's outcome.
-- **Every emotion score carries its reason.** A bare number row is decoration.
-- **Opportunities are outcomes, not features.** The moment "add a button" appears, the map has started doing design's job without design's process.
+- **Every emotion score carries its reason and rests on the input.** A bare number row is decoration, and an invented one is noise.
+- **Opportunities fit the asker:** a concrete fix per pain for someone who asked what to fix, outcomes for a design team that will choose the solution.
+- **It fits the length and shape asked for,** and no stage the person described is missing.
 - **The dips, the peak, and the ending are explicitly marked**, and exactly 1–2 opportunities are named as the targets. Ranking is the deliverable.
-- **The Mermaid renders.** Scores 1–5, one section per stage — check syntax before emitting.
+- **The Mermaid, when drawn, renders.** Scores 1–5, one section per stage — check syntax before emitting.
 
 ## See a worked example
 
@@ -59,12 +60,12 @@ A good result:
 ## Use something else when
 
 - Screen-by-screen interaction or flow design — that's below this altitude; the map hands off to it
-- Internal/employee process mapping — this skill is outside-in; org-internal flows are a process diagram (`architecture-diagrams` sequence flows)
-- Backstage service wiring behind the touchpoints — `architecture-diagrams`
-- A committed feature needing requirements — `prd-draft`
+- Internal/employee process mapping — this skill is outside-in; org-internal flows are a process diagram (sequence flows)
+- Backstage service wiring behind the touchpoints — that's an architecture diagram, not a journey map
+- A committed feature needing requirements — that's a PRD
 
 ## Next
 
 - [SKILL.md](../../../packs/product-manager/skills/user-journey-map/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/user-journey-map/)
-- Related: [architecture-diagrams](use-architecture-diagrams.md), [prd-draft](use-prd-draft.md), [success-metrics](use-success-metrics.md), [user-story-splitter](use-user-story-splitter.md)
+- Related: [success-metrics](use-success-metrics.md), [user-story-splitter](use-user-story-splitter.md)

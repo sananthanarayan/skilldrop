@@ -49,7 +49,8 @@ A good result:
 - **Identifiers keep their zeros.** Vendor IDs, ZIP codes and account numbers come out exactly as written.
 - **Every sheet name means something.** Named from the table's heading, not "Table 3", and no name cut down by the script without you saying so.
 - **Formulas are off unless the user chose them,** and the reason is given when a cell starting with `=` is kept as text.
-- **No data changes.** You fix headings, units and number formats, but never a value: no rounding, no filled-in blanks, no invented rows.
+- **No data changes.** You fix headings, units and number formats, but never a value: no rounding, no filled-in blanks, no invented rows. The one exception is a total that disagrees with its own rows: the file shows the live sum and the reply gives both figures.
+- **It works for what the user said they would do with it.** The column they will sort by sorts, the column they will total sums, and the total row stays put under a sort or a filter.
 - **The header row is bold, frozen and filtered** on every sheet, and the file was reopened to check.
 
 ## See a worked example

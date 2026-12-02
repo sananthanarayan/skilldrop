@@ -46,12 +46,13 @@ A good result:
 - **A one-sentence decision statement** names who decides what, and how often.
 - **At most seven questions, in priority order**, each with the action a bad answer triggers.
 - **One chart per question, with a type and a reason.** No chart without a question.
-- **Every chart names a metric by its defined name**, or flags it `undefined` as a build blocker.
+- **Every chart has a metric a builder can implement**: an agreed name, or a proposed definition with the point to confirm. None is left undefined.
 - **Every number tile carries a comparison.**
 - **Filters are four or fewer, have defaults, and never fan out a metric.**
 - **Refresh cadence matches the decision cadence**, with a freshness SLA and a visible stale-data behaviour.
 - **A cut list exists**, with a reason for each item, and vanity metrics are on it.
-- **Nothing is invented.** Metrics, targets and data sources not given are marked `[assumption]` or `undefined`.
+- **Nothing is invented.** Targets, owners and data sources not given are not made up; the spec says in a line what is needed. No tags or placeholders in what is handed over.
+- **What the requester said they need is on it,** or the reply says in one line why it can't be.
 
 ## See a worked example
 
@@ -59,7 +60,7 @@ A good result:
 
 ## Use something else when
 
-- Defining how one metric is calculated (formula, filters, timezone) — that's the metric owner's call; this skill flags the gap, it doesn't fill it
+- Settling one metric's official definition (formula, filters, timezone) — that's the metric owner's call; this skill proposes a working definition and flags what to confirm
 - Choosing which metric judges a feature, with targets and a decision rule — that's `success-metrics`
 - Service health dashboards, SLOs and alerting — that's `observability-plan`
 

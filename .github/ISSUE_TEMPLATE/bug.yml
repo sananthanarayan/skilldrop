@@ -22,7 +22,7 @@ body:
     id: what
     attributes:
       label: Skill, loop or command
-      placeholder: "e.g. doc-critique, or: skilldrop update --project"
+      placeholder: "e.g. council-review, or: skilldrop update --project"
   - type: textarea
     id: happened
     attributes:

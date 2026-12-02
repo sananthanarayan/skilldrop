@@ -7,7 +7,7 @@ branding:
 
 inputs:
   skill:
-    description: Skill name, e.g. doc-critique, pre-merge-review, dependency-upgrade-review
+    description: Skill name, e.g. council-review, pre-merge-review, dependency-upgrade-review
     required: true
   input:
     description: The request to run the skill on

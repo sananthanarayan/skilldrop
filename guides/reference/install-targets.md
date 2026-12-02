@@ -42,12 +42,12 @@ Copy the skill directory itself into the skills location, **not** its parent pac
 ```bash
 # user scope (for personal use)
 mkdir -p ~/.claude/skills
-cp -R packs/solution-architect/skills/architecture-diagrams ~/.claude/skills/
+cp -R packs/solution-architect/skills/design-doc ~/.claude/skills/
 cp -R packs/solution-architect/skills/figma-diagrams ~/.claude/skills/
 
 # project scope (for sharing with a team)
 mkdir -p .claude/skills
-cp -R packs/solution-architect/skills/architecture-diagrams .claude/skills/
+cp -R packs/solution-architect/skills/design-doc .claude/skills/
 cp -R packs/solution-architect/skills/figma-diagrams .claude/skills/
 ```
 
@@ -59,7 +59,7 @@ Cursor discovers Agent Skills natively, from `.cursor/skills/` and `~/.cursor/sk
 
 ```bash
 mkdir -p .cursor/skills
-cp -R packs/solution-architect/skills/architecture-diagrams .cursor/skills/
+cp -R packs/solution-architect/skills/design-doc .cursor/skills/
 ```
 
 For every project, use `--dest ~/.cursor/skills`. Versions of skilldrop before 1.20 also wrote a pointer rule at `.cursor/rules/<skill>.mdc`; `install`, `update` and `uninstall` now remove that rule if skilldrop wrote it, and leave any rule you wrote yourself ([RFC-0089](../../docs/rfcs/0089-native-cursor-and-gemini.md)). On a Cursor version too old to read `.cursor/skills/`, update Cursor.

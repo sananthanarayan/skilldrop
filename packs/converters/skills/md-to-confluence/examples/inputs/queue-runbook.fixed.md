@@ -16,6 +16,6 @@ The `orders-in` queue feeds the fulfilment workers. Rota: **fulfilment-oncall**.
 
 2. If it is above 2,000 for 10 minutes, scale the workers to 6.
 
-## Scale back down
-
+<details><summary>Scale back down</summary>
 Once depth is under 200, scale the workers back to 3.
+</details>

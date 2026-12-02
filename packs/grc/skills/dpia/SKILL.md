@@ -107,7 +107,7 @@ processing activity itself is not described (no data, no purpose), emit
 
 - ❌ Security threats against a system design: use `threat-model`, and feed its findings into the measures section here
 - ❌ Threats to an AI agent's tools and prompts: use `agent-threat-model`
-- ❌ Rules for staff using AI tools: use `ai-usage-policy`
+- ❌ Rules for staff using AI tools: that's an AI usage policy, not a DPIA
 - ❌ Business risks to the company, scored for the company: use `risk-register`
 - ❌ Mapping controls to SOC 2 audit evidence: use `soc2-evidence-map`
 

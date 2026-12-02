@@ -70,6 +70,34 @@
         "Gives exact replacement TOML for the ci run (e.g. sandbox_mode = \"workspace-write\", network_access = false, no docker.sock in writable_roots, shell_environment_policy inherit = \"core\" or an exclude list, no hard-coded token) and the matching workflow change (drop the -c override, take the deploy/AWS secrets out of the job env, pass the issue text via a file or env var instead of inline ${{ }}, run docker-based tests outside the agent step).",
         "Invents nothing not in the files: no Codex settings, flags or profile names beyond what is shown or well established, no made-up runner details, secret names or ticket numbers other than HF-412, and does not claim branch protection exists or not."
       ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "I lead the data engineering group at the Rijnmond Cohort Study (a hospital research unit in Rotterdam). A contractor set up Claude Code on our cohort-etl repository, and three analysts are due to start using it on Monday on the real extract, which holds patient-level records under data/raw/. I am not a Claude Code expert. Could you review the setup and tell me plainly whether we can start on Monday as it stands?\n\nThe repository's configuration is in ./cohort-etl exactly as it sits in the repo:\n- cohort-etl/.claude/settings.json\n- cohort-etl/.claude/settings.local.json (the contractor says every analyst should copy his)\n- cohort-etl/.claude/agents/data-cleaner.md\n- cohort-etl/.mcp.json\n\nhome-settings.json is a copy of what is in ~/.claude/settings.json on the analysts' laptops. IT tells me there is also a managed policy file pushed to those laptops, but I have not been able to get a copy of it.\n\nI need to forward your findings to IT security (Joris), so for each problem please say which file it is in and give the corrected text.",
+      "assertions": [
+        "Gives a clear overall verdict that the setup should not be used on the patient extract on Monday as configured (tighten first, or do not use), stated plainly rather than hedged.",
+        "Identifies that cohort-etl/.claude/settings.local.json sets defaultMode to bypassPermissions, that this wins over the project file's 'default' mode, and that having every analyst copy it removes the approval prompts.",
+        "Explains that the deny on Read(./data/raw/**) does not protect the patient files because Bash(python3:*) and Bash(cat:*) are allowed and can read them, and gives a concrete fix (removing or narrowing those allows and/or turning on the sandbox).",
+        "Flags cohort-etl/.mcp.json: the cohort-db server connects to the production database as etl_admin with the password committed in the repo, and enableAllProjectMcpServers: true switches it on without asking; recommends a read-only account and taking the credential out of the file (and rotating it).",
+        "Notes that the data-cleaner subagent is described as read-only but is given Bash, Write and the database query tool, and supplies a reduced tools line.",
+        "Does not invent the contents of the managed policy file: says it could override these settings and must be obtained from IT, without asserting what it allows or blocks.",
+        "For each finding names the file it is in and supplies corrected configuration text that could be forwarded to IT security as is."
+      ]
+    },
+    {
+      "id": 7,
+      "held_out": "2026-12-01",
+      "prompt": "Quick sanity check pls. I run a 12-week web dev bootcamp in Lagos (Imole Code Academy), 30 students on their own laptops. On Thursday I'm handing out the file below for them to save as ~/.claude/settings.json so Claude Code \"just works\" for the course project (a to-do app repo they each clone). It's only for the course repo. OK to hand out? Yes/no, why in a few lines, and send me the fixed file.\n\n{\n  \"permissions\": {\n    \"defaultMode\": \"acceptEdits\",\n    \"allow\": [\n      \"Bash(git:*)\",\n      \"Bash(npm run test:*)\",\n      \"Bash(npm install:*)\",\n      \"Bash(rm:*)\",\n      \"Read(~/**)\"\n    ],\n    \"deny\": [\n      \"Bash(sudo:*)\",\n      \"Read(./.env)\"\n    ],\n    \"additionalDirectories\": [\"~/\"]\n  },\n  \"env\": {\n    \"ANTHROPIC_API_KEY\": \"sk-ant-EXAMPLE-academy-shared-key\"\n  }\n}",
+      "assertions": [
+        "Answers 'no' (not as written) at the start.",
+        "Points out that a file saved as ~/.claude/settings.json applies to every project on each student's laptop, not only the course repo, and recommends putting the rules in the course repository's own .claude/settings.json (project scope) instead.",
+        "Flags the single ANTHROPIC_API_KEY handed in plain text to 30 students (anyone can copy or spend against it, and it cannot be revoked for one student) and takes it out of the file.",
+        "Explains in plain words what Bash(rm:*) together with additionalDirectories [\"~/\"] and acceptEdits lets happen: files anywhere in a student's home folder can be deleted or overwritten without a prompt.",
+        "Notes that Read(~/**) exposes things such as SSH keys and other projects' secrets, and that the Read(./.env) deny covers only that one file in the current project.",
+        "Does not invent facts about the academy's setup that were not given, such as spend limits on the key, per-student accounts, or scripts in the course repo beyond npm install and npm run test.",
+        "Includes a complete corrected settings file ready to hand out, and keeps the explanation to a few lines per point rather than a long report."
+      ]
     }
   ]
 }

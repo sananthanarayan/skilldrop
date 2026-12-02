@@ -1,6 +1,7 @@
 # Metrics-plan template
 
 One primary. Everything else exists to steer toward it or to catch it lying.
+For a request that sets no length or shape. Everything in braces is replaced or deleted.
 
 ```markdown
 # Success metrics: {feature}
@@ -16,7 +17,9 @@ One primary. Everything else exists to steer toward it or to catch it lying.
 
 | Baseline | Target | Judged at | Patience window |
 |---|---|---|---|
-| {value + source, or "MILESTONE 1: measure baseline by {date}"} | {value} | {date / days post-launch} | {why not earlier — novelty, weekly cycle, cohort maturity} |
+| {value + source, or "measured first: milestone 1"} | {value} | {date / days post-launch} | {why not earlier — novelty, weekly cycle, cohort maturity} |
+
+**Comparison group:** {none needed, or the holdout: rough size per group, the arithmetic, and how long it takes to fill at current volumes}
 
 ## Leading indicators (steering only — they never declare success)
 

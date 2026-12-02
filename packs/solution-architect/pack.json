@@ -47,13 +47,13 @@
         "you_get": "A design doc with problem, goals and non-goals, options considered, the recommended approach, risks and rollout."
       },
       {
-        "skill": "architecture-diagrams",
-        "you_do": "Ask for diagrams of the recommended approach from the design doc.",
-        "you_get": "Mermaid, PlantUML or C4 diagrams that must agree with the doc."
+        "skill": "interactive-diagram",
+        "you_do": "Ask for an architecture diagram of the recommended approach from the design doc.",
+        "you_get": "One self-contained interactive HTML diagram where every box and arrow cites the words in the doc it came from, and anything inferred is drawn dashed as an assumption."
       },
       {
         "skill": "threat-model",
-        "you_do": "Hand it the design doc and diagrams.",
+        "you_do": "Hand it the design doc and the diagram.",
         "you_get": "A STRIDE threat model with assets and trust boundaries, attack scenarios at each boundary crossing, and ranked, verifiable mitigations."
       },
       {
@@ -63,6 +63,6 @@
         "decide": "Gate G1: PROCEED or PROCEED WITH CONDITIONS moves on; REVISE sends you back to the design doc; SPLIT or RECONSIDER leaves the loop."
       }
     ],
-    "you_end_with": "NFR targets, a design doc with matching diagrams, a threat model, and the panel's verdict with its conditions, ready to record as a decision in your repo's ADR format."
+    "you_end_with": "NFR targets, a design doc with a diagram drawn from it, a threat model, and the panel's verdict with its conditions, ready to record as a decision in your repo's ADR format."
   }
 }

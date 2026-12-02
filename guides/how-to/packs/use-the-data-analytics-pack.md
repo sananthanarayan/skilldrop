@@ -62,8 +62,6 @@ Bring:
    **You decide:** Trust the number, or fix the SQL and review again. If the findings turn on what the number should mean (timezone, exclusions), settle that with the metric's owner first.
 2. **`dashboard-spec`**: Give it the audience, the decision and the list of requested charts.
    You get: A one-page spec: questions in priority order, one chart per question with its metric named and any undefined one flagged as a build blocker, filters, freshness SLA, layout, and a cut list.
-3. **`doc-critique`**: Run it on the dashboard spec before sharing it with the BI team.
-   You get: A verdict and severity-tagged findings with a fix for each.
    **You decide:** Hand the spec to the builder, or revise it.
 
 You end with: Reviewed SQL whose number you can defend, and a dashboard spec a BI developer can build without guessing.

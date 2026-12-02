@@ -99,10 +99,10 @@ the defaults above and list each assumption at the top of the report.
 
 ## When NOT to use this skill
 
-- ❌ One bug report to turn into a ticket; use `bug-triage`
+- ❌ One bug report to turn into a ticket; that's one ticket, not a backlog
 - ❌ Splitting one epic or large item into stories; use `user-story-splitter` (this skill hands oversized items to it)
-- ❌ A weekly status update for stakeholders; use `team-status-report`
-- ❌ Creating issues from a PRD, or checking the tracker against the doc; use `tracker-brief-sync`
+- ❌ A weekly status update for stakeholders; that's a report, not triage
+- ❌ Creating issues from a PRD, or checking the tracker against the doc; that's syncing a doc with the tracker, not triage
 
 ## Anti-patterns to avoid
 

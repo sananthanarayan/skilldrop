@@ -20,10 +20,10 @@ Description: [paste]
 Steps to reproduce: [paste]
 Environment: [paste]
 
-Run bug-triage.
+Triage this bug: give a severity assessment, a root-cause hypothesis, and a recommended next step.
 ```
 
-`bug-triage` returns a severity assessment, a root-cause hypothesis, and a recommended next step. Paste that back into the Jira ticket as a comment or into a linked Confluence page.
+The agent returns all three. Paste them back into the Jira ticket as a comment or into a linked Confluence page.
 
 ## Story splitting from an epic
 
@@ -76,7 +76,7 @@ The agent groups changes by type and writes a changelog entry. Copy the result i
 If the Jira MCP is installed in Claude Code, you can ask the agent to fetch ticket text directly instead of copying:
 
 ```
-Fetch PROJ-123 from Jira and run bug-triage on it.
+Fetch PROJ-123 from Jira and run feature-implement-loop on it.
 ```
 
 The agent retrieves the ticket and passes it to the skill inline.

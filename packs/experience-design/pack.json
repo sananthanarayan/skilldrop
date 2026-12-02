@@ -1,12 +1,11 @@
 {
-  "description": "The experience around a product: the structure people navigate, the content and interface words they read, and the components they use. The clarify loop traces complaints to the service behind the page.",
+  "description": "The experience around a product: the structure people navigate, and the content and interface words they read. The clarify loop traces complaints to the service behind the page.",
   "display_name": "Experience design",
   "keywords": [
     "ux",
     "information-architecture",
     "ux-writing",
     "content-design",
-    "design-system",
     "service-design"
   ],
   "links": {
@@ -31,12 +30,11 @@
     "core"
   ],
   "journey": {
-    "when": "You're designing or fixing the experience around a product or service: how it's organised, what it says and how its components behave.",
+    "when": "You're designing or fixing the experience around a product or service: how it's organised and what it says.",
     "you_bring": [
       "who the users are and their top tasks",
       "the current menu, page list or feature list",
-      "existing page text, screenshots or wireframes for the flow you're working on",
-      "your design tokens or brand kit, if you have one"
+      "existing page text, screenshots or wireframes for the flow you're working on"
     ],
     "time": "1–3 hours for one product area",
     "steps": [
@@ -57,21 +55,11 @@
         "you_get": "A string table with budgets and variants for every button, label, error and empty state, plus a terminology list."
       },
       {
-        "skill": "design-system-spec",
-        "you_do": "Name a component the flow needs and your token set.",
-        "you_get": "A component spec with anatomy, every state by token, keyboard and ARIA behaviour cited to WCAG 2.2, and open questions for engineering."
-      },
-      {
         "skill": "locale-check",
         "you_do": "Hand over the source strings and the translated files before release.",
         "you_get": "Whether the release is safe to ship, and each failure by locale with the corrected string or a note for the translator."
-      },
-      {
-        "skill": "doc-critique",
-        "you_do": "Run it on any of the specs before you share them.",
-        "you_get": "A verdict and severity-tagged findings with a fix for each."
       }
     ],
-    "you_end_with": "A tested-or-testable structure, the content and strings for a key page and flow, a buildable component spec, and translations checked before release."
+    "you_end_with": "A tested-or-testable structure, the content and strings for a key page and flow, and translations checked before release."
   }
 }

@@ -19,25 +19,25 @@ Start at the stage your work is in. A bug fix starts at build.
 
 | Stage | Loop | Pack | It ends when |
 |---|---|---|---|
-| Find the problem worth solving | none: `feedback-synthesis` or `requirements-interview`, then `prd-draft` | `product-manager` | You agree the requirement |
-| Decide how to build it | none: `context-graph` and `nfr-spec`, then `design-doc` and `architecture-diagrams`, then `threat-model` and `council-review`, then an ADR in your repo's format | `solution-architect` | A review panel accepts the design and you record the decision |
-| Build it | none: `user-story-splitter` or `bug-triage`, then `feature-implement-loop`, then `pre-merge-review` | `dev-team` | The checks pass and you merge |
+| Find the problem worth solving | none: `feedback-synthesis` or `requirements-interview`, then a PRD you ask the agent to draft | `product-manager` | You agree the requirement |
+| Decide how to build it | none: `context-graph` and `nfr-spec`, then `design-doc`, then `threat-model` and `council-review`, then an ADR in your repo's format | `solution-architect` | A review panel accepts the design and you record the decision |
+| Build it | none: `user-story-splitter`, then `feature-implement-loop`, then `pre-merge-review` | `dev-team` | The checks pass and you merge |
 | Ship it | `release` | `dev-team` | Readiness is shown on evidence (G3) and you say go (G3.1) |
-| Run it | none: `observability-plan`, `runbook-generator`, `incident-comms`, `postmortem-generator` | `sre-oncall` | You close the incident with a postmortem |
+| Run it | none: `observability-plan` and `incident-comms`, with the runbook and the postmortem asked of the agent directly | `sre-oncall` | You close the incident with a postmortem |
 
 Some packs help at any stage: `stakeholder-comms` to explain the work, `design` for on-brand decks, `research` to answer a question with sources, `converters` to move between formats, `trackers` to keep Jira, Linear or GitHub Projects straight, and `data-analytics`, `grc`, `infra-as-code`, `experience-design`, `ai-engineering`, `api-builder` and `skill-engineering` for their specialist work.
 
 ## Find the problem worth solving
 
-You turn a request, a complaint or a strategy question into a requirement someone has agreed to. Run `feedback-synthesis` on raw signal, or `requirements-interview` or `user-journey-map` when you have people to ask, then `prd-draft`. No check can tell you that you solved the wrong problem well, so you agree the requirement before design starts. This stage had a loop with a ratification gate; it was retired because its own skills did better without it. See [the product manager workflow](../tutorial/product-manager-workflow.md).
+You turn a request, a complaint or a strategy question into a requirement someone has agreed to. Run `feedback-synthesis` on raw signal, or `requirements-interview` or `user-journey-map` when you have people to ask, then ask the agent to draft the PRD from the result. No check can tell you that you solved the wrong problem well, so you agree the requirement before design starts. This stage had a loop with a ratification gate; it was retired because its own skills did better without it. See [the product manager workflow](../tutorial/product-manager-workflow.md).
 
 ## Decide how to build it
 
-You turn the requirement into a recorded decision. Run `context-graph` to read the decisions already in force and `nfr-spec` to set the quality targets, then `design-doc` and `architecture-diagrams`, and `threat-model` on the result. Then `council-review` puts the design to a panel of independent reviewers, and you have the agent write the agreed decision down in your repo's ADR format, one record per decision. A design mistake costs months once it is in code, so disagreement is kept, not smoothed over. This stage had a loop; it was retired after five measurements because its own skills did better without it. See [the solution architect workflow](../tutorial/solution-architect-workflow.md).
+You turn the requirement into a recorded decision. Run `context-graph` to read the decisions already in force and `nfr-spec` to set the quality targets, then `design-doc`, with a diagram you ask the agent for where one helps, and `threat-model` on the result. Then `council-review` puts the design to a panel of independent reviewers, and you have the agent write the agreed decision down in your repo's ADR format, one record per decision. A design mistake costs months once it is in code, so disagreement is kept, not smoothed over. This stage had a loop; it was retired after five measurements because its own skills did better without it. See [the solution architect workflow](../tutorial/solution-architect-workflow.md).
 
 ## Build it
 
-Run `user-story-splitter` on new work or `bug-triage` on a reported defect, with `codebase-tour` first in a repository nobody on the change knows. Then `feature-implement-loop` implements the slice with adversarial review, and `pre-merge-review` runs your lint, type checks and tests through its gate script. The script's exit code decides: the agent cannot argue its way past a failing test. You decide whether to merge. This stage had a loop; it was retired after four measurements because its own skills did better without it. See [the dev-team workflow](../tutorial/dev-team-workflow.md).
+Run `user-story-splitter` on new work, or ask the agent to turn a reported defect into a ticket, with `codebase-tour` first in a repository nobody on the change knows. Then `feature-implement-loop` implements the slice with adversarial review, and `pre-merge-review` runs your lint, type checks and tests through its gate script. The script's exit code decides: the agent cannot argue its way past a failing test. You decide whether to merge. This stage had a loop; it was retired after four measurements because its own skills did better without it. See [the dev-team workflow](../tutorial/dev-team-workflow.md).
 
 ## Ship it
 
@@ -45,7 +45,7 @@ The `release` loop plans the rollout and the way back, judges readiness on evide
 
 ## Run it
 
-Run `observability-plan` to decide what to watch, `runbook-generator` for the runbook, `incident-comms` during an incident and `postmortem-generator` after it. You close the incident, and the postmortem's changes go back into the runbook. The skills already hand off to each other, which is why the loop this stage had was retired. See [from complaint to closed incident](../tutorial/complaint-to-closed-incident.md).
+Run `observability-plan` to decide what to watch and `incident-comms` during an incident. Ask the agent for the runbook from what the service's files show, and for the postmortem from the incident notes. You close the incident, and the postmortem's changes go back into the runbook. The stage's skills already handed off to each other, which is why the loop it had was retired. See [from complaint to closed incident](../tutorial/complaint-to-closed-incident.md).
 
 ## Where the agent waits for you
 
@@ -73,7 +73,7 @@ A gate code tells you where the work stopped. The whole number is the loop's pla
 
 ## Outside the lifecycle
 
-The other loops are not stages. `ship-a-draft` wraps any document, at any stage: it collects the input properly, lets any skill draft, and has `doc-critique` check the result at G5. Each of the rest does one job beside the lifecycle: `research` (G7) a why question, `comply` (G8) a risky change, `measure` (G9) a dashboard's numbers, `modernize` (G10) a legacy rewrite, `ship-agent` (G12) an AI agent, `provision` (G13) a Terraform change and `clarify` (G14) a service people struggle with. Each stops for a person wherever only a person can decide.
+The other loops are not stages. `ship-a-draft` wraps any document, at any stage: it collects the input properly, lets any skill draft, and checks the result itself at G5. Each of the rest does one job beside the lifecycle: `research` (G7) a why question, `comply` (G8) a risky change, `measure` (G9) a dashboard's numbers, `modernize` (G10) a legacy rewrite, `ship-agent` (G12) an AI agent, `provision` (G13) a Terraform change and `clarify` (G14) a service people struggle with. Each stops for a person wherever only a person can decide.
 
 ## Install the loops you use
 

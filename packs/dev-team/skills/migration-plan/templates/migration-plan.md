@@ -1,13 +1,13 @@
 # Migration-plan template
 
-Overview table first; per-phase detail second. Every phase carries the four mandatory fields — a phase missing one isn't done being planned.
+Overview table first; per-phase detail second. Every phase carries the four mandatory fields — a phase missing one isn't done being planned. This is the full plan, for when no length is set; fill every `{…}` or drop the line, and never hand over a placeholder.
 
 ```markdown
 # Migration plan: {current state} → {target state}
 
 **Done means:** {checkable end state — "all reads on v2, v1 returns 410, legacy table dropped"}
 **Constraints:** downtime tolerance: {zero | window}; data volume: {rows/GB}; deadline: {date or none}
-[assumption] {defaults picked; one line each}
+Assumed: {defaults picked; one line each}
 
 ## Phase overview
 
@@ -25,7 +25,7 @@ Overview table first; per-phase detail second. Every phase carries the four mand
 ### Phase {n} — {name}
 
 - **Action:** {exactly one change}
-- **Gate:** {metric + threshold + duration; who checks; dashboard link placeholder}
+- **Gate:** {metric + threshold + duration; who checks}
 - **Rollback:** {steps; data story explicitly — what happens to writes made since the phase started}
   - Rehearsed: {date/environment, or "scheduled for {date}"}
 - **Blast radius:** {affected users/systems if this phase fails mid-way}
@@ -64,5 +64,5 @@ Overview table first; per-phase detail second. Every phase carries the four mand
 
 ## Open assumptions / questions
 
-- [assumption] {…} — confirm with {who}
+- {assumption or question} — confirm with {who}
 ```

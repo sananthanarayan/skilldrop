@@ -1,6 +1,6 @@
 ---
 title: Run a skill in CI
-summary: Use the skilldrop GitHub Action to run a skill on every pull request, such as a document critique or a pre-merge review, post the result to the job summary, and optionally fail the check on a verdict.
+summary: Use the skilldrop GitHub Action to run a skill on every pull request, such as a design review or a pre-merge review, post the result to the job summary, and optionally fail the check on a verdict.
 kind: how-to
 ---
 
@@ -20,7 +20,7 @@ gh secret set ANTHROPIC_API_KEY
 
 It prompts for the key and saves it, the same as adding it under *Settings → Secrets and variables → Actions*.
 
-## Critique every changed design doc
+## Review every changed design doc
 
 Add this workflow as `.github/workflows/doc-review.yml`.
 
@@ -32,7 +32,7 @@ on:
 permissions:
   contents: read
 jobs:
-  critique:
+  review:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,14 +41,14 @@ jobs:
           persist-credentials: false
       - uses: sananthanarayan/skilldrop@main   # pin to a SHA
         with:
-          skill: doc-critique
-          input: "Critique the design docs changed in this pull request."
+          skill: council-review
+          input: "Review the design docs changed in this pull request."
           diff-base: origin/${{ github.base_ref }}
-          fail-on: "MAJOR REWRITE|WRONG ARTIFACT"
+          fail-on: "REVISE|RECONSIDER"
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-The critique lands in the run's summary page, and a MAJOR REWRITE or WRONG ARTIFACT verdict fails the check; leave `fail-on` out to report without blocking.
+The review lands in the run's summary page, and a REVISE or RECONSIDER verdict fails the check; leave `fail-on` out to report without blocking.
 
 ## Pin the action to a commit
 

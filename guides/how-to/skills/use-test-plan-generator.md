@@ -53,11 +53,11 @@ A good result:
 
 - Writing the test code itself — hand the plan to `feature-implement-loop` or a human
 - Adversarial review of code already written — that's `devils-advocate`
-- Static-analysis or quality-gate findings — that's `sonar-review`
+- Static-analysis or quality-gate findings — that's a scanner's report, not a test plan
 - A trivial change (typo, copy edit) — the plan would cost more than the risk
 
 ## Next
 
 - [SKILL.md](../../../packs/dev-team/skills/test-plan-generator/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/test-plan-generator/)
-- Related: [devils-advocate](use-devils-advocate.md), [feature-implement-loop](use-feature-implement-loop.md), [sonar-review](use-sonar-review.md), [user-story-splitter](use-user-story-splitter.md)
+- Related: [devils-advocate](use-devils-advocate.md), [feature-implement-loop](use-feature-implement-loop.md), [user-story-splitter](use-user-story-splitter.md)

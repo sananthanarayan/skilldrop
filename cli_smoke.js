@@ -59,12 +59,12 @@ check("validate the bundled catalogue", () => {
 
 check("scan skills and agents", () => {
   const r = json(["scan", "--json"]);
-  expect(r.scanned > 90 && r.agentsScanned >= 3, `scanned ${r.scanned} skills and ${r.agentsScanned} agents`);
+  expect(r.scanned > 80 && r.agentsScanned >= 3, `scanned ${r.scanned} skills and ${r.agentsScanned} agents`);
 });
 
 check("list and search", () => {
   const l = json(["list", "--json"]);
-  expect(l.count > 90, `list found ${l.count} skills`);
+  expect(l.count > 80, `list found ${l.count} skills`);
   const s = json(["search", "sql", "review", "--json"]);
   expect(s.results[0] && s.results[0].name === "sql-review", `search "sql review" found ${JSON.stringify(s.results[0])}`);
   const a = json(["search", "security", "--kind", "agent", "--json"]);
@@ -94,7 +94,7 @@ check("the one-time star line never reaches a pipe or CI", () => {
   // spawnSync's stdout is a pipe, as in a script or CI, so the line must not print and no
   // marker may be written (the marker is what would stop it showing at a real terminal later).
   const d = dir("dest-star");
-  const out = run(["install", "brief-intake", "--dest", d], { env: { CI: "" } });
+  const out = run(["install", "council-review", "--dest", d], { env: { CI: "" } });
   expect(!out.includes("a star helps"), "the star line printed to a pipe");
   expect(!exists(HOME, ".config", "skilldrop", "star-shown"), "a pipe install wrote the star marker");
 });
@@ -102,7 +102,7 @@ check("the one-time star line never reaches a pipe or CI", () => {
 check("install a pack and a loop", () => {
   const d = dir("dest-b");
   run(["install", "--pack", "data-analytics", "--dest", d]);
-  expect(exists(d, "dashboard-spec", "SKILL.md") && exists(d, "doc-critique", "SKILL.md"), "pack or its core skills missing");
+  expect(exists(d, "dashboard-spec", "SKILL.md") && exists(d, "council-review", "SKILL.md"), "pack or its core skills missing");
   const l = dir("dest-c");
   run(["install", "--loop", "measure", "--dest", l]);
   expect(exists(l, "measure", "SKILL.md") && exists(l, "sql-review", "SKILL.md"), "loop or its stage skills missing");
@@ -110,8 +110,8 @@ check("install a pack and a loop", () => {
 
 check("project install into a git repo", () => {
   const repo = gitRepo("repo-project");
-  run(["install", "doc-critique", "--project"], { cwd: repo });
-  expect(exists(repo, ".claude", "skills", "doc-critique", "SKILL.md"), "--project did not write .claude/skills");
+  run(["install", "council-review", "--project"], { cwd: repo });
+  expect(exists(repo, ".claude", "skills", "council-review", "SKILL.md"), "--project did not write .claude/skills");
   run(["install", "md-to-xlsx", "--project", "--ide", "cursor"], { cwd: repo });
   expect(exists(repo, ".cursor", "skills", "md-to-xlsx", "SKILL.md"), "--ide cursor did not write .cursor/skills");
   expect(!exists(repo, ".cursor", "rules", "md-to-xlsx.mdc"), "--ide cursor still wrote a .mdc pointer");
@@ -121,37 +121,37 @@ check("--ide cursor removes the rule shim an older version wrote, and keeps a ha
   const repo = gitRepo("repo-cursor-shim");
   const rules = path.join(repo, ".cursor", "rules");
   fs.mkdirSync(rules, { recursive: true });
-  fs.writeFileSync(path.join(rules, "doc-critique.mdc"), "---\ndescription: Critique a doc\nglobs:\nalwaysApply: false\n---\n" +
-    "Follow the instructions in .cursor/skills/doc-critique/SKILL.md when the user requests this task.\n");
+  fs.writeFileSync(path.join(rules, "council-review.mdc"), "---\ndescription: Review a decision\nglobs:\nalwaysApply: false\n---\n" +
+    "Follow the instructions in .cursor/skills/council-review/SKILL.md when the user requests this task.\n");
   fs.writeFileSync(path.join(rules, "md-to-xlsx.mdc"), "---\ndescription: my own rule\n---\nAlways use tabs.\n");
-  const out = run(["install", "doc-critique", "md-to-xlsx", "--ide", "cursor"], { cwd: repo });
-  expect(!exists(rules, "doc-critique.mdc"), "the old shim was not removed");
+  const out = run(["install", "council-review", "md-to-xlsx", "--ide", "cursor"], { cwd: repo });
+  expect(!exists(rules, "council-review.mdc"), "the old shim was not removed");
   expect(exists(rules, "md-to-xlsx.mdc") && out.includes("not written by skilldrop"), "a hand-written rule was touched");
 });
 
 check("--ide gemini installs to ~/.gemini/skills, and --project to the shared .agents/skills", () => {
   const repo = gitRepo("repo-gemini");
-  run(["install", "doc-critique", "--ide", "gemini"], { cwd: repo });
-  expect(exists(HOME, ".gemini", "skills", "doc-critique", "SKILL.md"), "--ide gemini did not write ~/.gemini/skills");
-  run(["install", "doc-critique", "--ide", "gemini", "--project"], { cwd: repo });
-  expect(exists(repo, ".agents", "skills", "doc-critique", "SKILL.md"), "--ide gemini --project did not write .agents/skills");
-  run(["uninstall", "doc-critique", "--ide", "gemini", "--yes"], { cwd: repo });
-  expect(!exists(HOME, ".gemini", "skills", "doc-critique"), "--ide gemini uninstall left the copy");
+  run(["install", "council-review", "--ide", "gemini"], { cwd: repo });
+  expect(exists(HOME, ".gemini", "skills", "council-review", "SKILL.md"), "--ide gemini did not write ~/.gemini/skills");
+  run(["install", "council-review", "--ide", "gemini", "--project"], { cwd: repo });
+  expect(exists(repo, ".agents", "skills", "council-review", "SKILL.md"), "--ide gemini --project did not write .agents/skills");
+  run(["uninstall", "council-review", "--ide", "gemini", "--yes"], { cwd: repo });
+  expect(!exists(HOME, ".gemini", "skills", "council-review"), "--ide gemini uninstall left the copy");
 });
 
 check("--ide all installs into every tool the repo uses", () => {
   const repo = gitRepo("repo-ide-all");
   for (const d of [".claude", ".cursor", ".agents", ".gemini", path.join(".github", "workflows")]) fs.mkdirSync(path.join(repo, d), { recursive: true });
-  const out = run(["install", "doc-critique", "--ide", "all"], { cwd: repo });
+  const out = run(["install", "council-review", "--ide", "all"], { cwd: repo });
   for (const t of [".claude", ".cursor", ".agents"])
-    expect(exists(repo, t, "skills", "doc-critique", "SKILL.md"), `--ide all did not write ${t}/skills`);
+    expect(exists(repo, t, "skills", "council-review", "SKILL.md"), `--ide all did not write ${t}/skills`);
   expect(!exists(repo, ".github", "skills"), "--ide all treated a CI-only .github/ as Copilot");
   expect(out.includes("codex + antigravity + gemini"), "the shared .agents/skills target was not installed once for both");
   expect(run(["doctor", "--project"], { cwd: repo }).includes("agent tools in this folder"), "doctor does not list the tools it found");
-  run(["uninstall", "doc-critique", "--ide", "all"], { cwd: repo });
-  expect(!exists(repo, ".cursor", "skills", "doc-critique"), "--ide all uninstall left the cursor copy");
-  run(["install", "doc-critique", "--ide", "all"], { cwd: dir("no-tools"), ok: false });
-  run(["install", "doc-critique", "--ide", "all", "--dest", dir("both")], { cwd: repo, ok: false });
+  run(["uninstall", "council-review", "--ide", "all"], { cwd: repo });
+  expect(!exists(repo, ".cursor", "skills", "council-review"), "--ide all uninstall left the cursor copy");
+  run(["install", "council-review", "--ide", "all"], { cwd: dir("no-tools"), ok: false });
+  run(["install", "council-review", "--ide", "all", "--dest", dir("both")], { cwd: repo, ok: false });
 });
 
 check("scan catches every labelled known-bad skill and raises no benign one", () => {
@@ -217,14 +217,14 @@ check("an older CLI refuses to install once a newer one is out", () => {
     for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) Atomics.wait(wait, 0, 0, 50);
     const registry = `http://127.0.0.1:${fs.readFileSync(portFile, "utf8")}/`;
     const d = dir("dest-old-cli");
-    const out = run(["install", "doc-critique", "--dest", d], { ok: false, env: { SKILLDROP_REGISTRY: registry } });
+    const out = run(["install", "council-review", "--dest", d], { ok: false, env: { SKILLDROP_REGISTRY: registry } });
     expect(out.includes("99.0.0 is out") && out.includes("npx skilldrop-cli@latest"), "the refusal doesn't name the latest version and how to run it");
-    expect(!exists(d, "doc-critique"), "an older CLI still installed the skill");
-    run(["install", "doc-critique", "--dest", d], { env: { SKILLDROP_REGISTRY: registry, SKILLDROP_ALLOW_OLD_CLI: "1" } });
-    expect(exists(d, "doc-critique", "SKILL.md"), "SKILLDROP_ALLOW_OLD_CLI=1 did not let it install");
+    expect(!exists(d, "council-review"), "an older CLI still installed the skill");
+    run(["install", "council-review", "--dest", d], { env: { SKILLDROP_REGISTRY: registry, SKILLDROP_ALLOW_OLD_CLI: "1" } });
+    expect(exists(d, "council-review", "SKILL.md"), "SKILLDROP_ALLOW_OLD_CLI=1 did not let it install");
     run(["list"], { env: { SKILLDROP_REGISTRY: registry } });
   } finally { server.kill(); }
-  run(["install", "doc-critique", "--dest", dir("dest-offline")], { env: { SKILLDROP_REGISTRY: "http://127.0.0.1:9/" } });
+  run(["install", "council-review", "--dest", dir("dest-offline")], { env: { SKILLDROP_REGISTRY: "http://127.0.0.1:9/" } });
 });
 
 check("--local hides the install from git", () => {
@@ -247,9 +247,9 @@ check("install an agent", () => {
 
 check("--contain plans the sandbox from declared permissions", () => {
   const repo = gitRepo("repo-contain");
-  const out = run(["install", "sonar-review", "--project", "--contain", "--dry-run"], { cwd: repo });
-  expect(/allowedDomains: sonarcloud\.io(\s|$)/m.test(out) && out.includes("sandbox.enabled"), "containment plan missing the declared host");
-  expect(!exists(repo, ".claude", "skills", "sonar-review"), "--dry-run wrote files");
+  const out = run(["install", "bundle-size-review", "--project", "--contain", "--dry-run"], { cwd: repo });
+  expect(/allowedDomains: registry\.npmjs\.org(\s|$)/m.test(out) && out.includes("sandbox.enabled"), "containment plan missing the declared host");
+  expect(!exists(repo, ".claude", "skills", "bundle-size-review"), "--dry-run wrote files");
 });
 
 check("a policy refuses a blocked skill and writes nothing", () => {
@@ -307,7 +307,7 @@ check("package a mirror and verify it", () => {
   run(["package", m, "--pack", "core"]);
   expect(exists(m, "MIRROR.json"), "package wrote no MIRROR.json");
   run(["verify-mirror", m]);
-  fs.appendFileSync(path.join(m, "packs", "core", "skills", "doc-critique", "SKILL.md"), "\ntampered\n");
+  fs.appendFileSync(path.join(m, "packs", "core", "skills", "council-review", "SKILL.md"), "\ntampered\n");
   run(["verify-mirror", m], { ok: false });
 });
 

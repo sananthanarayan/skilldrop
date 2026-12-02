@@ -21,7 +21,7 @@ and query on this page.
 npx skilldrop-cli install --loop measure
 ```
 
-This installs the loop with `dashboard-spec`, `sql-review` and `doc-critique`. Each skill
+This installs the loop with `dashboard-spec` and `sql-review`. Each skill
 also works on its own; the loop decides their order and the gates between them.
 
 ## Write the query the dashboard will use

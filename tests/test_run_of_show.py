@@ -143,6 +143,63 @@ class ShowCheckCliTest(unittest.TestCase):
             self.assertIn(">Studio</text>", svg)
             self.assertIn("10:10–11:00", svg)
 
+    def test_a_title_too_long_for_its_block_is_spelt_out_in_a_key(self):
+        s = show()
+        long = "Registration, cloakroom and coffee for everyone arriving before the keynote"
+        item(s, "doors")["title"] = long
+        item(s, "ws")["title"] = "Workshop on pricing"
+        with workdir() as d:
+            f = write(os.path.join(d, "show.json"), json.dumps(s))
+            out = os.path.join(d, "timeline.svg")
+            code, _, _ = run(SKILL, SCRIPT, f, "--svg", out)
+            self.assertEqual(code, 0)
+            svg = read(out)
+            self.assertIn(f"1  08:30–09:00  Hall: {long}</text>", svg)   # numbered in its block, whole in the key
+            self.assertIn(">Workshop on pricing</text>", svg)           # a title that fits stays in its block
+            self.assertNotIn("…", svg)
+
+    def test_room_draws_one_room_as_a_sheet_with_whole_titles(self):
+        s = show()
+        long = "Keynote: where the product goes over the next three years and why it matters to everyone here"
+        item(s, "key")["title"] = long
+        with workdir() as d:
+            f = write(os.path.join(d, "show.json"), json.dumps(s))
+            out = os.path.join(d, "hall.svg")
+            code, _, _ = run(SKILL, SCRIPT, f, "--svg", out, "--room", "Hall")
+            self.assertEqual(code, 0)
+            svg = read(out)
+            width, height = (float(x) for x in svg.split('viewBox="0 0 ')[1].split('"')[0].split())
+            self.assertGreater(height, width)                      # portrait
+            self.assertIn(">Hall</text>", svg)
+            self.assertNotIn("Workshop", svg)                      # the Studio's item is not on the Hall's sheet
+            drawn = " ".join(t.split(">")[1].split("<")[0] for t in svg.split("<text")[1:])
+            self.assertIn(long, drawn)                             # the whole title, across its lines
+            self.assertIn("09:15–10:00 · Ana", svg)
+            self.assertIn("setup from 09:00", svg)
+            self.assertIn("15 min clear", svg)
+
+    def test_room_sheet_marks_a_clash_and_keeps_the_exit_code(self):
+        s = show()
+        item(s, "panel")["start"] = "09:30"
+        with workdir() as d:
+            f = write(os.path.join(d, "show.json"), json.dumps(s))
+            out = os.path.join(d, "hall.svg")
+            code, _, _ = run(SKILL, SCRIPT, f, "--svg", out, "--room", "Hall")
+            self.assertEqual(code, 1)
+            self.assertIn("#c62828", read(out))
+
+    def test_unknown_room_and_room_without_svg_exit_2(self):
+        with workdir() as d:
+            f = write(os.path.join(d, "show.json"), json.dumps(show()))
+            out = os.path.join(d, "x.svg")
+            code, stdout, _ = run(SKILL, SCRIPT, f, "--svg", out, "--room", "Annexe")
+            self.assertEqual(code, 2)
+            self.assertIn("no items in a room called 'Annexe'", stdout)
+            self.assertFalse(os.path.exists(out))
+            code, _, stderr = run(SKILL, SCRIPT, f, "--room", "Hall")
+            self.assertEqual(code, 2)
+            self.assertIn("--room needs --svg", stderr)
+
     def test_clash_exits_1_and_marks_red(self):
         s = show()
         item(s, "panel")["start"] = "09:50"

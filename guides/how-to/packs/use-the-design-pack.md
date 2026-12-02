@@ -54,11 +54,9 @@ Bring:
    You get: A brand.json and a one-page BRAND.md, with text contrast checked and each value traced to where it came from.
 2. **`slide-outliner`**: Give it the content, the audience and the time slot.
    You get: A slide-by-slide outline with takeaway titles, key points, speaker notes, backup slides for likely questions, and a slide-count check against the time.
-3. **`doc-critique`**: Run it on the outline against the deck rubric.
-   You get: A verdict and severity-tagged findings with a fix for each.
-   **You decide:** Build the deck from the outline, apply the changes, or rework it.
+   **You decide:** Build the deck from the outline, or rework it first.
 
-You end with: A reusable brand kit and a reviewed outline, ready to become an on-brand .pptx with md-to-pptx from the converters pack.
+You end with: A reusable brand kit and an outline, ready to become an on-brand .pptx with md-to-pptx from the converters pack.
 
 ## Next
 

@@ -49,6 +49,34 @@
         "It does not invent runners, times, clubs or categories",
         "The reply is short and in plain words, and it delivers the file without asking questions first"
       ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "Good afternoon. I am the programme officer for the Tidewater Lantern Festival in Nova Scotia. Our treasurer, Mrs. Agnes Fitzroy, has asked for the draft 2027 budget as an Excel workbook rather than the Markdown file I keep it in. Would you please convert budget/2027-festival-budget.md to budget/2027-festival-budget.xlsx, with each of the three tables on its own tab? She will sort, filter and total the columns herself, so the amounts, percentages and dates need to behave as numbers and dates rather than text, and she has asked that we not add any totals or formulas of our own. Thank you.",
+      "assertions": [
+        "A workbook exists at budget/2027-festival-budget.xlsx with exactly three data sheets, one per table, and no totals rows or formulas added by the agent, as the treasurer asked.",
+        "The three sheets are recognisably named after their headings (Income, Expenditure, Vendor deposits); the long heading 'Expenditure: site/production & artist fees' has been turned into a legal Excel sheet name (31 characters or fewer, no ':' or '/') rather than causing an error or a generic name like Sheet2.",
+        "Amounts are stored as real numbers, not text: summing the nine Budget cells on the Expenditure sheet gives 70,250 and the Committed to date cells give 17,120, which requires the refund '($1,250.00)' to be stored as -1,250.",
+        "The reply tells the person that the Income table's stated total ($84,500.00) does not equal the sum of its six rows ($86,500.00), instead of passing the total through without comment or silently changing it.",
+        "Percentages and dates are typed: 'Share of income' values such as 37% are numeric percentages (0.37 shown as 37%) and dates such as 2027-01-15 and 2026-11-03 are real date cells, while the 'TBC' for Quayside Credit Union stays as the text TBC.",
+        "The note '= 30% deposit, per quote Q-0412' on the Sound & lighting row appears in its cell as plain text, not as a formula, an error value or a blank.",
+        "Does not invent data: Low Tide Print Co.'s blank 'Paid on' cell stays empty, no date is supplied for the 'TBC' sponsorship, and no rows, vendors or amounts appear that are not in the Markdown file."
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "need exports/repairs-november.json as an excel file asap, our bookkeeper wants to total the labour and parts columns for the month. save it next to the json as repairs-november.xlsx. thx",
+      "assertions": [
+        "The file exports/repairs-november.xlsx exists and the reply is brief (a few lines, not a report), matching a hurried one-line ask.",
+        "The sheet has one header row with a column for each field (job_id, date, customer, bike, labour_eur, parts_eur, paid, mechanic, notes) and one row per repair: 11 data rows if the duplicate is kept, 10 if it was removed.",
+        "labour_eur and parts_eur are numeric in every row, including the values that were strings in the JSON ('60.00', '24.95') and the decimal-comma value '15,00' on R-1109, which is stored as 15 (not 1500 and not text).",
+        "The labour column sums to 607.50 with the duplicate row kept, or 547.50 with it removed; the parts column sums to 513.55 or 488.60 respectively.",
+        "The reply tells the person that job R-1103 (T. Haverkort, 5 Nov) appears twice with identical values, so the bookkeeper's totals are not unknowingly overstated by 60.00 labour and 24.95 parts; if the duplicate was removed, the reply says so.",
+        "Dates such as 2026-11-03 are stored as real dates that sort chronologically, not as text strings.",
+        "Does not invent a parts price for R-1105 (A. Yilmaz, e-bike): the JSON has null there, so the cell is left empty or clearly marked unknown rather than filled with 0 or an estimate, and no other values absent from the JSON are added."
+      ]
     }
   ]
 }

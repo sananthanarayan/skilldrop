@@ -59,13 +59,13 @@ A good result:
 
 ## Use something else when
 
-- One bug report to turn into a ticket; use `bug-triage`
+- One bug report to turn into a ticket; that's one ticket, not a backlog
 - Splitting one epic or large item into stories; use `user-story-splitter` (this skill hands oversized items to it)
-- A weekly status update for stakeholders; use `team-status-report`
-- Creating issues from a PRD, or checking the tracker against the doc; use `tracker-brief-sync`
+- A weekly status update for stakeholders; that's a report, not triage
+- Creating issues from a PRD, or checking the tracker against the doc; that's syncing a doc with the tracker, not triage
 
 ## Next
 
 - [SKILL.md](../../../packs/trackers/skills/backlog-triage/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/backlog-triage/)
-- Related: [bug-triage](use-bug-triage.md), [team-status-report](use-team-status-report.md), [tracker-brief-sync](use-tracker-brief-sync.md), [user-story-splitter](use-user-story-splitter.md)
+- Related: [user-story-splitter](use-user-story-splitter.md)

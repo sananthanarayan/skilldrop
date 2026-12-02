@@ -41,9 +41,9 @@ source of the numbers, the verification method, and who owns it.}
 - On-call can answer "{question}" within {time}, from {alert/dashboard}.
 - Alert: {condition + threshold + paging severity} → runbook entry: {ref}.
 
-## Security posture (one line — depth lives in threat-model)
+## Security requirements (testable controls — attack analysis lives in a threat model)
 
-{e.g. "Authn via platform SSO; tenant-scoped authz; PII per table above. Full analysis: threat-model."}
+{e.g. "Authn via platform SSO; tenant-scoped authz, verified by a cross-tenant access test; PII per table above."}
 
 ## Assumptions log
 

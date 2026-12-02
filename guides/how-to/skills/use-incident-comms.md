@@ -52,8 +52,8 @@ A good result:
 
 ## Use something else when
 
-- The incident is over and you're analyzing it — that's `postmortem-generator`
-- How to technically mitigate — that's the `runbook-generator` runbook
+- The incident is over and you're analyzing it — that's a postmortem
+- How to technically mitigate — that's the runbook
 - A planned-maintenance notice (no failure, no pressure) — a normal scheduled-comms template, not this
 - Pre-writing a generic incident-comms *policy* — this drafts live messages; the policy is a runbook section
 
@@ -61,4 +61,3 @@ A good result:
 
 - [SKILL.md](../../../packs/sre-oncall/skills/incident-comms/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/incident-comms/)
-- Related: [postmortem-generator](use-postmortem-generator.md), [runbook-generator](use-runbook-generator.md)

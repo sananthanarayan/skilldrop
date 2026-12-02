@@ -1,6 +1,6 @@
 {
   "name": "terraform-plan-review",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Review a terraform plan before apply, from the plan text or terraform show -json output. Flags every destroy and replace with the attribute forcing it, changes to stateful resources such as databases, buckets and volumes, IAM and security-group widening, drift nobody made in code, and changes outside the intended scope, then gives a SAFE TO APPLY, APPLY WITH CARE or DO NOT APPLY verdict with reasons. Use when the user pastes a plan, says \"review this terraform plan\", \"is this plan safe to apply\", \"why is terraform replacing my database\", or \"check the plan before I apply\".",
   "entrypoint": "SKILL.md",
   "deps": {
@@ -15,7 +15,6 @@
     "capacity-cost-model",
     "migration-plan",
     "pre-merge-review",
-    "runbook-generator",
     "terraform-module"
   ],
   "handoff": [
@@ -24,12 +23,6 @@
       "when": "a stateful resource must be replaced and its data moved",
       "purpose": "Plan the snapshot, copy, restore and cutover instead of letting apply destroy the data.",
       "fallback": "If migration-plan is absent, list the backup, restore, cutover and rollback steps inline and keep the verdict at DO NOT APPLY until they exist."
-    },
-    {
-      "to": "runbook-generator",
-      "when": "the plan is approved and the apply needs a step-by-step procedure",
-      "purpose": "Write the apply, verify and rollback steps the operator follows.",
-      "fallback": "If runbook-generator is absent, add a numbered apply, verify and rollback list to the review."
     }
   ],
   "tags": [

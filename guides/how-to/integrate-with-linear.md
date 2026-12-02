@@ -17,10 +17,10 @@ Here is a Linear bug report:
 
 [paste issue markdown]
 
-Run bug-triage.
+Triage this bug: give a severity assessment, a root-cause hypothesis, and a next step.
 ```
 
-`bug-triage` returns a severity assessment, root-cause hypothesis, and next step. Paste the finding into the Linear issue as a comment.
+The agent returns all three. Paste them into the Linear issue as a comment.
 
 ## Story splitting from a project
 
@@ -74,7 +74,7 @@ The agent groups and formats a changelog entry. Paste it into your Linear releas
 If the Linear MCP is installed in Claude Code, ask the agent to fetch issues directly:
 
 ```
-Fetch ENG-204 from Linear and run bug-triage on it.
+Fetch ENG-204 from Linear and run feature-implement-loop on it.
 ```
 
 The agent retrieves the issue text and passes it to the skill without you copying anything.

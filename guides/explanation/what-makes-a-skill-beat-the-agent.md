@@ -37,9 +37,12 @@ removed. The decisions and numbers are in RFC-0075 to RFC-0081.
 | [`manuscript-check`](../../packs/research/skills/manuscript-check/SKILL.md) | research | 2, 2 (second draft) | citations against the reference list both ways, near misses, duplicates, figures and sections that don't exist, renumbering |
 | [`locale-check`](../../packs/experience-design/skills/locale-check/SKILL.md) | experience-design | 3, 2 (second draft) | placeholders, plural forms and length limits that break in translation |
 | [`run-of-show`](../../packs/event-planner/skills/run-of-show/SKILL.md) | event-planner | 2, 3 (second draft) | a room or a person booked twice, changeovers too short |
-| [`seating-plan`](../../packs/event-planner/skills/seating-plan/SKILL.md) | event-planner | 2, 2 (second draft) | capacity, keep-apart pairs, accessible places |
 | [`shift-roster`](../../packs/operations-manager/skills/shift-roster/SKILL.md) | operations-manager | 2, 2 (third draft) | rest between shifts, hours, cover by skill |
-| [`furniture-layout`](../../packs/interior-designer/skills/furniture-layout/SKILL.md) | interior-designer | 2, 2 (third draft) | door swings, clearances, a clear route, turning space where it's required |
+
+Two more won that week at 2, 2 and have since been retired, after each fell below the bar twice
+on later held-out evals: a seating plan checker (second draft; capacity, keep-apart pairs,
+accessible places) and a furniture layout checker (third draft; door swings, clearances, a clear
+route, turning space where it's required).
 
 Every winner has a script that checks a **constraint the plain agent breaks without noticing**,
 on an artifact where the break is invisible until someone uses it: a door that opens into a
@@ -57,7 +60,7 @@ Four attempts in the same week lost on both drafts and were removed:
 - a privacy-policy reviewer that scanned an app's code for the services receiving users' data;
 - a grant budget checker (totals, overheads, funder limits, the narrative's figures).
 
-`furniture-layout` lost its first two drafts too, and won on its third. `exam-paper-check` and
+The furniture layout checker lost its first two drafts too, and won on its third. `exam-paper-check` and
 `vesting-schedule` lost their first: in both, the plain agent's figures were as good, and its
 answers covered more of what was asked (a question impossible without a calculator, a buy-back
 window that had closed). Each second draft won by doing that too, from its own computed result.

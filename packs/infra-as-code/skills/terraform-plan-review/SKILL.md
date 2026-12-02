@@ -39,7 +39,7 @@ Reads a `terraform plan` the way a careful second engineer would before anyone t
    - **DO NOT APPLY**: a stateful resource destroyed or replaced without a confirmed backup, public or admin-level access widened, a plan that errored, or a large out-of-scope change. Say what has to change in code or process before re-planning.
    The script's floor verdict is a minimum. Raise it on judgment; lower it only when the user confirms the change is intended and recoverable, and say that in the output.
 
-8. **Emit the review in one message** in this order: verdict line, a counts line (create / update / replace / destroy), the flagged changes ordered by severity (🟥 blocks apply, 🟧 check first, 🟨 note), drift, out-of-scope changes, then "Before you apply" as a numbered list of concrete actions (take a snapshot, add `lifecycle { prevent_destroy = true }`, split the PR, re-plan with `-target` only as a one-off). If the change will need an apply and rollback procedure, hand off to `runbook-generator`. If a replacement implies moving data, hand off to `migration-plan`.
+8. **Emit the review in one message** in this order: verdict line, a counts line (create / update / replace / destroy), the flagged changes ordered by severity (🟥 blocks apply, 🟧 check first, 🟨 note), drift, out-of-scope changes, then "Before you apply" as a numbered list of concrete actions (take a snapshot, add `lifecycle { prevent_destroy = true }`, split the PR, re-plan with `-target` only as a one-off). If the change will need an apply and rollback procedure, say it has to be written as a runbook before the apply. If a replacement implies moving data, hand off to `migration-plan`.
 
 **Non-interactive runs** (subagent, CI, headless): a missing intent becomes `[assumption] intent inferred from the plan's in-place changes`, stated first, and the scope check is marked as unverified. A missing plan, a truncated plan (no `Plan:` line in text, or JSON that fails to parse) or a plan that says it errored emits `BLOCKED: need the full terraform plan output (preferably terraform show -json tfplan)`. Never review a partial plan as if it were complete.
 
@@ -74,7 +74,7 @@ Reads a `terraform plan` the way a careful second engineer would before anyone t
 - ❌ Writing a new Terraform module: use `terraform-module`
 - ❌ Planning a data or platform migration end to end, with cutover and rollback: use `migration-plan`
 - ❌ Estimating what the new infrastructure will cost: use `capacity-cost-model`
-- ❌ Writing the step-by-step apply and rollback procedure for on-call: use `runbook-generator`
+- ❌ Writing the step-by-step apply and rollback procedure for on-call: that's a runbook, not a plan review
 
 ## Anti-patterns to avoid
 

@@ -8,8 +8,8 @@ description: Turn raw customer feedback — interview notes, support tickets, NP
 Feedback arrives as a pile of tickets, survey comments, reviews and notes, and the loudest
 thing in the pile is rarely the most important. This skill turns the pile into a short list of
 problems worth acting on, with numbers that are counted rather than guessed and quotes that can
-be traced to the item they came from. It feeds discovery: the themes go to `brief-intake` to
-become a brief, and the open questions go into the next round of interviews.
+be traced to the item they came from. It feeds discovery: the themes become a brief,
+and the open questions go into the next round of interviews.
 
 ## How to respond
 
@@ -165,7 +165,7 @@ that the counts are mentions or unsegmented.
 - ❌ Mapping the stages of a journey a customer goes through — `user-journey-map`
 - ❌ Answering a research question from papers, reports or articles — `source-synthesis`
 - ❌ Ranking rival explanations for a metric change ("why did churn rise in March?") — `hypothesis-comparison`
-- ❌ Turning agreed findings into a brief for a PRD or design doc — `brief-intake`
+- ❌ Turning agreed findings into a brief for a PRD or design doc — that's writing the brief, not synthesis
 - ❌ Cleaning up a tracker backlog: duplicates, stale tickets, ordering — `backlog-triage`
 
 ## Anti-patterns to avoid

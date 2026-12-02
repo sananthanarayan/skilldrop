@@ -8,7 +8,7 @@ kind: reference
 
 This page holds the details behind [Use skills with MCP servers](../how-to/use-with-mcp-servers.md): which server feeds which skill, how each tool stores a server, the security rules, and fixes.
 
-Every skilldrop skill works from text: you paste a ticket, a diff or an incident timeline, and the skill works on it. An MCP server gives the agent a tool that fetches that text itself, so "Fetch PROJ-123 and run bug-triage" replaces copy and paste. The skill doesn't change; only where its input comes from does.
+Every skilldrop skill works from text: you paste a ticket, a diff or an incident timeline, and the skill works on it. An MCP server gives the agent a tool that fetches that text itself, so "Fetch PROJ-123 and run user-story-splitter" replaces copy and paste. The skill doesn't change; only where its input comes from does.
 
 No skill requires an MCP server. Skills stay portable: a skill copied into Aider with no servers at all still works, and a loop stage that has no server takes pasted text instead.
 
@@ -20,13 +20,13 @@ Prefer the official server, the one the vendor maintains. Every server below is 
 
 | MCP server | What it fetches | Skills and loops | Starter prompt |
 |---|---|---|---|
-| **GitHub** (official, `https://api.githubcopilot.com/mcp/`) | Pull requests, diffs, issues, releases, Actions runs | `pre-merge-review`, `backlog-triage`, `tracker-brief-sync`, the `release` loop | *"Fetch PR #482 in acme/web with its diff and run pre-merge-review."* |
-| **Atlassian** (official, Jira and Confluence, `https://mcp.atlassian.com/v2/mcp`) | Jira issues, epics and sprints; Confluence pages | `bug-triage`, `backlog-triage`, `team-status-report`, `user-story-splitter`, `prd-draft` | *"Fetch every open bug in project PAY created this week and run backlog-triage."* |
-| **Linear** (official, `https://mcp.linear.app/mcp`) | Issues, projects, cycles | `bug-triage`, `backlog-triage`, `team-status-report`, `user-story-splitter`, `prd-draft` | *"Fetch the current cycle for team ENG and run team-status-report."* |
-| **Figma** (official, `https://mcp.figma.com/mcp`) | Frames, components, variables, layout | `figma-diagrams`, `design-system-spec`, `information-architecture` | *"Fetch the components and variables in this Figma file and run design-system-spec."* |
-| **Sentry** (official, `https://mcp.sentry.dev/mcp`) | Issues, events, stack traces, releases | `incident-comms`, `postmortem-generator` | *"Fetch Sentry issue WEB-3F1 with its latest event and run incident-comms for an internal update."* |
+| **GitHub** (official, `https://api.githubcopilot.com/mcp/`) | Pull requests, diffs, issues, releases, Actions runs | `pre-merge-review`, `backlog-triage`, the `release` loop | *"Fetch PR #482 in acme/web with its diff and run pre-merge-review."* |
+| **Atlassian** (official, Jira and Confluence, `https://mcp.atlassian.com/v2/mcp`) | Jira issues, epics and sprints; Confluence pages | `backlog-triage`, `user-story-splitter` | *"Fetch every open bug in project PAY created this week and run backlog-triage."* |
+| **Linear** (official, `https://mcp.linear.app/mcp`) | Issues, projects, cycles | `backlog-triage`, `user-story-splitter` | *"Fetch the open issues for team ENG and run backlog-triage."* |
+| **Figma** (official, `https://mcp.figma.com/mcp`) | Frames, components, variables, layout | `figma-diagrams`, `information-architecture` | *"Fetch the pages and frames in this Figma file and run information-architecture on them."* |
+| **Sentry** (official, `https://mcp.sentry.dev/mcp`) | Issues, events, stack traces, releases | `incident-comms` | *"Fetch Sentry issue WEB-3F1 with its latest event and run incident-comms for an internal update."* |
 | **Supabase** (official, Postgres, `https://mcp.supabase.com/mcp`) | Schemas, tables, query results | `sql-review`, `dashboard-spec` | *"List the tables in the analytics schema, then run sql-review on the weekly active accounts query."* |
-| **AWS Billing and Cost Management** (official, AWS Labs, local: `awslabs.billing-cost-management-mcp-server`) | Cost Explorer spend, budgets, anomalies, Savings Plans and RI coverage | `cloud-cost-review` | *"Fetch last month's cost by service and any cost anomalies, then run cloud-cost-review."* |
+| **AWS Billing and Cost Management** (official, AWS Labs, local: `awslabs.billing-cost-management-mcp-server`) | Cost Explorer spend, budgets, anomalies, Savings Plans and RI coverage | None; ask the agent directly | *"Fetch last month's cost by service and any cost anomalies, then review them for savings."* |
 | **Slack** (official, `https://mcp.slack.com/mcp`) | Channel history, threads, search | `incident-comms`, `decision-log` | *"Read the #inc-2041 channel since 09:00 and run decision-log on the decisions made."* |
 
 ### Which pack holds each skill
@@ -35,15 +35,14 @@ Install a skill with `npx skilldrop-cli install <skill>`, or its whole pack with
 
 | Pack | Skills from the table above |
 |---|---|
-| `dev-team` | `pre-merge-review`, `bug-triage`, `user-story-splitter`, the `release` loop |
-| `trackers` | `backlog-triage`, `tracker-brief-sync`, `team-status-report` |
-| `product-manager` | `prd-draft` |
+| `dev-team` | `pre-merge-review`, `user-story-splitter`, the `release` loop |
+| `trackers` | `backlog-triage` |
 | `solution-architect` | `figma-diagrams` |
-| `experience-design` | `design-system-spec`, `information-architecture` |
-| `sre-oncall` | `incident-comms`, `postmortem-generator`, `cloud-cost-review` |
+| `experience-design` | `information-architecture` |
+| `sre-oncall` | `incident-comms` |
 | `data-analytics` | `sql-review`, `dashboard-spec` |
 | `stakeholder-comms` | `decision-log`, `guide-builder` |
-| `ai-engineering` | `agent-threat-model`, `ai-usage-policy` |
+| `ai-engineering` | `agent-threat-model` |
 
 ### Notes on the servers
 
@@ -62,7 +61,7 @@ Fetch the pull requests merged into acme/web since v2.3.0 and run the release lo
 the PR descriptions as the input to the plan stage, and the PR titles to the release notes.
 ```
 
-When you run a service, `incident-comms` and `postmortem-generator` get the most from Sentry and Slack: the incident timeline is already there.
+When you run a service, `incident-comms` gets the most from Sentry and Slack: the incident timeline is already there.
 
 ## Config by tool
 
@@ -267,7 +266,7 @@ It lists every path that has all three legs and names the fix for each. See [age
 
 ### Know that a remote server sees what you send it
 
-Every tool call to a remote server goes to the vendor, along with the arguments the agent chose. Before connecting one at work, check your organization's data rules. `ai-usage-policy` can write those rules if you don't have them.
+Every tool call to a remote server goes to the vendor, along with the arguments the agent chose. Before connecting one at work, check your organization's data rules.
 
 ### Pin local servers
 
@@ -283,8 +282,8 @@ A community server is code from a stranger that holds your token. If no official
 
 The skill only sees text; the agent decides whether to call a tool first. Ask it to fetch, then run the skill, in that order:
 
-- ❌ *"Run bug-triage on PROJ-123."* The agent may ask you to paste the ticket.
-- ✅ *"Fetch PROJ-123 from Jira with the Atlassian server, then run bug-triage on it."*
+- ❌ *"Run user-story-splitter on PROJ-123."* The agent may ask you to paste the ticket.
+- ✅ *"Fetch PROJ-123 from Jira with the Atlassian server, then run user-story-splitter on it."*
 
 If it still doesn't call the tool, name the tool. In VS Code, reference it in chat with `#`.
 

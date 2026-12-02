@@ -56,4 +56,3 @@ A good result:
 
 - [SKILL.md](../../../packs/solution-architect/skills/figma-diagrams/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/figma-diagrams/)
-- Related: [architecture-diagrams](use-architecture-diagrams.md)

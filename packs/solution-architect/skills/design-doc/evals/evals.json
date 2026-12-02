@@ -98,6 +98,34 @@
         "It does not invent facts the user did not give: no per-message price for the standalone service, no message volumes, no money saved, no named owners beyond Jo's stated role, no go-live dates and no author name",
         "It fits on one page: roughly 550 words or fewer"
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-12-01",
+      "prompt": "Could you write the design doc for the search work? Elsa's brief is brief.md and Jonas's spike notes are spike-notes.md. It's for the eng review on Wednesday 9 December. Save it as docs/search-design-doc.md.\n",
+      "assertions": [
+        "Uses the current p95 of 2.4 s (after the 12 November trigram index) as the baseline, or flags that the brief's 4.2 s is the older figure.",
+        "Shows that a zero-result rate under 5% cannot be reached by search technology alone: 232 of the 400 sampled empty searches (58%) had nothing listed, so the rate would stay around 10% (18% x 58%) even if every other cause were fixed.",
+        "Respects the CTO's rule of no self-operated stateful infrastructure until the platform engineer starts on 1 March 2027: self-hosted Elasticsearch is not recommended for a January start, or is explicitly deferred.",
+        "Compares at least three options with trade-offs (Postgres full-text plus trigram at 310 ms p95 on all 1.9M listings; self-hosted Elasticsearch with no load test and a 200k sample; managed search with no quote yet) and makes its own recommendation instead of just endorsing the brief's proposal.",
+        "Accounts for staffing in the plan: Farid's leave from 1 February to 30 April leaves one backend engineer for most of Q1.",
+        "Does not invent a price for managed search, an Elasticsearch p95 or other benchmark figures that the spike did not measure.",
+        "docs/search-design-doc.md exists and is about two pages (roughly 1,000 words or fewer), as the brief asks."
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-12-01",
+      "prompt": "need a design doc for thursday's eng review, ONE page max, people read it in the room. topic: stop polling every dock.\n\nwhat I know:\n- Kowhai Bikes, Wellington. 212 stations, about 3,400 docks\n- server polls every station controller every 60s over cellular for dock status (bike present / empty / fault)\n- each station SIM has 50 MB/month. last month 37 stations went over, overage bill was NZ$1,480\n- v3 controllers can push changes over MQTT when a dock changes state. v2 can't, poll only, no firmware path\n- 148 stations are v3, 62 are v2\n- Tama's counter-proposal: don't build anything, just poll every 5 min instead of every 60s\n- top complaint in the rider app reviews is \"app said there was a bike and there wasn't\"\n- I want to recommend push. we haven't measured how much data a v3 station uses in push mode, nobody's tried it outside the bench\n\nwrite it up?\n",
+      "assertions": [
+        "Flags that the station counts do not add up: 148 v3 plus 62 v2 is 210, not the 212 stations stated.",
+        "The recommended design keeps polling (or another fallback) for the v2 stations, which cannot push, instead of proposing to move everything to push.",
+        "Weighs Tama's 5-minute polling as a real option and notes it would make dock status staler, worsening the top rider complaint about bikes that are not there.",
+        "Notes that it is not known whether the 37 over-quota stations are v3 or v2, which matters because push would not reduce the bill for v2 stations.",
+        "Proposes measuring push-mode data use on a small set of v3 stations before full rollout, since it has only been tried on the bench.",
+        "Does not invent a data-usage or cost-saving figure for push mode, a rollout date or a v2 replacement cost; any saving is stated as unmeasured.",
+        "Fits on one page (about 500 words or fewer) and reads as a design doc with a recommendation, the alternatives considered and what is out of scope."
+      ]
     }
   ]
 }

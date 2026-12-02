@@ -66,11 +66,11 @@ A good result:
 - Mapping the stages of a journey a customer goes through — `user-journey-map`
 - Answering a research question from papers, reports or articles — `source-synthesis`
 - Ranking rival explanations for a metric change ("why did churn rise in March?") — `hypothesis-comparison`
-- Turning agreed findings into a brief for a PRD or design doc — `brief-intake`
+- Turning agreed findings into a brief for a PRD or design doc — that's writing the brief, not synthesis
 - Cleaning up a tracker backlog: duplicates, stale tickets, ordering — `backlog-triage`
 
 ## Next
 
 - [SKILL.md](../../../packs/product-manager/skills/feedback-synthesis/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/feedback-synthesis/)
-- Related: [backlog-triage](use-backlog-triage.md), [brief-intake](use-brief-intake.md), [hypothesis-comparison](use-hypothesis-comparison.md), [requirements-interview](use-requirements-interview.md), [source-synthesis](use-source-synthesis.md), [user-journey-map](use-user-journey-map.md)
+- Related: [backlog-triage](use-backlog-triage.md), [hypothesis-comparison](use-hypothesis-comparison.md), [requirements-interview](use-requirements-interview.md), [source-synthesis](use-source-synthesis.md), [user-journey-map](use-user-journey-map.md)

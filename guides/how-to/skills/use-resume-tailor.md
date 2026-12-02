@@ -57,10 +57,10 @@ A good result:
 
 - Deciding whether to apply at all. Use `job-fit-analysis`.
 - Writing the covering letter. Use `cover-letter`.
-- Reviewing a resume's quality with no job in mind. Use `doc-critique`.
+- Reviewing a resume's quality with no job in mind. That is a general review, not tailoring.
 
 ## Next
 
 - [SKILL.md](../../../packs/career/skills/resume-tailor/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/resume-tailor/)
-- Related: [cover-letter](use-cover-letter.md), [doc-critique](use-doc-critique.md), [job-fit-analysis](use-job-fit-analysis.md)
+- Related: [cover-letter](use-cover-letter.md), [job-fit-analysis](use-job-fit-analysis.md)

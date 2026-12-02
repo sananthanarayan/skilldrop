@@ -51,7 +51,8 @@ A good result:
 - **The tree and the Mermaid diagram match** node for node, and the Mermaid renders.
 - **Findability risks are named with severity and a mitigation.**
 - **The validation plan has tasks written without label words**, correct destinations, a threshold, and what result would change the design.
-- **Nothing is invented.** Content items, audiences and evidence not in the input are tagged `[inferred]` or `[assumption]`.
+- **Nothing is invented.** Content items and audiences not in the input are tagged `[inferred]` or `[assumption]`; evidence is quoted from the input or not cited.
+- **It is the shape asked for.** A request for the menu alone gets the menu, with every page placed.
 
 ## See a worked example
 
@@ -62,10 +63,10 @@ A good result:
 - The steps and emotions of one persona reaching an outcome — that's `user-journey-map`
 - What one page should say and in what order — that's `content-design`
 - The exact wording of menu items, buttons and errors across a flow — that's `ux-writing`
-- The requirements and scope of a new feature — that's `prd-draft`
+- The requirements and scope of a new feature — that's a PRD
 
 ## Next
 
 - [SKILL.md](../../../packs/experience-design/skills/information-architecture/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/information-architecture/)
-- Related: [content-design](use-content-design.md), [prd-draft](use-prd-draft.md), [user-journey-map](use-user-journey-map.md), [ux-writing](use-ux-writing.md)
+- Related: [content-design](use-content-design.md), [user-journey-map](use-user-journey-map.md), [ux-writing](use-ux-writing.md)

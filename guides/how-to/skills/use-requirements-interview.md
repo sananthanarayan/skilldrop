@@ -53,12 +53,12 @@ A good result:
 ## Use something else when
 
 - The answers already exist in tickets, analytics, or support logs — mine those first; interviews are for what data can't say
-- Synthesizing notes after the interviews — that's `brief-intake` + `decision-log`
-- Writing the requirements themselves — `prd-draft`, after the interviews
+- Synthesizing notes after the interviews — that's a brief per interview, then `decision-log`
+- Writing the requirements themselves — that's the PRD, after the interviews
 - Usability testing of an existing design — different method; this is problem discovery
 
 ## Next
 
 - [SKILL.md](../../../packs/product-manager/skills/requirements-interview/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/requirements-interview/)
-- Related: [brief-intake](use-brief-intake.md), [decision-log](use-decision-log.md), [prd-draft](use-prd-draft.md)
+- Related: [decision-log](use-decision-log.md)

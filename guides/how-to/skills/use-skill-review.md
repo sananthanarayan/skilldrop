@@ -47,7 +47,8 @@ If another skill answers instead, ask for this one by name: "use skill-review".
 A good result:
 
 - **The verdict follows the rules in step 9**, and the counts in the verdict line match the findings below it.
-- **Lint output is pasted verbatim**, and every lint ERROR either appears as a finding or is explained away in one line.
+- **The answer is the length and shape the request asked for.** That comes before every line below.
+- **In a full report, lint output is pasted verbatim**, and every lint ERROR either appears as a finding or is explained away in one line.
 - **Every finding has a location and a concrete fix.** "Improve the description" is not a fix. The rewritten sentence is.
 - **Collision findings name the sibling and the query** that would route wrongly.
 - **Safety findings carry an AST ID** and say what the line makes the agent do, not just which pattern matched.
@@ -63,12 +64,12 @@ A good result:
 - Writing a new skill from a task description: use `skill-author`
 - Adding a skill to the skilldrop catalogue itself, which has its own manifest and `validate.py` rules: follow that repo's `AGENTS.md` and run `python3 validate.py`
 - Generating more eval cases for a skill whose only gap is coverage: use `eval-harness-generator`
-- Reviewing a repo's always-on AGENTS.md policy file: use `agents-md-generator`
+- Reviewing a repo's always-on AGENTS.md policy file: that's a policy file, not a skill
 - Threat-modelling the agent deployment that runs skills (its tools, data and egress): use `agent-threat-model`
-- Critiquing an ordinary document such as an ADR or design doc: use `doc-critique`
+- Critiquing an ordinary document such as an ADR or design doc: that's a document review, not a skill review
 
 ## Next
 
 - [SKILL.md](../../../packs/skill-engineering/skills/skill-review/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/skill-review/)
-- Related: [agent-threat-model](use-agent-threat-model.md), [agents-md-generator](use-agents-md-generator.md), [doc-critique](use-doc-critique.md), [eval-harness-generator](use-eval-harness-generator.md), [skill-author](use-skill-author.md)
+- Related: [agent-threat-model](use-agent-threat-model.md), [eval-harness-generator](use-eval-harness-generator.md), [skill-author](use-skill-author.md)

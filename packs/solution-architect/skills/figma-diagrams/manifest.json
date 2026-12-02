@@ -1,6 +1,6 @@
 {
   "name": "figma-diagrams",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Work with Figma and FigJam files via the Figma REST API — read existing file structure, list frames/pages, post comments, and produce FigJam-importable diagram specs. Use when the user mentions a Figma URL, asks to inspect/audit a Figma file, wants to comment on a design programmatically, or wants their architecture diagram in Figma.",
   "entrypoint": "SKILL.md",
   "deps": {
@@ -15,9 +15,7 @@
     ],
     "optional": []
   },
-  "related": [
-    "architecture-diagrams"
-  ],
+  "related": [],
   "install": {
     "pip": "python3 -m pip install -r requirements.txt"
   },

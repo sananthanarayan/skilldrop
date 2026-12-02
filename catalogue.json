@@ -24,20 +24,17 @@
     "civil-architect",
     "operations-manager",
     "event-planner",
-    "interior-designer",
     "startup-legal",
     "educator"
   ],
   "outcomes": {
     "decide-what-to-build": {
       "for": "Product managers · founders · strategists",
-      "description": "Turn a direction into a committed, measurable plan: press releases, strategy frameworks, OKRs, business cases, requirements, PRDs, and the metrics that will say whether it worked.",
+      "description": "Turn a direction into a committed, measurable plan: press releases, strategy frameworks, business cases, requirements, and the metrics that will say whether it worked.",
       "skills": [
-        "okr-cascade",
         "business-case",
         "capacity-cost-model",
         "requirements-interview",
-        "prd-draft",
         "nfr-spec",
         "success-metrics",
         "user-story-splitter",
@@ -47,13 +44,11 @@
     },
     "design-the-system": {
       "for": "Architects · tech leads",
-      "description": "Commit the shape before the code: decision records, design docs, diagrams, API and data contracts, migration and threat models, and the design of any agentic parts.",
+      "description": "Commit the shape before the code: decision records, design docs, diagrams, event and data contracts, migration and threat models, and the design of any agentic parts.",
       "skills": [
         "design-doc",
-        "architecture-diagrams",
         "interactive-diagram",
         "figma-diagrams",
-        "api-contract-draft",
         "data-contract",
         "threat-model",
         "agent-threat-model",
@@ -68,22 +63,18 @@
     },
     "build-and-review-software": {
       "for": "Software teams · coding agents",
-      "description": "The loop around the code itself: supervised implementation, adversarial review panels, test plans, triage, pull request descriptions, a ranked technical-debt register, accessibility and static-analysis passes, and the policy files agents read.",
+      "description": "The loop around the code itself: supervised implementation, adversarial review panels, test plans, triage, pull request descriptions, a ranked technical-debt register, and accessibility passes.",
       "skills": [
         "feature-implement-loop",
         "pre-merge-review",
         "devils-advocate",
         "council-review",
         "accessibility-audit",
-        "sonar-review",
         "test-plan-generator",
-        "bug-triage",
         "tech-debt-register",
-        "agents-md-generator",
         "llm-eval-harness",
         "eval-harness-generator",
         "backlog-triage",
-        "tracker-brief-sync",
         "dependency-upgrade-review",
         "codebase-tour",
         "refactor-plan",
@@ -96,28 +87,21 @@
     },
     "build-on-the-claude-api": {
       "for": "Teams building on the Anthropic API",
-      "description": "Skills for teams building directly on the Anthropic API — prompt caching strategy, token budgeting, eval generation, and tool-use schema writing.",
+      "description": "Skills for teams building directly on the Anthropic API — prompt caching strategy, token budgeting, and eval generation.",
       "skills": [
         "prompt-caching-advisor",
         "token-budget-estimator",
-        "eval-harness-generator",
-        "tool-use-schema-writer"
+        "eval-harness-generator"
       ]
     },
     "run-and-recover-the-service": {
       "for": "SRE · on-call · platform teams",
-      "description": "Operate what shipped: runbooks, observability design, release notes, incident communication, and the postmortem that closes the loop.",
+      "description": "Operate what shipped: observability design, release notes, and incident communication.",
       "skills": [
-        "runbook-generator",
         "observability-plan",
         "incident-comms",
-        "postmortem-generator",
-        "launch-readiness",
-        "cloud-cost-review",
-        "delivery-metrics-report",
         "terraform-plan-review",
-        "rollout-plan",
-        "slo-spec"
+        "rollout-plan"
       ]
     },
     "explain-it-to-decision-makers": {
@@ -126,19 +110,15 @@
       "skills": [
         "slide-outliner",
         "decision-log",
-        "guide-builder",
-        "team-status-report"
+        "guide-builder"
       ]
     },
     "govern-ai-use": {
       "for": "AI enablement · engineering leaders · risk owners",
-      "description": "Adopt AI deliberately and prove what it is doing: readiness assessment, use-case triage, rollout plans, acceptable-use policy, adoption staging, and usage reporting.",
+      "description": "Adopt AI deliberately and prove what it is doing: use-case triage, rollout plans, and usage reporting.",
       "skills": [
-        "ai-readiness-assessment",
         "ai-use-case-triage",
         "ai-adoption-rollout",
-        "ai-usage-policy",
-        "agent-adoption-stage",
         "agent-config-review",
         "agent-incident-response"
       ]
@@ -155,8 +135,6 @@
       "for": "Anyone shipping a document",
       "description": "The passes either side of a generator: collect a messy input into a structured brief, critique the argument, and strip the machine artifacts before it leaves the building.",
       "skills": [
-        "brief-intake",
-        "doc-critique",
         "output-hygiene",
         "file-to-markdown",
         "md-to-docx",
@@ -167,10 +145,9 @@
     },
     "design-the-experience": {
       "for": "Designers · content designers · UX writers",
-      "description": "Shape what people see and read before it's built: information architecture, interface copy, content specs, component specs and service blueprints.",
+      "description": "Shape what people see and read before it's built: information architecture, interface copy, content specs and service blueprints.",
       "skills": [
         "content-design",
-        "design-system-spec",
         "information-architecture",
         "ux-writing",
         "locale-check"
@@ -238,17 +215,9 @@
     },
     "plan-an-event": {
       "for": "Event planners · wedding planners · conference organisers",
-      "description": "Seat every guest with the people they should and shouldn't be near, and run the day with no room or person booked twice.",
+      "description": "Run the day with no room or person booked twice and every changeover given the time it needs.",
       "skills": [
-        "seating-plan",
         "run-of-show"
-      ]
-    },
-    "furnish-a-room": {
-      "for": "Interior designers · homeowners · office managers",
-      "description": "Fit a room's furniture at real sizes with every door, bed side, chair and route clear, and each turning space where it's needed, drawn to scale and checked.",
-      "skills": [
-        "furniture-layout"
       ]
     },
     "handle-the-legal-basics": {
@@ -372,8 +341,7 @@
     },
     "reverse-architecture": {
       "in": "1.20.0",
-      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it drew the as-is system from the same files without inventing parts it couldn't see.",
-      "instead": "architecture-diagrams"
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, after one revision: it fell below the bar (both blind judges preferring it in at least half the pairs) on fresh evals and again on the evals it was admitted on. The agent without it drew the as-is system from the same files without inventing parts it couldn't see."
     },
     "adr-generator": {
       "in": "1.20.0",
@@ -395,6 +363,102 @@
     "agent-loop-design": {
       "in": "1.22.0",
       "why": "Measured twice on fresh held-out evals against plain claude-sonnet-5-5, with one revision between: both blind judges preferred the agent without it (1 of 4 pairs each, both times). The ship-agent loop, measured with and without it, was preferred to the plain agent as often writing the loop spec itself: install it with `skilldrop install --loop ship-agent`, or ask your agent for the loop spec."
+    },
+    "agent-adoption-stage": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0 of 4 pairs before the revision, and in 2 and 0 of 4 on fresh requests after it. Ask your agent where the team stands with coding agents and what to change next."
+    },
+    "agents-md-generator": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 2 and 2 of 8 pairs before the revision, and in 1 and 1 of 4 on fresh requests after it. Ask your agent to write AGENTS.md from what the repository shows."
+    },
+    "ai-readiness-assessment": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0 of 4 pairs before the revision, and in 1 and 2 of 4 on fresh requests after it. Ask your agent for the readiness assessment from what you give it."
+    },
+    "ai-usage-policy": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 3.996 and 0.996 of 12 pairs before the revision, and in 1 and 3 of 4 on fresh requests after it. Ask your agent to draft the policy for the reader you name."
+    },
+    "api-contract-draft": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 1 and 0 of 4 pairs before the revision, and in 1 and 2 of 4 on fresh requests after it. Ask your agent to draft the OpenAPI contract from the brief."
+    },
+    "architecture-diagrams": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 1 and 1 of 4 pairs before the revision, and in 1 and 1 of 4 on fresh requests after it. Ask your agent for the diagram as Mermaid, or as an image when it goes on a slide."
+    },
+    "bug-triage": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 2 and 0 of 4 pairs before the revision, and in 1 and 0 of 4 on fresh requests after it. Ask your agent to turn the report into a ticket."
+    },
+    "cloud-cost-review": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 1 and 1 of 4 pairs before the revision, and in 1 and 1 of 4 on fresh requests after it. Ask your agent to review the bill export for savings."
+    },
+    "delivery-metrics-report": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 2 of 4 pairs before the revision, and in 1 and 0 of 4 on fresh requests after it. Ask your agent to compute the delivery metrics from the exports."
+    },
+    "design-system-spec": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 1 of 4 pairs before the revision, and in 0 and 0 of 4 on fresh requests after it. Ask your agent to specify the component."
+    },
+    "furniture-layout": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 3.003 and 4.004 of 11 pairs before the revision, and in 1 and 0 of 4 on fresh requests after it. Ask your agent to lay out the room from its dimensions and the furniture list."
+    },
+    "okr-cascade": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0 of 4 pairs before the revision, and in 3 and 0 of 4 on fresh requests after it. Ask your agent to cascade the company OKRs to the teams."
+    },
+    "postmortem-generator": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 3.996 and 5.004 of 12 pairs before the revision, and in 2 and 0 of 4 on fresh requests after it. Ask your agent to write the postmortem from the incident notes."
+    },
+    "prd-draft": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0 of 4 pairs before the revision, and in 2 and 1 of 4 on fresh requests after it. Ask your agent to draft the PRD from the brief."
+    },
+    "runbook-generator": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 1 of 4 pairs before the revision, and in 0 and 0 of 4 on fresh requests after it. Ask your agent to write the runbook from what the service's files show."
+    },
+    "seating-plan": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 3.495 and 7.5 of 15 pairs before the revision, and in 1.5 and 2 of 4 on fresh requests after it. Ask your agent to seat the guests from the list and the requests."
+    },
+    "slo-spec": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 1 and 0 of 4 pairs before the revision, and in 1 and 0 of 4 on fresh requests after it. Ask your agent for the SLOs, budgets and alerts."
+    },
+    "sonar-review": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 1 and 1 of 4 pairs before the revision, and in 1 and 2 of 4 on fresh requests after it. Ask your agent to read the scan results."
+    },
+    "team-status-report": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 2 and 1 of 4 pairs before the revision, and in 1 and 1 of 4 on fresh requests after it. Ask your agent to write the status report from the tracker export."
+    },
+    "tool-use-schema-writer": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 2 and 5 of 8 pairs before the revision, and in 3 and 1 of 4 on fresh requests after it. Ask your agent to write the tool definition."
+    },
+    "tracker-brief-sync": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0.999 of 3 pairs before the revision, and in 0 and 3 of 4 on fresh requests after it. Ask your agent to compare the brief with the tracker."
+    },
+    "brief-intake": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0 of 4 pairs before the revision, and in 0 and 0 of 4 on fresh requests after it. The ship-a-draft loop, measured with and without it, did as well collecting the brief itself: install it with `skilldrop install --loop ship-a-draft`, or ask your agent for the brief."
+    },
+    "doc-critique": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 1 and 0 of 4 pairs before the revision, and in 2 and 1 of 4 on fresh requests after it. The ship-a-draft, measure and comply loops, measured with and without it, did as well checking the document themselves; or ask your agent to review the document."
+    },
+    "launch-readiness": {
+      "in": "1.23.0",
+      "why": "Measured twice on held-out evals against plain claude-sonnet-5-5, two trials each, with one revision between: it fell below the bar (both blind judges preferring it in at least half the pairs) both times. The judges preferred it in 0 and 0 of 4 pairs before the revision, and in 0 and 0 of 4 on fresh requests after it. The release and modernize loops, measured with and without it, did as well judging readiness themselves: install one with `skilldrop install --loop release`, or ask your agent for the readiness check."
     }
   }
 }

@@ -52,8 +52,8 @@ A good result:
 
 ## Use something else when
 
-- Functional requirements — that's `prd-draft`
-- Security threat depth — one posture line here, the analysis is `threat-model`
+- Functional requirements — that's the PRD
+- Security threat depth — the testable controls go here, the analysis is `threat-model`
 - Designing the architecture that meets the targets — `design-doc`
 - Writing the verification tests themselves — hand the methods to `test-plan-generator`
 - Sizing the infrastructure and its cost — that's `capacity-cost-model`
@@ -62,4 +62,4 @@ A good result:
 
 - [SKILL.md](../../../packs/solution-architect/skills/nfr-spec/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/nfr-spec/)
-- Related: [capacity-cost-model](use-capacity-cost-model.md), [design-doc](use-design-doc.md), [prd-draft](use-prd-draft.md), [test-plan-generator](use-test-plan-generator.md), [threat-model](use-threat-model.md)
+- Related: [capacity-cost-model](use-capacity-cost-model.md), [design-doc](use-design-doc.md), [test-plan-generator](use-test-plan-generator.md), [threat-model](use-threat-model.md)

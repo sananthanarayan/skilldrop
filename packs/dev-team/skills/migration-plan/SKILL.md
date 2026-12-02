@@ -9,7 +9,13 @@ Plans the road from current state to target state so that at every moment the sy
 
 ## How to respond
 
-1. **Pin both ends.** Current state and target state, stated concretely enough that "done" is checkable ("all reads served by the v2 endpoint and v1 returns 410", not "migrated to v2"). Ask at most 2 questions; spend them on the constraints that shape the plan — downtime tolerance and data volume. Everything else gets `[assumption]`.
+**These rules come before the steps and outrank them:**
+
+- **The request's length and reader win.** A page limit, a word count, a named reader: meet it, and count before replying. A short plan keeps, in plain sentences, the order of the steps, what is checked before each next step, the way back, and the one step that cannot be undone. The tables, the per-phase fields and the backfill and ramp sections below are for a full engineering plan with no limit set. Write in the reader's words: someone who is not an engineer gets "run both side by side", not "dual-write".
+- **The dates must fit.** Lay the phases, their bake times and the removal of the old path against every deadline in the input. If they do not fit, say which step runs past it and what would have to give. Check the input's own counts and dates, and name any that disagree.
+- **Ready to use as it stands.** No placeholders, bracketed tags or empty template headings. A default you picked is one plain line; what is missing goes in a short list of things to confirm.
+
+1. **Pin both ends.** Current state and target state, stated concretely enough that "done" is checkable ("all reads served by the v2 endpoint and v1 returns 410", not "migrated to v2"). Ask at most 2 questions; spend them on the constraints that shape the plan — downtime tolerance and data volume. Everything else is an assumption, stated in one line.
 
 2. **Cut phases by the one-change rule.** Each phase changes one thing: schema *or* code path *or* traffic share — never two in the same step, because a failed phase must implicate exactly one change. ✅ *"Phase 2: deploy dual-write code (schema already expanded in phase 1)"* — ❌ *"Phase 2: add the new column and start writing to it"*.
 
@@ -28,7 +34,7 @@ Plans the road from current state to target state so that at every moment the sy
 
 7. **Add the comms row per phase**: who needs to know (on-call, support, dependent teams, customers if visible), and what the message is. One line each; silence is a decision, mark it as one.
 
-8. **Emit the plan in one message**: state summary, phase table (overview), per-phase detail, backfill spec, ramp schedule, point of no return, contract phase, and open `[assumption]`s. For the risk analysis itself, point the user at `test-plan-generator` (verification depth) or `council-review` (contested decisions) rather than duplicating them.
+8. **Emit the plan in one message.** With no length set: state summary, phase table (overview), per-phase detail, backfill spec, ramp schedule, point of no return, contract phase, and the assumptions to confirm. For the risk analysis itself, point the user at `test-plan-generator` (verification depth) or `council-review` (contested decisions) rather than duplicating them.
 
 ## Useful references in this skill
 
@@ -42,6 +48,7 @@ Plans the road from current state to target state so that at every moment the sy
 - **Backfill is idempotent, resumable, rate-limited, parity-checked** — all four stated, none implied.
 - **The contract phase has a date, an owner, and a gate.** Plans that end at "100% on new path" are unfinished.
 - **Rollback steps are tested, not asserted.** Each rollback names when it was (or will be) rehearsed; an unrehearsed rollback is a hypothesis.
+- **The plan fits the length asked for and every deadline given,** and carries no placeholder.
 
 ## When to use this skill
 

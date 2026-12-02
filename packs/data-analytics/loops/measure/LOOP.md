@@ -18,7 +18,7 @@ definition, because a query can be correct and still compute the wrong thing.
 |---|---|---|---|---|
 | 1 | `spec` | generate | [`dashboard-spec`](../../skills/dashboard-spec/SKILL.md) | — |
 | 2 | `review` | verify | [`sql-review`](../../skills/sql-review/SKILL.md) | **G9** review |
-| 3 | `sign-off` | gate | [`doc-critique`](../../../core/skills/doc-critique/SKILL.md) | **G9.1** human |
+| 3 | `sign-off` | gate | — (the loop does it) | **G9.1** human |
 
 ## How to run this loop
 
@@ -46,8 +46,11 @@ definition, because a query can be correct and still compute the wrong thing.
      The fix changes the number the chart will show, sometimes by a lot, so its target,
      comparison and any threshold the decision uses need checking against it. Then review
      the corrected query again. Each return counts against the cap.
-5. **Critique, then put each definition to its owner at G9.1.** Run `doc-critique` on the
-   spec. Then show each metric's owner:
+5. **Check the spec, then put each definition to its owner at G9.1.** Reread the spec the
+   owner will see before anyone signs it. Redo every figure from the verification results.
+   Compare each metric's name, grain, window and number wherever it appears twice, and each
+   claim with the query behind it. Fix what is wrong, the most damaging first. Then show
+   each metric's owner:
    - the definition in words;
    - the reviewed query;
    - what changed and by how much, from the verification queries;

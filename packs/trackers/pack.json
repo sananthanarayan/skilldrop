@@ -1,7 +1,7 @@
 {
-  "description": "For leads and PMs who run work in Jira, Linear or GitHub Projects: load a PRD into the tracker, triage the backlog, write the weekly status report, and check the tracker still matches the doc, all from an export or an MCP tool, with the numbers computed rather than estimated.",
+  "description": "For leads and PMs who run work in Jira, Linear or GitHub Projects: triage the backlog from an export or an MCP tool, with the numbers computed rather than estimated.",
   "display_name": "Trackers",
-  "keywords": ["jira", "linear", "github-projects", "backlog", "status-report", "triage", "prd"],
+  "keywords": ["jira", "linear", "github-projects", "backlog", "triage"],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/trackers/"
   },
@@ -23,39 +23,21 @@
   },
   "requires": ["core"],
   "journey": {
-    "when": "A PRD has been agreed and the work is about to live in the tracker for weeks, and you want the tracker, the backlog and the weekly update to stay honest.",
+    "when": "The work lives in the tracker, refinement is coming up, and you want the backlog cleaned up before you pull from it.",
     "you_bring": [
-      "the PRD or brief, ideally with numbered requirements",
-      "which tracker you use, and where the team reads the doc",
-      "a CSV or JSON export of the tracker, or a tracker MCP tool",
-      "the reporting period and what was planned for it"
+      "which tracker you use",
+      "a CSV or JSON export of the backlog, or a tracker MCP tool",
+      "how long without an update counts as stale, and anything with a fixed date",
+      "who decides priority"
     ],
-    "time": "About 20 minutes for the import, then 10 to 15 minutes a week",
     "steps": [
-      {
-        "skill": "tracker-brief-sync",
-        "you_do": "Hand over the PRD and name your tracker.",
-        "you_get": "A checked import file (Jira CSV, mapped CSV or gh commands) with one epic per goal and one story per requirement, each with acceptance criteria and a link back to its section.",
-        "decide": "Import as is, or adjust the mapping first."
-      },
       {
         "skill": "backlog-triage",
         "you_do": "Before refinement, give it a fresh export of the backlog.",
         "you_get": "Exact counts, confirmed duplicate pairs, what isn't ready and why, priority conflicts, a reasoned ordering and a change list.",
         "decide": "Which changes to apply, and who owns the unowned items."
-      },
-      {
-        "skill": "team-status-report",
-        "you_do": "Each week, give it the export, the period, the plan, and anything the tracker doesn't show about blockers.",
-        "you_get": "A one-screen report: shipped, in progress, blocked with blocker and owner, slipped against plan, risks and asks, with a RAG status and the rule that set it."
-      },
-      {
-        "skill": "tracker-brief-sync",
-        "you_do": "Mid-build or before launch, give it the PRD and a fresh export.",
-        "you_get": "A drift report: requirements with no issue, issues with no requirement, issues pointing at removed sections, and issues for Won't-have items, each with both ways to resolve it.",
-        "decide": "Change the tracker, or change the doc."
       }
     ],
-    "you_end_with": "A tracker that traces back to the PRD, a groomed backlog, a weekly report built from counted numbers, and a record of where the plan and the work have drifted apart."
+    "you_end_with": "A triaged backlog: duplicates confirmed, unready items named, a reasoned order, and a change list to apply before refinement."
   }
 }

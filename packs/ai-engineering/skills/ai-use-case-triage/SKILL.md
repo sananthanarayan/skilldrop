@@ -1,6 +1,6 @@
 ---
 name: ai-use-case-triage
-description: Turn a pile of candidate AI use cases into a ranked portfolio — each scored on value, feasibility, and risk with the weights shown, a recommended first slice that can prove or kill the thesis, and an explicit not-yet list with the condition that would promote each entry. Use when a team has more AI ideas than capacity and needs to choose, or asks "where should we actually start with AI". Do NOT use to assess whether the organisation is ready at all (that's ai-readiness-assessment) or to price a single decision (that's business-case).
+description: Turn a pile of candidate AI use cases into a ranked portfolio — each scored on value, feasibility, and risk with the weights shown, a recommended first slice that can prove or kill the thesis, and an explicit not-yet list with the condition that would promote each entry. Use when a team has more AI ideas than capacity and needs to choose, or asks "where should we actually start with AI". Do NOT use to assess whether the organisation is ready at all (that's a readiness assessment, not a ranking) or to price a single decision (that's business-case).
 ---
 
 # ai-use-case-triage
@@ -43,10 +43,10 @@ A triage that promotes everything has triaged nothing. The not-yet list is the d
 
 ## When NOT to use this skill
 
-- ❌ Assessing whether the organisation can adopt anything yet — that's [`ai-readiness-assessment`](../ai-readiness-assessment/SKILL.md).
+- ❌ Assessing whether the organisation can adopt anything yet — that's a readiness assessment, not a ranking.
 - ❌ Pricing one option properly (build vs buy, Option 0, cost layers) — that's `business-case`.
 - ❌ Planning the human rollout of a chosen use case — that's [`ai-adoption-rollout`](../ai-adoption-rollout/SKILL.md).
-- ❌ Writing requirements for the thing you picked — that's `prd-draft`.
+- ❌ Writing requirements for the thing you picked — that's a PRD, written after the ranking.
 
 ## Anti-patterns to avoid
 

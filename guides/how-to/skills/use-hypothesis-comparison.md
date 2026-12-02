@@ -63,8 +63,8 @@ A good result:
 - Market or competitive position, SWOT, Five Forces — a strategy framework, not a test of explanations
 - Planning what evidence to collect before you have any — `research-plan`
 - Summarising what a set of sources says — `source-synthesis`
-- Reviewing someone's written argument for weak spots — `doc-critique`
-- Writing up an incident's timeline and causes once they're known — `postmortem-generator`
+- Reviewing someone's written argument for weak spots — that's a document review, not a test of explanations
+- Writing up an incident's timeline and causes once they're known — that's a postmortem, not a test of explanations
 
 ## Where a loop runs it
 
@@ -74,4 +74,4 @@ A good result:
 
 - [SKILL.md](../../../packs/research/skills/hypothesis-comparison/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/hypothesis-comparison/)
-- Related: [doc-critique](use-doc-critique.md), [postmortem-generator](use-postmortem-generator.md), [research-plan](use-research-plan.md), [source-synthesis](use-source-synthesis.md)
+- Related: [research-plan](use-research-plan.md), [source-synthesis](use-source-synthesis.md)

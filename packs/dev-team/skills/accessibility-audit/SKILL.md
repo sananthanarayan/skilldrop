@@ -5,9 +5,13 @@ description: Adversarially audit a UI (component code, page markup, screenshot, 
 
 # accessibility-audit
 
-Finds the barriers that lock real people out of a UI — and cites the exact success criterion, names the assistive tech that hits the wall, and separates what an automated scanner catches from what only a human with a screen reader will. The UI counterpart to `devils-advocate` (code), `doc-critique` (docs), and `threat-model` (designs): one adversarial pass, severity-tagged, evidence-first. Automated tools catch perhaps a third of WCAG issues; this audit is built for the other two thirds.
+Finds the barriers that lock real people out of a UI — and cites the exact success criterion, names the assistive tech that hits the wall, and separates what an automated scanner catches from what only a human with a screen reader will. The UI counterpart to `devils-advocate` (code) and `threat-model` (designs): one adversarial pass, severity-tagged, evidence-first. Automated tools catch perhaps a third of WCAG issues; this audit is built for the other two thirds.
 
 ## How to respond
+
+**The request's length, scope and reader win.** A page limit is a limit: keep the findings that stop someone completing the task, and cut sections before you cut those. Anything the person put out of scope stays out, with no section of its own. For a non-technical reader who asked for a few plain bullets, give exactly that: what is broken, who it locks out, what to change, and what to do for affected people until it is fixed. Leave out criterion numbers, severity tags, `[auto]`/`[manual]` and the sections in steps 7–8. Run the full audit either way; the request decides how much of it is written down.
+
+**Use only what the input shows.** No effort estimates, field counts, dates or behaviours that aren't in it. A fix you write as code keeps everything the original element did (its handler, attributes, text, the value it submits) and changes only the defect, so it works when pasted over the original.
 
 1. **Establish what's auditable from the input, and say what isn't.** Inputs vary in what they reveal:
    - **Component/page code or markup** — the richest: roles, labels, semantics, focus management, tab order are all inspectable.
@@ -28,7 +32,7 @@ Finds the barriers that lock real people out of a UI — and cites the exact suc
    - ⚪ **nit** — best-practice polish.
    If everything is a blocker, the severity call failed — calibrate to whether the task can actually be completed.
 
-6. **Compute contrast and sizes where the input allows it.** Given colors, state the actual ratio against the 4.5:1 (normal) / 3:1 (large) threshold: ✅ *"`#767676` on `#fff` = 4.54:1, passes AA for normal text by a hair; fails for the 14px placeholder which needs the same 4.5:1 and gets it — but `#999` on `#fff` = 2.85:1 fails."* Numbers, not eyeballing.
+6. **Compute contrast and sizes where the input allows it.** Calculate each ratio with the WCAG formula in [`reference.md`](reference.md), by running it when you can run code, never from memory or by estimate. Measure against the background the element actually sits on (a panel or card colour, not the page's), and calculate the colour you recommend as the fix the same way. Given colors, state the actual ratio against the 4.5:1 (normal) / 3:1 (large) threshold: ✅ *"`#767676` on `#fff` = 4.54:1, passes AA for normal text by a hair; fails for the 14px placeholder which needs the same 4.5:1 and gets it — but `#999` on `#fff` = 2.85:1 fails."* Numbers, not eyeballing.
 
 7. **Separate scanner-catchable from human-only**, explicitly, per finding (tag `[auto]` vs `[manual]`). It tells the team what to gate in CI (axe/Lighthouse) and what needs the screen-reader pass that no tool replaces — and it's honest that the audit's manual findings are the ones a pipeline won't keep catching. End with a **"what's solid"** section (the patterns done right, so they're preserved on refactor) and a prioritized fix order.
 
@@ -44,7 +48,8 @@ Finds the barriers that lock real people out of a UI — and cites the exact suc
 - **Every finding cites a specific success criterion** (number + name + level). Uncited "issues" are opinions.
 - **Every finding names the user group and assistive tech it blocks.** No victim, no finding.
 - **Severity reflects task-completion impact**, calibrated — not everything is a blocker, and a real keyboard trap is never a minor.
-- **Contrast and target-size claims are computed numbers** against the threshold, not visual guesses.
+- **Contrast and target-size claims are computed numbers** against the threshold, not visual guesses. Every ratio quoted, including the fix's, was calculated against the real background.
+- **Fix code works as pasted** and the answer fits the length, scope and reader the request set.
 - **Coverage limits are stated** and unverifiable checks are listed as must-test-with-AT, never silently passed. A screenshot audit never claims keyboard operability is fine.
 - **`[auto]` vs `[manual]` is tagged**, so CI-gateable findings are separated from the human-only ones.
 - **"What's solid" is present**, so good semantics survive the next refactor.
@@ -69,6 +74,7 @@ Finds the barriers that lock real people out of a UI — and cites the exact suc
 - ❌ **Faulting alt-text presence, not quality.** `alt="image"` passes a scanner and fails a human; `alt="chart"` on a data chart conveys nothing. Audit what the alt *says*.
 - ❌ **Claiming keyboard/SR passes from a screenshot.** You cannot see focus order or AT output in a PNG — list them as must-verify, don't invent a pass.
 - ❌ **Severity inflation.** Tagging a decorative-image nit as a blocker burns the credibility the real keyboard trap needs.
-- ❌ **Eyeballing contrast.** "Looks low" isn't a finding; "2.85:1, fails 4.5:1 AA" is.
+- ❌ **Eyeballing contrast.** "Looks low" isn't a finding; "2.85:1, fails 4.5:1 AA" is. A ratio recalled or guessed is eyeballing with decimals.
+- ❌ **A replacement snippet that drops the original's handler or attributes.** The control becomes accessible and stops working.
 - ❌ **Scanner-only thinking.** Reporting only what axe would catch and calling it an audit — the two-thirds it misses (focus order, label accuracy, meaningful sequence, error recovery) is where users actually get stuck.
 - ❌ **Color as the only signal flagged once.** Reliance on color (1.4.1) shows up in status, charts, form errors, links-in-text — sweep every instance, not the first one.

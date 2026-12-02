@@ -100,7 +100,8 @@ Result: PASS
 **Scale:** 5×5, likelihood over 12 months, impact on operations objectives. Low 1–4,
 medium 5–9, high 10–16, critical 20–25.
 
-**Residual heat map:** as printed by the script above. No critical residual risks; two high.
+**Residual heat map:** the residual grid above, counts unchanged. No critical residual risks;
+two high, four medium, one low.
 
 **Decisions needed (3).** Deciders are roles the user did not name; confirm them before the meeting.
 

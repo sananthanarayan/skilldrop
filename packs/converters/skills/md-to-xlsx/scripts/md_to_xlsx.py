@@ -8,15 +8,22 @@ Input by extension:
                    objects becomes one sheet per key
 
 Cells are typed: numbers (thousands separators, $/£/€ prefixes and percentages kept as number
-formats), ISO 8601 dates and date-times, TRUE/FALSE, text otherwise. Codes with leading zeros
-(007, 02134) and numbers longer than 15 digits stay text, because Excel would change them.
+formats), ISO 8601 dates and date-times, times and durations (14:30, 1:02:33, 9:05 AM),
+TRUE/FALSE, text otherwise. Codes with leading zeros (007, 02134) and numbers longer than 15
+digits stay text, because Excel would change them.
 Text starting with "=" is written as text unless --formulas is given (formula injection).
 
 Every sheet gets a bold, shaded, frozen header row, an autofilter and column widths sized to
 the content. Strings are stored once in a shared-strings table.
 
+A last row labelled Total is kept out of the filter range, one blank row below the data, so a
+sort or a filter never moves it. Each of its numbers that equals the sum of the rows above is
+written as a live SUM. One that does not is kept as written, with a warning giving both
+figures; --sum-total "Column" writes the SUM in that column too (repeat it per column).
+
 Usage:
-  python3 md_to_xlsx.py input.md|input.csv|input.json -o out.xlsx [--formulas] [--title "..."]
+  python3 md_to_xlsx.py input.md|input.csv|input.json -o out.xlsx [--formulas]
+                        [--sum-total "Column"]... [--title "..."]
 """
 import argparse
 import csv
@@ -69,6 +76,8 @@ RE_NUM = re.compile(r"^([-+]?)([$£€]?)((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?
 RE_SCI = re.compile(r"^[-+]?\d+(?:\.\d+)?[eE][-+]?\d+$")
 RE_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 RE_DATETIME = re.compile(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?(Z|[+-]\d{2}:?\d{2})?$")
+RE_TIME = re.compile(r"^(\d{1,3}):(\d{2})(?::(\d{2}))?(?:\.(\d{1,3}))?(?:[ \t]*([AaPp])\.?[Mm]\.?)?$")
+RE_TOTAL = re.compile(r"^(?:(?:grand|overall)[ \t]+)?totals?[ \t]*:?$|^sum[ \t]*:?$", re.I)
 EPOCH = datetime.datetime(1899, 12, 30)
 
 
@@ -119,7 +128,47 @@ def type_date(s, tz_flag):
     return None
 
 
-def type_text(s, formulas, stats, tz_flag, infer_numbers=True):
+def is_hms(v):
+    """True for a three-part time such as 1:02:33, which settles how its column's 58:12 is read."""
+    m = RE_TIME.match(v.strip()) if isinstance(v, str) else None
+    return bool(m and m.group(3) and not m.group(5))
+
+
+def type_time(s, mmss=False):
+    """A time of day or a duration as a fraction of a day, shown the way it was written.
+
+    Two parts are hours:minutes, as Excel reads them, unless there is a decimal part or the
+    column also holds h:mm:ss values (mmss): then they are minutes:seconds.
+    """
+    m = RE_TIME.match(s)
+    if not m:
+        return None
+    a, b, c, frac, ampm = m.groups()
+    first, second = int(a), int(b)
+    if second > 59 or (c and int(c) > 59) or (len(a) == 3 and a[0] == "0"):
+        return None
+    dec = "." + "0" * len(frac) if frac else ""
+    fraction = float("0." + frac) if frac else 0.0
+    wide = len(a) == 2
+    if ampm:
+        if not 1 <= first <= 12 or (frac and not c):
+            return None
+        hours = first % 12 + (12 if ampm.lower() == "p" else 0)
+        seconds = hours * 3600 + second * 60 + int(c or 0) + fraction
+        fmt = ("hh" if wide else "h") + (":mm:ss" + dec if c else ":mm") + " AM/PM"
+    elif c:
+        seconds = first * 3600 + second * 60 + int(c) + fraction
+        fmt = ("[h]" if first > 23 else "hh" if wide else "h") + ":mm:ss" + dec
+    elif frac or mmss:
+        seconds = first * 60 + second + fraction
+        fmt = ("[mm]" if wide else "[m]") + ":ss" + dec
+    else:
+        seconds = first * 3600 + second * 60
+        fmt = ("[h]" if first > 23 else "hh" if wide else "h") + ":mm"
+    return Cell("d", repr(round(seconds / 86400.0, 10)), fmt, len(s))
+
+
+def type_text(s, formulas, stats, tz_flag, infer_numbers=True, mmss=False):
     """Type one cell given as text. Returns Cell or None for empty."""
     if s is None:
         return None
@@ -141,6 +190,10 @@ def type_text(s, formulas, stats, tz_flag, infer_numbers=True):
     if d:
         stats["dates"] += 1
         return d
+    t = type_time(s, mmss)
+    if t:
+        stats["times"] = stats.get("times", 0) + 1
+        return t
     if infer_numbers:
         m = RE_NUM.match(s)
         if m:
@@ -182,7 +235,7 @@ def type_text(s, formulas, stats, tz_flag, infer_numbers=True):
     return Cell("s", s, None, width)
 
 
-def type_json(v, formulas, stats, tz_flag):
+def type_json(v, formulas, stats, tz_flag, mmss=False):
     if v is None:
         return None
     if isinstance(v, bool):
@@ -201,8 +254,8 @@ def type_json(v, formulas, stats, tz_flag):
     if isinstance(v, (dict, list)):
         stats["nested"] += 1
         v = json.dumps(v, ensure_ascii=False)
-    # JSON strings stay strings (the producer chose a string), except ISO dates and formulas
-    return type_text(str(v), formulas, stats, tz_flag, infer_numbers=False)
+    # JSON strings stay strings (the producer chose a string), except ISO dates, times and formulas
+    return type_text(str(v), formulas, stats, tz_flag, infer_numbers=False, mmss=mmss)
 
 
 # --------------------------------------------------------------------------- readers
@@ -446,8 +499,26 @@ class SharedStrings(object):
                 '%s</sst>') % (self.count, len(self.items), sis)
 
 
-def build_sheet(name, header, rows, typer, styles, sst, first):
-    """header: list of str; rows: list of lists of raw values; typer(raw)->Cell|None."""
+def plain(d):
+    """A Decimal as plain digits, without an exponent or a negative zero."""
+    return "0" if d == 0 else format(d.normalize(), "f")
+
+
+def summable(cell):
+    return cell is not None and cell.kind == "n" and not (cell.fmt or "").endswith("%")
+
+
+def has_total_row(grid):
+    """The last row is a total when its first filled cell says so and it carries a number."""
+    if len(grid) < 3:
+        return False
+    label = next((c for c in grid[-1] if c is not None), None)
+    return bool(label and label.kind == "s" and RE_TOTAL.match(label.value.strip())
+                and any(summable(c) for c in grid[-1]))
+
+
+def build_sheet(name, header, rows, typer, styles, sst, first, sum_cols=()):
+    """header: list of str; rows: list of lists of raw values; typer(raw, mmss)->Cell|None."""
     ncols = max([len(header)] + [len(r) for r in rows]) if rows else len(header)
     if ncols > MAX_COLS:
         die("sheet %r has %d columns; Excel's limit is %d" % (name, ncols, MAX_COLS))
@@ -469,16 +540,50 @@ def build_sheet(name, header, rows, typer, styles, sst, first):
     for c, h in enumerate(header):
         out.append('<c r="%s1" t="s" s="%d"><v>%d</v></c>' % (col_letter(c), hstyle, sst.add(str(h).strip())))
     out.append("</row>")
-    for r_i, row in enumerate(rows):
-        rn = r_i + 2
+    # a column that holds h:mm:ss values has its two-part values read as minutes:seconds
+    mmss = [any(is_hms(r[c]) for r in rows if c < len(r)) for c in range(ncols)]
+    grid = [[typer(row[c] if c < len(row) else None, mmss[c]) for c in range(ncols)] for row in rows]
+
+    # A closing Total row stays out of the filter range, one blank row below the data. Each of its
+    # numbers that equals the sum of the rows above becomes a live SUM; one that does not is kept
+    # as written and reported, unless its column is named in sum_cols.
+    total = has_total_row(grid)
+    n_data = len(grid) - 1 if total else len(grid)
+    gap = 1 if total and len(rows) + 2 <= MAX_ROWS else 0
+    sums, kept = {}, 0
+    if total:
+        for c, cell in enumerate(grid[-1]):
+            if not summable(cell):
+                continue
+            vals = [Decimal(r[c].value) for r in grid[:-1] if summable(r[c])]
+            if not vals:
+                continue
+            actual, stated = sum(vals), Decimal(cell.value)
+            col = str(header[c]).strip()
+            forced = col.lower() in sum_cols
+            if actual == stated or forced:
+                sums[c] = plain(actual)
+            if actual != stated:
+                kept += 0 if forced else 1
+                warn("sheet %r: the Total row says %s under %r but the rows above sum to %s; %s" % (
+                    name, format(stated, ",f"), col, format(actual, ",f"),
+                    "the workbook has the live SUM" if forced else
+                    "kept as written. If that cell is meant to be the sum, rerun with --sum-total \"%s\"" % col))
+
+    for r_i, row in enumerate(grid):
+        is_total = total and r_i == n_data
+        rn = r_i + 2 + (gap if is_total else 0)
         cells = []
-        for c in range(ncols):
-            cell = typer(row[c] if c < len(row) else None)
+        for c, cell in enumerate(row):
             if cell is None:
                 continue
             ref = "%s%d" % (col_letter(c), rn)
             widths[c] = max(widths[c], cell.width)
-            if cell.kind == "s":
+            if is_total and c in sums:
+                s = styles.xf(cell.fmt)
+                cells.append('<c r="%s"%s><f>SUM(%s2:%s%d)</f><v>%s</v></c>' % (
+                    ref, ' s="%d"' % s if s else "", col_letter(c), col_letter(c), n_data + 1, sums[c]))
+            elif cell.kind == "s":
                 wrap = "\n" in cell.value
                 s = styles.xf(None, wrap=wrap)
                 cells.append('<c r="%s" t="s"%s><v>%d</v></c>' % (ref, ' s="%d"' % s if s else "", sst.add(cell.value)))
@@ -490,7 +595,8 @@ def build_sheet(name, header, rows, typer, styles, sst, first):
                 s = styles.xf(cell.fmt)
                 cells.append('<c r="%s"%s><v>%s</v></c>' % (ref, ' s="%d"' % s if s else "", cell.value))
         out.append('<row r="%d">%s</row>' % (rn, "".join(cells)))
-    last = "%s%d" % (col_letter(ncols - 1), len(rows) + 1)
+    last = "%s%d" % (col_letter(ncols - 1), n_data + 1)
+    extent = "%s%d" % (col_letter(ncols - 1), len(rows) + 1 + gap)
     cols = "".join('<col min="%d" max="%d" width="%.1f" customWidth="1"/>' % (
         i + 1, i + 1, min(max(w * 1.1 + 1, 8), 60)) for i, w in enumerate(widths))
     xml = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
@@ -502,8 +608,8 @@ def build_sheet(name, header, rows, typer, styles, sst, first):
            '<sheetFormatPr defaultRowHeight="15"/><cols>%s</cols><sheetData>%s</sheetData>'
            '<autoFilter ref="A1:%s"/>'
            '<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>'
-           '</worksheet>') % (last, 'tabSelected="1" ' if first else "", cols, "".join(out), last)
-    return xml, "A1:" + last, len(rows), ncols
+           '</worksheet>') % (extent, 'tabSelected="1" ' if first else "", cols, "".join(out), last)
+    return xml, "A1:" + last, n_data, ncols, {"total": total, "sums": len(sums), "kept": kept}
 
 
 def write_xlsx(out, sheets, title, formulas):
@@ -574,6 +680,10 @@ def main(argv):
     ap.add_argument("-o", "--output", required=True, help="output .xlsx path")
     ap.add_argument("--formulas", action="store_true",
                     help="write cells starting with = as live formulas (default: text, to block formula injection)")
+    ap.add_argument("--sum-total", action="append", default=[], metavar="COLUMN",
+                    help="in a closing Total row, write a live SUM under this column header even though the "
+                         "source figure differs from the sum of its rows (default: such a figure is kept as "
+                         "written, with a warning); repeat for more columns")
     ap.add_argument("--title", help="workbook title for File > Properties (default: input file name)")
     a = ap.parse_args(argv)
 
@@ -613,16 +723,20 @@ def main(argv):
     built = []
     report = []
     total_formula_text = 0
+    live_sums = 0
     for k, (hint, header, rows, label, is_json, fallback) in enumerate(raw_sheets):
         name, renamed = sheet_name(hint, fallback, used)
-        stats = {"numbers": 0, "dates": 0, "booleans": 0, "text": 0, "formulas": 0, "formula_text": 0,
-                 "nested": 0, "truncated": 0}
+        stats = {"numbers": 0, "dates": 0, "times": 0, "booleans": 0, "text": 0, "formulas": 0,
+                 "formula_text": 0, "nested": 0, "truncated": 0}
         tz = [False]
         if is_json:
-            typer = lambda v, s=stats, t=tz: type_json(v, a.formulas, s, t)
+            typer = lambda v, mmss=False, s=stats, t=tz: type_json(v, a.formulas, s, t, mmss)
         else:
-            typer = lambda v, s=stats, t=tz: type_text(v, a.formulas, s, t)
-        xml, ref, nrows, ncols = build_sheet(name, header, rows, typer, styles, sst, k == 0)
+            typer = lambda v, mmss=False, s=stats, t=tz: type_text(v, a.formulas, s, t, mmss=mmss)
+        xml, ref, nrows, ncols, tot = build_sheet(name, header, rows, typer, styles, sst, k == 0,
+                                                  {c.strip().lower() for c in a.sum_total})
+        live_sums += tot["sums"]
+        stats["numbers"] -= tot["sums"]
         built.append((name, xml, ref))
         if renamed and hint:
             warn("sheet name %r changed to %r (Excel allows 31 characters, no []:*?/\\, unique names)" % (hint, name))
@@ -633,16 +747,19 @@ def main(argv):
         if stats["truncated"]:
             warn("sheet %r: %d cell(s) cut to Excel's 32,767-character limit" % (name, stats["truncated"]))
         total_formula_text += stats["formula_text"]
-        parts = ["%d %s" % (stats[key], key) for key in ("numbers", "dates", "booleans", "text", "formulas")
-                 if stats[key]]
-        report.append('  sheet "%s" (%s): %d row%s x %d col%s; %s' % (
-            name, label, nrows, "" if nrows == 1 else "s", ncols, "" if ncols == 1 else "s",
-            ", ".join(parts) or "no data cells"))
+        parts = ["%d %s" % (stats[key], key)
+                 for key in ("numbers", "dates", "times", "booleans", "text", "formulas") if stats[key]]
+        if tot["total"]:
+            parts.append("total row below the filter range (%d live SUM, %d kept as written)" % (
+                tot["sums"], tot["kept"]))
+        report.append('  sheet "%s" (%s): %d row%s%s x %d col%s; %s' % (
+            name, label, nrows, "" if nrows == 1 else "s", " + a total row" if tot["total"] else "",
+            ncols, "" if ncols == 1 else "s", ", ".join(parts) or "no data cells"))
     if total_formula_text:
         warn("%d cell(s) start with '=' and were written as text, not formulas; rerun with --formulas only "
              "if you trust the source" % total_formula_text)
 
-    ct, rels, workbook, core, app, root_rels = write_xlsx(a.output, built, a.title or stem, a.formulas)
+    ct, rels, workbook, core, app, root_rels = write_xlsx(a.output, built, a.title or stem, a.formulas or live_sums)
     with zipfile.ZipFile(a.output, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("[Content_Types].xml", "".join(ct))
         z.writestr("_rels/.rels", root_rels)

@@ -39,11 +39,6 @@
         "you_do": "Run terraform plan, save it with terraform show -json, and hand it over with the intent of the change.",
         "you_get": "Counts, every destroy and replace with its cause, stateful and access changes, drift, out-of-scope changes and a verdict.",
         "decide": "Apply, apply after the listed checks, or fix the code and re-plan."
-      },
-      {
-        "skill": "doc-critique",
-        "you_do": "Optionally, run it on the module README before you publish the module to other teams.",
-        "you_get": "Severity-tagged findings on gaps and unclear inputs, with a fix for each."
       }
     ],
     "you_end_with": "A reusable module with safe defaults, and a reviewed plan with a clear apply decision."

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "cohort-db": {
+      "command": "uvx",
+      "args": [
+        "cohort-db-mcp",
+        "--dsn",
+        "postgresql://etl_admin:Zwarte-Kat-2026@db-prod.rijnmond.example.com:5432/cohort"
+      ]
+    },
+    "docs": {
+      "command": "uvx",
+      "args": ["rijnmond-docs-mcp"],
+      "env": { "DOCS_ROOT": "./docs" }
+    }
+  }
+}

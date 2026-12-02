@@ -75,7 +75,7 @@ If acceptance criteria are missing and can't be inferred, ask for them (one ques
 - ❌ Greenfield spikes / throwaway prototypes — verifying code you'll delete wastes rounds.
 - ❌ Specs with no acceptance criteria and none inferable — there's no gate to close. Get criteria first.
 - ❌ Pure code *review* of code you didn't generate — that's [`devils-advocate`](../devils-advocate/SKILL.md) standalone.
-- ❌ Open-ended design questions ("should we use Postgres or Dynamo?") — that's `design-doc` + `doc-critique`.
+- ❌ Open-ended design questions ("should we use Postgres or Dynamo?") — that's `design-doc` and a review of it.
 
 ## Anti-patterns to avoid
 

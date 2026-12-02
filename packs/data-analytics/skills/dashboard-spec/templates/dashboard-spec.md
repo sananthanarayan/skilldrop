@@ -12,9 +12,9 @@
 
 ## Charts
 
-| # | Chart | Type | Why this type | Metric (defined name) | Grain · window · comparison |
+| # | Chart | Type | Why this type | Metric (agreed name, or proposed definition) | Grain · window · comparison |
 |---|---|---|---|---|---|
-| 1 | <title stating the question> | <line / sorted bar / number tile / table …> | <one line> | `<metric_name>` or `undefined: needs a spec before build` | <daily · last 8 weeks · vs target> |
+| 1 | <title stating the question> | <line / sorted bar / number tile / table …> | <one line> | `<metric_name>`, or proposed: <what is counted, over what, exclusions> | <daily · last 8 weeks · vs target> |
 
 ## Filters
 
@@ -51,5 +51,5 @@ Left off as filters: <dimension> — <why, e.g. fans out order-level metrics>
 
 ## Open questions
 
-- [ ] <undefined metric> — needs a written definition (numerator, denominator, timezone, exclusions), owner <role>
+- [ ] <proposed metric> — confirm <the one point the definition turns on> with <the metric's owner, if named>
 - [ ] <data gap or unconfirmed target>

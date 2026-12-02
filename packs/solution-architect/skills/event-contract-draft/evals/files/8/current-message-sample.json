@@ -1,0 +1,15 @@
+{
+  "msgType": "UPDATE_PATIENT",
+  "action": "TRANSFER",
+  "patientId": "1234567TW",
+  "name": "Mary O'Example",
+  "dob": "1948-03-11",
+  "address": "14 Sample Road, Athlone",
+  "ward": "St Anne's",
+  "bed": "12B",
+  "prevWard": "AMU",
+  "prevBed": "04",
+  "consultant": "Dr F. Hennessy",
+  "diagnosisText": "Community acquired pneumonia",
+  "time": "25/11/2026 14:07"
+}

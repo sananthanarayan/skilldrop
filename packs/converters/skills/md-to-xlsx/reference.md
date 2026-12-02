@@ -24,12 +24,16 @@ Files must be UTF-8 (a BOM is fine). From Excel, save CSVs as **CSV UTF-8**.
    or `±HH:MM`: an Excel date serial, formatted `yyyy-mm-dd`, `yyyy-mm-dd hh:mm` or
    `yyyy-mm-dd hh:mm:ss`. Impossible dates (`2026-02-30`) and years before 1900 stay text.
    Excel has no time zones, so the offset is dropped and the time is kept as written, with a warning.
-5. Number: optional sign, optional `$` `£` `€`, digits with optional `,` thousands groups, an
+5. Time or duration: `H:MM`, `H:MM:SS`, either with `AM`/`PM`, or `MM:SS.f`. Stored as a
+   fraction of a day and shown as written (`[h]:mm` past 23 hours), so the column sorts and sums.
+   Two parts are hours:minutes, as Excel reads them, unless they carry a decimal or the same
+   column also holds `H:MM:SS` values: then they are minutes:seconds. Minutes or seconds over 59 stay text.
+6. Number: optional sign, optional `$` `£` `€`, digits with optional `,` thousands groups, an
    optional decimal part, an optional `%`. Plus scientific notation (`1.2e6`). Stays **text** when:
    - the integer part has a leading zero and more than one digit (`007`, `02134`)
    - it has more than 15 significant digits, the most Excel stores exactly
    - it has both a currency sign and `%`
-6. Everything else: text. Text longer than 32,767 characters, Excel's cell limit, is cut, with a warning.
+7. Everything else: text. Text longer than 32,767 characters, Excel's cell limit, is cut, with a warning.
 
 Formats applied:
 
@@ -41,7 +45,7 @@ Formats applied:
 | `1240`, `3.5` | General |
 
 **JSON** values keep their JSON type: numbers stay numbers, `true`/`false` stay booleans and
-`null` is empty. Strings go through steps 2 and 4 only (formulas and dates), never the number rule.
+`null` is empty. Strings go through steps 2, 4 and 5 only (formulas, dates and times), never the number rule.
 Nested objects and arrays are written as JSON text, with a warning.
 
 **Markdown cells** are cleaned first: `**bold**`, `*italic*`, `` `code` ``, `~~strike~~`,
@@ -77,6 +81,12 @@ Every rename prints a warning with the old and new names.
 - Header row in bold, on a light grey fill, with a thin bottom border
 - Header frozen (row 1 stays visible when scrolling)
 - An autofilter over the whole table, plus the hidden `_xlnm._FilterDatabase` name Excel expects
+- A closing total row (the last row, when its first filled cell is `Total`, `Totals`, `Grand total`,
+  `Overall total` or `Sum`, it holds a number, and at least two rows sit above it) written one blank
+  row below the data and outside the filter, so sorting and filtering leave it alone. Each of
+  its numbers that equals the sum of the numbers above is written as `=SUM(...)` with the result
+  stored. Percentages are left as written. A number that differs from the sum is kept as written
+  and a warning gives both figures; `--sum-total "Column header"` writes the `SUM` there instead
 - Column widths from the longest value in each column, between 8 and 60 characters
 - Rows shorter than the header padded with empty cells. Extra cells get a `Column N` header. Both are reported.
 

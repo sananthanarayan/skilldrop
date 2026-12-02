@@ -5,7 +5,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sananthanarayan/skilldrop/badge)](https://scorecard.dev/viewer/?uri=github.com/sananthanarayan/skilldrop)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
 
-**Agent skills that are measured against the agent without them, and retired when they lose.** Skills for the work people ship: ADRs, PRDs, runbooks, threat models, decks, SQL reviews, DPIAs and Terraform plan reviews. Each one is a folder you copy into Claude Code, Cursor, Kiro, Codex, Antigravity or Copilot.
+**Agent skills that are measured against the agent without them, and retired when they lose.** Skills for the work people ship: design docs, threat models, decks, SQL reviews, DPIAs and Terraform plan reviews. Each one is a folder you copy into Claude Code, Cursor, Kiro, Codex, Antigravity or Copilot.
 
 ```bash
 npx skilldrop-cli install --pack dev-team     # or product-manager, solution-architect, sre-oncall …
@@ -30,7 +30,7 @@ Every skill runs as a real agent session twice: once with the skill, once withou
 - **With a skill, answers met 84% of their checks; without one, 76%.**
 - **Two blind judges preferred the skill's answer in 44% and 42% of pairs.** Each judge saw only the request and both answers, in shuffled order. Skills that ship a script came out slightly ahead of the plain agent (52%); skills that are instructions alone lost about two pairs in three ([what the benchmark showed](guides/explanation/what-the-benchmark-showed.md#a-new-baseline-with-scripts-free-to-run)).
 - **Loops are measured against their own skills, used without the loop.** On fresh held-out evals the 11 loops were preferred to plain Claude Code in 65% and 70% of pairs, and came out even with their own skills (52% and 59%). Clearly ahead of their skills: [`ship-agent`](packs/ai-engineering/loops/ship-agent/LOOP.md), [`clarify`](packs/experience-design/loops/clarify/LOOP.md) and [`provision`](packs/infra-as-code/loops/provision/LOOP.md). `build` and `design` were retired after their fourth and fifth measurements, in which their own skills beat them with both judges ([RFC-0085](docs/rfcs/0085-build-retired-design-kept.md), [RFC-0086](docs/rfcs/0086-design-retired.md)). Six that lost to their skills were retired ([RFC-0074](docs/rfcs/0074-loops-measured-four-retired.md), [RFC-0085](docs/rfcs/0085-build-retired-design-kept.md), [RFC-0086](docs/rfcs/0086-design-retired.md)).
-- **Ten skills and six loops that didn't beat the alternative were [retired](https://sananthanarayan.github.io/skilldrop/evals/#retired)**, and they're listed. Each new skill has to win on held-out evals before it ships.
+- **Forty-six skills and six loops that didn't beat the alternative were [retired](https://sananthanarayan.github.io/skilldrop/evals/#retired)**, and they're listed. Each new skill has to win on held-out evals before it ships.
 
 [Get started](https://sananthanarayan.github.io/skilldrop/start/) · [Browse the packs](https://sananthanarayan.github.io/skilldrop/packs/) · [Search all skills](https://sananthanarayan.github.io/skilldrop/catalogue/) · [Docs](https://sananthanarayan.github.io/skilldrop/docs/) · [What stays stable in 1.x](guides/reference/versioning-and-stability.md) · [Contribute](CONTRIBUTING.md)
 
@@ -51,22 +51,22 @@ A good result runs your lint, typecheck and tests through a gate script, then a 
 In Claude Code you can use the plugin marketplace instead: run `/plugin marketplace add sananthanarayan/skilldrop`, then `/plugin install dev-team@skilldrop`. [Every install route](guides/how-to/install.md) covers single skills, other IDEs, loops, reviewer subagents, profiles and updates.
 
 <details>
-<summary><b>Choose your role:</b> 25 packs, from product management and architecture to SRE, GRC, job applications, building design, startup legal and teaching</summary>
+<summary><b>Choose your role:</b> 24 packs, from product management and architecture to SRE, GRC, job applications, building design, startup legal and teaching</summary>
 
 Install one pack. Every role pack also brings `core` (intake, critique, review council, output hygiene, and the decisions behind a codebase). Each pack page has a starter prompt to paste and says what a good result looks like.
 
-- **Product managers:** `product-manager` — PR/FAQs, strategy, OKRs, business cases, PRDs, success metrics. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/product-manager/)
-- **Architects:** `solution-architect` — diagrams, ADRs, design docs, API and data contracts, threat models. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/solution-architect/)
+- **Product managers:** `product-manager` — PR/FAQs, strategy, business cases, success metrics. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/product-manager/)
+- **Architects:** `solution-architect` — diagrams, design docs, event and data contracts, threat models. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/solution-architect/)
 - **Software teams:** `dev-team` — story splitting, implementation with adversarial review, merge gates, PR descriptions, a tech-debt register, launch readiness, release notes. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/dev-team/)
-- **SRE and on-call:** `sre-oncall` — observability, runbooks, incident comms, postmortems, capacity. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/sre-oncall/)
+- **SRE and on-call:** `sre-oncall` — observability, incident comms, capacity. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/sre-oncall/)
 - **Explaining things to decision-makers:** `stakeholder-comms` — audience profiles, exec summaries, decision logs, guides. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/stakeholder-comms/)
 - **On-brand decks and flyers:** `design` — capture your brand once, then build `.pptx` decks and print-ready flyers with your logo, colours and fonts. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/design/)
-- **Adopting and building AI:** `ai-engineering` — readiness, use-case triage, policy, agent loops, budgets, agent threat models, evals. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/ai-engineering/)
-- **Building on the Claude API:** `api-builder` — prompt caching, token budgets, eval generation, tool schemas. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/api-builder/)
+- **Adopting and building AI:** `ai-engineering` — use-case triage, agent loops, budgets, agent threat models, evals. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/ai-engineering/)
+- **Building on the Claude API:** `api-builder` — prompt caching, token budgets, eval generation. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/api-builder/)
 - **Moving between formats:** `converters` — Markdown to Word, Excel and HTML, files back to Markdown, and Mermaid diagrams checked and rendered. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/converters/)
-- **Designing the experience:** `experience-design` — information architecture, UX writing, content design, component specs, service blueprints. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/experience-design/)
+- **Designing the experience:** `experience-design` — information architecture, UX writing, content design, service blueprints. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/experience-design/)
 - **Researching a question:** `research` — research plans, cited source synthesis, competing hypotheses, and a manuscript's citations and cross-references checked before submission. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/research/)
-- **Keeping the tracker straight:** `trackers` — backlog triage, weekly status from tracker data, briefs turned into issues. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/trackers/)
+- **Keeping the tracker straight:** `trackers` — a backlog export triaged: duplicates, items that aren't ready, stale items and a proposed order. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/trackers/)
 - **Data and analytics:** `data-analytics` — metric definitions, SQL review, dashboard specs. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/data-analytics/)
 - **Governance, risk and compliance:** `grc` — DPIAs, SOC 2 evidence maps, risk registers, security questionnaire answers. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/grc/)
 - **Infrastructure as code:** `infra-as-code` — Terraform modules with secure defaults, and plan reviews before apply. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/infra-as-code/)
@@ -75,8 +75,7 @@ Install one pack. Every role pack also brings `core` (intake, critique, review c
 - **Applying for a job:** `career` — an honest fit check against the posting, a tailored resume and cover letter that claim nothing you didn't, and the application form's answers. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/career/)
 - **Designing buildings:** `civil-architect` — a dimensioned concept floor plan from a room list and a footprint, checked for overlapping rooms, doors on no wall and rooms no one can reach. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/civil-architect/)
 - **Running a team on shifts:** `operations-manager` — a weekly rota checked for cover, hours, rest between shifts and days in a row, handed back in your own sheet. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/operations-manager/)
-- **Running events:** `event-planner` — a seating plan where every together, keep-apart and access request holds, and a run of show with no room or person booked twice, both checked and drawn. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/event-planner/)
-- **Furnishing rooms:** `interior-designer` — a dimensioned furniture plan for one room, checked for door swings, bed and chair clearances, a clear route to everything and turning space where it's required. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/interior-designer/)
+- **Running events:** `event-planner` — a run of show with no room or person booked twice and every changeover given its turnaround, checked and drawn. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/event-planner/)
 - **Startup founders:** `startup-legal` — an agreement checked before you sign it, with wording to push back on, your cap table through SAFEs and a priced round, vesting with the 83(b) deadline, and your first office lease's real cost and exit dates. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/startup-legal/)
 - **Teachers:** `educator` — an exam paper and its mark scheme checked before printing: totals that add up, parts the scheme misses or marks differently, and balance across objectives. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/educator/)
 - **Everyone:** `core` on its own. [Open pack](https://sananthanarayan.github.io/skilldrop/packs/core/)

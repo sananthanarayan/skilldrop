@@ -6,7 +6,7 @@ kind: tutorial
 
 # From use-case to deployed agent — the AI engineering workflow
 
-Six skills. The first two are stop gates — they exist to kill bad investments early. The rest build the system that will actually ship.
+Six steps. The first two are stop gates — they exist to kill bad investments early. The rest build the system that will actually ship.
 
 Install everything up front:
 
@@ -30,9 +30,9 @@ Most AI use cases fail not because the model is wrong but because the use case w
 
 ## Assess org readiness
 
-**Skill:** `ai-readiness-assessment`
+**Skill:** none. Ask the agent directly.
 
-Even a strong use case fails if the organisation is not ready to support it. `ai-readiness-assessment` checks: data availability and quality, existing tooling and integrations, the team's ability to monitor and intervene, and the process changes the deployment requires. A readiness gap does not kill the project — it surfaces what needs to be true before the system can ship safely.
+Even a strong use case fails if the organisation is not ready to support it. Ask the agent to check: data availability and quality, existing tooling and integrations, the team's ability to monitor and intervene, and the process changes the deployment requires. A readiness gap does not kill the project — it surfaces what needs to be true before the system can ship safely.
 
 **Say:** *"Assess our readiness to deploy this use case: [paste triage output and describe the org context]"*
 
@@ -101,14 +101,14 @@ npx skilldrop-cli install --loop ship-agent
 
 Then say *"Run the ship-agent loop on this agent"*. It stops at G12 when the threat model
 leaves a path open, and for the agent's owner at G12.1. The first two steps, triage and
-readiness, work best as the skills on their own, in the order above.
+readiness, come before the loop, in the order above.
 
 ---
 
 ## The full sequence
 
 ```
-ai-use-case-triage → ai-readiness-assessment → the loop spec → subagent-design → agent-threat-model → llm-eval-harness
+ai-use-case-triage → the readiness assessment → the loop spec → subagent-design → agent-threat-model → llm-eval-harness
 ```
 
 The sequence front-loads the kills. A use case that fails triage does not consume a readiness assessment. A system that fails threat-modelling does not consume an eval build. The expensive work happens only after the cheap gates pass.

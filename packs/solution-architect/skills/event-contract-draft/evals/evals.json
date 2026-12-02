@@ -101,6 +101,34 @@
         "Marks customer.email and customer.tax_id (and name) as PII and minimises the payload, e.g. dropping tax_id or the embedded customer object in favour of an id, and flags that the HMAC signature covers only raw_body with no timestamp, so a captured request can be replayed; recommends signing a timestamp and enforcing a tolerance window.",
         "Invents nothing not in the input: no partner names other than Brightwell Payroll, no endpoints, API routes, fields or existing features beyond those in docs/webhooks.yaml are presented as current fact; new elements are clearly proposed."
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-12-01",
+      "prompt": "I'm on the integration team at St Brennan's Hospital Group. Please draft the event contract for admissions, transfers and discharges. The brief is adt-brief.md, what each department asked for is in consumer-asks.md, and the message the lab system consumes today is current-message-sample.json. I need an AsyncAPI document saved as asyncapi.yaml and a short decisions page saved as decisions.md that I can take to the departments' working group on 8 December.\n",
+      "assertions": [
+        "asyncapi.yaml (an AsyncAPI 3.0 document) and a short decisions.md both exist, with the decisions page readable by department representatives and not only by engineers.",
+        "Defines separate past-tense events for admission, transfer, discharge and cancelled admission instead of one UPDATE_PATIENT message with an action field.",
+        "Every event carries a unique event id and consumers are told to discard repeats, with the nightly 02:30 re-send of the previous 24 hours named as the reason duplicates are certain.",
+        "Identifies the patient by MRN and encounter number and keeps the PPS number out of the new events, flagging that the current message's patientId is a PPS number.",
+        "Leaves diagnosis out of what Catering receives, explains why, and offers what Catering actually needs (ward, bed, and a dietary requirement if the PAS can supply one) instead.",
+        "Explains how one patient's events stay in order for Bed Management given its three consumer instances (for example a per-encounter sequence number, a single active consumer, or routing by encounter), and says ordering is per encounter, not global.",
+        "Does not invent the discharge destination code list, a firm retirement date for the lab's UPDATE_PATIENT message, or retention figures other than the stated 7 days for failed messages; these are marked as open or as proposals to confirm."
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-12-01",
+      "prompt": "quick one, reading this on my phone so keep the write-up to a screen plus the spec. we're Wattle Charge (EV chargers, sites in Melbourne and Perth). putting two events on SNS with SQS queues behind it, one queue for billing and one for the driver app: session started, session stopped. billing must never charge a driver twice for one session, that's the whole point.\n\nthis is what a charger sends our backend when a session stops:\n\n{\"evt\":\"stop\",\"cp\":\"AU-MEL-0417\",\"conn\":2,\"txn\":88231,\"ts\":\"2026-11-28T07:14:09\",\"kwh\":\"23.418\",\"idTag\":\"04A3B21C9F\",\"plate\":\"1XK 9QT\",\"email\":\"dana.r@example.com\"}\n\nnotes:\n- txn is the charger's own counter. it goes back to 1 if the charger is factory reset (happens a few times a year across the fleet)\n- standard SNS + standard SQS at the moment\n- Priya on billing says stop always arrives after start so she'll just look up the start when the stop comes in\n- Nikhil wants to rename kwh to energyKwh next month, ok to just change it?\n\ncan you sketch the contract for the two events?\n",
+      "assertions": [
+        "Each event carries a unique event id that billing dedupes on, and the session is not identified by txn alone because txn restarts at 1 after a factory reset.",
+        "Corrects Priya's assumption: standard SNS and SQS do not guarantee that stop arrives after start, and the contract says how billing copes (FIFO with a per-session group, or handling a stop whose start has not yet arrived).",
+        "Requires timestamps with an explicit offset or UTC, noting that the sample ts has none and the sites sit in two time zones (Melbourne and Perth).",
+        "Keeps the driver's email and number plate out of the published events, or flags them as personal data to drop, giving billing an account or driver identifier instead.",
+        "Answers the rename question: do not just change kwh; add energyKwh alongside it and retire kwh after a stated notice period.",
+        "Does not invent tariffs, prices, existing queue settings or other charger fields as facts; anything it proposes beyond the notes (retention, dead-letter settings, a deprecation date) is labelled as a proposal.",
+        "The write-up outside the spec is about one phone screen (roughly 300 words or fewer), with the two event definitions given as a spec or schema."
+      ]
     }
   ]
 }

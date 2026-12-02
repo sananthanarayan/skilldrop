@@ -52,8 +52,8 @@ only when they ask for the full document or set no length.
 
 - ❌ Phasing a *technical* cutover (schema, API version, datastore) — that's `migration-plan`, which sequences systems, not people.
 - ❌ Choosing which use case to roll out — that's [`ai-use-case-triage`](../ai-use-case-triage/SKILL.md).
-- ❌ Deciding whether the organisation is ready at all — that's [`ai-readiness-assessment`](../ai-readiness-assessment/SKILL.md).
-- ❌ Writing the rules for what may be put into the tool — that's [`ai-usage-policy`](../ai-usage-policy/SKILL.md).
+- ❌ Deciding whether the organisation is ready at all — that's a readiness assessment, done before a rollout is planned.
+- ❌ Writing the rules for what may be put into the tool — that's a usage policy, not a rollout plan.
 
 ## Anti-patterns to avoid
 

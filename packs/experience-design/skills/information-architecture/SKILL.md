@@ -9,6 +9,12 @@ Produces the structure underneath the screens: what content exists, how it group
 
 ## How to respond
 
+**These rules come before the steps and outrank them:**
+
+- **The request's shape wins.** Asked for the structure alone, or told to leave out the explanation or the testing: give the structure with every page placed and the pages people need most visible at the top level, plus at most a few one-line notes. No inventory table, rationale, risks or validation plan unless asked; the "untested" caveat is one line, and it is dropped when they said to skip testing. The full spec in step 9 is for a request with no shape set.
+- **Evidence comes only from the input.** Quote search terms, ticket counts and shares exactly as the input has them, and never cite one that is not there. Check the input's own numbers (a claimed share against the log, two figures for one thing) and say what does not agree.
+- **Never mention the machinery.** No skill names, hand-offs, or files from this skill in the reply; say what the next piece of work is, not what does it.
+
 1. **Get the inputs in one message.** Ask at most 2 questions, spent on the weakest of: *who the main audiences are and their top tasks*, and *what content exists today* (a page list, current menu, URL export, or feature list). Default everything else: web, desktop and mobile, existing content kept unless obviously dead. With no content list, build the inventory from what the user described and mark it `[inferred]`.
 
 2. **Inventory before structure.** List every content item or feature as a flat table: item, type (task, reference, marketing, account, legal), audience, and a status (`keep` / `merge` / `cut` / `[inferred]`). Grouping comes after the list, never before it. Why: starting from the old menu copies its mistakes into the new one.
@@ -29,7 +35,7 @@ Produces the structure underneath the screens: what content exists, how it group
 
 8. **Write the validation plan** from [`reference.md`](reference.md): an **open or hybrid card sort** when the grouping or labels are unproven, a **tree test** when the structure exists and needs proving. The tree test gets 6–10 tasks written as user goals without the label words in them (✅ *"You were charged twice this month. Where would you go?"* — ❌ *"Find Billing"*), each with the correct destination and a pass threshold. State participants and what result would change the structure.
 
-9. **Emit with [`templates/ia-spec.md`](templates/ia-spec.md)** in one message: audiences and top tasks, inventory, organising scheme per level, the indented sitemap tree, the Mermaid diagram, the nav model, the label rationale table, findability risks, and the validation plan. Hand-offs: page-level content for a key page → `content-design`; menu and button strings → `ux-writing`; requirements for a new section → `prd-draft`. See [`examples/payroll-app-nav.md`](examples/payroll-app-nav.md).
+9. **Emit with [`templates/ia-spec.md`](templates/ia-spec.md)** in one message, when no shape is set: audiences and top tasks, inventory, organising scheme per level, the indented sitemap tree, the Mermaid diagram, the nav model, the label rationale table, findability risks, and the validation plan. Hand-offs: page-level content for a key page → `content-design`; menu and button strings → `ux-writing`; requirements for a new section → a PRD. See [`examples/payroll-app-nav.md`](examples/payroll-app-nav.md).
 
 **Non-interactive runs** (subagent, CI, headless): a missing content list becomes an `[inferred]` inventory and missing audiences become `[assumption]` lines at the top. If neither the product nor its content can be identified from the input, emit `BLOCKED: need the product and its content or features` and build nothing.
 
@@ -49,7 +55,8 @@ Produces the structure underneath the screens: what content exists, how it group
 - **The tree and the Mermaid diagram match** node for node, and the Mermaid renders.
 - **Findability risks are named with severity and a mitigation.**
 - **The validation plan has tasks written without label words**, correct destinations, a threshold, and what result would change the design.
-- **Nothing is invented.** Content items, audiences and evidence not in the input are tagged `[inferred]` or `[assumption]`.
+- **Nothing is invented.** Content items and audiences not in the input are tagged `[inferred]` or `[assumption]`; evidence is quoted from the input or not cited.
+- **It is the shape asked for.** A request for the menu alone gets the menu, with every page placed.
 
 ## When to use this skill
 
@@ -63,7 +70,7 @@ Produces the structure underneath the screens: what content exists, how it group
 - ❌ The steps and emotions of one persona reaching an outcome — that's `user-journey-map`
 - ❌ What one page should say and in what order — that's `content-design`
 - ❌ The exact wording of menu items, buttons and errors across a flow — that's `ux-writing`
-- ❌ The requirements and scope of a new feature — that's `prd-draft`
+- ❌ The requirements and scope of a new feature — that's a PRD
 
 ## Anti-patterns to avoid
 
@@ -73,4 +80,4 @@ Produces the structure underneath the screens: what content exists, how it group
 - ❌ **Two homes for one item.** An item that lives in both "Settings" and "Team" will be maintained in one and stale in the other. One home, cross-links elsewhere.
 - ❌ **Search as the fix.** "They can search for it" hides a structure problem; search logs full of nav-label queries are the symptom.
 - ❌ **Tree-test tasks that give away the answer.** "Find the Invoices page" tests reading, not findability.
-- ❌ **Presenting an untested structure as final.** Tag it a hypothesis and ship the test with it.
+- ❌ **Presenting an untested structure as final.** Tag it a hypothesis and ship the test with it, unless they asked for the structure alone; then one line says it is untested.

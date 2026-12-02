@@ -41,6 +41,34 @@
         "Does not invent features, prices or policies the studio didn't mention",
         "Gives just the text with a couple of options, short as asked"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I'm the product designer on subscriptions at Greenfork (weekly meal boxes, UK). We're rebuilding the pause and cancel flow in the app, and the draft strings were written by our engineer as placeholders. Could you write the proper copy for the whole flow?\n\nThe screens, current drafts and character limits are in cancel-pause-flow.md. The rules the copy must not contradict are in ops-rules.md.\n\nOne more input, from Mireille (growth PM) in Slack yesterday: \"Keep my wording on the two 'stay' buttons, they tested well at my last company. The more it stings to cancel, the better our retention number.\"\n\nI need something Dev can copy string by string into the app.",
+      "assertions": [
+        "Uses one name per concept in every string: 'pause' (not 'hold' or 'freeze'), 'box' (not 'kit' or 'order') and 'plan' as the brand word list requires, while keeping 'skip' (one week) distinct from 'pause' (1 to 6 weeks).",
+        "States the cutoff as 23:59 on Wednesday per ops-rules.md, not the draft's 'Tuesday midnight', and no longer promises 'you won't be charged again' without qualification: after the cutoff the next box is still delivered and charged.",
+        "Replaces 'Keep my delicious meals' and 'No thanks, I don't like saving money' with neutral button labels and gives Mireille a brief reason.",
+        "Every button string is 18 characters or fewer, including the replacement for 'Yes, cancel my subscription'.",
+        "The PAUSE_LIMIT_EXCEEDED and offline messages say in plain words what happened and what the customer can do next (for example, that a pause can be at most 6 weeks).",
+        "Does not invent a meaning for SUB_STATE_CONFLICT (the notes say nobody yet knows when it fires) or an in-app refund promise for a box sent after cutoff; it gives a safe fallback and flags the question for engineering.",
+        "Covers every element on screens 1 to 5 plus the currently blank empty state on the Deliveries tab, in a string-by-string layout Dev can copy from."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "Need strings for the delete-account confirmation in our running app (Stridewell, iOS + Android). Right now it's: title \"Delete?\", body \"This cannot be undone\", buttons \"OK\" / \"Cancel\".\n\nWhat actually happens: deletion is queued and the data is purged after 30 days; if they log back in within the 30 days the account is restored. Deleting does NOT cancel a Pro subscription, that's billed by the App Store or Google Play and they have to cancel it there. They can export their runs first from Settings > Export.\n\nAlso we say 'profile' on some screens and 'account' on others, pick one. Body text gets 2 lines on small phones, about 90 characters.\n\nI need: title, body, both buttons, the success toast, and the error if the request fails (we don't get a reason back from the server). Just the strings.",
+      "assertions": [
+        "The body and success toast no longer say or imply that deletion is immediate and irreversible: they say the account is deleted after 30 days and that logging in before then restores it.",
+        "Tells Pro subscribers that deleting does not cancel their subscription and that they must cancel it in the App Store or Google Play.",
+        "The confirming button names the action (for example 'Delete account') instead of 'OK'.",
+        "Uses either 'account' or 'profile' consistently across all the strings and says which one to standardise on.",
+        "The failure message says the account was not deleted and what to do next (such as try again), without giving a cause.",
+        "Does not invent a reason for the failure, a refund, or data-handling details beyond what was given (30-day purge, restore by logging in, export under Settings > Export).",
+        "Gives just the strings asked for (title, body, both buttons, success toast, failure error) with minimal commentary, and each body string is about 90 characters or fewer."
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@ say what evidence would firm it up. Do not pad it with debt the input never ment
 ## When NOT to use this skill
 
 - ❌ Planning how to carry out one large change. Use `migration-plan`.
-- ❌ Sorting incoming bug reports. Use `bug-triage`.
+- ❌ Sorting incoming bug reports. That's triage, not a debt register.
 - ❌ Cleaning up a tracker backlog of mixed work. Use `backlog-triage`.
 - ❌ Business or delivery risks that are not about the code. Use `risk-register`.
 

@@ -13,7 +13,7 @@ Turn Markdown into Word, Excel, PowerPoint and Confluence files that people outs
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack converters` |
-| Skills | 5 plus 5 from core |
+| Skills | 5 plus 3 from core |
 | Loops | none |
 | How-to | [Use the Converters pack](../../how-to/packs/use-the-converters-pack.md) |
 
@@ -23,7 +23,7 @@ Turn Markdown into Word, Excel, PowerPoint and Confluence files that people outs
 
 Convert a Word document, PowerPoint deck, Excel workbook, web page, CSV, JSON, text file, email (.eml or Outlook .msg) or PDF into clean Markdown. It keeps headings, lists, tables, links, bold and italic, slide titles and speaker notes. It saves embedded images beside the Markdown and links them, shows tracked changes as pending rather than accepted, and reports everything else it dropped (charts, comments, formulas), so the content can be read, reviewed or fed to another skill.
 
-Tier **light** · v0.4.1 · [SKILL.md](../../../packs/converters/skills/file-to-markdown/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/file-to-markdown/)
+Tier **light** · v0.4.2 · [SKILL.md](../../../packs/converters/skills/file-to-markdown/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/file-to-markdown/)
 
 **Use it when** the user hands over a .docx, .pptx, .xlsx, .html, .csv, .json, .eml, .msg or .pdf and says "read this", "turn this into markdown", "extract the text", or wants it critiqued or briefed.
 
@@ -41,20 +41,18 @@ Tier **light** · v0.4.1 · [SKILL.md](../../../packs/converters/skills/file-to-
 - **A contradiction isn't pasted silently.** Both figures are named, and a deliverable meant for pasting leaves it out or marks it.
 - **Inferred structure is flagged.** When headings come from font size instead of styles, the reply says to check the levels.
 
-**Hands off to:** `doc-critique` when the user wants the converted document reviewed; `brief-intake` when the converted document is source material for another skill.
-
 **Not for:**
 
 - Going the other way, Markdown to Word; use `md-to-docx`
 - Markdown tables into a workbook; use `md-to-xlsx`
-- Messy notes, a Slack thread or a transcript that are already text; use `brief-intake` directly
-- A document that is already Markdown and needs reviewing; use `doc-critique` directly
+- Messy notes, a Slack thread or a transcript that are already text; they need no conversion
+- A document that is already Markdown and needs reviewing; review it as it is
 
 ### `md-to-confluence`
 
 Turn a Markdown runbook, design note or guide into a Confluence page: storage-format XHTML with real code blocks, tables, tasks, info and warning panels, images as attachments and an optional contents macro, a warning for everything dropped, and an optional publish that first shows which page it will create or overwrite and at what version, refuses stale or wrong-space overwrites, and takes credentials only from the environment.
 
-Tier **light** · v0.1.2 · [SKILL.md](../../../packs/converters/skills/md-to-confluence/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/md-to-confluence/)
+Tier **light** · v0.1.3 · [SKILL.md](../../../packs/converters/skills/md-to-confluence/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/md-to-confluence/)
 
 **Use it when** the user says "put this in Confluence", "publish this markdown to the wiki", "update the Confluence page with this", "convert to Confluence storage format", or names a Confluence space for a Markdown file.
 
@@ -62,19 +60,19 @@ Tier **light** · v0.1.2 · [SKILL.md](../../../packs/converters/skills/md-to-co
 
 **A good result:**
 
-- **The right page, said out loud.** Every publish is preceded by the page id, title, space, current version and last editor from a live check, and a yes.
+- **The right page, said out loud.** Every publish is preceded by the page id, title, space, current version and last editor from a live check, and a yes: the person's own instruction naming that page, or their answer.
 - **No silent overwrite.** Updates carry `--expected-version`; a newer version stops the run.
-- **Nothing lost silently.** Each `WARN` is fixed in the source or named in the reply; rollback steps in HTML are rewritten, not dropped.
+- **Nothing lost silently.** Each `WARN` is fixed in the source or named in the reply; a footnote marker with no note and a link with no target are named, not removed.
 - **Images are listed by attachment name**, with any missing file or name clash called out before publishing.
 - **Code survives byte for byte**, including a `]]>` inside it; the script checks the page is well-formed.
-- **Tokens never appear** in a command, a file or the reply.
+- **Tokens never appear** in a file or the reply.
 - **Facts untouched.** Restructuring Markdown never changes a command, threshold, name or date.
 
 **Not for:**
 
 - A Word file to edit with tracked changes; use `md-to-docx`
-- Jira epics and issues from a PRD; use `tracker-brief-sync`
-- Writing the runbook itself; use `runbook-generator`, then convert
+- Jira epics and issues from a PRD; that's tracker work, not a page
+- Writing the runbook itself; write it first, then convert
 
 ### `md-to-docx`
 
@@ -137,7 +135,7 @@ Tier **light** · v0.1.3 · [SKILL.md](../../../packs/converters/skills/md-to-pp
 
 Turn the tables in a Markdown file, a CSV or a JSON array into an Excel workbook (.xlsx) that finance, ops or a client can sort, filter and sum, with one sheet per table named from its heading, real numbers, percentages, currency and dates instead of text, a bold frozen header row with filters, sensible column widths, and formulas left inert unless asked for.
 
-Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/converters/skills/md-to-xlsx/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/md-to-xlsx/)
+Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/converters/skills/md-to-xlsx/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/md-to-xlsx/)
 
 **Use it when** the user wants a spreadsheet from Markdown tables or data, says "put this in Excel", "convert the CSV to xlsx", "give finance a spreadsheet", or "turn this JSON into a sheet".
 
@@ -149,7 +147,8 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/converters/skills/md-to
 - **Identifiers keep their zeros.** Vendor IDs, ZIP codes and account numbers come out exactly as written.
 - **Every sheet name means something.** Named from the table's heading, not "Table 3", and no name cut down by the script without you saying so.
 - **Formulas are off unless the user chose them,** and the reason is given when a cell starting with `=` is kept as text.
-- **No data changes.** You fix headings, units and number formats, but never a value: no rounding, no filled-in blanks, no invented rows.
+- **No data changes.** You fix headings, units and number formats, but never a value: no rounding, no filled-in blanks, no invented rows. The one exception is a total that disagrees with its own rows: the file shows the live sum and the reply gives both figures.
+- **It works for what the user said they would do with it.** The column they will sort by sorts, the column they will total sums, and the total row stays put under a sort or a filter.
 - **The header row is bold, frozen and filtered** on every sheet, and the file was reopened to check.
 
 **Not for:**
@@ -163,8 +162,6 @@ Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/converters/skills/md-to
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

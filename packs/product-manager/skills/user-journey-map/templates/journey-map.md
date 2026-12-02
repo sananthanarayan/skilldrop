@@ -5,14 +5,14 @@
 
 ## Stages
 
-<!-- 3–6 stages — add or remove columns to match the journey; four here is a placeholder, not a required count. -->
+<!-- Add or remove columns to match the journey: every stage the person described, or 3–6 when the stages are yours to draw. Leave out the emotion row, the arc and the score-based lines when the input says nothing about how the person felt. -->
 
 | | {Stage 1} | {Stage 2} | {Stage 3} | {Stage 4} |
 |---|---|---|---|---|
 | **Actions** | {what the persona does, their words} | | | |
 | **Emotion (1–5 + why)** | {3 — reason} | | | |
 | **Pains** | {friction; tag if evidence differs} | | | |
-| **Opportunities** | {outcome, not feature} | | | |
+| **Opportunities** | {a concrete fix when they asked what to fix; an outcome when design will choose} | | | |
 
 ## Emotion arc
 
@@ -34,7 +34,7 @@ journey
 
 ## Opportunities, ranked
 
-| # | Opportunity (outcome-shaped) | Dip severity | Reach | Evidence | Target? |
+| # | Opportunity | Dip severity | Reach | Evidence | Target? |
 |---|---|---|---|---|---|
 | 1 | {…} | {…} | {…} | {tag} | ✅ named target |
 | 2 | {…} | {…} | {…} | {tag} | ✅ named target |
@@ -42,6 +42,6 @@ journey
 
 ## Hand-off
 
-- Target #1 → `prd-draft` / `user-story-splitter` when committed
+- Target #1 → a PRD / `user-story-splitter` when committed
 - Fix measurement → `success-metrics`
 - Backstage causes implicated: {named systems/teams} → service owner

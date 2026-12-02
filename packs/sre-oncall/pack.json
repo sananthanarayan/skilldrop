@@ -1,7 +1,7 @@
 {
-  "description": "Operate the service: runbooks, observability design, incident communications, postmortems, and capacity/cost models.",
+  "description": "Operate the service: observability design, incident communications, and capacity/cost models.",
   "display_name": "SRE / on-call",
-  "keywords": ["runbook", "incident", "postmortem", "observability", "slo"],
+  "keywords": ["incident", "observability", "slo", "capacity"],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/sre-oncall/"
   },
@@ -13,18 +13,18 @@
   "first-value": {
     "audience-posture": "technical",
     "prerequisites": [],
-    "starter-task": "Write the runbook an on-call engineer can follow at 3am",
-    "starter-prompt": "Write a runbook for our payments-api service: it runs in the Kubernetes namespace payments, depends on Postgres and Stripe, and pages the payments on-call rotation.",
-    "verification": "runbook-generator returns a runbook with rollback commands, the common incidents and what to do for each, and an escalation path. Facts you did not give it are marked missing, not invented.",
-    "recovery": "If runbook-generator does not activate, ask for it by name (\"use runbook-generator\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
+    "starter-task": "Decide what to measure on a service, and what should page the on-call",
+    "starter-prompt": "Design an observability plan for our payments-api service: its critical journeys are card checkout and refunds, it depends on Postgres and Stripe, and the payments on-call gets about 40 pages a week, most of them CPU alerts nobody acts on.",
+    "verification": "observability-plan returns SLIs measured from the user's side, SLOs with an error budget in minutes and a policy for when it is spent, burn-rate alerts split into page and ticket, and a metrics, logs and traces split with a cardinality and cost budget.",
+    "recovery": "If observability-plan does not activate, ask for it by name (\"use observability-plan\") and check that its folder exists in your skills folder (`~/.claude/skills/` by default)."
   },
   "requires": ["core"],
   "journey": {
-    "when": "You are getting a service ready to run, handling an incident, or writing it up afterwards; you can join at whichever stage you are in.",
+    "when": "You are getting a service ready to run or handling an incident; you can join at whichever stage you are in.",
     "you_bring": [
       "the service: what it does, where it runs, what it depends on, who gets paged",
-      "during or after an incident: the timeline, the Slack thread or pager log, and the known impact",
-      "facts only; the skills mark anything you leave out as missing rather than guessing it"
+      "what drives its load (requests, tenants or data stored), the current volume and the growth you expect",
+      "during an incident: what users are seeing, what is confirmed, and the known impact"
     ],
     "steps": [
       {
@@ -33,27 +33,16 @@
         "you_get": "SLIs and SLOs with error budgets, burn-rate alerts split into page and ticket, and a metrics, logs and traces plan with a cardinality and cost budget."
       },
       {
-        "skill": "runbook-generator",
-        "you_do": "Give it the service details and the alerts from the plan.",
-        "you_get": "A runbook with deploy and rollback steps, what to do for each common incident, escalation, SLOs, dashboards and dependencies, with unknown facts marked missing."
+        "skill": "capacity-cost-model",
+        "you_do": "Give it the demand driver, its current volume and how you expect it to grow.",
+        "you_get": "A capacity and cost model: cost per unit (request, tenant or GB), headroom set as an explicit decision, cost at 1×, 3× and 10× with the scaling cliffs named, and the line items that get forgotten (egress, logging, non-production)."
       },
       {
         "skill": "incident-comms",
         "you_do": "During an incident, say what users are seeing and what stage you are in (detect, mitigate or resolve).",
         "you_get": "Separate updates for the status page, internal stakeholders and execs, each leading with user impact and naming the next update time, with no guessed cause or ETA."
-      },
-      {
-        "skill": "postmortem-generator",
-        "you_do": "Paste the incident thread, pager timeline and notes once it is over.",
-        "you_get": "A blameless postmortem at the length you ask for: the cause as the change and the missing check, never a person; who or what noticed first and how late; checkable follow-ups; and the runbook edits the incident showed were needed.",
-        "decide": "Gate G4, a human call: PROCEED closes it, PROCEED WITH CONDITIONS closes it with named follow-ups, REVISE sends the deltas back to the runbook."
-      },
-      {
-        "skill": "delivery-metrics-report",
-        "you_do": "A few weeks later, export deployments and incidents as CSV and ask whether the postmortem's actions moved anything.",
-        "you_get": "Change fail rate, failed deployment recovery time, lead time and deployment frequency computed from the exports, with the weekly trend and the rows it had to skip."
       }
     ],
-    "you_end_with": "An observability plan, a runbook tied to its alerts, the incident updates you sent, and a postmortem whose deltas go back into the runbook."
+    "you_end_with": "An observability plan, a capacity and cost model, and the incident updates you sent."
   }
 }

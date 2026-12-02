@@ -22,7 +22,7 @@ page, with the three requests below sent as one message. The page text is the
 npx skilldrop-cli install --pack experience-design
 ```
 
-This adds `information-architecture`, `content-design`, `ux-writing`, `design-system-spec`
+This adds `information-architecture`, `content-design`, `ux-writing`
 and `locale-check`, plus `core`. This tutorial uses two of them, and then asks the agent to
 trace the service.
 
@@ -142,5 +142,5 @@ ends with its open questions, such as prices by CO2 band and upload size limits.
 left as questions, not filled in with guesses.
 
 Next: [Use the experience-design pack](../how-to/packs/use-the-experience-design-pack.md) for
-`information-architecture` and `design-system-spec`, or
+`information-architecture`, or
 [Every skill in the experience-design pack](../reference/packs/pack-experience-design.md).

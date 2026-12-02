@@ -56,7 +56,7 @@ A good result:
 - Greenfield spikes / throwaway prototypes — verifying code you'll delete wastes rounds.
 - Specs with no acceptance criteria and none inferable — there's no gate to close. Get criteria first.
 - Pure code *review* of code you didn't generate — that's [`devils-advocate`](../../../packs/dev-team/skills/devils-advocate/SKILL.md) standalone.
-- Open-ended design questions ("should we use Postgres or Dynamo?") — that's `design-doc` + `doc-critique`.
+- Open-ended design questions ("should we use Postgres or Dynamo?") — that's `design-doc` and a review of it.
 
 ## Where a loop runs it
 
@@ -66,4 +66,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/feature-implement-loop/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/feature-implement-loop/)
-- Related: [design-doc](use-design-doc.md), [devils-advocate](use-devils-advocate.md), [doc-critique](use-doc-critique.md), [pre-merge-review](use-pre-merge-review.md)
+- Related: [design-doc](use-design-doc.md), [devils-advocate](use-devils-advocate.md), [pre-merge-review](use-pre-merge-review.md)

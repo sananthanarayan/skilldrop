@@ -102,10 +102,6 @@
       "tier": "heavy",
       "rationale": "Adversarial review against WCAG success criteria — cheaper models fault alt-text presence over quality, under-call severity, miss focus-order/name-role-value issues, and claim AT passes from screenshots. Never downgrade."
     },
-    "agent-adoption-stage": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 79% and 86% of checks in two tier trials, against standard's 82% and heavy's 79% and 79%, within 5 points of the best both times."
-    },
     "agent-budget": {
       "tier": "standard",
       "rationale": "Quantitative spec synthesis against a fixed tier vocabulary and degradation ladder. Cap-setting judgment is bounded by the 3-5x rule; escalate via ambiguous-input when the workflow itself is undefined."
@@ -122,37 +118,17 @@
       "tier": "heavy",
       "rationale": "Adversarial reasoning over a capability graph — the judgment is which mitigations are architectural versus theatrical, and that call is exactly where a weaker model produces a confident wrong answer. Never downgraded."
     },
-    "agents-md-generator": {
-      "tier": "standard",
-      "rationale": "Repo inspection plus synthesis against a fixed section order and line budget — the same shape as codebase-tour. The judgment is the counterfactual test on each convention line, which is bounded; escalate via large-input on monorepos."
-    },
     "ai-adoption-rollout": {
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 79% and 71% of checks in two tier trials, against standard's 75% and heavy's 64% and 64%, within 5 points of the best both times."
-    },
-    "ai-readiness-assessment": {
-      "tier": "standard",
-      "rationale": "Scores six fixed dimensions against a rubric and ranks gaps by blocking order. Bounded structured judgment, not adversarial reasoning; escalate via ambiguous-input when the evidence is thin or contested."
-    },
-    "ai-usage-policy": {
-      "tier": "standard",
-      "rationale": "Drafts a policy document against a fixed structure (tiers, behaviours, review matrix, exception route). Bounded generation; escalate via ambiguous-input where a regulatory regime is named or contested."
     },
     "ai-use-case-triage": {
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 83% and 92% of checks in two tier trials, against standard's 81% and heavy's 85% and 92%, within 5 points of the best both times."
     },
-    "api-contract-draft": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 76% and 92% of checks in two tier trials, against standard's 69% and heavy's 69% and 76%, within 5 points of the best both times."
-    },
     "application-form-answers": {
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 88% and 94% of checks in two tier trials, against standard's 88% and heavy's 81% and 81%, within 5 points of the best both times."
-    },
-    "architecture-diagrams": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 100% of checks in two tier trials, against standard's 93% and heavy's 93% and 93%, within 5 points of the best both times."
     },
     "backlog-triage": {
       "tier": "standard",
@@ -165,14 +141,6 @@
     "brand-kit": {
       "tier": "standard",
       "rationale": "Extracts and normalises brand facts from files and pages, then runs a checker. Bounded synthesis."
-    },
-    "brief-intake": {
-      "tier": "standard",
-      "rationale": "Extraction + tagging [explicit]/[implied]/[inferred]. The tagging needs care — above light, below heavy."
-    },
-    "bug-triage": {
-      "tier": "heavy",
-      "rationale": "Measured (RFC-0073): on its held-out evals the heavy tier met 92% and 92% of checks in two tier trials, against standard's 76% and light's 70% and 86%, more than 5 points ahead both times; moved once its examples/ oracle shipped (RFC-0074)."
     },
     "bundle-size-review": {
       "tier": "standard",
@@ -189,10 +157,6 @@
     "capacity-cost-model": {
       "tier": "standard",
       "rationale": "Quantitative projection from a demand model against a fixed cost catalog. Headroom and scaling-cliff judgment is bounded by the reference; escalate via ambiguous-input on novel architectures."
-    },
-    "cloud-cost-review": {
-      "tier": "standard",
-      "rationale": "A stdlib script does the aggregation; the model maps columns, checks evidence and computes savings with shown arithmetic against a fixed category checklist, which is bounded judgment."
     },
     "codebase-tour": {
       "tier": "standard",
@@ -226,10 +190,6 @@
       "tier": "standard",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier fell more than 5 points behind the best in both tier trials (79% and 61% against standard's 79%); one step up, to standard."
     },
-    "delivery-metrics-report": {
-      "tier": "standard",
-      "rationale": "A stdlib script computes every number; the model maps columns, checks data quality and interprets weekly trends against fixed DORA definitions, which is bounded judgment."
-    },
     "dependency-upgrade-review": {
       "tier": "standard",
       "rationale": "Reads a version diff, changelogs and CI evidence against a fixed checklist; the merge verdict follows from what is verified, not open-ended judgment."
@@ -238,17 +198,9 @@
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 88% and 88% of checks in two tier trials, against standard's 92% and heavy's 91% and 91%, within 5 points of the best both times."
     },
-    "design-system-spec": {
-      "tier": "standard",
-      "rationale": "Fills a fixed spec shape (anatomy, states, tokens, accessibility) against a checked WCAG list. Needs care on states and keyboard patterns, but the structure bounds it."
-    },
     "devils-advocate": {
       "tier": "heavy",
       "rationale": "Adversarial code review across four lenses. Cheaper models miss edge cases and under-call severity — the whole value is the hard thinking. Never downgrade."
-    },
-    "doc-critique": {
-      "tier": "heavy",
-      "rationale": "Adversarial doc review against rubrics. Same as devils-advocate: the value is catching what a fast pass misses. Never downgrade."
     },
     "dpia": {
       "tier": "heavy",
@@ -287,10 +239,6 @@
       "tier": "standard",
       "rationale": "Assigning people to shifts is constraint-heavy but bounded: the script checks every rule and summarises the final rota, so the model's job is a good first assignment, fixing what the check reports and returning the person's own file."
     },
-    "seating-plan": {
-      "tier": "standard",
-      "rationale": "Assigning guests against overlapping rules is bounded judgment; the script decides whether every rule holds."
-    },
     "run-of-show": {
       "tier": "standard",
       "rationale": "Ordering a day around rooms and people is bounded judgment; the script decides whether anything clashes."
@@ -298,10 +246,6 @@
     "locale-check": {
       "tier": "standard",
       "rationale": "The script finds every mechanical defect; the model ranks them by what breaks first, writes the mechanical fixes and reads reordered and named-screen strings for meaning."
-    },
-    "furniture-layout": {
-      "tier": "heavy",
-      "rationale": "Furnishing a room is design judgment: zones, focal wall and circulation traded against clearances, with a checker that tests each requirement where it applies."
     },
     "floor-plan-layout": {
       "tier": "heavy",
@@ -334,10 +278,6 @@
     "judge-audit": {
       "tier": "standard",
       "rationale": "The agreement and stability statistics are computed by its script; the model's work is reading them against the decision the judge serves."
-    },
-    "launch-readiness": {
-      "tier": "standard",
-      "rationale": "Checks evidence against a fixed checklist. Bounded synthesis, not adversarial review."
     },
     "lease-check": {
       "tier": "standard",
@@ -383,21 +323,9 @@
       "tier": "standard",
       "rationale": "Methodology synthesis against fixed SRE practices (golden signals, burn-rate alerting, pillar split). SLO calibration needs judgment but is bounded; escalate via ambiguous-input on contested reliability targets."
     },
-    "okr-cascade": {
-      "tier": "standard",
-      "rationale": "Structured derivation against a fixed roll-up discipline; the causal-sentence and gap judgments need care but the template bounds them. Escalate via ambiguous-input when the company objectives themselves are contested."
-    },
     "output-hygiene": {
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 100% and 100% of checks in two tier trials, against standard's 92% and heavy's 100% and 92%, within 5 points of the best both times."
-    },
-    "postmortem-generator": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 91% of checks in two tier trials, against standard's 92% and heavy's 90% and 87%, within 5 points of the best both times."
-    },
-    "prd-draft": {
-      "tier": "heavy",
-      "rationale": "Measured (RFC-0073): on its held-out evals the heavy tier met 85% and 76% of checks in two tier trials, against standard's 68% and light's 68% and 68%, more than 5 points ahead both times; moved once its examples/ oracle shipped (RFC-0074)."
     },
     "pre-merge-review": {
       "tier": "light",
@@ -435,10 +363,6 @@
       "tier": "standard",
       "rationale": "Plan synthesis on a strong template; the arithmetic of how long each exposure step must run is done by its script, not the model."
     },
-    "runbook-generator": {
-      "tier": "standard",
-      "rationale": "Operational doc from service facts. Bounded synthesis."
-    },
     "security-questionnaire-response": {
       "tier": "standard",
       "rationale": "Matches questions to evidence and writes short answers. The hard rule is mechanical: no evidence, no answer."
@@ -455,17 +379,9 @@
       "tier": "light",
       "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 86% and 90% of checks in two tier trials, against standard's 83% and heavy's 83% and 93%, within 5 points of the best both times."
     },
-    "slo-spec": {
-      "tier": "standard",
-      "rationale": "SLI choice is bounded judgment over user journeys; error-budget and burn-rate arithmetic is done by its script."
-    },
     "soc2-evidence-map": {
       "tier": "standard",
       "rationale": "Maps controls against a fixed criteria set and a known Type I vs Type II evidence pattern. Judgment is needed on coverage and gap status, but the structure is bounded by the reference."
-    },
-    "sonar-review": {
-      "tier": "standard",
-      "rationale": "Formats Sonar API findings into a report. The hard analysis is Sonar's; this is synthesis. Escalate on very large diffs."
     },
     "source-synthesis": {
       "tier": "light",
@@ -482,10 +398,6 @@
     "success-metrics": {
       "tier": "standard",
       "rationale": "Structured measurement design; the primary-metric and counter-metric choices need judgment but the template bounds it. Escalate via ambiguous-input when the goal itself is contested."
-    },
-    "team-status-report": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 93% and 93% of checks in two tier trials, against standard's 93% and heavy's 93% and 93%, within 5 points of the best both times."
     },
     "tech-debt-register": {
       "tier": "standard",
@@ -510,14 +422,6 @@
     "token-budget-estimator": {
       "tier": "standard",
       "rationale": "Arithmetic breakdown plus heuristic judgment on dominant cost drivers — standard fits."
-    },
-    "tool-use-schema-writer": {
-      "tier": "light",
-      "rationale": "Measured (RFC-0073): on its held-out evals the light tier met 94% and 94% of checks in two tier trials, against standard's 96% and heavy's 97% and 97%, within 5 points of the best both times."
-    },
-    "tracker-brief-sync": {
-      "tier": "standard",
-      "rationale": "Maps doc sections to items and writes acceptance criteria that restate requirements; a script checks the spec, writes the import file and computes drift. Bounded transformation with a deterministic check."
     },
     "user-journey-map": {
       "tier": "heavy",

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read(./src/**)",
+      "Read(./tests/**)",
+      "Edit(./src/**)",
+      "Edit(./tests/**)",
+      "Bash(pytest:*)",
+      "Bash(ruff check:*)",
+      "Bash(python3:*)",
+      "Bash(cat:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)"
+    ],
+    "deny": [
+      "Read(./data/raw/**)",
+      "Read(./.env)",
+      "Bash(curl:*)",
+      "WebFetch"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

@@ -9,12 +9,14 @@ Reads the bundler's own record of what it built, and the repo files that decide 
 
 ## How to respond
 
-**Four rules come before the steps and outrank them:**
+**These rules come before the steps and outrank them:**
 
 - **Answer what was asked, first.** Open with the answer, the decision or the artifact, in plain words. Scores, matrices, frameworks and tags come after it, and anything that doesn't change the answer is cut.
-- **Use only what you were given.** Don't add facts, names, numbers, incidents, history, steps or sections the input doesn't contain. What you need and don't have is left out of the artifact and listed once at the end under "To confirm".
+- **Use only what you were given.** Don't add facts, names, numbers, incidents, history, steps or sections the input doesn't contain. What you need and don't have is left out of the artifact and listed once at the end under "To confirm". That list holds only what the files in hand cannot answer and would change the advice: whatever the stats or the repo can settle is settled, not hedged.
+- **Do the work the request asks for.** "Fix it", "get it back under", "set up a budget", "make CI catch this": with the repo there to edit, make the change and add the check, with real numbers, keep what users rely on working, and say what you could not rebuild or run. "Why" and "what" questions get the edits in the reply and the files stay untouched.
+- **Recount every number before it is sent.** A saving is the bytes of the modules that leave, less what stays in use or replaces them. The figure after a fix is the figure before minus those savings, added up again. It stays in the kind of bytes the stats record (step 4): pre-minification bytes are never presented as the download or scaled by a ratio. No placeholder figure and no half-written line reaches the reply.
 - **Deliver from what you have.** When the request gives you something to work on, state your assumptions in a line and produce the result. When it gives you nothing to work on, ask for it in one or two plain sentences and say what you will do once you have it.
-- **Write for someone who has never heard of this skill.** No skill names, no paths or scripts from this folder, no internal terms, and nothing about how the run was set up. A next step is one plain sentence at the end that describes the work.
+- **Write for someone who has never heard of this skill.** No skill names, no paths or scripts from this folder, no internal terms, and nothing about how the run was set up. This skill's script and its flags (`--compare`, `--why`, `--budget`) are yours alone: never offer them as options of the person's bundler or CI tool. A next step is one plain sentence at the end that describes the work.
 - **For this skill:** The repo outranks the stats file on what the build is for, and nothing is called missing without having been looked for. Browser targets, installed versions and how a module is imported live in the files next to the stats; read them, cite them, and rank every fix by what the first screen waits for.
 
 1. **Get the stats file, asking once.** One of: webpack `stats.json`, an esbuild metafile, or rollup-plugin-visualizer output with `template: "raw-data"` (Vite). A treemap screenshot is not enough. Ask for the file with the command that makes it:
@@ -57,15 +59,14 @@ Reads the bundler's own record of what it built, and the repo files that decide 
 
 9. **For before and after, attribute the growth.** Run `--compare`. Lead with the change in each entry's initial JavaScript, then the lazy chunks; name the modules that moved and the chain that brought them; call out anything that moved from lazy to initial. When someone compared totals, show both numbers side by side: the total barely moved because bytes changed place.
 
-10. **Set or check a budget per entry.** The guard is a limit on each entry's initial JavaScript, not on the total. Pick a threshold between the good build and the bad one (the current figure plus about 5%, or the team's target), in the same unit as the tool that enforces it: webpack `performance` with `hints: "error"` and `maxEntrypointSize` counts emitted bytes, minified and uncompressed; size-limit measures compressed size from the built files itself. When the stats carry pre-minification module sizes, say the emitted figure comes from one build before fixing the number. State that a total-size limit misses a lazy-to-initial move and fails on harmless lazy growth.
+10. **Set or check a budget per entry.** The guard is a limit on each entry's initial JavaScript, not on the total. Pick a threshold between the good build and the bad one (the current figure plus about 5%, or the team's target), as a real number in the unit the enforcing tool counts: webpack `performance` with `hints: "error"` and `maxEntrypointSize` counts emitted bytes, minified and uncompressed; size-limit measures compressed size from the built files itself. When the stats carry only pre-minification module sizes, never hand such a tool a number in the wrong unit or a placeholder: read the emitted size from the built files or a build you can run, or give a check that reads the same stats in the same bytes the review used. Then name what else would have caught it: each entry compared with the base branch, compressed size from the built files, a rule that a named heavy module stays out of the entry's static imports. State that a total-size limit misses a lazy-to-initial move and fails on harmless lazy growth.
 
 11. **Reply short, in one message, in this order.**
     - **First line answers the question in the person's words.** ✅ *"Yes, the reviewer is right: echarts moved from the lazy reports chunk into vendors, so the first load grew from 311,282 to 803,674 bytes (+492,392) while the total fell 1,949."* ❌ *"This confirms it."* / *"Let me break this down."*
     - **Then the fixes, numbered by first-load impact:** what it is, the chain, the change, what to check after. Two to four lines each. The change is the exact edit, in the file the chain names, ready to apply: the import line to replace and its replacement, or a short diff. ✅ *"In `src/components/Header.tsx`, replace `import * as Icons from "@acme/icons"` with `import { SearchIcon, MenuIcon } from "@acme/icons"`."* ❌ *"Consider lazy-loading the locales."*
-    - **Edit files only when asked to change the code** ("fix it", "cut it", "open the PR"). Then make the edit, keep everything users rely on working, and say you couldn't rebuild if you couldn't. A question ("why is it big?") gets the edits in the reply, and the files stay untouched.
     - **One line on lazy chunks** when they matter to the question.
-    - **Then the guard:** the per-entry budget that would have caught it, with its threshold, as configuration for a tool the repo has or a named package to add: webpack `performance` (`hints: "error"`, `maxEntrypointSize`), a size-limit entry (`path`, `limit`), or the existing CI file's step. Never a script, flag or config key that doesn't exist; when you're unsure a tool takes an option, leave it out.
-    - **"To confirm"** for what only the user can answer; omit it when empty. No module tables, no full package lists, no tool output pasted in, no flags or options that don't exist. About 250 words.
+    - **Then the guard:** the per-entry budget that would have caught it, with its threshold, as configuration for a tool the repo has or a named package to add: webpack `performance` (`hints: "error"`, `maxEntrypointSize`), a size-limit entry (`path`, `limit`), or the existing CI file's step. When the repo has no size tool, a short check script that reads the stats file, written out in full, is a fine guard. Never a flag or config key that doesn't exist; when you're unsure a tool takes an option, leave it out.
+    - **"To confirm"** for what only the user can answer; omit it when empty. A small table when two builds or several entries are compared; no full package lists, no tool output pasted in, no flags or options that don't exist. As short as the question allows: about 250 words for "why did it grow", and what it takes for a fix with its check.
 
 **Non-interactive runs** (subagent, CI, headless): with no stats file, emit `BLOCKED: need the bundler stats file (webpack --json, esbuild --metafile, or rollup-plugin-visualizer raw-data)`. With only built files or a treemap screenshot, report the per-file sizes and emit `BLOCKED: need the stats file to say what is inside each chunk`. Browser targets absent from every project file (after looking) become `[assumption] browser targets unknown; polyfill findings unconfirmed`; a missing budget becomes `[assumption] budget set at the current initial size plus 5%`.
 
@@ -79,14 +80,15 @@ Reads the bundler's own record of what it built, and the repo files that decide 
 
 - **The first line answers the question** in the person's terms, with the exact byte figures from the stats.
 - **The repo was read:** targets, versions and importing files are cited by file name; nothing is called absent without having been looked for.
-- **Each fix is an exact edit to a named file;** files are changed only when the user asked for changes.
+- **Each fix is an exact edit to a named file;** files are changed when the user asked for the fix or the check, and only then.
+- **Every saving and after-fix figure adds up** from the stats' own bytes, in the kind of bytes the stats record.
 - **The guard is real configuration** for a tool that exists, with no invented flag, script or key.
 - **One unit system,** bytes with kB = 1000, and the kind of size (module, emitted, post-bundle, compressed) is named once.
 - **Compressed figures are measured or absent,** never estimated into the lead.
 - **Initial and lazy are kept apart,** and a lazy chunk is never ranked above an initial-chunk fix.
 - **Every suggested removal names its import chain** and is valid for the installed version; no downgrades, no APIs the installed major lacks.
 - **Duplicates name both paths, both versions and who asks for which range,** and a major-version override is flagged as a change to test.
-- **A per-entry budget closes the reply,** with a threshold that passes the good build and fails the bad one.
+- **A per-entry budget closes the reply,** with a threshold, a real number in the enforcing tool's unit, that passes the good build and fails the bad one.
 
 ## When to use this skill
 

@@ -47,5 +47,5 @@ The `devils-advocate` pair does different jobs. For the other five, pick the one
   - operations: `sre-oncall`, `grc`, `data-analytics`;
   - AI work: `ai-engineering`, `api-builder`;
   - communication: `stakeholder-comms`, `design`;
-  - roles outside software: `career`, `civil-architect`, `interior-designer`, `event-planner`, `operations-manager`, `educator`, `startup-legal`.
+  - roles outside software: `career`, `civil-architect`, `event-planner`, `operations-manager`, `educator`, `startup-legal`.
 - **agent-ready-repo:** `credential-brokers`, `monorepo-extras`, `catalogue-curation` and `contracts`, plus its own peer-supervised loops and hooks, which install through `agentbundle`.

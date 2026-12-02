@@ -350,7 +350,6 @@ ROLES = [
     ("Building architect", ["civil-architect"]),
     ("Operations manager", ["operations-manager"]),
     ("Event planner", ["event-planner"]),
-    ("Interior designer", ["interior-designer"]),
     ("Startup founder", ["startup-legal"]),
     ("Teacher", ["educator"]),
 ]
@@ -406,7 +405,7 @@ def start_page(packs, loop_by_name):
          + copyable("/plugin install core@skilldrop", label="Copy command")),
         ("copy", "No CLI: copy a folder",
          "<p>A skill is a plain folder. Copying it is the whole install:</p>"
-         + copyable("git clone https://github.com/sananthanarayan/skilldrop && cp -R skilldrop/packs/core/skills/doc-critique ~/.claude/skills/", label="Copy command")),
+         + copyable("git clone https://github.com/sananthanarayan/skilldrop && cp -R skilldrop/packs/core/skills/council-review ~/.claude/skills/", label="Copy command")),
     ])
     jobs = []
     for label, n in START_JOBS:

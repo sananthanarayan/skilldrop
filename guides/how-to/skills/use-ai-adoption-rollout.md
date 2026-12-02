@@ -55,11 +55,11 @@ A good result:
 
 - Phasing a *technical* cutover (schema, API version, datastore) — that's `migration-plan`, which sequences systems, not people.
 - Choosing which use case to roll out — that's [`ai-use-case-triage`](../../../packs/ai-engineering/skills/ai-use-case-triage/SKILL.md).
-- Deciding whether the organisation is ready at all — that's [`ai-readiness-assessment`](../../../packs/ai-engineering/skills/ai-readiness-assessment/SKILL.md).
-- Writing the rules for what may be put into the tool — that's [`ai-usage-policy`](../../../packs/ai-engineering/skills/ai-usage-policy/SKILL.md).
+- Deciding whether the organisation is ready at all — that's a readiness assessment, done before a rollout is planned.
+- Writing the rules for what may be put into the tool — that's a usage policy, not a rollout plan.
 
 ## Next
 
 - [SKILL.md](../../../packs/ai-engineering/skills/ai-adoption-rollout/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/ai-adoption-rollout/)
-- Related: [ai-readiness-assessment](use-ai-readiness-assessment.md), [ai-usage-policy](use-ai-usage-policy.md), [ai-use-case-triage](use-ai-use-case-triage.md), [migration-plan](use-migration-plan.md)
+- Related: [ai-use-case-triage](use-ai-use-case-triage.md), [migration-plan](use-migration-plan.md)

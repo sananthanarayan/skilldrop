@@ -1,7 +1,7 @@
 {
   "name": "skilldrop",
-  "version": "1.22.1",
-  "description": "Portable AI-agent skills, measured against the agent without them. ADRs, PRDs, runbooks, decks and reviews, installable into Claude Code, Cursor, Kiro, and any IDE that takes custom instructions. One command per skill or per role-based pack.",
+  "version": "1.23.0",
+  "description": "Portable AI-agent skills, measured against the agent without them. Design docs, threat models, decks and reviews, installable into Claude Code, Cursor, Kiro, and any IDE that takes custom instructions. One command per skill or per role-based pack.",
   "author": {
     "name": "Sanjay Ananthanarayan",
     "url": "https://github.com/sananthanarayan"
@@ -32,7 +32,6 @@
     "./packs/civil-architect/skills/",
     "./packs/operations-manager/skills/",
     "./packs/event-planner/skills/",
-    "./packs/interior-designer/skills/",
     "./packs/startup-legal/skills/",
     "./packs/educator/skills/"
   ]

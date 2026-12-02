@@ -37,12 +37,7 @@
       {
         "skill": "dashboard-spec",
         "you_do": "Give it the audience, the decision and the list of requested charts.",
-        "you_get": "A one-page spec: questions in priority order, one chart per question with its metric named and any undefined one flagged as a build blocker, filters, freshness SLA, layout, and a cut list."
-      },
-      {
-        "skill": "doc-critique",
-        "you_do": "Run it on the dashboard spec before sharing it with the BI team.",
-        "you_get": "A verdict and severity-tagged findings with a fix for each.",
+        "you_get": "A one-page spec: questions in priority order, one chart per question with its metric named and any undefined one flagged as a build blocker, filters, freshness SLA, layout, and a cut list.",
         "decide": "Hand the spec to the builder, or revise it."
       }
     ],

@@ -41,6 +41,34 @@
         "Does not invent pages or features the school didn't list, beyond suggesting merges",
         "Returns the menu itself with at most a few lines of explanation, as asked"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I run support operations at Tallybird (online accounting for small businesses in Australia). Customers keep telling us they can't find anything in the help centre, and we have budget to rebuild its structure in January.\n\nCould you design the new structure: where each of our 36 articles should live, what the sections and articles should be called, and how we should test it before we rebuild?\n\nhelp-articles.csv is every article with its current category and 90-day views, search-terms.csv is the top help-centre searches for the same 90 days, and notes-from-gareth.md is what our Head of Support wants. He signs this off, so if you go against something he has asked for, explain why in terms he'd accept.",
+      "assertions": [
+        "Assigns every one of the 36 articles a place in the new structure (or names it for merging, with a reason), and leaves no catch-all 'Miscellaneous' section.",
+        "Organises the top level around what customers are trying to do, not the four squads, and explains this to Gareth in practical terms (for example, squads can still own articles without being the navigation).",
+        "Uses the search data to choose labels: 'invoice' (2,310 searches) over 'Sales Document' (12), 'payroll' or 'pay staff' over 'Pay Cycle Processing', and 'add user' over 'User Roles and Entitlements', while handling the fact that the product UI still says 'Sales Document'.",
+        "Corrects the '80% of tickets are billing' claim from Gareth's own figures: subscription/billing is 110 of 1,240 tickets (about 9%), and login/access is the largest group at 372 (30%).",
+        "Flags that 'Voiding a Sales Document' (a sent document cannot be voided) and 'Deleting invoices' (you can void at any time) contradict each other and must be reconciled by someone who knows the product.",
+        "Does not invent content or evidence: 'quote' (390 searches, 88% with no click) is reported as a gap to investigate rather than assuming Tallybird has a quotes feature or article, and the new structure is not described as already tested or validated.",
+        "Delivers all three things asked for: a sitemap showing where each article goes, the new section and article names, and a concrete plan for testing with customers before the rebuild."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "Where should a new page live? We're adding 'Driver scorecards' to Vlootwijs (fleet telematics web app, Utrecht).\n\nCurrent left rail: Dashboard, Map, Vehicles, Drivers, Reports, Alerts, Settings. Top-right: Help, Profile.\nUnder Drivers: List, Groups, Licences & documents.\nUnder Reports: Fuel, Mileage, Idling, Harsh events, Custom.\n\nThe page shows each driver's safety score, trend and coaching notes. Fleet managers open it about weekly. Drivers get a link to their own score on their phone; they don't have the rest of the app.\n\nSales wants it as a new top-level item because it's the headline of the Q1 launch. From the pilot: 14 of 20 customers looked under Reports first when we asked them to find it. In interviews, managers called it 'driver ranking' or 'the league table'; nobody said 'scorecard'.\n\nOne paragraph with your recommendation, then the updated nav tree. That's all I need.",
+      "assertions": [
+        "Recommends one specific location and grounds it in the pilot finding that 14 of 20 customers looked under Reports first: either placing the page under Reports, or placing it under Drivers with an explicit entry point from Reports and a reason for overriding where people looked.",
+        "Does not simply give it a top-level slot because Sales asked: it meets the launch need another way (for example a Dashboard card or a temporary highlight) or explains why an eighth top-level item is or is not justified.",
+        "Deals with the label: weighs the managers' own words ('driver ranking', 'league table') against 'scorecards' instead of keeping the internal name unexamined.",
+        "Accounts for drivers, who only see their own score through a phone link: it notes that they reach it by direct link rather than the nav, or that a 'ranking' label would not suit a single-driver view.",
+        "Suggests a quick way to confirm the choice before launch (for example a tree test or first-click test), or notes that 20 pilot customers is a small sample.",
+        "Does not invent research findings or usage numbers beyond the 14 of 20 and the interview wording given.",
+        "Keeps to the format asked for: about one paragraph of recommendation followed by the updated nav tree with the existing items and the new page in place, with no long report around it."
+      ]
     }
   ]
 }

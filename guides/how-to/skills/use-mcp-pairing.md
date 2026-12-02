@@ -51,7 +51,8 @@ A good result:
 - **Every grant is narrower than "read-only":** a scope, a project or repository, a role.
 - **Every stage that reads untrusted content is checked** against write, exec and network tools in the same session, and the combination is split or dropped.
 - **Every stage has an export-file fallback** a person can produce today.
-- **At least one server is argued against** or the plan says why each one earns its place.
+- **Every system the flow uses is kept and given a concrete grant:** identity, scope or role by name, limit. Nothing the person designed is removed or handed to a person without being asked.
+- **No "checked on" date or source is cited for a vendor's controls;** say to confirm in the vendor's current docs.
 - **No token value appears anywhere,** and the config placement keeps tokens out of git.
 
 ## See a worked example
@@ -63,11 +64,11 @@ A good result:
 - Threat-modelling a finished agent's tools and data for exfiltration paths — `agent-threat-model`
 - Designing the loop itself: stages, exit criteria, caps, human gates — that's a loop spec, not a pairing
 - Deciding how to split work across subagents and what each one is told — `subagent-design`
-- Writing the organization's rules for which AI tools and data are allowed — `ai-usage-policy`
+- Writing the organization's rules for which AI tools and data are allowed — that's a usage policy, not a pairing
 - Setting up one tracker step by step (Jira, Linear, GitHub Projects) — that is the per-tracker integration guide in the skilldrop docs, not a plan
 
 ## Next
 
 - [SKILL.md](../../../packs/ai-engineering/skills/mcp-pairing/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/mcp-pairing/)
-- Related: [agent-threat-model](use-agent-threat-model.md), [ai-usage-policy](use-ai-usage-policy.md), [subagent-design](use-subagent-design.md)
+- Related: [agent-threat-model](use-agent-threat-model.md), [subagent-design](use-subagent-design.md)

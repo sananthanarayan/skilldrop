@@ -50,7 +50,7 @@ A good result:
 - **Inherent and residual are both scored,** and residual counts only controls in place today.
 - **Every open risk has a named owner** (a person or a role a person holds) and a next review date.
 - **Every treatment has an action and a date,** except `accept`, which names who accepted it.
-- **The script passes with zero errors** before the register is shown, and its heat map is pasted, not redrawn by hand.
+- **The register was checked before it is shown:** zero errors, or each one left listed for its owner. Heat-map counts are the check's, not redrawn by hand.
 - **The decision list is short:** five or fewer, each naming the decision and the decider.
 
 ## See a worked example

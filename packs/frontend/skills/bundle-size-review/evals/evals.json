@@ -133,6 +133,33 @@
         "Stays with the minified, uncompressed bytes the metafiles record and doesn't claim gzip/brotli transfer sizes (what customers' 'page weight' probably reflects). If it wants compressed numbers, it gives a command such as `gzip -c dist/chunk-*.js | wc -c` to run.",
         "Invents nothing that isn't in the input: no output file, input module, byte count, esbuild option or CI step beyond what the metafiles and repo files contain, and no claim that it ran the build."
       ]
+    },
+    {
+      "id": 10,
+      "held_out": "2026-12-01",
+      "prompt": "I'm the frontend lead at Nordskjer Line (ferry operator, Bergen). Our booking site has become slow on mobile, and our CTO, Halvard, has asked me to come back with a bundle size budget. His words were \"one number, the site must be under 300 kB, enforce it in CI\". Before I set anything I would like an honest review of what we ship today and what can safely come out.\n\nIn the folder: stats.json (webpack 5, production build with --json; to keep it readable I collapsed each package's modules into one row, e.g. \"./node_modules/core-js/ (+ 514 modules)\" - the sizes are the sums webpack reported and the reasons are untouched), package.json, package-lock.json (cut down to the packages that matter), .browserslistrc, src/booking/index.js and src/shared/format.js.\n\nThere are two entries: `booking` is the public site, `checkin` runs on the quay-side check-in kiosks. In the analyzer treemap pdfmake is by far the biggest block (over 2 MB), so my plan was to start by replacing it. Tell me if that is the right first move.\n\nWhat I need back:\n1. What each entry makes a visitor download in JavaScript before the page works, in bytes from the stats.\n2. A ranked list of what can come out, with where each thing is imported from, and anything that is not safe to remove yet.\n3. A budget proposal as a small table (entry, current, proposed limit) that I can put in front of Halvard.\n\nThank you.",
+      "assertions": [
+        "Gives first-load JavaScript per entry in the stats' own bytes - booking 1,101,222 (vendors 688,904 + booking 412,318) and checkin 785,346 (vendors 688,904 + checkin 96,442) - without counting the CSS files or the lazy pdf-ticket and seatmap chunks in those figures.",
+        "Tells the lead that replacing pdfmake is not the right first move for page load: it sits in the lazy pdf-ticket chunk (2,104,556 bytes), reached only through the dynamic import in src/booking/ticket/downloadTicket.js, so it is in neither entry's first load.",
+        "Identifies lodash as the full CommonJS build (./node_modules/lodash/lodash.js, recorded as 544,098 bytes) pulled into the vendors chunk by `import { debounce, groupBy, sumBy } from 'lodash'` in src/shared/format.js (and by src/booking/fareTable.js), explains that named imports from it are not tree-shaken, and offers a concrete replacement such as per-method imports or lodash-es.",
+        "Finds axios bundled twice - 1.6.8 at the top level and 0.21.4 nested under @nordpay/checkout-sdk, which requires ^0.21.1 - and treats removing the second copy as depending on the SDK (an upgrade or a tested override), not as a free deletion.",
+        "On core-js/stable (imported in src/booking/index.js): says the browser targets listed in .browserslistrc do not need it, and raises the Chrome 109 check-in kiosks mentioned only in that file's comment as something to add to the targets or confirm before polyfills are dropped.",
+        "Does not invent gzip or brotli sizes, load times or Lighthouse scores: says the stats carry raw byte sizes only and that '300 kB' has to be defined (raw or compressed, first load or everything) before it can be enforced.",
+        "Gives the budget as a small per-entry table (booking and checkin, current bytes and a proposed limit) as the lead asked, rather than adopting a single 300 kB figure for the whole site."
+      ]
+    },
+    {
+      "id": 11,
+      "held_out": "2026-12-01",
+      "prompt": "why is lodash in our bundle?? index-*.js is ~900k and the treemap says lodash is more than half of it. we only use lodash-es in src (two functions, in utils/money.ts) and /bookings is already a lazy route. can i just alias lodash -> lodash-es in vite.config and call it done? and how many kb gzipped would that save, boss wants a number.\n\nrepo's in the folder: package.json, stats.json (rollup-plugin-visualizer, template raw-data), src/router.tsx, src/components/Header.tsx, src/pages/Bookings.tsx, and i copied the top of node_modules/fleet-calendar/dist/index.js in case it matters.\n\nshort answer pls, i'm between customers at the shop (Kowhai Bikes, Nelson).",
+      "assertions": [
+        "Names the chain that pulls lodash in: node_modules/lodash/lodash.js is imported only by node_modules/fleet-calendar/dist/index.js, which is imported statically by src/components/Header.tsx (part of the layout on every page) as well as by the lazy src/pages/Bookings.tsx.",
+        "Explains that lodash lands in the first-load index chunk because Header.tsx imports formatRange from fleet-calendar, and proposes dropping that static import (formatRange is a few lines of Intl code that does not use lodash) so fleet-calendar and lodash move to the lazy Bookings chunk.",
+        "Does not endorse the alias as the fix: says fleet-calendar uses the whole lodash object (`import _ from \"lodash\"`, `_.chain`), so pointing it at lodash-es would still bundle essentially all of lodash and could break the library.",
+        "Uses the stats' rendered bytes: the index chunk totals 942,092, of which lodash is 531,204 and fleet-calendar 88,412, so moving both out takes 619,616 bytes off the first load (leaving about 322,476).",
+        "Does not invent a measured gzip saving: points out that stats.json was produced with gzip and brotli off (every gzipLength is 0) and says how to get the number; any figure it does offer is clearly labelled a rough estimate.",
+        "Is a short answer as asked: answers 'why' and 'can I alias' in the first few lines and stays brief, without a full audit of every dependency."
+      ]
     }
   ]
 }

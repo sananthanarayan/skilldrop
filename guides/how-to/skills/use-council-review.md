@@ -50,7 +50,8 @@ A good result:
 - **Seats stay in their lane.** The Pragmatist doesn't relitigate the threat model; Security doesn't lecture on naming. Overlap means the roster is wrong — cut or merge.
 - **The Chair decides, doesn't average.** ❌ "There are good points on both sides." ✅ "PROCEED WITH CONDITIONS — we accept the added operational load (Operator's dissent noted) because the security gain is load-bearing; revisit if on-call pages exceed X."
 - **Dissent is preserved.** The minority seat's strongest point survives into the verdict. A council that erases dissent is just one opinion wearing five hats.
-- **Falsifiable verdict.** "What would change our mind" is mandatory — it turns a verdict into a decision the team can revisit when facts change.
+- **Falsifiable verdict.** In the full write-up, "what would change our mind" is mandatory — it turns a verdict into a decision the team can revisit when facts change. In a shorter form it is one clause, or nothing.
+- **Usable as handed over.** A minute pastes into the minutes, a page fits a page, bullets for a non-specialist use no review jargon. Every figure in it matches the input.
 
 ## See a worked example
 
@@ -59,7 +60,7 @@ A good result:
 ## Use something else when
 
 - A trivial or one-line change — convening five voices is noise. Use `devils-advocate` or just review it.
-- A single-lens task. Pure code review → `devils-advocate`. Pure doc review → `doc-critique`.
+- A single-lens task. Pure code review → `devils-advocate`. Pure doc review → one reviewer's pass, not a council.
 - When you need **one** expert answer fast, not a deliberation. The council is for when the disagreement *is* the point.
 - Greenfield spike/throwaway code — deliberation wastes effort on what won't survive.
 - As a rubber stamp to manufacture consensus for a decision already made. If the call is final, don't stage a fake trial.
@@ -72,4 +73,4 @@ A good result:
 
 - [SKILL.md](../../../packs/core/skills/council-review/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/council-review/)
-- Related: [devils-advocate](use-devils-advocate.md), [doc-critique](use-doc-critique.md)
+- Related: [devils-advocate](use-devils-advocate.md)

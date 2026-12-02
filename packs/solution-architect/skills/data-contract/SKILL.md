@@ -5,7 +5,7 @@ description: Draft a data contract for a dataset, table, or event stream consume
 
 # data-contract
 
-Treats a dataset, table, or topic as a **product with an owner and a guarantee** — the agreement a producing team makes to everyone reading their data. Distinct from `api-contract-draft` (synchronous request/response + webhook interfaces): this governs *data at rest and in motion* — the warehouse table, the Kafka topic, the daily export — where the failure mode isn't a 500, it's a downstream model silently trained on a column whose meaning changed last Tuesday.
+Treats a dataset, table, or topic as a **product with an owner and a guarantee** — the agreement a producing team makes to everyone reading their data. Distinct from an API contract (synchronous request/response + webhook interfaces): this governs *data at rest and in motion* — the warehouse table, the Kafka topic, the daily export — where the failure mode isn't a 500, it's a downstream model silently trained on a column whose meaning changed last Tuesday.
 
 ## How to respond
 
@@ -59,7 +59,7 @@ only when they ask for the full document or set no length.
 
 ## When NOT to use this skill
 
-- ❌ A synchronous REST/RPC API or webhook — that's `api-contract-draft`
+- ❌ A synchronous REST/RPC API or webhook — that's an API contract, not a data contract
 - ❌ The physical schema migration (expand/backfill/contract) — that's `migration-plan`
 - ❌ System-wide NFRs for a service — that's `nfr-spec`; this is one data asset's guarantee
 - ❌ A private dataset with exactly one consumer inside the same team — a comment in the code may suffice

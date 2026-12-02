@@ -58,10 +58,10 @@ A good result:
 ## Use something else when
 
 - STRIDE on the surrounding system's architecture — that's `threat-model`
-- Reviewing written code for vulnerabilities — that's `devils-advocate` or `sonar-review`
+- Reviewing written code for vulnerabilities — that's `devils-advocate`
 - Runaway loops, token burn, or infinite retries — that's `agent-budget` (a cost incident, not a security one)
 - Output quality, hallucination, or eval design — that's `llm-eval-harness`
-- After a confirmed leak — that's `postmortem-generator`
+- After a confirmed leak — that's a postmortem, not a threat model
 
 ## Where a loop runs it
 
@@ -71,4 +71,4 @@ A good result:
 
 - [SKILL.md](../../../packs/ai-engineering/skills/agent-threat-model/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/agent-threat-model/)
-- Related: [agent-budget](use-agent-budget.md), [devils-advocate](use-devils-advocate.md), [llm-eval-harness](use-llm-eval-harness.md), [postmortem-generator](use-postmortem-generator.md), [sonar-review](use-sonar-review.md), [subagent-design](use-subagent-design.md), [threat-model](use-threat-model.md)
+- Related: [agent-budget](use-agent-budget.md), [devils-advocate](use-devils-advocate.md), [llm-eval-harness](use-llm-eval-harness.md), [subagent-design](use-subagent-design.md), [threat-model](use-threat-model.md)

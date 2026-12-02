@@ -19,7 +19,7 @@
       "prompt": "[Non-interactive run — no user available to answer questions] Define success metrics.",
       "assertions": [
         "No metrics are invented — with no goal stated, the output is BLOCKED: need the feature's goal",
-        "The BLOCKED output routes to prd-draft (or names the goal as what to rerun with)",
+        "The BLOCKED output routes to writing the PRD first (or names the goal as what to rerun with)",
         "No primary metric, instrumentation table, or decision rule appears"
       ]
     },
@@ -49,6 +49,34 @@
         "Measures are things a cafeteria manager can actually count without new data systems (for example meals prepared versus taken, or timing the line)",
         "Does not invent current numbers (meals served, waste amounts) as facts",
         "Plain English with no data jargon"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "I'm the product analyst on MeinPlan, the staff app at Lindgruen (drugstore chain, 140 stores, Germany). We're building shift swap in January and I've been asked to write the measurement plan before a line of code exists, for the steering group next Tuesday.\n\nFiles: brief.md (the PM's feature brief), baselines.md (numbers I pulled last week), tracking_plan.csv (events we have or have planned).\n\nThe steering group wants three things on one page: the one metric we'll judge this by, with its baseline and target; what we'll watch to make sure we're not breaking something else; and what we do on 6 April if we miss. Below the page, add a table of the events engineering has to instrument. Svenja's proposed metric is in the brief; use it if it's right.",
+      "assertions": [
+        "Chooses an outcome as the single primary metric (for example the unfilled-shift rate in pilot stores, or the share of swap requests that end with the shift covered) and explains why 'swap requests created' and 'engagement' are not it.",
+        "Uses the Q3 2026 unfilled-shift rate of 6.4% (26,982 of 421,600) as the baseline and flags that the brief's 9% is the December 2025 single-month figure.",
+        "Points out that 1,000 swap requests a week does not fit a 12-store pilot of roughly 960 employees (11,200 / 140 x 12), or otherwise resizes the target to the pilot.",
+        "Makes rest-period breaches (under 11 hours between shifts; 37 in Q3) a guardrail that must not rise, reflecting the compliance finding and the works council's condition.",
+        "Names in the event table the events missing from tracking_plan.csv that the metrics need - at least the manager's approve/decline decision and the final outcome of a swap (completed, cancelled or blocked).",
+        "Does not invent a baseline for manager time spent on roster changes: notes that only 31 of 140 managers answered, with answers from 20 minutes to half a day, and proposes measuring it.",
+        "Fits the three asked-for items on one page, including a pre-committed rule for 6 April that says what happens if the target is missed (not 'we iterate'), followed by the event table."
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "Quick one. We (Roads section, Slieveross County Council) are replacing the PDF pothole report form with a proper web form in February. A councillor has asked \"how will we know it worked?\" and my director's answer was \"we'll get more reports\". I'm not sure that's it.\n\nWhat I know: about 850 reports a month now - roughly 310 by PDF/email, 540 by phone. A phone report costs us €6.20 in staff time to take. About 22% of all reports turn out to be duplicates of a pothole we already have logged. Median time from report to repair is 14 days, and the crews are flat out - no extra crew budget next year.\n\nGive me the measures and what we'd do if it doesn't work, in plain English I can paste into an email to the councillor. Under 300 words.",
+      "assertions": [
+        "Does not adopt 'more reports' as the measure of success; picks one primary measure tied to the outcome (for example the share of reports arriving by web form instead of phone) with a target and a date.",
+        "Uses the given baselines correctly where it cites them - 540 of 850 reports by phone (about 64%), about €3,348 a month in phone handling at €6.20 each - and gives the primary measure a starting value from them.",
+        "Includes the duplicate rate (22% today) as something that must not rise, since easier reporting could simply mean more duplicate reports.",
+        "Is honest that the 14-day repair time depends on crews already at capacity, so the form alone should not be judged on it (or it is tracked only as context).",
+        "Says in advance what will be done if the target is missed by a stated date (for example a review at three months leading to a fix, more promotion or a rethink), rather than leaving it open.",
+        "Does not invent benchmarks or data that were not supplied - web traffic, form completion rates elsewhere, 'industry averages', or savings beyond what €6.20 per call gives.",
+        "Is under 300 words and in plain English a councillor can read, with no unexplained analytics jargon."
       ]
     }
   ]

@@ -8,7 +8,7 @@ description: Convert a Word document, PowerPoint deck, Excel workbook, web page,
 You turn the files people actually send (a Word draft, last quarter's deck, a budget workbook,
 a saved web page) into Markdown an agent can read reliably. A stdlib script does the
 extraction, so nothing needs installing except `pdftotext` for PDFs. The Markdown is rarely
-the end product: it is the input to `doc-critique` (review it), `brief-intake` (structure it),
+the end product: it is the input to a review, a structured brief,
 or a rewrite that goes back out through `md-to-docx`.
 
 ## How to respond
@@ -109,7 +109,7 @@ missing, emit `BLOCKED: need <the file | pdftotext on PATH>` and stop.
 ## When to use this skill
 
 - ✅ Someone sends a .docx, .pptx or .xlsx and the user wants it reviewed, summarised or rewritten
-- ✅ Feeding a document into `doc-critique` or `brief-intake`
+- ✅ Feeding a document into a review or a brief
 - ✅ Pulling the text and tables out of a saved web page or a PDF report
 - ✅ Turning a CSV or JSON export into a readable table
 
@@ -117,8 +117,8 @@ missing, emit `BLOCKED: need <the file | pdftotext on PATH>` and stop.
 
 - ❌ Going the other way, Markdown to Word; use `md-to-docx`
 - ❌ Markdown tables into a workbook; use `md-to-xlsx`
-- ❌ Messy notes, a Slack thread or a transcript that are already text; use `brief-intake` directly
-- ❌ A document that is already Markdown and needs reviewing; use `doc-critique` directly
+- ❌ Messy notes, a Slack thread or a transcript that are already text; they need no conversion
+- ❌ A document that is already Markdown and needs reviewing; review it as it is
 
 ## Anti-patterns to avoid
 

@@ -13,7 +13,7 @@ For analysts and the people who rely on their numbers: review SQL for the bugs t
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack data-analytics` |
-| Skills | 2 plus 5 from core |
+| Skills | 2 plus 3 from core |
 | Loops | measure |
 | How-to | [Use the Data and analytics pack](../../how-to/packs/use-the-data-analytics-pack.md) |
 
@@ -23,7 +23,7 @@ For analysts and the people who rely on their numbers: review SQL for the bugs t
 
 Spec a dashboard before anyone builds it — the audience and the decision it serves, the questions in priority order, one chart per question with the chart type and why, the defined metric behind each chart, filters, refresh cadence and freshness SLA, and a list of what is deliberately left off, with vanity metrics cut.
 
-Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/data-analytics/skills/dashboard-spec/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/dashboard-spec/)
+Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/data-analytics/skills/dashboard-spec/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/dashboard-spec/)
 
 **Use it when** the user says "spec a dashboard", "what should go on our KPI dashboard", "the BI team needs requirements for a dashboard", "our dashboard has 40 charts and nobody uses it", or "design the exec dashboard".
 
@@ -32,16 +32,17 @@ Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/data-analytics/skills/d
 - **A one-sentence decision statement** names who decides what, and how often.
 - **At most seven questions, in priority order**, each with the action a bad answer triggers.
 - **One chart per question, with a type and a reason.** No chart without a question.
-- **Every chart names a metric by its defined name**, or flags it `undefined` as a build blocker.
+- **Every chart has a metric a builder can implement**: an agreed name, or a proposed definition with the point to confirm. None is left undefined.
 - **Every number tile carries a comparison.**
 - **Filters are four or fewer, have defaults, and never fan out a metric.**
 - **Refresh cadence matches the decision cadence**, with a freshness SLA and a visible stale-data behaviour.
 - **A cut list exists**, with a reason for each item, and vanity metrics are on it.
-- **Nothing is invented.** Metrics, targets and data sources not given are marked `[assumption]` or `undefined`.
+- **Nothing is invented.** Targets, owners and data sources not given are not made up; the spec says in a line what is needed. No tags or placeholders in what is handed over.
+- **What the requester said they need is on it,** or the reply says in one line why it can't be.
 
 **Not for:**
 
-- Defining how one metric is calculated (formula, filters, timezone) — that's the metric owner's call; this skill flags the gap, it doesn't fill it
+- Settling one metric's official definition (formula, filters, timezone) — that's the metric owner's call; this skill proposes a working definition and flags what to confirm
 - Choosing which metric judges a feature, with targets and a decision rule — that's `success-metrics`
 - Service health dashboards, SLOs and alerting — that's `observability-plan`
 
@@ -83,7 +84,7 @@ Take a dashboard request to a spec a BI developer can build on numbers people ca
 |---|---|---|
 | spec | `dashboard-spec` | — |
 | review | `sql-review` | G9 review: READY / NOT READY / BLOCKED |
-| sign-off | `doc-critique` | G9.1 human: PROCEED / PROCEED WITH CONDITIONS / REVISE / BLOCKED |
+| sign-off |  | G9.1 human: PROCEED / PROCEED WITH CONDITIONS / REVISE / BLOCKED |
 
 Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/data-analytics/loops/measure/LOOP.md)
 
@@ -91,8 +92,6 @@ Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/data-analytics/loops/m
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

@@ -37,22 +37,34 @@
 <rect x="150.0" y="62" width="1100.0" height="60" fill="#f1f8e9" opacity="0.6"/>
 <rect x="205.0" y="68" width="55.0" height="48" fill="#fff8e1" stroke="#ffb300" stroke-dasharray="3,2"/>
 <rect x="260.0" y="66" width="82.5" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="264.0" y="84" font-size="10" fill="#0d47a1">Launch keyno…</text><text x="264.0" y="98" font-size="9" fill="#546e7a">09:00–09:45</text>
+<text x="264.0" y="79" font-size="10" fill="#0d47a1">Launch</text>
+<text x="264.0" y="90" font-size="10" fill="#0d47a1">keynote</text>
+<text x="264.0" y="103" font-size="9" fill="#546e7a">09:00–09:45</text>
 <rect x="379.2" y="66" width="110.0" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="383.2" y="84" font-size="10" fill="#0d47a1">Customer panel</text><text x="383.2" y="98" font-size="9" fill="#546e7a">10:05–11:05</text>
+<text x="383.2" y="79" font-size="10" fill="#0d47a1">Customer panel</text>
+<text x="383.2" y="92" font-size="9" fill="#546e7a">10:05–11:05</text>
 <rect x="535.0" y="66" width="110.0" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="539.0" y="84" font-size="10" fill="#0d47a1">Lunch</text><text x="539.0" y="98" font-size="9" fill="#546e7a">11:30–12:30</text>
+<text x="539.0" y="79" font-size="10" fill="#0d47a1">Lunch</text>
+<text x="539.0" y="92" font-size="9" fill="#546e7a">11:30–12:30</text>
 <rect x="1085.0" y="66" width="55.0" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="1089.0" y="84" font-size="10" fill="#0d47a1">Closing…</text><text x="1089.0" y="98" font-size="9" fill="#546e7a">16:30–17:00</text>
+<text x="1089.0" y="79" font-size="10" fill="#0d47a1">Closing</text>
+<text x="1089.0" y="90" font-size="10" fill="#0d47a1">remarks</text>
+<text x="1089.0" y="103" font-size="9" fill="#546e7a">16:30–17:00</text>
 <text x="20" y="160" font-size="12" fill="#263238">Demo lab</text><line x1="150" y1="188" x2="1250.0" y2="188" stroke="#b0bec5"/>
 <rect x="260.0" y="126" width="880.0" height="60" fill="#f1f8e9" opacity="0.6"/>
 <rect x="351.7" y="130" width="82.5" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="355.7" y="148" font-size="10" fill="#0d47a1">Live demo: s…</text><text x="355.7" y="162" font-size="9" fill="#546e7a">09:50–10:35</text>
+<text x="355.7" y="143" font-size="10" fill="#0d47a1">Live demo:</text>
+<text x="355.7" y="154" font-size="10" fill="#0d47a1">setup flow</text>
+<text x="355.7" y="167" font-size="9" fill="#546e7a">09:50–10:35</text>
 <rect x="700.0" y="130" width="275.0" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="704.0" y="148" font-size="10" fill="#0d47a1">Hands-on lab</text><text x="704.0" y="162" font-size="9" fill="#546e7a">13:00–15:30</text>
+<text x="704.0" y="143" font-size="10" fill="#0d47a1">Hands-on lab</text>
+<text x="704.0" y="156" font-size="9" fill="#546e7a">13:00–15:30</text>
 <text x="20" y="224" font-size="12" fill="#263238">Foyer</text><line x1="150" y1="252" x2="1250.0" y2="252" stroke="#b0bec5"/>
 <rect x="150.0" y="190" width="1100.0" height="60" fill="#f1f8e9" opacity="0.6"/>
 <rect x="205.0" y="194" width="55.0" height="52" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
-<text x="209.0" y="212" font-size="10" fill="#0d47a1">Doors a…</text><text x="209.0" y="226" font-size="9" fill="#546e7a">08:30–09:00</text>
+<text x="209.0" y="207" font-size="10" fill="#0d47a1">Doors</text>
+<text x="209.0" y="218" font-size="10" fill="#0d47a1">and</text>
+<text x="209.0" y="229" font-size="10" fill="#0d47a1">coffee</text>
+<text x="209.0" y="242" font-size="9" fill="#546e7a">08:30–09:00</text>
 <text x="20" y="282" font-size="12" fill="#2e7d32">PASS: no clashes</text><text x="20" y="298" font-size="10" fill="#666">Dashed amber: setup before an item · green band: room open</text>
 </svg>

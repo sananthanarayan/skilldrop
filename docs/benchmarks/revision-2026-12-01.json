@@ -1,0 +1,858 @@
+{
+ "date": "2026-12-01",
+ "model": "claude-sonnet-5-5",
+ "judges": [
+  "claude-sonnet-5-5",
+  "claude-opus-5-5"
+ ],
+ "backend": "claude-cli",
+ "trials": 2,
+ "note": "The 48 skills that stayed below the bar on two trials (below-bar-2026-12-01.json), each revised once from the judges' reasons and measured on two fresh blind requests, two trials, against plain claude-sonnet-5-5. Shares are of blind pairs in which each judge preferred the skill (a tie counts half). before: the shipped version on its existing held-out evals. after: the revision on the fresh requests. A skill is kept when both judges prefer it in at least half its pairs. loops: each loop that had a retiring skill as a stage, on its four held-out evals, two trials, as shipped and with that stage done by the loop itself; shares are judge 1 and judge 2. One modernize run as shipped timed out and is not counted.",
+ "skills": [
+  {
+   "skill": "accessibility-audit",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "agent-adoption-stage",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "agent-config-review",
+   "before": {
+    "judge1": 0.5,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "agents-md-generator",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 8
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "ai-readiness-assessment",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "ai-usage-policy",
+   "before": {
+    "judge1": 0.333,
+    "judge2": 0.083,
+    "pairs": 12
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "api-contract-draft",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "architecture-diagrams",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "brief-intake",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "bug-triage",
+   "before": {
+    "judge1": 0.5,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "bundle-size-review",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 12
+   },
+   "after": {
+    "judge1": 1.0,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "cloud-cost-review",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "council-review",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 1.0,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "dashboard-spec",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "delivery-metrics-report",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "design-doc",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.167,
+    "pairs": 12
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "design-system-spec",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "doc-critique",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "eval-harness-generator",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "event-contract-draft",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.125,
+    "pairs": 8
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "furniture-layout",
+   "before": {
+    "judge1": 0.273,
+    "judge2": 0.364,
+    "pairs": 11
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "information-architecture",
+   "before": {
+    "judge1": 0.5,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "launch-readiness",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "mcp-pairing",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "md-to-confluence",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "md-to-xlsx",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 1.0,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "migration-plan",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "nfr-spec",
+   "before": {
+    "judge1": 0.417,
+    "judge2": 0.667,
+    "pairs": 12
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 1.0,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "okr-cascade",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "postmortem-generator",
+   "before": {
+    "judge1": 0.333,
+    "judge2": 0.417,
+    "pairs": 12
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "prd-draft",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "research-plan",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "risk-register",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "run-of-show",
+   "before": {
+    "judge1": 0.625,
+    "judge2": 0.25,
+    "pairs": 8
+   },
+   "after": {
+    "judge1": 0.5,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "runbook-generator",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "seating-plan",
+   "before": {
+    "judge1": 0.233,
+    "judge2": 0.5,
+    "pairs": 15
+   },
+   "after": {
+    "judge1": 0.375,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "skill-author",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "skill-review",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "slo-spec",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "soc2-evidence-map",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 1.0,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "sonar-review",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "success-metrics",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 1.0,
+    "judge2": 1.0,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "team-status-report",
+   "before": {
+    "judge1": 0.5,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 0.25,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "threat-model",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 4
+   },
+   "after": {
+    "judge1": 1.0,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "tool-use-schema-writer",
+   "before": {
+    "judge1": 0.25,
+    "judge2": 0.625,
+    "pairs": 8
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.25,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "tracker-brief-sync",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.333,
+    "pairs": 3
+   },
+   "after": {
+    "judge1": 0.0,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "retired"
+  },
+  {
+   "skill": "user-journey-map",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.0,
+    "pairs": 2
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.75,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  },
+  {
+   "skill": "ux-writing",
+   "before": {
+    "judge1": 0.0,
+    "judge2": 0.5,
+    "pairs": 2
+   },
+   "after": {
+    "judge1": 0.75,
+    "judge2": 0.5,
+    "pairs": 4
+   },
+   "outcome": "kept"
+  }
+ ],
+ "loops": [
+  {
+   "loop": "ship-a-draft",
+   "removed": [
+    "brief-intake",
+    "doc-critique"
+   ],
+   "as_shipped": {
+    "runs": 8,
+    "preferred_to_plain": [
+     1.0,
+     0.875
+    ],
+    "preferred_to_its_skills": [
+     1.0,
+     0.625
+    ],
+    "assertions_met": 0.67,
+    "plain_assertions_met": 0.723,
+    "cost_per_run": 0.12
+   },
+   "stage_inline": {
+    "runs": 8,
+    "preferred_to_plain": [
+     1.0,
+     1.0
+    ],
+    "preferred_to_its_skills": [
+     0.125,
+     0.25
+    ],
+    "assertions_met": 0.65,
+    "plain_assertions_met": 0.723,
+    "cost_per_run": 0.09
+   }
+  },
+  {
+   "loop": "measure",
+   "removed": [
+    "doc-critique"
+   ],
+   "as_shipped": {
+    "runs": 8,
+    "preferred_to_plain": [
+     0.625,
+     0.875
+    ],
+    "preferred_to_its_skills": [
+     0.5,
+     0.625
+    ],
+    "assertions_met": 0.719,
+    "plain_assertions_met": 0.703,
+    "cost_per_run": 0.19
+   },
+   "stage_inline": {
+    "runs": 8,
+    "preferred_to_plain": [
+     0.75,
+     1.0
+    ],
+    "preferred_to_its_skills": [
+     0.25,
+     0.375
+    ],
+    "assertions_met": 0.734,
+    "plain_assertions_met": 0.703,
+    "cost_per_run": 0.29
+   }
+  },
+  {
+   "loop": "comply",
+   "removed": [
+    "doc-critique"
+   ],
+   "as_shipped": {
+    "runs": 8,
+    "preferred_to_plain": [
+     0.625,
+     0.5
+    ],
+    "preferred_to_its_skills": [
+     0.5,
+     0.375
+    ],
+    "assertions_met": 0.804,
+    "plain_assertions_met": 0.587,
+    "cost_per_run": 0.53
+   },
+   "stage_inline": {
+    "runs": 8,
+    "preferred_to_plain": [
+     0.75,
+     1.0
+    ],
+    "preferred_to_its_skills": [
+     0.375,
+     0.375
+    ],
+    "assertions_met": 0.741,
+    "plain_assertions_met": 0.587,
+    "cost_per_run": 0.4
+   }
+  },
+  {
+   "loop": "modernize",
+   "removed": [
+    "launch-readiness"
+   ],
+   "as_shipped": {
+    "runs": 7,
+    "preferred_to_plain": [
+     1.0,
+     0.857
+    ],
+    "preferred_to_its_skills": [
+     0.857,
+     0.714
+    ],
+    "assertions_met": 0.883,
+    "plain_assertions_met": 0.735,
+    "cost_per_run": 0.23
+   },
+   "stage_inline": {
+    "runs": 8,
+    "preferred_to_plain": [
+     1.0,
+     1.0
+    ],
+    "preferred_to_its_skills": [
+     0.375,
+     0.625
+    ],
+    "assertions_met": 0.951,
+    "plain_assertions_met": 0.721,
+    "cost_per_run": 0.32
+   }
+  },
+  {
+   "loop": "release",
+   "removed": [
+    "launch-readiness"
+   ],
+   "as_shipped": {
+    "runs": 8,
+    "preferred_to_plain": [
+     0.5,
+     0.875
+    ],
+    "preferred_to_its_skills": [
+     0.375,
+     0.375
+    ],
+    "assertions_met": 0.775,
+    "plain_assertions_met": 0.638,
+    "cost_per_run": 0.19
+   },
+   "stage_inline": {
+    "runs": 8,
+    "preferred_to_plain": [
+     0.75,
+     1.0
+    ],
+    "preferred_to_its_skills": [
+     0.125,
+     0.375
+    ],
+    "assertions_met": 0.842,
+    "plain_assertions_met": 0.638,
+    "cost_per_run": 0.18
+   }
+  }
+ ]
+}

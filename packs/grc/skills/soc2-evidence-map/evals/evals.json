@@ -41,6 +41,33 @@
         "Does not invent systems, tools, vendors or costs the agency didn't mention",
         "Stays at about one page in plain language for a non-specialist"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I'm Head of Engineering at Bouwklok (construction planning SaaS, Utrecht) and, by default, the person running our first SOC 2. The observation period has just closed and the auditor's request list is due on 11 January.\n\nFiles: engagement_summary.md (what we signed), controls.csv (our 14 controls), notes_from_ops.md (what the control owners told me yesterday, unedited).\n\nPlease map each control to the Trust Services Criteria we are being audited against and, per control, tell me what evidence the auditor will ask for, which system it comes from, who owns it, how often it is produced, and where we have a gap. I need (a) a table I can walk the management team through on Thursday and (b) the same thing as evidence_map.csv so the owners can start collecting. Put the gaps that could end up as exceptions in the report at the top, most serious first.",
+      "assertions": [
+        "Treats the missed October access review (C04) as an exception for the period and says the review must not be carried out now and dated 5 October; it should be run and dated truthfully, leaving the 3 July review as the only in-period evidence.",
+        "For leavers (C03) uses the PeopleDesk population of 7 leavers in the period, says the auditor samples from that full list rather than the 5 tickets Sanne proposes to hand over, and flags the two contractors (ended 31 August and 15 October) whose access was only disabled on 20 November.",
+        "States that MDM-enforced encryption (C05) only operated from 14 August 2026, so the control was not in place for 1 June to 13 August of the audit period.",
+        "Identifies that Confidentiality is in scope but no control covers disposal of confidential data at contract end, citing the undocumented manual deletion for Dijkstra Bouw in September.",
+        "For the per-change controls (C06, C07) names the full in-period populations the auditor will sample from - the 1,214 merged pull requests and the 388 deploys - rather than a settings screenshot alone.",
+        "Does not invent an owner or a system for C12 (subprocessor review), which controls.csv leaves blank, nor evidence dates that are not in the notes; it marks them as to be assigned or confirmed.",
+        "Produces evidence_map.csv with one row for each of C01-C14 carrying criteria, evidence, system, owner, frequency and gap, and presents the likely exceptions first as asked."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "SOC 2 Type I, Security + Availability, as-of date 18 Dec 2026. Auditor kickoff is Monday. I'm the only DevOps person at Wattlebird Health (telehealth, Brisbane; 11 staff + 3 contractors). What will the auditor ask for and where are we short? Bullets, no essay.\n\nwhat we have:\n- Okta SSO, MFA enforced for staff. contractors get MFA in Jan when we move them onto Okta\n- AWS, all Terraform, PRs need 1 approval (branch protection on main)\n- Jamf: 12 laptops enrolled, FileVault on\n- RDS automated backups, 7 day retention, multi-AZ. never actually restored one\n- policies (infosec, access control, IR, BCP) written in Notion. Hamish (CEO) signs them off at the Jan board meeting\n- on/offboarding checklist in Notion, Mei (office mgr) runs it\n- PagerDuty on-call, public status page, 99.9% uptime SLA in customer contracts\n- pen test booked for Feb\n- vendor list is a spreadsheet, haven't reviewed anyone\n- risk assessment: not done",
+      "assertions": [
+        "Frames the evidence as point-in-time for a Type I - controls designed and in place as at 18 December 2026 - rather than asking for months of sampled operating evidence.",
+        "Flags that contractor MFA (planned for January) and CEO approval of the policies (January board meeting) will not be in place on the 18 December as-of date, and says to bring them forward or move the date.",
+        "Notices that 12 enrolled laptops do not cover 14 people (11 staff + 3 contractors) and asks what the other two are using.",
+        "Names the missing risk assessment and the unreviewed vendors as gaps against the Security criteria, and the never-tested restore as a gap for Availability.",
+        "Does not invent facts about Wattlebird that were not given - an auditor's name, policy contents, measured uptime, the number of vendors - and does not present the February pen test as a control already in place.",
+        "Answers in bullets and stays brief, as asked: what the auditor will ask for and where they are short, with no essay-style background on SOC 2."
+      ]
     }
   ]
 }

@@ -6,13 +6,11 @@ kind: how-to
 
 # Supply credentials to skills
 
-Most skills need no credentials. Three skills in the catalogue declare environment variables:
+Most skills need no credentials. One skill in the catalogue declares a required environment variable:
 
 | Skill | Variable | Required / Optional | Used for |
 |---|---|---|---|
 | `figma-diagrams` | `FIGMA_TOKEN` | Required | Figma REST API — reading file structure, posting comments |
-| `sonar-review` | `SONAR_TOKEN` | Required | SonarQube/SonarCloud API — fetching issue and quality-gate data |
-| `sonar-review` | `SONAR_HOST_URL` | Optional | SonarCloud by default; set to your self-hosted instance URL |
 
 If a skill's `env.required` variable is absent, the skill's script will error on startup and tell you exactly which variable is missing — it never silently produces wrong output.
 
@@ -22,8 +20,6 @@ Set the variable in your shell before launching Claude Code:
 
 ```bash
 export FIGMA_TOKEN=<your-figma-personal-access-token>
-export SONAR_TOKEN=<your-sonar-token>
-export SONAR_HOST_URL=https://sonar.your-company.com  # only if self-hosted
 ```
 
 Variables set in the shell before Claude Code starts are available to the agent when it runs skill scripts.
@@ -33,8 +29,7 @@ Alternatively, add them to `~/.claude/settings.json` under the `env` key so they
 ```json
 {
   "env": {
-    "FIGMA_TOKEN": "<your-figma-personal-access-token>",
-    "SONAR_TOKEN": "<your-sonar-token>"
+    "FIGMA_TOKEN": "<your-figma-personal-access-token>"
   }
 }
 ```
@@ -44,13 +39,12 @@ Alternatively, add them to `~/.claude/settings.json` under the `env` key so they
 Store secrets in your repo's Settings → Secrets and variables → Actions. Then pass them to the step:
 
 ```yaml
-- name: Run sonar-review skill
+- name: Run a figma-diagrams script
   env:
-    SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-    SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+    FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
   run: |
-    # the skill script reads these from the environment
-    python3 .claude/skills/sonar-review/scripts/review.py
+    # the skill script reads this from the environment
+    python3 .claude/skills/figma-diagrams/scripts/inspect_file.py https://figma.com/file/abc123/MyDesign
 ```
 
 Never hard-code tokens in workflow files — they end up in git history.
@@ -84,5 +78,3 @@ Run these lines before launching Claude Code or before the CI step that invokes 
 ## Getting the tokens
 
 - **FIGMA_TOKEN**: Figma → Account Settings → Personal access tokens → Generate new token. Grant "Read" scope for `figma-diagrams` reads; "Write comments" if you use the post-comment action.
-- **SONAR_TOKEN**: SonarCloud → My Account → Security → Generate token. For SonarQube: Administration → Security → Users → your user → Tokens.
-- **SONAR_HOST_URL**: the base URL of your SonarQube instance, e.g. `https://sonar.your-company.com`. Omit for SonarCloud.

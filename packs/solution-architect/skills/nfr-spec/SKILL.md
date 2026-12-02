@@ -5,7 +5,7 @@ description: Sweep a feature or system through the full non-functional requireme
 
 # nfr-spec
 
-Gathers the requirements nobody volunteers: the business says what the feature does, this skill pins down **how well** — with numbers. Every category in the catalog ends in exactly one of three states: a **measurable target with a verification method**, an explicit **n/a with a reason**, or an **accepted default tagged `[assumption]`**. Silence is the one forbidden state. Downstream of `prd-draft`; feeds `design-doc` (targets shape the architecture), `test-plan-generator` (verification methods become test cases), and `threat-model` (security depth lives there, not here).
+Gathers the requirements nobody volunteers: the business says what the feature does, this skill pins down **how well** — with numbers. Every category in the catalog ends in exactly one of three states: a **measurable target with a verification method**, an explicit **n/a with a reason**, or an **accepted default tagged `[assumption]`**. Silence is the one forbidden state. Downstream of the PRD; feeds `design-doc` (targets shape the architecture), `test-plan-generator` (verification methods become test cases), and `threat-model` (security depth lives there, not here).
 
 ## How to respond
 
@@ -19,7 +19,19 @@ only when they ask for the full document or set no length.
 **What you hand over is ready to use as it stands.** No placeholders, brackets, "not
 supplied" or "TBD" markers inside it, and no notes to yourself or the author. What's missing
 goes in your reply, one line each, with who can supply it. Never name another skill, tool or
-template in the deliverable or the reply; say what needs doing instead.
+template in the deliverable or the reply; say what needs doing instead. A saved file goes in
+the working directory, or where the person asked, and the reply gives the path it really has.
+
+**Start from this system, not from the catalog.** Before the sweep, work out what this kind of
+system must get right that a generic list would miss: the security controls its type always
+needs, the rules of any regulated channel or data it touches, the limits of the tools its
+users open the output in, and lead times outside the team's control. Each is a requirement
+here, with a target and a way to verify it. Then hold the whole answer to these:
+
+- **Check the input's numbers against each other.** Derive load from the users and volumes given. When a stated figure isn't supported by them, or two inputs conflict, say so at the top and don't build a target on the unsupported one.
+- **Mark each item given, assumed or open,** in those plain words, not this skill's tags or labels ("archetype", "ledger"). A product or legal question stays open with who decides it; nothing is shown as both decided and open.
+- **State a legal or regulatory figure only when you are sure of it,** naming the rule. Otherwise it is an item to confirm.
+- **In a table:** one category per row, short cells, the row limit kept, and no rows for categories that don't apply.
 
 1. **Classify the system first** — the archetype sets the defaults: customer-facing SaaS, internal tool, public API, batch/pipeline, mobile/edge. Ask at most 2 questions, spent on the two answers that move the most targets: **user-facing or internal**, and **what happens when it's down for an hour** (the honest availability requirement hides in that answer). Everything else: archetype default + `[assumption]`.
 
@@ -33,7 +45,7 @@ template in the deliverable or the reply; say what needs doing instead.
 
 6. **State observability as requirements, not tooling.** What must be answerable at 3am: ✅ *"On-call can see per-tenant error rate and the last deploy time within 2 minutes of an alert"* — ❌ *"Use Datadog"*. The instrument choice is `design-doc`'s; the questions-it-must-answer are NFRs.
 
-7. **Point, don't duplicate, for security.** One line stating the auth/data-classification posture, then say that a threat model covers the depth. An NFR doc with a 3-page security section has stolen another skill's job and done it worse.
+7. **State security as requirements, not analysis.** The auth and data-classification posture, plus the controls this kind of system always needs, each as a testable requirement. The attack-by-attack analysis is a threat model's job; say so in one line.
 
 8. **Emit with [`templates/nfr-spec.md`](templates/nfr-spec.md)**: summary table (category / target / verification / state) for the categories that apply, per-category detail, the one-line not-applicable list, and the assumptions.
 
@@ -60,8 +72,8 @@ template in the deliverable or the reply; say what needs doing instead.
 
 ## When NOT to use this skill
 
-- ❌ Functional requirements — that's `prd-draft`
-- ❌ Security threat depth — one posture line here, the analysis is `threat-model`
+- ❌ Functional requirements — that's the PRD
+- ❌ Security threat depth — the testable controls go here, the analysis is `threat-model`
 - ❌ Designing the architecture that meets the targets — `design-doc`
 - ❌ Writing the verification tests themselves — hand the methods to `test-plan-generator`
 - ❌ Sizing the infrastructure and its cost — that's `capacity-cost-model`

@@ -36,15 +36,10 @@
       {
         "skill": "slide-outliner",
         "you_do": "Give it the content, the audience and the time slot.",
-        "you_get": "A slide-by-slide outline with takeaway titles, key points, speaker notes, backup slides for likely questions, and a slide-count check against the time."
-      },
-      {
-        "skill": "doc-critique",
-        "you_do": "Run it on the outline against the deck rubric.",
-        "you_get": "A verdict and severity-tagged findings with a fix for each.",
-        "decide": "Build the deck from the outline, apply the changes, or rework it."
+        "you_get": "A slide-by-slide outline with takeaway titles, key points, speaker notes, backup slides for likely questions, and a slide-count check against the time.",
+        "decide": "Build the deck from the outline, or rework it first."
       }
     ],
-    "you_end_with": "A reusable brand kit and a reviewed outline, ready to become an on-brand .pptx with md-to-pptx from the converters pack."
+    "you_end_with": "A reusable brand kit and an outline, ready to become an on-brand .pptx with md-to-pptx from the converters pack."
   }
 }

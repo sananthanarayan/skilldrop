@@ -46,9 +46,9 @@ If another skill answers instead, ask for this one by name: "use agent-config-re
 
 A good result:
 
-- **The first line is the verdict** and names the worst finding in plain words.
+- **The first line is the verdict** in plain words, names the worst finding, and the reply is no longer than the request asked for.
 - **The effective setting is reviewed,** with the winning scope named; scopes not read are listed under "To confirm".
-- **Every finding has `file:line`, its effect in one sentence, and replacement config** that can be pasted.
+- **Every finding in a full review has `file:line`, its effect in one sentence, and replacement config** that can be pasted; a control that still holds is said to hold.
 - **Every wildcard allow entry is read as what it can run,** and the deny list is tested against it.
 - **Every hook and command-running setting is quoted and judged;** none is waved through as "tooling".
 - **Every literal secret says rotate,** masked in the reply, never quoted whole.
@@ -64,7 +64,7 @@ A good result:
 - Choosing which MCP servers and token scopes a workflow should have — `mcp-pairing`
 - Threat-modelling an agent's design for prompt injection and exfiltration paths — `agent-threat-model`
 - Deciding what each subagent should be told and given in a new design — `subagent-design`
-- Writing the organisation's rules for AI tools and data — `ai-usage-policy`
+- Writing the organisation's rules for AI tools and data — that's a usage policy, not a config review
 - A token already leaked or an agent already did damage — `agent-incident-response`; review the config after containment
 
 ## Where a loop runs it
@@ -75,4 +75,4 @@ A good result:
 
 - [SKILL.md](../../../packs/ai-engineering/skills/agent-config-review/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/agent-config-review/)
-- Related: [agent-incident-response](use-agent-incident-response.md), [agent-threat-model](use-agent-threat-model.md), [ai-usage-policy](use-ai-usage-policy.md), [mcp-pairing](use-mcp-pairing.md), [subagent-design](use-subagent-design.md)
+- Related: [agent-incident-response](use-agent-incident-response.md), [agent-threat-model](use-agent-threat-model.md), [mcp-pairing](use-mcp-pairing.md), [subagent-design](use-subagent-design.md)

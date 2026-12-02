@@ -56,13 +56,13 @@ A good result:
 
 ## Use something else when
 
-- Reviewing written code for vulnerabilities — that's `devils-advocate` (its security lens) or `sonar-review`
+- Reviewing written code for vulnerabilities — that's `devils-advocate` (its security lens)
 - Compliance attestation (SOC2, PCI evidence) — this models attacks, it doesn't certify controls
-- Incident analysis after an exploit — that's `postmortem-generator`
+- Incident analysis after an exploit — that's a postmortem
 - Pen-testing a live system — this is paper analysis; it tells the pen test where to aim
 
 ## Next
 
 - [SKILL.md](../../../packs/solution-architect/skills/threat-model/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/threat-model/)
-- Related: [architecture-diagrams](use-architecture-diagrams.md), [design-doc](use-design-doc.md), [devils-advocate](use-devils-advocate.md), [postmortem-generator](use-postmortem-generator.md), [sonar-review](use-sonar-review.md)
+- Related: [design-doc](use-design-doc.md), [devils-advocate](use-devils-advocate.md)

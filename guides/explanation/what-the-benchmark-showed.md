@@ -255,16 +255,16 @@ evals taken out of that run.
 - **For most skills a cheaper model is enough, on the checks.** Taking the cheapest tier
   within 5 points of the best, light is enough for 56 of 97 skills, standard for 15 and heavy
   for 26. Of the 13 skills assigned heavy, light is enough for eight
-  (`accessibility-audit`, `devils-advocate`, `doc-critique`, `dpia`, `skill-review`,
-  `sql-review`, `terraform-plan-review` and one since retired), standard for two
+  (`accessibility-audit`, `devils-advocate`, `dpia`, `skill-review`,
+  `sql-review`, `terraform-plan-review` and two since retired), standard for two
   (`agent-threat-model`, `council-review`), and three need heavy (`business-case`,
   `hypothesis-comparison`, `threat-model`). Heavy led standard by 15 points or more on 25
-  skills, among them `bug-triage`, `prd-draft`, `pre-merge-review` and
-  `subagent-design`, which is the weak standard model showing again.
+  skills, among them `pre-merge-review`, `subagent-design` and two since retired,
+  which is the weak standard model showing again.
 - **No tier was changed.** Each row is two evals and one trial, and the standard tier ran on
   a different day and a slightly different catalogue: 29 of the 97 skills changed in between,
-  almost all in their scripts and manifests. `SKILL.md` changed only in `api-contract-draft`
-  and `file-to-markdown`, and five others had an example or template edited. Left out, the standard row barely moves (52%
+  almost all in their scripts and manifests. `SKILL.md` changed only in `file-to-markdown`
+  and one skill since retired, and five others had an example or template edited. Left out, the standard row barely moves (52%
   and 51% on the 152 evals of unchanged skills). The routing rule that a heavy skill is never
   routed below heavy is what the eight light rows question. Before any per-skill tier moved,
   the model behind the standard tier had to be settled; see the next section.
@@ -410,11 +410,11 @@ and [`tier-heavy-trial-2.json`](../../docs/benchmarks/tier-heavy-trial-2.json).
   - **Two moved up to heavy,** `md-to-docx` and `user-journey-map`, where heavy was more than 5
     points ahead in both.
   - **`decision-log` moved from light up to standard.**
-  - **Four more measured heavier but stay on standard for now:** `bug-triage`, `prd-draft`,
-    `prompt-caching-advisor` and `subagent-design`. A heavy skill must ship an example that
+  - **Four more measured heavier but stay on standard for now:** `prompt-caching-advisor`,
+    `subagent-design` and two since retired. A heavy skill must ship an example that
     shows its judgment, and these don't yet.
   - **Four heavy skills where light did as well stay heavy:** `accessibility-audit`,
-    `doc-critique`, `skill-review` and one since retired. The routing rule is that heavy is
+    `skill-review` and two since retired. The routing rule is that heavy is
     never routed down.
 
 ## The loops, measured for the first time
@@ -666,3 +666,30 @@ $116.69. That run is now the published one:
 - **Nothing was retired on this run.** These are the evals each skill already had, not fresh
   ones, and the rule is one revision and a measurement on new blind requests before a skill
   goes.
+
+### One revision each, then fresh requests: 24 kept, 24 retired
+
+The 48 then went through the rule ([RFC-0096](../../docs/rfcs/0096-forty-eight-below-the-bar-twenty-four-retired.md),
+[`revision-2026-12-01.json`](../../docs/benchmarks/revision-2026-12-01.json)). Each was revised
+once from the reasons the judges gave. A separate writer, shown only each skill's description,
+wrote two new requests per skill. Each revised skill then ran against the plain agent on
+those requests, two trials, two judges, for about $68.
+
+- **Twenty-four met the bar and stay.** Five of them are exactly on it, at two of four pairs
+  with each judge.
+- **Twenty-four fell below it again and were retired in 1.23.0.** Eight of those were preferred
+  in no pair or one pair of eight across both judges.
+- **What the judges had objected to was mostly form, not content.** The skill gave its full
+  template, tags and verdict words to someone who had asked for a few bullets, one page or a
+  message to paste. The usual revision was a rule ahead of the steps that the request's
+  length, shape and reader win. It was enough for half of them.
+- **Three of the retired skills were loop stages:** the brief intake and the document
+  critique in `ship-a-draft`, `measure` and `comply`, and the readiness check in `release` and
+  `modernize`.
+  Each loop was measured as shipped and with the stage done by the loop itself, on the same
+  held-out evals, two trials, for about $85. All five were preferred to the plain agent at
+  least as often without the skill (for example `release`: 50% and 88% as shipped, 75% and
+  100% inline), so the loops kept their stages and the skills went.
+
+The published page still shows the 1 December run of the 111 skills that existed then. It has
+not been re-run on the 87 that remain.

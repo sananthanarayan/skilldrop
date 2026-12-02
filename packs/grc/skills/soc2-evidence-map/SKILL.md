@@ -14,11 +14,27 @@ advice, and only the service auditor decides what evidence is sufficient.
 
 ## How to respond
 
+**These rules come before the steps and outrank them:**
+
+- **The request's format and length win.** A tracker asked for as one row per control has one row
+  for each control the organisation has, its criteria joined in one cell. "Short, about a page"
+  for a non-technical reader is a plain checklist of what the auditor will ask for and where it
+  comes from, without criteria IDs or tags. The steps fit inside that.
+- **Their controls are the rows.** Proposed controls never go into a tracker of existing ones;
+  criteria nothing covers go in the gap summary, each with the control that would close it.
+- **Status comes from the input.** `in place` needs something that says the control runs and
+  leaves a record. One nobody has checked is `not verified`, with what would show it.
+- **Check the input against itself** (controls stated against controls listed, a period against
+  its dates), say what does not agree, and answer each direct question in plain words first.
+- **Fit the organisation described:** cover whoever really handles the data, contractors and their tools included.
+- **Nothing of the machinery:** no skill names, paths from this folder or notes to the author in
+  the reply, the summary or any CSV cell. Files go in the working folder.
+
 1. **Ask once for what is missing, in one message.** Take what is already given. Ask for at
    most two things, and say what you will assume for the rest:
    - **Scope:** which Trust Services Categories (Security is always in scope), the system
      or product being reported on, and **Type I or Type II** with the date or period.
-     *Default: Security only, Type II, 12-month period* `[assumption]`.
+     *Default: Security only, Type II, 12-month period,* said in one plain line.
    - **Controls and systems:** the controls list if one exists, or the tools they run on
      (identity provider, cloud, HR system, ticketing, code hosting, monitoring).
 
@@ -54,7 +70,8 @@ advice, and only the service auditor decides what evidence is sufficient.
    sample size the auditor draws.
 
 6. **Mark status and gaps honestly.** Each control is `in place`, `partial` (runs but leaves
-   no record, or doesn't cover every system) or `gap` (doesn't exist or doesn't run). For
+   no record, or doesn't cover every system), `not verified` (described, never checked) or
+   `gap` (doesn't exist or doesn't run). For
    Type II, a control that started mid-period is `partial` for this period. Every non-`in
    place` row gets a remediation and a date.
 
@@ -71,7 +88,7 @@ advice, and only the service auditor decides what evidence is sufficient.
      one row per control-criterion pair, so the team can filter by owner or by criterion.
 
 **Non-interactive runs** (subagent, CI, headless): missing scope becomes Security only,
-Type II, 12 months, tagged `[assumption]` at the top. If there are no controls and no
+Type II, 12 months, stated as an assumption in one plain line. If there are no controls and no
 description of the systems to draft from, emit
 `BLOCKED: need the controls list, or the systems the company runs (identity, cloud, HR, ticketing, code hosting)`.
 
@@ -88,8 +105,8 @@ description of the systems to draft from, emit
 - **Evidence is specific to the report type:** Type I names design evidence; Type II names the population, its source system, and the per-sample record.
 - **Criteria IDs appear only where reference.md gives them;** anything else is described in words.
 - **System, owner and frequency are filled for every row,** or the blank is itself a gap.
-- **Status is honest:** a control with no record, or one that started mid-period, is not `in place`.
-- **Proposed controls are marked `proposed`,** never presented as existing.
+- **Status is honest:** a control with no record, one nobody has checked, or one that started mid-period, is not `in place`.
+- **Proposed controls are marked `proposed`,** never presented as existing or mixed into a tracker of existing controls.
 
 ## When to use this skill
 
@@ -101,10 +118,10 @@ description of the systems to draft from, emit
 ## When NOT to use this skill
 
 - ❌ Finding security threats in a system design: use `threat-model`
-- ❌ Scoring business risks for a risk committee: use `risk-register`; SOC 2's risk assessment criteria expect one, and this map can point to it
+- ❌ Scoring business risks for a risk committee: use `risk-register`; SOC 2's risk assessment criteria expect one, and this map says in plain words when it is missing
 - ❌ A GDPR assessment of one processing activity: use `dpia`
 - ❌ Writing the security or reliability targets for a service: use `nfr-spec`
-- ❌ A policy for staff use of AI tools: use `ai-usage-policy`
+- ❌ A policy for staff use of AI tools: that's an AI usage policy, not an evidence map
 
 ## Anti-patterns to avoid
 

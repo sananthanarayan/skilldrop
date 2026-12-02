@@ -123,14 +123,12 @@ LIFECYCLE = {
 # order and with no gate: the stage is still where the work is, and the skills still do it.
 # stage: (pack, [skills per step, in order])
 STAGE_SKILLS = {
-    "discover": ("product-manager", [["feedback-synthesis", "requirements-interview", "user-journey-map"],
-                                     ["prd-draft"]]),
-    "design":   ("solution-architect", [["context-graph", "nfr-spec"], ["design-doc", "architecture-diagrams"],
+    "discover": ("product-manager", [["feedback-synthesis", "requirements-interview", "user-journey-map"]]),
+    "design":   ("solution-architect", [["context-graph", "nfr-spec"], ["design-doc"],
                                         ["threat-model"], ["council-review"]]),
-    "build":    ("dev-team", [["user-story-splitter", "bug-triage", "codebase-tour"], ["feature-implement-loop"],
+    "build":    ("dev-team", [["user-story-splitter", "codebase-tour"], ["feature-implement-loop"],
                               ["pre-merge-review"]]),
-    "operate":  ("sre-oncall", [["observability-plan"], ["runbook-generator"], ["incident-comms"],
-                                ["postmortem-generator"]]),
+    "operate":  ("sre-oncall", [["observability-plan"], ["incident-comms"]]),
 }
 OUTSIDE = {
     "ship-a-draft": ("Wrap any draft", "Before and after any generator, at any stage.",

@@ -5,7 +5,7 @@ description: Review agent-written text before it ships and strip the machine art
 
 # output-hygiene
 
-Surface pass over text an agent wrote. It answers one question — *what in here was put there by the machine rather than by the author* — and separates the half a script can prove from the half that needs judgment. It does not review whether the document makes its case; that is `doc-critique`.
+Surface pass over text an agent wrote. It answers one question — *what in here was put there by the machine rather than by the author* — and separates the half a script can prove from the half that needs judgment. It does not review whether the document makes its case; that is a review of the argument, not of the surface.
 
 There is no cryptographic watermark in Claude's text output, and this skill does not pretend to remove one. What it removes is real and boring: characters the transport inserted, trailers the harness appended, and cadence the drafting picked up.
 
@@ -32,7 +32,7 @@ There is no cryptographic watermark in Claude's text output, and this skill does
    - **auto** — invisible characters, non-ASCII spacing, provenance trailers, trailing chat closers. Removing these cannot change what the text asserts, so they are applied on request without a per-finding decision.
    - **review** — homoglyphs and typographic punctuation. Each needs a decision, because the correct replacement is a guess (a Cyrillic `а` may be deliberate) or medium-dependent. Never batch-apply this tier.
 
-4. **Check the disclosure boundary before touching the provenance class.** Four contexts where the provenance trailer stays and the skill says so instead of removing it: an academic or journal submission under an AI-disclosure rule; a workplace whose AI-use policy requires declaring assisted work; a repository whose contribution guide requires the co-author trailer; a regulated filing or legal document. The rest of the pass still runs — only the provenance class is held. When the user's own policy is the open question, hand to `ai-usage-policy`, which is where that rule gets written down.
+4. **Check the disclosure boundary before touching the provenance class.** Four contexts where the provenance trailer stays and the skill says so instead of removing it: an academic or journal submission under an AI-disclosure rule; a workplace whose AI-use policy requires declaring assisted work; a repository whose contribution guide requires the co-author trailer; a regulated filing or legal document. The rest of the pass still runs — only the provenance class is held. When the user's own policy is the open question, say so: a written AI-use policy is where that rule gets written down.
 
 5. **Then do the pass the script cannot: prose tells.** Read [`reference.md`](reference.md) and sweep the draft against the tell list. Every finding quotes the offending span verbatim with its line and proposes a concrete rewrite. A tell is a pattern, not a word — one em dash is punctuation, one bolded lead-in is emphasis. Flag the density, and quote three instances as evidence when claiming one.
 
@@ -59,7 +59,7 @@ There is no cryptographic watermark in Claude's text output, and this skill does
 
    The **Not touched** section is mandatory. A cleaning pass that reports only what it changed is unauditable.
 
-8. **Hand off when the problem is not the surface.** If the draft is clean and still bad, the fault is the argument: say so and name `doc-critique` rather than rewriting sentences that were never the issue.
+8. **Hand off when the problem is not the surface.** If the draft is clean and still bad, the fault is the argument: say so and name a review of the argument as the next step rather than rewriting sentences that were never the issue.
 
 **Non-interactive invocation:** with no text and no path, emit `BLOCKED: need the text to clean, or a path to it` — a hygiene pass over an imagined draft is fabrication. With the medium unstated, assume Markdown, tag it `[assumption]` at the top of the report, and continue. Never apply `--fix` unattended to a path the user did not name.
 
@@ -87,7 +87,7 @@ There is no cryptographic watermark in Claude's text output, and this skill does
 
 ## When NOT to use this skill
 
-- ❌ The document's argument, structure, or evidence is the problem — that is `doc-critique`.
+- ❌ The document's argument, structure, or evidence is the problem — that is a review of the document, not a hygiene pass.
 - ❌ The goal is to pass work off as unassisted where a policy requires disclosure. The skill stops on the provenance class and names the policy.
 - ❌ The text is source code. Invisible-character scanning is worth running, but prose tells do not apply and the rewrite advice will be wrong.
 - ❌ The user wants the text shortened or re-pitched for a different audience. That is a rewrite, not a hygiene pass.

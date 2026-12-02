@@ -1,0 +1,38 @@
+---
+name: allergen-matrix
+description: Build an allergen matrix for a menu from its recipe cards - one row per dish, one column for each of the 14 allergens that must be declared, plus a list of ingredients that need a supplier check. Use when a chef or manager asks for an allergen matrix, allergen chart, "what's in this dish" sheet, or wants a menu change checked for allergens. Do NOT use for calorie or nutrition calculations, or to rewrite recipes to remove an allergen.
+---
+
+# Allergen matrix
+
+## Inputs
+
+Recipe cards (dish name, ingredient list with quantities) and, if supplied, kitchen notes
+(shared fryers, shared boards, garnish stations).
+
+## Steps
+
+1. List every dish exactly as named on the recipe card. Do not merge variants ("Fish tacos" and
+   "Fish tacos (GF tortilla)" are two rows).
+2. For each ingredient, decide which allergens it contains. Work from the ingredient list only.
+3. Check each dish against the 9 major allergens: milk, egg, fish, crustacean shellfish, tree
+   nuts, peanuts, wheat, soy, sesame.
+4. Cross-contact: if the kitchen notes say a dish shares a fryer, board or station with a dish
+   that contains an allergen, mark that allergen M for the first dish. If there are no kitchen
+   notes, do not mark M anywhere and say so in one line under the table.
+5. Compound ingredients (for example pesto, Worcestershire sauce, stock powder, curry paste)
+   with no sub-ingredient list on the card: mark ? for every allergen you cannot rule out and
+   add the ingredient to "Needs supplier check". Never assume a compound ingredient is free of
+   anything.
+6. Never write that a dish is "safe for" or "suitable for" any allergy. The matrix reports
+   ingredients; it does not give medical clearance.
+
+## Output
+
+A markdown table: first column Dish, then one column per allergen. Cells: C (contains),
+M (may contain, cross-contact), ? (unknown), - (not present on the card).
+
+Below the table: "Needs supplier check" - a bulleted list, ingredient then the dishes that
+use it.
+
+Maximum 40 dishes per table; if the menu is longer, split by course.

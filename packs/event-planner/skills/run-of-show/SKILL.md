@@ -23,12 +23,20 @@ clash is found in the plan, not on the day.
   resets and host notes, a speaker call sheet.
 - **Working files stay out of sight.** The checker's input and any intermediate file go in a
   private temporary folder made for this run alone (`mktemp -d`, never a fixed path such as `/tmp/show`, which another session can read or overwrite), and are deleted before you reply. Never overwrite a file the person gave you: write the corrected copy beside it under a plain name (`rota-fixed.csv`), and leave theirs as it was. Draw the
-  timeline only when a drawing is asked for, and then once. Never leave anything running in
+  timeline only when a drawing is asked for. Asked for a sheet or timeline per room, draw
+  one page for each room, not one drawing of the whole day. Never leave anything running in
   the background.
 - **Carry every field through.** Every column or note the person gave per item (crew, cues,
   AV, contact, notes) appears in the deliverable, and each conflict between them is flagged.
 - **Soft notes are rules.** "Keep the couple's photos before sunset", "the band wants a break
   before the last set": build them in, and say which you couldn't meet.
+- **A deadline is not an end time.** When a person must be away by a time, or a room must
+  be clear by one, the item ends before it, with the time to pack up and get out, and the
+  reply says how much margin each one has.
+- **Check their numbers and dates.** Add up lengths against the slots they fill, check each
+  date against its weekday and against today, and look for entries that are cut off or
+  malformed. Say what does not agree instead of copying it, and work out again every
+  figure the reply quotes.
 - **Fixing their running order means minimal changes.** Move only what a rule forces, keep the
   rest at the times they set, and keep every supplier and venue limit, such as a call to
   seats or a music cut-off.
@@ -65,6 +73,9 @@ clash is found in the plan, not on the day.
    python3 scripts/show_check.py "$work/show.json" --svg run-of-show.svg
    ```
 
+   `--svg` draws the whole day, one lane per room. With `--room "Main hall"` as well it draws
+   that room alone as a portrait sheet with every title in full: run it once per room.
+
    Exit 0 means no clashes; 1 means a clash (an overlap in a room, a person in two places or
    without time to walk, a changeover shorter than needed, an item outside the room's hours);
    2 means the file is malformed. Move or shorten items and rerun until it exits 0. A WARN
@@ -98,10 +109,8 @@ the reply. With no items, emit `BLOCKED: need the sessions or items for the day`
 ## Useful references in this skill
 
 - [`templates/show.json`](templates/show.json) — the file shape: rooms, items, travel and the published end
-- [`scripts/show_check.py`](scripts/show_check.py) — checks rooms, people, changeovers and venue hours; draws one lane per room
+- [`scripts/show_check.py`](scripts/show_check.py) — checks rooms, people, changeovers and venue hours; draws the day, one lane per room, or one room as a sheet
 - [`examples/product-launch.md`](examples/product-launch.md) — worked example: a launch day where the first agenda booked the CEO in two rooms
-
-Who sits where at the dinner belongs to `seating-plan`.
 
 ## Quality bar
 
@@ -110,7 +119,8 @@ Who sits where at the dinner belongs to `seating-plan`.
 - **Nothing runs outside its room's hours,** setup included.
 - **Breaks, doors and changeovers are items,** with times, not gaps someone has to infer.
 - **The reply leads with the running order,** in a table the crew could print.
-- **Nothing is invented:** no speaker, session or venue time that wasn't given.
+- **Nothing is invented:** no speaker, session, venue time or crew instruction that wasn't given.
+- **Every leave-by time and hard stop has margin,** and every figure and date in the reply has been checked against the input.
 - **The running order comes back in the person's format,** with every field they gave and each sheet they asked for.
 - **Their notes and every supplier limit hold,** and their own order changes only where a rule forces it.
 - **No working file is left in their folder.**
@@ -124,7 +134,7 @@ Who sits where at the dinner belongs to `seating-plan`.
 
 ## When NOT to use this skill
 
-- ❌ Who sits where at the dinner: that's `seating-plan`
+- ❌ Who sits where at the dinner: that's a seating plan, not a running order
 - ❌ Staff shifts across a week with hours rules: that's a rota, not a running order
 - ❌ Writing the speeches or the event announcement
 - ❌ The budget or the supplier list
@@ -136,8 +146,8 @@ Who sits where at the dinner belongs to `seating-plan`.
 - ❌ **Breaks as gaps.** A break no one wrote down is the first thing an overrun eats.
 - ❌ **Forgetting the walk.** Two rooms on different floors aren't back to back.
 - ❌ **Mentioning files, formats or tools in the reply.** The organiser wants the times.
-- ❌ **Re-timing the whole day unasked** when one move fixes the clash.
-- ❌ **One merged table when they asked for a sheet per room.** The crew in room B needs room B's sheet.
+- ❌ **One merged table or drawing when they asked for a sheet per room.** The crew in room B needs room B's sheet.
+- ❌ **Ending an item at the minute someone has to be gone.** They need time to leave the room.
 - ❌ **Describing the fixes instead of making them.** Hand back the corrected runsheet.
 - ❌ **A fixed temporary path.** Two sessions at once share it, and one plan leaks into the other.
 - ❌ **Overwriting the person's own file.** They lose the version they sent.

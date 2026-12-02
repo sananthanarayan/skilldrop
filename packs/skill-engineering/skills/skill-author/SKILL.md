@@ -13,8 +13,22 @@ and decide everything else yourself. Once it's written, `skill-review` audits it
 
 ## How to respond
 
+**Fit the skill to the person and the request.** These rules come before the steps.
+
+- **Size.** If they ask for something short or simple, or say they are not a developer, write
+  one small `SKILL.md` in plain words, with a short reply. Evals, scripts, reference files and
+  the non-interactive rule are for a skill a team will share, or a request that asks for them.
+- **Files exist.** Write every file to disk, in the place they named or else the working
+  directory, and give the real paths. A file described but never written is not delivered.
+- **The install step works when pasted.** One command with full paths, runnable from any
+  folder. Check the source path exists before giving it.
+- **Their rules, not yours.** Where their material has two rules that conflict, or leaves a
+  case undecided, the skill tells the agent to flag that case to the user, never to assume a
+  default. Say so in one line of the reply.
+
 1. **Interview once, in one message.** Take what the user already said and ask only for the
-   gaps. Suggest defaults so they can answer "go".
+   gaps; if the task and its output are clear, don't ask, write it. Suggest defaults so they
+   can answer "go".
 
    > 1. **The deliverable:** what file or output does the skill produce, and what makes one good?
    > 2. **The triggers:** three to five things you'd actually type to ask for it.
@@ -29,7 +43,7 @@ and decide everything else yourself. Once it's written, `skill-review` audits it
 
 2. **Check that it should be a skill.** A skill is a repeatable task with one artifact that
    the agent loads on demand. An always-on rule for the whole repo ("use pnpm", "never edit
-   generated files") belongs in AGENTS.md, so point the user to `agents-md-generator`. A
+   generated files") belongs in AGENTS.md, so tell the user to put it there. A
    one-off task needs a prompt, not a skill. Say which, and stop if it isn't a skill.
 
 3. **Name it.** Kebab-case, artifact first, at most 64 characters, identical to the folder
@@ -80,7 +94,7 @@ python3 scripts/<script>.py <args>
    Run the script on a real input and on a bad one before shipping it. Any example output in
    the skill must be pasted from a real run.
 
-9. **Write the evals.** `evals/evals.json` holds one or two realistic prompts with concrete
+9. **Write the evals for a shared skill.** `evals/evals.json` holds one or two realistic prompts with concrete
    details and placeholder names (Acme, Northwind), each with five to eight assertions taken
    from the quality bar. A skill that handles facts gets a "does not invent X" assertion.
    `evals/eval_queries.json` holds at least four should-trigger phrasings and three or four
@@ -88,10 +102,11 @@ python3 scripts/<script>.py <args>
    Shapes are in [`templates/evals.json`](templates/evals.json) and
    [`templates/eval_queries.json`](templates/eval_queries.json).
 
-10. **Hand over the folder and the install line.** Show the file tree, then every file in full,
-    then where to put it for each of the user's tools (the table in [`reference.md`](reference.md)).
-    Close with the check: run `skill-review` on the folder, or its lint script, then one eval
-    prompt in a fresh session.
+10. **Hand over the folder and the install line.** Give the file tree with the paths written,
+    then the install command for each of the user's tools (the table in
+    [`reference.md`](reference.md)). With no way to write files, show every file in full
+    instead. Close with one check the person can do: try the skill on a real request in a
+    fresh session.
 
 **Non-interactive runs** (subagent, CI, headless): with no deliverable named, emit
 `BLOCKED: need the skill's deliverable (what file or output it produces)` and write nothing.
@@ -111,7 +126,8 @@ derived from the task wording, no siblings checked, every tool targeted.
 - **Name equals folder name**, kebab-case, at most 64 characters.
 - **Every near-miss sibling the user named appears twice:** in a When NOT line and in a should-not-trigger query.
 - **Steps decide.** No "consider", "you might", or "depending on preference"; at most two clarifying questions.
-- **A quality bar and anti-patterns are present**, and the evals' assertions restate the quality bar as checkable claims.
+- **The files named in the reply exist at the paths given**, and the install command runs as pasted.
+- **A quality bar and anti-patterns are present**, and where evals are written their assertions restate the quality bar as checkable claims.
 - **Portable:** every script appears in both the `${CLAUDE_SKILL_DIR}` form and the plain relative form; no absolute paths; no tool-only syntax without saying what other tools do.
 - **Nothing is invented.** Install paths come from the reference table, and example outputs come from real runs.
 
@@ -126,7 +142,7 @@ derived from the task wording, no siblings checked, every tool targeted.
 - ❌ Adding a skill to the skilldrop catalogue itself, with its manifest, pack and `validate.py` rules: follow that repo's `AGENTS.md` and run `python3 validate.py`
 - ❌ Auditing a skill that already exists: use `skill-review`
 - ❌ Adding evals to an existing skill without changing it: use `eval-harness-generator`
-- ❌ Repo-wide always-on rules for agents (commands, conventions, forbidden actions): use `agents-md-generator`
+- ❌ Repo-wide always-on rules for agents (commands, conventions, forbidden actions): those belong in the repo's `AGENTS.md`, not in a skill
 
 ## Anti-patterns to avoid
 

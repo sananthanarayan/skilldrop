@@ -10,7 +10,7 @@ kind: how-to
 
 Turn raw notes, a spec, a thread or a messy procedure into a guide someone else can follow — a setup guide, a how-to, an onboarding walkthrough, or a reference for developers — in the length and voice its reader needs. Holds only what the notes say, marks anything inferred where it appears, orders steps so nothing is used before it is set up, and keeps open questions out of the guide so it can be sent as it stands.
 
-**Reach for it when** the user wants setup or getting-started instructions, a walkthrough of how something works, or reference docs for an API or event schema — and it is NOT an SRE operational runbook (use runbook-generator) or a design proposal for review (use design-doc).
+**Reach for it when** the user wants setup or getting-started instructions, a walkthrough of how something works, or reference docs for an API or event schema — and it is NOT an SRE operational runbook or a design proposal for review (use design-doc).
 
 ## Install it
 
@@ -52,13 +52,13 @@ A good result:
 
 ## Use something else when
 
-- SRE operational runbook — incidents, on-call escalation, deploy/rollback, SLOs → `runbook-generator`.
+- SRE operational runbook — incidents, on-call escalation, deploy/rollback, SLOs: that's a runbook, not a guide.
 - Proposing a design for review/approval — options, trade-offs, risks, rollout → `design-doc`.
 - Compressing a long doc into a summary for executives: that's a summary, not a guide.
-- Raw unstructured mess that isn't ready to shape (a transcript, a Slack thread) → run `brief-intake` first, then come back.
+- Raw unstructured mess that isn't ready to shape (a transcript, a Slack thread) → collect the facts into a brief first, then come back.
 
 ## Next
 
 - [SKILL.md](../../../packs/stakeholder-comms/skills/guide-builder/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/guide-builder/)
-- Related: [brief-intake](use-brief-intake.md), [design-doc](use-design-doc.md), [runbook-generator](use-runbook-generator.md)
+- Related: [design-doc](use-design-doc.md)

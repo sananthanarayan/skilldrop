@@ -50,13 +50,10 @@ A session takes about 30–60 minutes.
    You get: A structured log of decisions, action items, owners and due dates you can paste into a doc or tracker.
 2. **`guide-builder`**: Hand it the decisions and any procedure that came out of the meeting, and say who will follow it.
    You get: A guide in the length and voice its reader needs, with steps in an order that works and nothing invented.
-3. **`doc-critique`**: Run it on the guide before it goes out.
-   You get: A verdict and severity-tagged findings, each with a suggested fix.
-   **You decide:** Ship, ship with the listed changes, or rewrite.
-4. **`output-hygiene`**: Run it on the final version.
+3. **`output-hygiene`**: Read the guide through before it goes out, or ask your agent to review it, and settle the changes. Then run this on the final version.
    You get: The text with machine artifacts stripped and any prose tells quoted with rewrites.
 
-You end with: A decision log with owners and dates, and a reviewed guide ready to send.
+You end with: A decision log with owners and dates, and a guide that has been read through and cleaned, ready to send.
 
 ## Next
 

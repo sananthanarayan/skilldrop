@@ -5,7 +5,7 @@ description: Generate per-stakeholder interview kits for feature discovery — �
 
 # requirements-interview
 
-Builds the elicitation kit for the conversations *before* the PRD — so the answers come back in a shape `brief-intake` and `prd-draft` can consume, instead of as ten pages of agreement with the roadmap. The discipline: every question names the decision it informs, problems are asked about instead of solutions, and every script tries at least once to kill the feature.
+Builds the elicitation kit for the conversations *before* the PRD — so the answers come back in a shape a brief and the PRD can use, instead of as ten pages of agreement with the roadmap. The discipline: every question names the decision it informs, problems are asked about instead of solutions, and every script tries at least once to kill the feature.
 
 ## How to respond
 
@@ -17,11 +17,11 @@ Builds the elicitation kit for the conversations *before* the PRD — so the ans
 
 4. **Include at least one disconfirming question per script** — the question whose answer could kill or shrink the feature: ✅ *"If this never gets built, what would you do instead — and how bad is that, honestly?"* / *"Who would be annoyed if we built this?"*. A kit with no kill-question is a confirmation ritual with a calendar invite.
 
-5. **Add the workflow-walkthrough opener for end users.** First substantive question is always a concrete recent episode ("the last time", "yesterday's"), not a generality ("typically", "usually") — generalities retrieve self-image; episodes retrieve facts. Instruct the interviewer to capture **verbatim quotes** — they become the evidence tags in `prd-draft`.
+5. **Add the workflow-walkthrough opener for end users.** First substantive question is always a concrete recent episode ("the last time", "yesterday's"), not a generality ("typically", "usually") — generalities retrieve self-image; episodes retrieve facts. Instruct the interviewer to capture **verbatim quotes** — they become the evidence tags in the PRD.
 
 6. **Build the assumptions-to-validate ledger.** Every assumption the feature idea rests on, each mapped to: which stakeholder's which question validates it, and **what answer falsifies it**. An assumption no question can falsify gets flagged — it needs data or a prototype, not an interview.
 
-7. **Emit with [`templates/interview-kit.md`](templates/interview-kit.md)**: one kit per stakeholder (30-minute shape: opener episode → ranked questions → kill-question → "who else should I talk to"), the assumptions ledger, and the synthesis instruction — notes go to `brief-intake` (one brief per interview, then merge) and decisions surface via `decision-log`.
+7. **Emit with [`templates/interview-kit.md`](templates/interview-kit.md)**: one kit per stakeholder (30-minute shape: opener episode → ranked questions → kill-question → "who else should I talk to"), the assumptions ledger, and the synthesis instruction — each interview's notes become a brief (one brief per interview, then merge) and decisions surface via `decision-log`.
 
 ## Useful references in this skill
 
@@ -46,8 +46,8 @@ Builds the elicitation kit for the conversations *before* the PRD — so the ans
 ## When NOT to use this skill
 
 - ❌ The answers already exist in tickets, analytics, or support logs — mine those first; interviews are for what data can't say
-- ❌ Synthesizing notes after the interviews — that's `brief-intake` + `decision-log`
-- ❌ Writing the requirements themselves — `prd-draft`, after the interviews
+- ❌ Synthesizing notes after the interviews — that's a brief per interview, then `decision-log`
+- ❌ Writing the requirements themselves — that's the PRD, after the interviews
 - ❌ Usability testing of an existing design — different method; this is problem discovery
 
 ## Anti-patterns to avoid

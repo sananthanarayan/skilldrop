@@ -63,10 +63,10 @@ A good result:
 ## Use something else when
 
 - Schema changes, backfills, datastore or provider swaps, dual-writes: `migration-plan`
-- "Are we ready to launch?" go/no-go: `launch-readiness`
+- "Are we ready to launch?" go/no-go: that's a readiness check, not a ramp
 - SLOs, alerts and dashboards for the service: `observability-plan`
 - Defining what success means for the feature: `success-metrics`
-- The on-call procedure for the service as a whole: `runbook-generator`
+- The on-call procedure for the service as a whole: that's a runbook, not a rollout plan
 - A change with no flag, canary or staged deploy: there is nothing to ramp; plan the gate first
 
 ## Where a loop runs it
@@ -77,4 +77,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/rollout-plan/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/rollout-plan/)
-- Related: [migration-plan](use-migration-plan.md), [launch-readiness](use-launch-readiness.md), [observability-plan](use-observability-plan.md), [success-metrics](use-success-metrics.md), [runbook-generator](use-runbook-generator.md)
+- Related: [migration-plan](use-migration-plan.md), [observability-plan](use-observability-plan.md), [success-metrics](use-success-metrics.md)

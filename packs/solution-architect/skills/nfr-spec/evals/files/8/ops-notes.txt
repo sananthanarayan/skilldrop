@@ -1,0 +1,11 @@
+Notes from walk-round with gate ops, 17 Nov (Ingrid + Stian from IT)
+
+- Gate hours: 06:00-22:00 Monday to Saturday. Closed Sundays and public holidays. IT does patching Sunday mornings.
+- Worst day this year: 12 March 2026, fibre to the data centre was cut by roadworks. Gate was shut just under 3 hours, queue went back to the roundabout, police called. Stian: "whatever we buy, the gate has to keep opening for trucks that already have a booking even if the link is down."
+- Drivers: gate clerks reckon about 40% are from Poland, Lithuania and Romania. Many read neither Norwegian nor English comfortably. Today the clerks point at a laminated sheet.
+- Phones: drivers mostly on Android, some of them old. Mobile coverage in the queue lane is patchy (the container stacks block it).
+- Clerks work in a booth with sun glare on the screens in the afternoon, gloves on in winter.
+- Plate camera misreads maybe 1 in 30 plates when it snows (clerk's estimate, not measured).
+- TOS is on-prem, vendor is Kaimar, it has a maintenance window Wednesdays 01:00-03:00.
+- Stian asked who gets paged at 06:00 when it doesn't work. Nobody knew. Port IT is office hours only.
+- Dispatchers at the big hauliers upload bookings as a spreadsheet today, 200-300 rows at a time, Monday mornings mostly.

@@ -42,9 +42,9 @@ After a short interview, the structured requirement:
 
 > "Authenticated users can export all data associated with their account as a CSV file. Export must complete within 60 seconds for accounts with fewer than 100,000 rows. Files are available for 24 hours after generation. No PII from other accounts may appear in the file."
 
-### `prd-draft`
+### The PRD
 
-The PM runs `prd-draft` with the requirement. The PRD draft includes:
+The PM asks the agent to draft the PRD from the requirement. The PRD draft includes:
 
 - User story: "As an account owner, I can download my data as CSV so that I can use it in my own reporting tools."
 - Acceptance criteria: users can trigger export, receive a download link, and the file contains only their data.
@@ -71,9 +71,9 @@ The PM tightens the criteria: the export query is scoped to `WHERE account_id = 
 
 ## Decide how to build it: skills in order, then `council-review`'s panel
 
-### `architecture-diagrams`
+### The architecture
 
-The engineer runs `architecture-diagrams` with the ratified requirement. The skill proposes the export pipeline:
+The engineer asks the agent for the architecture, with a diagram, from the ratified requirement. The agent proposes the export pipeline:
 
 1. User triggers export via API endpoint
 2. Job is enqueued in a background job queue (async, not synchronous — avoids 60s HTTP timeout risk)
@@ -167,13 +167,13 @@ The engineer merges, and the `release` loop takes the change from there.
 
 ---
 
-## Ship it: the `release` loop (G3: launch-readiness, then G3.1: a human go/no-go)
+## Ship it: the `release` loop (G3: a readiness check, then G3.1: a human go/no-go)
 
 ### `migration-plan`
 
 `migration-plan` stages the rollout behind a feature flag: internal accounts first, then the three enterprise customers who asked, then everyone. The rollback for every phase is the same: turn the flag off. Exports are read-only, so there is no point of no return.
 
-### `launch-readiness`
+### The readiness check
 
 ```
 G3 REVISE
@@ -221,7 +221,9 @@ On day 18, a silent failure pattern emerges: export jobs for accounts with files
 
 The on-call engineer triages the issue, with `incident-comms` drafting the customer note: the CSV writer does not handle binary columns — it attempts to encode BLOBs as UTF-8 and silently fails. Affected accounts have files attached. The fix: skip binary columns with a warning in the CSV header.
 
-### `postmortem-generator`
+### The postmortem
+
+The on-call engineer asks the agent for the postmortem from the incident notes, ending in a runbook delta:
 
 ```
 Postmortem filed. Runbook delta:
@@ -233,7 +235,7 @@ Postmortem filed. Runbook delta:
   as a risk surface
 ```
 
-The on-call engineer feeds the delta to `runbook-generator`, and adds the per-job alert with `observability-plan`. The updated runbook and a new threat model entry (binary column handling) are committed, and the engineer closes the incident.
+The on-call engineer has the agent apply the delta to the runbook, and adds the per-job alert with `observability-plan`. The updated runbook and a new threat model entry (binary column handling) are committed, and the engineer closes the incident.
 
 ---
 

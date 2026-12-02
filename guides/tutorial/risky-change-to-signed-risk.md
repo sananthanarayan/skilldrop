@@ -21,7 +21,7 @@ legal or audit advice, and every document it writes says so.
 npx skilldrop-cli install --loop comply
 ```
 
-This installs the loop with `risk-register`, `dpia`, `soc2-evidence-map` and `doc-critique`.
+This installs the loop with `risk-register`, `dpia` and `soc2-evidence-map`.
 
 ## Describe the change and the controls you have
 

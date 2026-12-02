@@ -47,13 +47,14 @@ If another skill answers instead, ask for this one by name: "use event-contract-
 A good result:
 
 - **Every event name is a past-tense fact** in the producer's domain, one type per schema.
-- **Every message has the full envelope, required**, with a stable event id for deduplication.
+- **In a new contract every message has the full envelope, required**, with a stable event id for deduplication; for an interface already built, what is missing is a recommended addition.
+- **Stated decisions are followed, and the file is where the person's files are**, in their format.
 - **Every channel names its key, the order it gives and the order it doesn't.** No global order.
 - **Each consumer's idempotency is stated**: dedupe on id, revision check, or a natural key.
 - **Every field has a consumer**; personal data that stays is marked; nothing "just in case".
 - **Breaking changes go through a new field or version** with a deprecation date that came from the input or is listed as open.
 - **Retention, replay and dead-letter are stated per channel**, with the DLQ owner named or open.
-- **The check result is reported only if it ran**, and the document has no FAIL.
+- **The check result is reported only if it ran**, and a new contract has no FAIL.
 - **Nothing invented**: no team names, dates, volumes or retention the input didn't give, except as `[assumption]`.
 - **Every question asked is answered in its own line first,** before the contract.
 - **The user's draft stays theirs:** each change to their names, fields or shapes is listed with the rule it fixes, and nothing else is changed.
@@ -65,7 +66,7 @@ A good result:
 
 ## Use something else when
 
-- A request/response HTTP API — `api-contract-draft`
+- A request/response HTTP API — that's an API contract, not an event contract
 - A table, dataset or analytics stream's schema, freshness and quality SLAs — `data-contract`
 - Deciding whether the system should be event-driven at all, or its components — `design-doc`
 
@@ -73,4 +74,4 @@ A good result:
 
 - [SKILL.md](../../../packs/solution-architect/skills/event-contract-draft/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/event-contract-draft/)
-- Related: [api-contract-draft](use-api-contract-draft.md), [data-contract](use-data-contract.md), [design-doc](use-design-doc.md)
+- Related: [data-contract](use-data-contract.md), [design-doc](use-design-doc.md)

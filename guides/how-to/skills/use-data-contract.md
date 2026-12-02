@@ -52,7 +52,7 @@ A good result:
 
 ## Use something else when
 
-- A synchronous REST/RPC API or webhook — that's `api-contract-draft`
+- A synchronous REST/RPC API or webhook — that's an API contract, not a data contract
 - The physical schema migration (expand/backfill/contract) — that's `migration-plan`
 - System-wide NFRs for a service — that's `nfr-spec`; this is one data asset's guarantee
 - A private dataset with exactly one consumer inside the same team — a comment in the code may suffice
@@ -61,4 +61,4 @@ A good result:
 
 - [SKILL.md](../../../packs/solution-architect/skills/data-contract/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/data-contract/)
-- Related: [api-contract-draft](use-api-contract-draft.md), [migration-plan](use-migration-plan.md), [nfr-spec](use-nfr-spec.md)
+- Related: [migration-plan](use-migration-plan.md), [nfr-spec](use-nfr-spec.md)

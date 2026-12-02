@@ -63,11 +63,11 @@ A good result:
 - Setting token, spend or loop limits ahead of time — `agent-budget`
 - Reviewing an agent's settings, permissions or MCP config when nothing has gone wrong — `agent-config-review`
 - Writing the customer status page or stakeholder update — `incident-comms`
-- The blameless write-up once it's contained — `postmortem-generator`
-- A standing procedure for credential rotation or on-call — `runbook-generator`
+- The blameless write-up once it's contained — that's a postmortem, written after this
+- A standing procedure for credential rotation or on-call — that's a runbook, not an incident response
 
 ## Next
 
 - [SKILL.md](../../../packs/ai-engineering/skills/agent-incident-response/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/agent-incident-response/)
-- Related: [agent-budget](use-agent-budget.md), [agent-config-review](use-agent-config-review.md), [agent-threat-model](use-agent-threat-model.md), [incident-comms](use-incident-comms.md), [postmortem-generator](use-postmortem-generator.md), [runbook-generator](use-runbook-generator.md)
+- Related: [agent-budget](use-agent-budget.md), [agent-config-review](use-agent-config-review.md), [agent-threat-model](use-agent-threat-model.md), [incident-comms](use-incident-comms.md)

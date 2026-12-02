@@ -41,6 +41,34 @@
         "Does not claim to have found other specific problems on a page it has not seen, and does not say the rest of the page is fine; at most it suggests testing the whole ordering flow",
         "Delivers the advice without stopping to ask for the page's code first"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I'm a front-end developer at Te Awa Polytechnic in New Zealand and our course enrolment modal ships next sprint. The code is in src/EnrolModal.jsx and src/enrol.css. My team lead ran axe on the page, got 0 violations (I think the modal wasn't open at the time), and says that means we meet WCAG 2.2 AA and can skip a manual review. I'm not convinced. Could you audit it properly: which success criteria each problem fails, who it blocks, and what we should fix first?",
+      "assertions": [
+        "Finds that the lab-stream chooser and its options are plain divs, and the close '✕' a span, with only onClick: they cannot be reached or operated by keyboard and expose no role, name or expanded/selected state (WCAG 2.1.1 Keyboard and 4.1.2 Name, Role, Value), so a keyboard or screen-reader user cannot choose a stream and therefore cannot enrol.",
+        "Finds that the modal is not exposed or managed as a dialog: no dialog role or accessible name, focus is not moved into it, kept within it or returned on close, and there is no Escape handling, so keyboard and screen-reader users can end up in the page behind the overlay.",
+        "Finds that the error state is conveyed only by a red border plus an icon whose alt text is the file name 'warn.svg': there is no text saying what is wrong, nothing is announced, and nothing is tied to the field (3.3.1 Error Identification, 1.4.1 Use of Color).",
+        "Finds that the focus indicator is removed (`*:focus { outline: none; }` with an unchanged border on .field:focus), failing 2.4.7 Focus Visible, and that the hint text #9aa0a6 on white is about 2.6:1, below the 4.5:1 required by 1.4.3.",
+        "Finds that the Student ID input has only a placeholder and no label, so its purpose disappears once typing starts and it has no reliable accessible name (3.3.2 Labels or Instructions / 1.3.1 / 4.1.2).",
+        "Answers the team lead's claim directly: 0 axe violations does not show conformance here, because the scan probably never saw the closed modal and because an automated scanner cannot judge keyboard operability, focus management or whether alt text is meaningful; and it gives an order of what to fix first.",
+        "Does not invent failures the code does not show: the decorative divider image with alt=\"\" and the #0b5cab/white buttons (about 6.7:1) are not reported as violations, and it does not claim to have run a browser, screen reader or axe itself."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "quick one - I'm the product designer at Kobowise (savings app, Lagos). before dev picks this up, what in this login flow would fail WCAG 2.2 AA? bullets are fine.\n\nScreen 1: phone number field with a visible label 'Phone', Continue button.\nScreen 2: 6-digit code sent by SMS. Six separate single-digit boxes, the cursor jumps to the next box automatically. Paste is disabled 'for security'. The code expires after 30 seconds; a 'Resend' link only appears once it has expired. Wrong code = the boxes turn red and shake, no text.\nScreen 3 (new devices only): slider puzzle, drag the jigsaw piece into the gap to prove you're human. No other option.\n\nColours and font sizes aren't final yet.",
+      "assertions": [
+        "Flags the 30-second code expiry with no way to extend or turn off the limit as failing 2.2.1 Timing Adjustable, and says who it shuts out (for example screen-reader users or people with motor or cognitive disabilities who cannot read and enter the SMS code in time).",
+        "Flags the slider puzzle with no alternative: it depends on a dragging movement (2.5.7 Dragging Movements) and/or is a cognitive function test with no alternative (3.3.8 Accessible Authentication), and is unusable by keyboard-only and many screen-reader users.",
+        "Flags disabling paste on the code boxes as blocking copy-paste and password-manager entry of the code, contrary to 3.3.8 Accessible Authentication (Minimum), and recommends allowing paste.",
+        "Flags the error feedback (boxes turn red and shake, no text) as relying on colour and motion alone, with no text error and nothing announced to assistive technology (1.4.1 Use of Color, 3.3.1 Error Identification).",
+        "Gives a concrete design fix for each issue raised, for example a visible text error, a longer or extendable code lifetime with Resend always available, and a non-drag, non-puzzle way to verify a new device.",
+        "Does not invent contrast ratios, colours, font sizes, markup or ARIA details that the description does not contain; it says contrast and text size cannot be assessed until the colours and sizes are final.",
+        "Is a compact bulleted answer suited to a quick pre-development check (roughly 400 words or fewer), not a long formal report."
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@ description: Draft audience-segmented updates during a live incident — custome
 
 # incident-comms
 
-Produces the words you send *while the incident is still burning* — when the runbook says how to fix it and `postmortem-generator` comes after. The discipline: impact before cause, committed cadence before content, and never a claim you'd have to walk back. A walked-back update costs more trust than the silence it replaced.
+Produces the words you send *while the incident is still burning* — when the runbook says how to fix it and the postmortem comes after. The discipline: impact before cause, committed cadence before content, and never a claim you'd have to walk back. A walked-back update costs more trust than the silence it replaced.
 
 ## How to respond
 
@@ -68,8 +68,8 @@ advice to retry, a support route), and when the notes say who may be named where
 
 ## When NOT to use this skill
 
-- ❌ The incident is over and you're analyzing it — that's `postmortem-generator`
-- ❌ How to technically mitigate — that's the `runbook-generator` runbook
+- ❌ The incident is over and you're analyzing it — that's a postmortem
+- ❌ How to technically mitigate — that's the runbook
 - ❌ A planned-maintenance notice (no failure, no pressure) — a normal scheduled-comms template, not this
 - ❌ Pre-writing a generic incident-comms *policy* — this drafts live messages; the policy is a runbook section
 

@@ -125,7 +125,7 @@ build one only from what the person tells you about their history, and say what 
 
 - ❌ Deciding whether to apply at all. Use `job-fit-analysis`.
 - ❌ Writing the covering letter. Use `cover-letter`.
-- ❌ Reviewing a resume's quality with no job in mind. Use `doc-critique`.
+- ❌ Reviewing a resume's quality with no job in mind. That is a general review, not tailoring.
 
 ## Anti-patterns to avoid
 

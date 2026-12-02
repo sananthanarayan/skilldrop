@@ -17,11 +17,22 @@ question scripts for stakeholder interviews.
 
 ## How to respond
 
+**The request's length, shape and reader win.** If the person asks for half a page, two pages
+or a few bullets, or the plan is for a family or another non-specialist reader, write exactly
+that, in their words: no research jargon, no tables they didn't ask for. Count the words
+before you hand it over (a page is about 450) and cut until it fits. Inside a short limit,
+keep the decision, the questions that would change it, how to answer each, who does what by
+when, and when to stop; source criteria and search strings are the first things to drop. Use
+only the dates, money and hours the request gives: tie the stopping rule to the person's own
+deadline and budget, and don't invent an hour budget or a threshold figure. The sub-questions
+must cover what the decision really turns on, including the practical ones: cost and how it
+is paid for, who has the authority to decide, legal or consent limits, and timing.
+
 1. **Ask about the decision first, in one message.** Ask: *"What decision will this research
    inform, who makes it, and by when?"* Add one more question only if needed: what the user
-   already believes the answer is. That's at most two questions. Research without a decision
-   is the main failure this skill prevents, so don't skip this step even if the topic is
-   clear. ✅ *"Whether to move support to a four-day week from January; the COO decides on
+   already believes the answer is. That's at most two questions. If the request already
+   states or clearly implies the decision, don't ask: say it back in one line and write the
+   plan. ✅ *"Whether to move support to a four-day week from January; the COO decides on
    1 Nov."* ❌ *"Understand four-day weeks."*
 
 2. **Write the precise question.** One sentence that names the population, the thing being
@@ -68,13 +79,15 @@ question scripts for stakeholder interviews.
    List the risks to the plan (no access to data, biased sources, too few interviewees) with
    a fallback for each.
 
-10. **Write it up with [`templates/research-plan.md`](templates/research-plan.md).** Keep it
-    to two pages. A plan longer than that tends to get made instead of the research.
+10. **Write it up.** For a formal plan, follow
+    [`templates/research-plan.md`](templates/research-plan.md) and keep it to two pages, or
+    to the request's limit if that is shorter. A plan longer than that tends to get made
+    instead of the research.
 
 **Non-interactive runs** (subagent, CI, headless): if the decision can't be inferred from the
 input, emit `BLOCKED: need the decision this research informs, who makes it, and by when`.
-If it can be inferred, state it as `[assumption] Decision: …` at the top. Missing deadlines and
-budgets become tagged assumptions (default: two weeks, 15 hours).
+If it can be inferred, state it in one plain line at the top ("Assuming the decision is …").
+A missing deadline or budget is one line in the reply for the person to set, not a default.
 
 ## Useful references in this skill
 
@@ -88,8 +101,8 @@ budgets become tagged assumptions (default: two weeks, 15 hours).
 - **The question is precise:** population, intervention or topic, comparison, timeframe.
 - **Each sub-question has a "would change the decision" finding,** written before research starts, with a threshold where one makes sense.
 - **Each sub-question has a method, a scope, an owner and a time,** and the method is the cheapest one that can answer it.
-- **Inclusion and exclusion criteria are explicit** for desk research: dates, geography, population, source type.
-- **Search strings are ready to paste,** with synonyms and where to run them.
+- **The plan fits the length, shape and reader the request named.** That comes before every line below.
+- **In a full plan with desk research, inclusion and exclusion criteria are explicit** (dates, geography, population, source type) **and search strings are ready to paste,** with synonyms and where to run them.
 - **There is a stopping rule** with both a sufficiency test and a budget cap.
 - **Nothing in the plan states findings.** It doesn't present a guess at the answer as known.
 
@@ -106,7 +119,7 @@ budgets become tagged assumptions (default: two weeks, 15 hours).
 - ❌ Ranking rival explanations for something that already happened — `hypothesis-comparison`
 - ❌ Writing the interview scripts for stakeholders — `requirements-interview`
 - ❌ A strategy framework such as SWOT or Five Forces on a market — that's analysis, not a research plan
-- ❌ Turning a messy thread into a brief for another skill — `brief-intake`
+- ❌ Turning a messy thread into a brief — that's structuring what was said, not a research plan
 
 ## Anti-patterns to avoid
 

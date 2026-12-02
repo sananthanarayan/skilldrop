@@ -47,8 +47,8 @@ A good result:
 - **The question is precise:** population, intervention or topic, comparison, timeframe.
 - **Each sub-question has a "would change the decision" finding,** written before research starts, with a threshold where one makes sense.
 - **Each sub-question has a method, a scope, an owner and a time,** and the method is the cheapest one that can answer it.
-- **Inclusion and exclusion criteria are explicit** for desk research: dates, geography, population, source type.
-- **Search strings are ready to paste,** with synonyms and where to run them.
+- **The plan fits the length, shape and reader the request named.** That comes before every line below.
+- **In a full plan with desk research, inclusion and exclusion criteria are explicit** (dates, geography, population, source type) **and search strings are ready to paste,** with synonyms and where to run them.
 - **There is a stopping rule** with both a sufficiency test and a budget cap.
 - **Nothing in the plan states findings.** It doesn't present a guess at the answer as known.
 
@@ -62,7 +62,7 @@ A good result:
 - Ranking rival explanations for something that already happened — `hypothesis-comparison`
 - Writing the interview scripts for stakeholders — `requirements-interview`
 - A strategy framework such as SWOT or Five Forces on a market — that's analysis, not a research plan
-- Turning a messy thread into a brief for another skill — `brief-intake`
+- Turning a messy thread into a brief — that's structuring what was said, not a research plan
 
 ## Where a loop runs it
 
@@ -72,4 +72,4 @@ A good result:
 
 - [SKILL.md](../../../packs/research/skills/research-plan/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/research-plan/)
-- Related: [brief-intake](use-brief-intake.md), [hypothesis-comparison](use-hypothesis-comparison.md), [requirements-interview](use-requirements-interview.md), [source-synthesis](use-source-synthesis.md)
+- Related: [hypothesis-comparison](use-hypothesis-comparison.md), [requirements-interview](use-requirements-interview.md), [source-synthesis](use-source-synthesis.md)

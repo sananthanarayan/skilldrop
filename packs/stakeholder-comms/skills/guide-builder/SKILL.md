@@ -1,6 +1,6 @@
 ---
 name: guide-builder
-description: Turn raw notes, a spec, a thread or a messy procedure into a guide someone else can follow — a setup guide, a how-to, an onboarding walkthrough, or a reference for developers — in the length and voice its reader needs. Holds only what the notes say, marks anything inferred where it appears, orders steps so nothing is used before it is set up, and keeps open questions out of the guide so it can be sent as it stands. Use when the user wants setup or getting-started instructions, a walkthrough of how something works, or reference docs for an API or event schema — and it is NOT an SRE operational runbook (use runbook-generator) or a design proposal for review (use design-doc).
+description: Turn raw notes, a spec, a thread or a messy procedure into a guide someone else can follow — a setup guide, a how-to, an onboarding walkthrough, or a reference for developers — in the length and voice its reader needs. Holds only what the notes say, marks anything inferred where it appears, orders steps so nothing is used before it is set up, and keeps open questions out of the guide so it can be sent as it stands. Use when the user wants setup or getting-started instructions, a walkthrough of how something works, or reference docs for an API or event schema — and it is NOT an SRE operational runbook or a design proposal for review (use design-doc).
 ---
 
 # guide-builder
@@ -72,10 +72,10 @@ only when they ask for the full document or set no length.
 
 ## When NOT to use this skill
 
-- ❌ SRE operational runbook — incidents, on-call escalation, deploy/rollback, SLOs → `runbook-generator`.
+- ❌ SRE operational runbook — incidents, on-call escalation, deploy/rollback, SLOs: that's a runbook, not a guide.
 - ❌ Proposing a design for review/approval — options, trade-offs, risks, rollout → `design-doc`.
 - ❌ Compressing a long doc into a summary for executives: that's a summary, not a guide.
-- ❌ Raw unstructured mess that isn't ready to shape (a transcript, a Slack thread) → run `brief-intake` first, then come back.
+- ❌ Raw unstructured mess that isn't ready to shape (a transcript, a Slack thread) → collect the facts into a brief first, then come back.
 
 ## Anti-patterns to avoid
 

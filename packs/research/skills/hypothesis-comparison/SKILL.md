@@ -125,8 +125,8 @@ generated per step 2 and tagged `[assumption]`. If the user supplied no evidence
 - ❌ Market or competitive position, SWOT, Five Forces — a strategy framework, not a test of explanations
 - ❌ Planning what evidence to collect before you have any — `research-plan`
 - ❌ Summarising what a set of sources says — `source-synthesis`
-- ❌ Reviewing someone's written argument for weak spots — `doc-critique`
-- ❌ Writing up an incident's timeline and causes once they're known — `postmortem-generator`
+- ❌ Reviewing someone's written argument for weak spots — that's a document review, not a test of explanations
+- ❌ Writing up an incident's timeline and causes once they're known — that's a postmortem, not a test of explanations
 
 ## Anti-patterns to avoid
 

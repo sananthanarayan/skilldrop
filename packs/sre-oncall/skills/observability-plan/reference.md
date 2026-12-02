@@ -46,7 +46,7 @@ Require both the long and short window to breach before firing — the short win
 ## Alert-quality rules
 
 1. **Every page is actionable now** — there is a thing a human does on receipt. If not, it's a ticket.
-2. **Every page maps to a runbook entry** (→ `runbook-generator`). No runbook = not ready to page.
+2. **Every page maps to a runbook entry.** No runbook = not ready to page.
 3. **Page on symptoms** (SLO burn, user-facing errors), not causes (a pod restarted). Causes are diagnostic context.
 4. **Deduplicate and group** — one incident, one page, not 200 per-host alerts.
 5. **Tier severity:** page (wake someone) / ticket (next business day) / log (queryable, no notification). Most "alerts" should be tickets or logs.

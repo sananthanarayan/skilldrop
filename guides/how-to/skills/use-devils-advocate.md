@@ -58,11 +58,11 @@ A good result:
 - For greenfield prototype or spike code that's about to be thrown away.
 - For one-line or trivial changes.
 - As a substitute for human code review — it's a pre-pass.
-- For *evaluating the choice of approach* before code exists. That's a design conversation: `design-doc`, then `doc-critique`.
+- For *evaluating the choice of approach* before code exists. That's a design conversation: `design-doc`, then a review of that document.
 - For code in a language you can't reason about line by line. Refuse rather than fabricate findings.
 
 ## Next
 
 - [SKILL.md](../../../packs/dev-team/skills/devils-advocate/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/devils-advocate/)
-- Related: [design-doc](use-design-doc.md), [doc-critique](use-doc-critique.md)
+- Related: [design-doc](use-design-doc.md)

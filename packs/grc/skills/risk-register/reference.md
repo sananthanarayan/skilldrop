@@ -20,6 +20,8 @@ it exists; a register that uses a different scale from the risk committee gets r
 **Bands** (score = likelihood × impact): low 1–4, medium 5–9, high 10–16, critical 20–25.
 The script bands other scales by share of the maximum score: up to 16% low, up to 36%
 medium, up to 64% high, above that critical. On 5×5 that gives exactly the bands above.
+When the organisation has its own cut-offs, pass them with `--bands` (for example `--bands 5,12,19`
+for low 1–5, medium 6–12, high 13–19, critical 20–25; two numbers give three bands).
 
 A common use of the bands, to adapt to the organisation's appetite:
 

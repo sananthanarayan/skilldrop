@@ -222,5 +222,42 @@ class CheckRegisterCliTests(unittest.TestCase):
         self.assertIn("line 3 [R1]: title is empty", out)
 
 
+class OwnBandsTests(unittest.TestCase):
+    """--bands: the organisation's own cut-offs replace the default share-of-maximum bands."""
+
+    def test_four_bands_from_three_cut_offs(self):
+        got = [m.band_for(s, 5, [5, 12, 19]) for s in (5, 6, 12, 15, 19, 20)]
+        self.assertEqual(got, ["low", "medium", "medium", "high", "high", "critical"])
+        self.assertEqual(m.band_ranges(5, [5, 12, 19]), {"low": (1, 5), "medium": (6, 12),
+                                                         "high": (15, 16), "critical": (20, 25)})
+
+    def test_report_bands_scores_by_the_cut_offs_given(self):
+        rows = [row(), row(id="R2", treatment="accept", inherent_likelihood="4", inherent_impact="5",
+                           residual_likelihood="3", residual_impact="4")]
+        code, out, _ = check(rows)      # default bands: residual 12 is high
+        self.assertIn("R2  residual 12 (high)", out)
+        self.assertIn("accepting a high residual risk (12)", out)
+        code, out, _ = check(rows, "--bands", "5,12,19")
+        self.assertEqual(code, 0, out)
+        self.assertIn("bands:  low 1-5, medium 6-12, high 15-16, critical 20-25", out)
+        self.assertIn("R2  residual 12 (medium)", out)
+        self.assertNotIn("accepting a", out)
+        self.assertIn("low 0, medium 2, high 0, critical 0", out.split("Residual heat map")[1])
+
+    def test_two_cut_offs_give_three_bands(self):
+        code, out, _ = check([row(residual_likelihood="4", residual_impact="4", treatment="accept")],
+                             "--bands", "6,14")
+        self.assertEqual(code, 0, out)
+        self.assertIn("bands:  low 1-6, medium 8-12, high 15-25", out)
+        self.assertNotIn("critical", out)
+        self.assertIn("accepting a high residual risk (16)", out)
+
+    def test_bad_bands_are_bad_input(self):
+        for bad in ("4,9,x", "9,4,16", "4", "4,9,16,20", "4,9,25", "0,9,16"):
+            code, _, err = check([row()], "--bands", bad)
+            self.assertEqual(code, 2, bad)
+            self.assertIn("--bands", err)
+
+
 if __name__ == "__main__":
     unittest.main()

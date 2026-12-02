@@ -1,11 +1,11 @@
 {
-  "description": "Direction to requirements: business cases, OKRs, interviews, PRDs, journey maps, feedback synthesis and success measurement.",
+  "description": "Direction to requirements: business cases, interviews, journey maps, feedback synthesis and success measurement.",
   "display_name": "Product manager",
   "keywords": [
-    "prd",
     "strategy",
-    "okr",
-    "discovery"
+    "discovery",
+    "business-case",
+    "success-metrics"
   ],
   "links": {
     "documentation": "https://sananthanarayan.github.io/skilldrop/packs/product-manager/"
@@ -41,28 +41,11 @@
         "you_get": "An interview kit per stakeholder with up to seven questions ranked by how much the answer changes the design, at least one disconfirming question each, and an assumptions ledger."
       },
       {
-        "skill": "brief-intake",
-        "you_do": "Paste the interview notes once you have run the interviews.",
-        "you_get": "One brief with every field tagged explicit, implied, inferred or missing, quoting the source.",
-        "decide": "Resolve the missing fields yourself; the PRD must not invent them."
-      },
-      {
-        "skill": "prd-draft",
-        "you_do": "Hand it the resolved brief.",
-        "you_get": "A PRD with an evidence-backed problem statement, numbered MoSCoW requirements, non-goals, and a success line per goal."
-      },
-      {
-        "skill": "doc-critique",
-        "you_do": "Run it on the PRD, then take the result to whoever owns the decision.",
-        "you_get": "A severity-tagged critique of the PRD with a verdict and a fix for each finding.",
-        "decide": "Gate G0, a human call: PROCEED, PROCEED WITH CONDITIONS, REVISE (back to the brief), RECONSIDER (wrong problem) or BLOCKED."
-      },
-      {
         "skill": "success-metrics",
-        "you_do": "Once the PRD is ratified, ask how you will know the feature worked.",
+        "you_do": "Run the interviews, then write the PRD from your notes, or ask your agent to. What the interviews left unanswered stays an open question; the PRD must not invent it. Take the PRD to whoever owns the decision. Once it is ratified, ask how you will know the feature worked.",
         "you_get": "One primary metric with baseline, target and timeframe, guardrail metrics, the events to instrument, and a decision rule if the target is missed."
       }
     ],
-    "you_end_with": "Interview kits, a tagged brief, a ratified PRD, and a measurement plan agreed before anyone builds."
+    "you_end_with": "Interview kits, a ratified PRD, and a measurement plan agreed before anyone builds."
   }
 }

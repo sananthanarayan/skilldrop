@@ -46,7 +46,7 @@ Produces a test plan that says what to test *first*, what to test *where* (unit 
 
 - ❌ Writing the test code itself — hand the plan to `feature-implement-loop` or a human
 - ❌ Adversarial review of code already written — that's `devils-advocate`
-- ❌ Static-analysis or quality-gate findings — that's `sonar-review`
+- ❌ Static-analysis or quality-gate findings — that's a scanner's report, not a test plan
 - ❌ A trivial change (typo, copy edit) — the plan would cost more than the risk
 
 ## Anti-patterns to avoid

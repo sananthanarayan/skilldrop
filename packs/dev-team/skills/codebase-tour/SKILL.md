@@ -9,7 +9,7 @@ Orients someone in a repository they have never seen, for **one change they are 
 
 Two failures make a plain orientation worse than none. The first is a **confident wrong command**: `make dev` copied from a README into a repo whose Makefile has no `dev` target. The second is the **trap nobody mentions**: the generated file someone hand-edits, the second copy of the logic that stays unchanged, the test suite that skips the area. This skill is built around two rules. **Every claim cites the file and line it was read from. The README gives leads to check; the code gives the facts.**
 
-Boundaries: a full as-is architecture diagram is `architecture-diagrams`. A diagram is `interactive-diagram` or `architecture-diagrams`. A standing agent-policy file for the repo is `agents-md-generator`. Writing the change itself is `feature-implement-loop`, which takes this tour's "where the change goes" and first step as its input. Reviewing the finished diff is `pre-merge-review`.
+Boundaries: a full as-is architecture diagram of the whole system is a separate job. A diagram of one flow is `interactive-diagram`. A standing agent-policy file for the repo is a separate job too. Writing the change itself is `feature-implement-loop`, which takes this tour's "where the change goes" and first step as its input. Reviewing the finished diff is `pre-merge-review`.
 
 ## How to respond
 
@@ -94,9 +94,9 @@ Boundaries: a full as-is architecture diagram is `architecture-diagrams`. A diag
 
 ## When NOT to use this skill
 
-- ❌ A full as-is architecture diagram of the whole system: `architecture-diagrams`
-- ❌ Drawing a diagram of a flow or a system: `interactive-diagram` or `architecture-diagrams`
-- ❌ Writing a standing `AGENTS.md` or agent-policy file for the repo: `agents-md-generator`
+- ❌ A full as-is architecture diagram of the whole system: that's a diagramming job, not a tour
+- ❌ Drawing a diagram of a flow or a system: `interactive-diagram`
+- ❌ Writing a standing `AGENTS.md` or agent-policy file for the repo: ask for that file directly
 - ❌ Writing the code for the change: `feature-implement-loop`
 - ❌ Reviewing a diff that already exists: `pre-merge-review`
 

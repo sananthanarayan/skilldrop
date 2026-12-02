@@ -142,8 +142,8 @@ don't cite them in the first place, and read the page before it leaves the team.
 
 ## When NOT to use this skill
 
-- ❌ A Mermaid, PlantUML or C4 diagram to paste into a doc — use `architecture-diagrams`
-- ❌ An as-is architecture diagram in C4 levels from infrastructure files — use `architecture-diagrams`
+- ❌ A Mermaid, PlantUML or C4 diagram to paste into a doc — that's diagram text, not an interactive page
+- ❌ An as-is architecture diagram in C4 levels from infrastructure files — that's a C4 diagram in text, not an interactive page
 - ❌ Fixing or rendering an existing Mermaid diagram; the agent does that well on its own, with `npx @mermaid-js/mermaid-cli` for images
 - ❌ Charts of numbers, dashboards or metrics — this draws structure, not data
 

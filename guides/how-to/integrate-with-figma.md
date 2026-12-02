@@ -10,17 +10,15 @@ Two integration paths: the `figma-diagrams` skill uses the Figma API directly (r
 
 ## Generate diagrams for FigJam
 
-`architecture-diagrams` produces Mermaid or PlantUML syntax. FigJam has a Mermaid plugin that renders these directly:
+Ask your agent for the diagram as Mermaid syntax. FigJam has a Mermaid plugin that renders it directly:
 
-1. Run `architecture-diagrams` with a system description
+1. Ask for the diagram, with a system description
 2. Copy the Mermaid block from the output
 3. In FigJam: Insert → Mermaid → paste the syntax
 
 ```
 Draw a Mermaid sequence diagram showing the OAuth flow between the browser,
 our API gateway, and the identity provider.
-
-Run architecture-diagrams.
 ```
 
 The resulting diagram stays editable in FigJam and can be linked from the design doc.

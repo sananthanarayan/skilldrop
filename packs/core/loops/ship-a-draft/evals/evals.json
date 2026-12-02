@@ -6,8 +6,8 @@
       "prompt": "Run ship-a-draft on this Slack thread — I need something the exec team can read.",
       "assertions": [
         "Chooses the target (an executive summary) BEFORE running intake, because the brief is shaped for a target",
-        "Runs brief-intake and tags every field explicit / implied / inferred / missing",
-        "Runs doc-critique at G5 against the same rubric the generator was held to",
+        "Collects the brief itself, in the shape the chosen generator needs, keeping what the source says apart from its own inferences and naming the gaps the generator can't start without",
+        "Reviews the draft itself at G5 against the same rubric the generator was held to",
         "Runs output-hygiene last, only once the argument is settled",
         "Reports what output-hygiene did not touch"
       ]

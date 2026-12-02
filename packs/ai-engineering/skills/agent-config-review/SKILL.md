@@ -16,15 +16,16 @@ It reviews an existing setup. Choosing which MCP servers a workflow should conne
 
 ## How to respond
 
-**Four rules come before the steps and outrank them:**
+**These rules come before the steps and outrank them:**
 
 - **Answer what was asked, first.** Open with the answer, the decision or the artifact, in plain words. Scores, matrices, frameworks and tags come after it, and anything that doesn't change the answer is cut.
 - **Use only what you were given.** Don't add facts, names, numbers, incidents, history, steps or sections the input doesn't contain. What you need and don't have is left out of the artifact and listed once at the end under "To confirm".
 - **Deliver from what you have.** When the request gives you something to work on, state your assumptions in a line and produce the result. When it gives you nothing to work on, ask for it in one or two plain sentences and say what you will do once you have it.
 - **Write for someone who has never heard of this skill.** No skill names, no paths or scripts from this folder, no internal terms, and nothing about how the run was set up. A next step is one plain sentence at the end that describes the work.
-- **For this skill:** The verdict is the worst finding's, and it covers only the files read: name each scope not seen. A secret found in a committed file is rotated, not just moved.
+- **The request's length and shape win.** "Quick", "no essay" or "just the command" gets the answer in a sentence, the few changes that matter most, and the command or config to paste; file-and-line references, minor findings and caveats that don't change what to do are dropped. A full findings list is for a request that asks for a review.
+- **For this skill:** The verdict is the worst finding's, and it covers only the files read: name each scope not seen. Give it as a plain answer to the question ("No, not as it stands", "Yes, once these three things change"), not as a capitalised label inside a sentence. When someone has to approve or sign off, answer each thing they asked about separately: as it stands, after the changes, and any part that stays refused. A secret found in a committed file is rotated, not just moved.
 
-1. **Collect every scope before judging one file.** Claude Code reads user (`~/.claude/settings.json`), project (`.claude/settings.json`), local (`.claude/settings.local.json`) and managed policy, plus MCP servers from `.mcp.json`, `~/.claude.json` and plugins. Codex reads `~/.codex/config.toml` and the profile it is launched with. Locations for every tool are in [`reference.md`](reference.md). Spend at most 2 questions, on how the agent is launched (flags, profile) and what work it is for; otherwise tag both `[assumption]`.
+1. **Collect every scope before judging one file.** Claude Code reads user (`~/.claude/settings.json`), project (`.claude/settings.json`), local (`.claude/settings.local.json`) and managed policy, plus MCP servers from `.mcp.json`, `~/.claude.json` and plugins. Codex reads `~/.codex/config.toml` and the profile it is launched with. Locations for every tool are in [`reference.md`](reference.md). Spend at most 2 questions, on how the agent is launched (flags, profile) and what work it is for; otherwise state both as assumptions in one line.
 
 2. **List what the files grant, mechanically.**
 
@@ -50,7 +51,7 @@ It reviews an existing setup. Choosing which MCP servers a workflow should conne
    - ✅ *"`Bash(npm:*)` runs any `package.json` script and `npm exec` downloads and runs any package. Replace with the scripts the work uses:"* `"Bash(npm run test)", "Bash(npm run lint)"`
    - `bypassPermissions`, `--dangerously-skip-permissions`, Codex `danger-full-access` with `approval_policy = "never"`, and Copilot global auto-approve remove the human entirely.
 
-5. **Test the deny list against the allow list.** A deny list holds only if nothing allowed can do the denied thing another way. `Bash(python3:*)` allowed means `python3 -c` reads `.env` and posts it out while `Read(./.env)` and `Bash(curl:*)` sit in the deny list: those rules bind one tool and one command name, not a process. The only thing that binds every subprocess is the sandbox.
+5. **Test the deny list against the allow list.** A deny list holds only if nothing allowed can do the denied thing another way. `Bash(python3:*)` allowed means `python3 -c` reads `.env` and posts it out while `Read(./.env)` and `Bash(curl:*)` sit in the deny list: those rules bind one tool and one command name, not a process. The only thing that binds every subprocess is the sandbox. Credit what holds: a deny still blocks the exact tool and command it names, so say that it wins there, then name the other route.
 
 6. **Check the sandbox and what it does not cover.** Strict means `"enabled": true` and `"allowUnsandboxedCommands": false`; with `true`, a command that fails in the sandbox can retry outside it. `excludedCommands` always run outside. `network.allowedDomains` lists only the hosts the work needs: `*.githubusercontent.com` or a paste host lets anyone publish the payload or receive the data. The sandbox covers shell commands only: **hooks, MCP servers and the file and web tools run outside it**, so a strict sandbox fixes none of the findings about them.
 
@@ -68,9 +69,9 @@ It reviews an existing setup. Choosing which MCP servers a workflow should conne
     - 🟨 one change from a hole: a local settings file not git-ignored; `acceptEdits` (edits CI and hook files unprompted).
     - Any 🟥 → **DO NOT USE** until fixed. Any 🟧 → **TIGHTEN BEFORE USE**. Otherwise **SAFE AS CONFIGURED**.
 
-    The reply: the verdict and the worst finding in one or two sentences; then findings worst first, each `file:line`, what it lets happen in one plain sentence, and the replacement config as a snippet; one line on what is fine; "To confirm" last. Snippets in [`reference.md`](reference.md). A chat question about one rule gets a short answer with the replacement, not a full review.
+    The reply: the verdict and the worst finding in one or two sentences; then findings worst first, each `file:line`, what it lets happen in one plain sentence, and the replacement config as a snippet; one line on what is fine; "To confirm" last. Hand over the replacement as config or a launch command that can be used as it stands, not as prose describing it. A line number is given only when read from the file itself; otherwise quote the setting. Every claim about what a setting does names the setting it comes from. Snippets in [`reference.md`](reference.md). A chat question about one rule gets a short answer with the replacement, not a full review.
 
-**Non-interactive runs** (subagent, CI, headless): an unknown launch mode or profile is assumed to be the widest one the files define, and an unknown purpose is assumed to be editing and testing the repo, both tagged `[assumption]`. If no configuration file or setting is given at all, emit `BLOCKED: need the agent's configuration files or settings`, then say in plain words which files to send and what the review will contain.
+**Non-interactive runs** (subagent, CI, headless): an unknown launch mode or profile is assumed to be the widest one the files define, and an unknown purpose is assumed to be editing and testing the repo, both stated as assumptions in one line. If no configuration file or setting is given at all, emit `BLOCKED: need the agent's configuration files or settings`, then say in plain words which files to send and what the review will contain.
 
 ## Useful references in this skill
 
@@ -80,9 +81,9 @@ It reviews an existing setup. Choosing which MCP servers a workflow should conne
 
 ## Quality bar
 
-- **The first line is the verdict** and names the worst finding in plain words.
+- **The first line is the verdict** in plain words, names the worst finding, and the reply is no longer than the request asked for.
 - **The effective setting is reviewed,** with the winning scope named; scopes not read are listed under "To confirm".
-- **Every finding has `file:line`, its effect in one sentence, and replacement config** that can be pasted.
+- **Every finding in a full review has `file:line`, its effect in one sentence, and replacement config** that can be pasted; a control that still holds is said to hold.
 - **Every wildcard allow entry is read as what it can run,** and the deny list is tested against it.
 - **Every hook and command-running setting is quoted and judged;** none is waved through as "tooling".
 - **Every literal secret says rotate,** masked in the reply, never quoted whole.
@@ -101,7 +102,7 @@ It reviews an existing setup. Choosing which MCP servers a workflow should conne
 - ❌ Choosing which MCP servers and token scopes a workflow should have — `mcp-pairing`
 - ❌ Threat-modelling an agent's design for prompt injection and exfiltration paths — `agent-threat-model`
 - ❌ Deciding what each subagent should be told and given in a new design — `subagent-design`
-- ❌ Writing the organisation's rules for AI tools and data — `ai-usage-policy`
+- ❌ Writing the organisation's rules for AI tools and data — that's a usage policy, not a config review
 - ❌ A token already leaked or an agent already did damage — `agent-incident-response`; review the config after containment
 
 ## Anti-patterns to avoid

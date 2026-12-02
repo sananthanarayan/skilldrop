@@ -17,7 +17,7 @@ The `release` loop ships in the `dev-team` pack. Install it with the skills its 
 npx skilldrop-cli install --loop release
 ```
 
-That installs the loop with `migration-plan`, `rollout-plan`, `launch-readiness` and `council-review`.
+That installs the loop with `migration-plan`, `rollout-plan` and `council-review`.
 
 ## Start the loop on the merged change
 
@@ -31,7 +31,7 @@ Run the release loop on PR #482, the CSV export.
 
 ## Close the gaps the readiness check finds
 
-At gate G3, `launch-readiness` checks rollback, detection, response, targets, data and privacy, comms and exposure, each against evidence. A gap comes back as `REVISE` with the skill that closes it:
+At gate G3, the loop checks rollback, detection, response, targets, data and privacy, comms and exposure, each against evidence. A gap comes back as `REVISE` and names what to close:
 
 ```text
 Add the missing rollback for phase 2, then run the readiness check again.
@@ -49,4 +49,4 @@ Go: ship it Monday after the freeze.
 
 `PROCEED` ships. `RECONSIDER` means the change is ready but the timing is wrong, so it waits instead of going back to the plan.
 
-After the change is live, the `sre-oncall` skills pick up any detection or runbook gaps G3 sent their way: `observability-plan` for the missing alerts, `runbook-generator` for the missing procedures. The [operating model](../explanation/operating-model.md) shows where this stage sits, and [from idea to shipped feature](../tutorial/idea-to-shipped-feature.md) walks one release through both gates.
+After the change is live, the `sre-oncall` skills pick up any detection gaps G3 sent their way: `observability-plan` for the missing alerts. For a runbook gap, ask your agent to write the missing procedure. The [operating model](../explanation/operating-model.md) shows where this stage sits, and [from idea to shipped feature](../tutorial/idea-to-shipped-feature.md) walks one release through both gates.

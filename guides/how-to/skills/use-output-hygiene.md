@@ -55,7 +55,7 @@ A good result:
 
 ## Use something else when
 
-- The document's argument, structure, or evidence is the problem — that is `doc-critique`.
+- The document's argument, structure, or evidence is the problem — that is a review of the document, not a hygiene pass.
 - The goal is to pass work off as unassisted where a policy requires disclosure. The skill stops on the provenance class and names the policy.
 - The text is source code. Invisible-character scanning is worth running, but prose tells do not apply and the rewrite advice will be wrong.
 - The user wants the text shortened or re-pitched for a different audience. That is a rewrite, not a hygiene pass.
@@ -68,4 +68,3 @@ A good result:
 
 - [SKILL.md](../../../packs/core/skills/output-hygiene/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/output-hygiene/)
-- Related: [doc-critique](use-doc-critique.md), [ai-usage-policy](use-ai-usage-policy.md)

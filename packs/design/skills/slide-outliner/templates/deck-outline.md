@@ -47,7 +47,7 @@
 **Title:** {What we're proposing, as an assertion}
 **Key points:**
 - The one-sentence change
-- Architecture diagram (use `architecture-diagrams` skill if needed)
+- Architecture diagram
 - The 2–3 key design decisions
 
 **Speaker notes:** *{Stay shallow here — depth is in the next slides. If the diagram is unfamiliar, walk through it.}*

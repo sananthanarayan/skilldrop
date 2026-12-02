@@ -24,7 +24,7 @@ Nothing in the skill is executed. Skills that normally run a script (like `pre-m
 
 | Input | Default | What it does |
 |---|---|---|
-| `skill` | required | The skill's name: `doc-critique`, `pre-merge-review`, `dependency-upgrade-review`, … |
+| `skill` | required | The skill's name: `council-review`, `pre-merge-review`, `dependency-upgrade-review`, … |
 | `input` | — | The request text |
 | `input-file` | — | A file appended to the request, such as a generated report |
 | `diff-base` | — | A git ref; `git diff <ref>...HEAD` is appended. Check out with `fetch-depth: 0`. |
@@ -44,7 +44,7 @@ Nothing in the skill is executed. Skills that normally run a script (like `pre-m
 
 ## Good fits
 
-- `doc-critique` on changed ADRs, design docs and runbooks
+- `council-review` on changed ADRs and design docs
 - `pre-merge-review` as an advisory second reviewer, with the real lint and test gate as its own step
 - Your own skills, with `catalog: .`
 

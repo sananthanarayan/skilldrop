@@ -53,6 +53,23 @@ Run the catalog as a lens, not a transcript. Report only what the UI fails or wh
 | Tiny targets, drag-only | motor, tremor, touch | touch, switch, eye-tracking |
 | Unannounced dynamic updates | blind | screen readers |
 
+## Computing a contrast ratio (WCAG 2.x)
+
+For each colour, scale R, G, B to 0–1, then per channel: `c / 12.92` if `c <= 0.04045`, else `((c + 0.055) / 1.055) ** 2.4`. Luminance `L = 0.2126 R + 0.7152 G + 0.0722 B`. Ratio = `(L_lighter + 0.05) / (L_darker + 0.05)`. Run it, don't estimate it:
+
+```python
+def lum(h):
+    h = h.lstrip("#"); h = "".join(c * 2 for c in h) if len(h) == 3 else h
+    f = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (f(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+def ratio(a, b):
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+```
+
+Checks: `#767676` on `#fff` = 4.54, `#999` on `#fff` = 2.85. Use the colour directly behind the text or component; the same grey passes on white and fails on a light grey panel. Truncate, don't round up, when a ratio sits near a threshold.
+
 ## Severity rubric (by task-completion impact)
 
 - 🟥 **blocker** — a group cannot complete the core task at all.

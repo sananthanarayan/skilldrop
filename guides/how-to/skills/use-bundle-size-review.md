@@ -48,14 +48,15 @@ A good result:
 
 - **The first line answers the question** in the person's terms, with the exact byte figures from the stats.
 - **The repo was read:** targets, versions and importing files are cited by file name; nothing is called absent without having been looked for.
-- **Each fix is an exact edit to a named file;** files are changed only when the user asked for changes.
+- **Each fix is an exact edit to a named file;** files are changed when the user asked for the fix or the check, and only then.
+- **Every saving and after-fix figure adds up** from the stats' own bytes, in the kind of bytes the stats record.
 - **The guard is real configuration** for a tool that exists, with no invented flag, script or key.
 - **One unit system,** bytes with kB = 1000, and the kind of size (module, emitted, post-bundle, compressed) is named once.
 - **Compressed figures are measured or absent,** never estimated into the lead.
 - **Initial and lazy are kept apart,** and a lazy chunk is never ranked above an initial-chunk fix.
 - **Every suggested removal names its import chain** and is valid for the installed version; no downgrades, no APIs the installed major lacks.
 - **Duplicates name both paths, both versions and who asks for which range,** and a major-version override is flagged as a change to test.
-- **A per-entry budget closes the reply,** with a threshold that passes the good build and fails the bad one.
+- **A per-entry budget closes the reply,** with a threshold, a real number in the enforcing tool's unit, that passes the good build and fails the bad one.
 
 ## See a worked example
 

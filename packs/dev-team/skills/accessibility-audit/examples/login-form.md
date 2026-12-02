@@ -30,7 +30,7 @@ Audited from component code: semantics, labels, roles, keyboard reachability, an
 **A11Y-1 — Submit control is a `<div>`, unreachable and unoperable by keyboard** · `2.1.1 Keyboard [A]`, `4.1.2 Name, Role, Value [A]` · `[auto]`+`[manual]`
 A `<div onClick>` is not in the tab order, doesn't fire on Enter/Space, and exposes no button role or name to AT.
 Blocks: keyboard-only and screen-reader users from logging in at all — there is no other submit path.
-Fix: use `<button type="submit">Log in</button>` inside a `<form onSubmit>`. Same for `Forgot?` → `<button>` (or `<a href>` if it navigates).
+Fix: use `<button type="submit">Log in</button>` inside a `<form onSubmit={submit}>`, so the existing `submit` handler still runs. Same for `Forgot?` → `<button type="button" onClick={forgot}>` (or `<a href>` if it navigates).
 
 **A11Y-2 — Inputs have no programmatic label** · `3.3.2 Labels or Instructions [A]`, `1.3.1 Info and Relationships [A]`, `4.1.2 [A]` · `[auto]`
 Placeholders are not labels: they vanish on input and many screen readers don't announce them reliably. A screen-reader user hears "edit text, blank".

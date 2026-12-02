@@ -13,6 +13,7 @@ Exit codes:
 Usage:
   python3 check_register.py register.csv
   python3 check_register.py register.csv --scale 5 --as-of 2026-10-01 --top 5 --out report.txt
+  python3 check_register.py register.csv --bands 5,12,19    # the organisation's own band cut-offs
   cat register.csv | python3 check_register.py -
 """
 
@@ -58,11 +59,37 @@ GENERIC_OWNERS = {"tbd", "tbc", "team", "all", "everyone", "n/a", "na", "none", 
 BANDS = ["low", "medium", "high", "critical"]
 
 
-def band_for(score, scale):
+def band_names(cuts=None):
+    """The bands in use: four by default, three when only two cut-offs are given."""
+    return BANDS[:3] if cuts and len(cuts) == 2 else BANDS
+
+
+def parse_bands(text, scale):
+    """--bands as the top score of each band but the last, e.g. "4,9,16". None if it is not valid."""
+    try:
+        cuts = [int(part) for part in text.split(",")]
+    except ValueError:
+        return None
+    if len(cuts) not in (2, 3) or cuts[0] < 1 or cuts[-1] >= scale * scale:
+        return None
+    if any(b <= a for a, b in zip(cuts, cuts[1:])):
+        return None
+    return cuts
+
+
+def band_for(score, scale, cuts=None):
     """Band a likelihood x impact score by its share of the maximum score.
 
     On a 5x5 scale this gives low 1-4, medium 5-9, high 10-16, critical 20-25.
+    With cuts (the organisation's own cut-offs), a score up to cuts[0] is low, up to cuts[1]
+    medium, and so on; above the last cut-off it is the top band.
     """
+    if cuts:
+        names = band_names(cuts)
+        for name, top in zip(names, cuts):
+            if score <= top:
+                return name
+        return names[len(cuts)]
     ratio = float(score) / float(scale * scale)
     if ratio <= 0.16:
         return "low"
@@ -73,11 +100,11 @@ def band_for(score, scale):
     return "critical"
 
 
-def band_ranges(scale):
+def band_ranges(scale, cuts=None):
     ranges = {}
     products = sorted(set(a * b for a in range(1, scale + 1) for b in range(1, scale + 1)))
     for s in products:
-        b = band_for(s, scale)
+        b = band_for(s, scale, cuts)
         lo, hi = ranges.get(b, (s, s))
         ranges[b] = (min(lo, s), max(hi, s))
     return ranges
@@ -108,10 +135,10 @@ def heat_map(rows, lik_col, imp_col, scale):
     return lines
 
 
-def band_counts(rows, lik_col, imp_col, scale):
-    counts = dict((b, 0) for b in BANDS)
+def band_counts(rows, lik_col, imp_col, scale, cuts=None):
+    counts = dict((b, 0) for b in band_names(cuts))
     for r in rows:
-        counts[band_for(r[lik_col] * r[imp_col], scale)] += 1
+        counts[band_for(r[lik_col] * r[imp_col], scale, cuts)] += 1
     return counts
 
 
@@ -125,6 +152,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Validate a risk-register CSV and print heat-map counts.")
     ap.add_argument("csv", help="path to the register CSV, or - for stdin")
     ap.add_argument("--scale", type=int, default=5, help="likelihood and impact scale, 1..N (default 5)")
+    ap.add_argument("--bands", default=None, help="the organisation's own band cut-offs: the top score of each band but the last, e.g. 4,9,16 (low, medium, high, then critical) or 6,14 (low, medium, then high)")
     ap.add_argument("--as-of", dest="as_of", default=None, help="date to judge overdue items against, YYYY-MM-DD (default today)")
     ap.add_argument("--top", type=int, default=5, help="how many top residual risks to list (default 5)")
     ap.add_argument("--out", default=None, help="also write the report to this path")
@@ -133,6 +161,14 @@ def main(argv=None):
     if args.scale < 3 or args.scale > 10:
         print("error: --scale must be between 3 and 10", file=sys.stderr)
         return 2
+    cuts = None
+    if args.bands:
+        cuts = parse_bands(args.bands, args.scale)
+        if cuts is None:
+            print("error: --bands takes two or three rising whole numbers below the top score, e.g. 4,9,16; got %r" % args.bands, file=sys.stderr)
+            return 2
+    names = band_names(cuts)
+    top_bands = names[-2:] if len(names) == 4 else names[-1:]
     if args.as_of:
         as_of = parse_date(args.as_of)
         if as_of is None:
@@ -264,8 +300,8 @@ def main(argv=None):
                 row_ok = False
             if treatment == "reduce" and res == inh:
                 warnings.append("%s: treatment is reduce but residual equals inherent (%d); the controls change nothing" % (where, res))
-            if treatment == "accept" and band_for(res, args.scale) in ("high", "critical"):
-                warnings.append("%s: accepting a %s residual risk (%d) needs a named sign-off above the owner" % (where, band_for(res, args.scale), res))
+            if treatment == "accept" and band_for(res, args.scale, cuts) in top_bands:
+                warnings.append("%s: accepting a %s residual risk (%d) needs a named sign-off above the owner" % (where, band_for(res, args.scale, cuts), res))
 
         if status == "open":
             if "next_review" in dates and dates["next_review"] < as_of:
@@ -288,8 +324,8 @@ def main(argv=None):
     out.append("  file:   %s" % args.csv)
     out.append("  as of:  %s" % as_of.isoformat())
     out.append("  scale:  1-%d likelihood x 1-%d impact" % (args.scale, args.scale))
-    ranges = band_ranges(args.scale)
-    out.append("  bands:  " + ", ".join("%s %d-%d" % (b, ranges[b][0], ranges[b][1]) for b in BANDS if b in ranges))
+    ranges = band_ranges(args.scale, cuts)
+    out.append("  bands:  " + ", ".join("%s %d-%d" % (b, ranges[b][0], ranges[b][1]) for b in names if b in ranges))
     out.append("  rows:   %d read, %d valid, %d open" % (total_rows, len(valid), len(open_rows)))
     out.append("")
 
@@ -305,13 +341,13 @@ def main(argv=None):
 
     out.append("Inherent heat map, open risks (rows = likelihood, columns = impact)")
     out.extend(heat_map(open_rows, "inherent_likelihood", "inherent_impact", args.scale))
-    c = band_counts(open_rows, "inherent_likelihood", "inherent_impact", args.scale)
-    out.append("  " + ", ".join("%s %d" % (b, c[b]) for b in BANDS))
+    c = band_counts(open_rows, "inherent_likelihood", "inherent_impact", args.scale, cuts)
+    out.append("  " + ", ".join("%s %d" % (b, c[b]) for b in names))
     out.append("")
     out.append("Residual heat map, open risks (rows = likelihood, columns = impact)")
     out.extend(heat_map(open_rows, "residual_likelihood", "residual_impact", args.scale))
-    c = band_counts(open_rows, "residual_likelihood", "residual_impact", args.scale)
-    out.append("  " + ", ".join("%s %d" % (b, c[b]) for b in BANDS))
+    c = band_counts(open_rows, "residual_likelihood", "residual_impact", args.scale, cuts)
+    out.append("  " + ", ".join("%s %d" % (b, c[b]) for b in names))
     out.append("")
 
     ranked = sorted(
@@ -330,7 +366,7 @@ def main(argv=None):
         res = r["residual_likelihood"] * r["residual_impact"]
         out.append(
             "  %s  residual %d (%s), inherent %d  %s  [%s, owner %s]"
-            % (r["id"], res, band_for(res, args.scale), inh, r["title"], r["treatment"].lower(), r["owner"])
+            % (r["id"], res, band_for(res, args.scale, cuts), inh, r["title"], r["treatment"].lower(), r["owner"])
         )
     out.append("")
     out.append("Result: %s" % ("FAIL, fix the errors above" if errors else "PASS"))

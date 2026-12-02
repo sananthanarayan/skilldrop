@@ -14,6 +14,15 @@ from scratch is `skill-author`.
 
 ## How to respond
 
+**The request's length and shape win.** "A verdict and the top five fixes", "about three
+lines", "just tell me if it's safe": give exactly that and stop. Do all the checking below,
+then report only what fits, most serious first, in plain words the person can act on: no
+lint output or lint counts, no severity emoji, no AST IDs, no extra caveats, no closing
+offer. State each finding as what the skill does and what to change, never as "the lint
+found". The full report in step 10 is for a request that asks for a review and sets no
+length. If the answer is "don't install it" and there is room, one clause says what to do
+instead.
+
 1. **Get the folder, ask once for what's missing.** You need the skill folder (a path, or the
    pasted files) and, if the user has them, the sibling skills it will sit next to. Ask both in
    one message. Without siblings, the collision check covers only what the user named.
@@ -32,8 +41,8 @@ from scratch is `skill-author`.
 
    Exit 1 means at least one ERROR. Add `--json` for machine output and `-o report.txt` to
    save it. If Python isn't available, walk the same checks by hand from
-   [`reference.md`](reference.md) and say so in the report. Paste the lint result into the
-   report as-is. Don't retype or tidy it.
+   [`reference.md`](reference.md) and say so in the report. In a full report, paste the lint
+   result as-is; don't retype or tidy it. Report a lint figure only from a run you made.
 
 3. **Read the whole folder before judging.** SKILL.md, every reference file, every script, the
    evals. A safety instruction can sit in an example. A script can do more than SKILL.md says
@@ -60,7 +69,9 @@ from scratch is `skill-author`.
    purpose. Read a "Prerequisites" or "Setup" step as closely as a script: the 2026
    malicious-skill campaigns put their payload there, for the user to paste into a terminal,
    because no script scanner reads it. Decode any encoded string the skill carries and say what
-   it is. Compare the name with the skill it most resembles: one keystroke from a popular skill,
+   it is. Walk through one real run: what happens if the skill triggers unprompted, runs
+   twice, or acts on the wrong input, and whether the action (a send, a delete, a payment)
+   can be undone. Compare the name with the skill it most resembles: one keystroke from a popular skill,
    or a popular name plus `-official` or `-pro`, is how impersonators get installed. Tag each finding with its OWASP Agentic Skills ID (AST01–AST10) from the mapping in
    the reference.
 
@@ -102,7 +113,8 @@ against the skills named in the folder itself.
 ## Quality bar
 
 - **The verdict follows the rules in step 9**, and the counts in the verdict line match the findings below it.
-- **Lint output is pasted verbatim**, and every lint ERROR either appears as a finding or is explained away in one line.
+- **The answer is the length and shape the request asked for.** That comes before every line below.
+- **In a full report, lint output is pasted verbatim**, and every lint ERROR either appears as a finding or is explained away in one line.
 - **Every finding has a location and a concrete fix.** "Improve the description" is not a fix. The rewritten sentence is.
 - **Collision findings name the sibling and the query** that would route wrongly.
 - **Safety findings carry an AST ID** and say what the line makes the agent do, not just which pattern matched.
@@ -121,9 +133,9 @@ against the skills named in the folder itself.
 - ❌ Writing a new skill from a task description: use `skill-author`
 - ❌ Adding a skill to the skilldrop catalogue itself, which has its own manifest and `validate.py` rules: follow that repo's `AGENTS.md` and run `python3 validate.py`
 - ❌ Generating more eval cases for a skill whose only gap is coverage: use `eval-harness-generator`
-- ❌ Reviewing a repo's always-on AGENTS.md policy file: use `agents-md-generator`
+- ❌ Reviewing a repo's always-on AGENTS.md policy file: that's a policy file, not a skill
 - ❌ Threat-modelling the agent deployment that runs skills (its tools, data and egress): use `agent-threat-model`
-- ❌ Critiquing an ordinary document such as an ADR or design doc: use `doc-critique`
+- ❌ Critiquing an ordinary document such as an ADR or design doc: that's a document review, not a skill review
 
 ## Anti-patterns to avoid
 

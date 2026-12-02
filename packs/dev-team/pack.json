@@ -1,5 +1,5 @@
 {
-  "description": "Build-and-ship: story splitting, implementation with adversarial review, test plans, triage, pull request descriptions, a ranked technical-debt register, migrations, launch readiness, release notes, agent-policy files, and code-quality gates.",
+  "description": "Build-and-ship: story splitting, implementation with adversarial review, test plans, pull request descriptions, a ranked technical-debt register, migrations, launch readiness, release notes, and merge gates.",
   "display_name": "Dev team",
   "keywords": [
     "review",
@@ -40,7 +40,7 @@
     "steps": [
       {
         "skill": "user-story-splitter",
-        "you_do": "Paste the epic or feature request (use bug-triage instead for a defect).",
+        "you_do": "Paste the epic or feature request.",
         "you_get": "Independently shippable stories with Gherkin acceptance criteria and a recommended build order.",
         "decide": "Pick the one slice to build now; criteria a test cannot assert send it back to be reshaped."
       },

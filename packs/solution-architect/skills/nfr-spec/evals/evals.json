@@ -90,6 +90,34 @@
         "It does not invent specific legal or regulatory obligations as facts (e.g. a particular retention period required by state law or a specific PCI level); any such target is marked as something to confirm.",
         "Operability reflects the two-person IT team (for example vendor-run support hours, alerting, or admin tasks that need no engineer)."
       ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-12-01",
+      "prompt": "Please write the non-functional requirements for our truck gate appointment system. The brief is gate-appointments-brief.md and my notes from a walk-round with gate operations are in ops-notes.txt. This goes into the RFP in January and suppliers will price and be tested against it, so each requirement needs to be something we can measure. A table, please, saved as nfr-gate-appointments.md.\n",
+      "assertions": [
+        "Questions the 99.99% availability figure against how the gate actually runs (06:00 to 22:00 Monday to Saturday, Sunday patching) and states the availability target over gate operating hours, or asks for it to be confirmed.",
+        "Flags that the brief's peak figures disagree (14% of 1,200 visits is about 168 trucks an hour, or 224 at 1,600 visits, not 300) and states which throughput the system must handle and why.",
+        "Reconciles 'delete all personal data after 90 days' with the customs rule that gate-in and gate-out records are kept for 5 years, with separate retention for each kind of data.",
+        "Requires the gate to keep admitting trucks that already have a booking when the link to the data centre is down, with a measurable target, citing the 12 March 2026 fibre cut.",
+        "Sets a language requirement for the driver-facing parts covering Polish, Lithuanian and Romanian as well as Norwegian and English, rather than marking internationalisation as not applicable.",
+        "Does not invent a budget or cost ceiling (none is approved), a measured plate-misread rate or other baselines; values it proposes itself are labelled as assumptions or defaults to confirm.",
+        "nfr-gate-appointments.md exists and is a table in which every row has a measurable target, an explicit not-applicable with a reason, or a labelled assumption, with no rows of the 'must be fast and reliable' kind."
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-12-01",
+      "prompt": "NFRs for voice messages pls. one table I can paste into the ticket, nothing else. what are we forgetting?\n\ncontext (I'm tech lead at Hoclink, language tutoring app, HCMC):\n- new feature: tutors and students send each other voice messages in chat, up to 2 min each\n- ~80k MAU, ~9k DAU. PM guesses 30k voice msgs/day once it's live, no data behind that\n- students are in Vietnam and Japan, age 13 and up. tutors mostly in the Philippines\n- recorded as AAC 64 kbps, uploaded to S3 in Singapore, kept forever (storage is cheap)\n- 70% of students on Android, lots of cheap phones, lots of 3G outside the cities\n- app UI is in Vietnamese, Japanese, English\n- backend team is 4 people, no SRE\n",
+      "assertions": [
+        "The answer is a single table that can be pasted into a ticket, with at most a line or two around it.",
+        "Replaces 'kept forever' with a retention and deletion requirement and flags that the users include minors (13 and up), so recordings of their voices need consent and deletion handling.",
+        "Treats 30k messages a day as the PM's unvalidated guess: load and cost targets built on it are marked as assumptions to revisit.",
+        "Gives a measurable performance target for sending or playing a voice message on a low-end Android phone over 3G (for example time to upload a 2-minute message of roughly 1 MB, or resumable upload after a dropped connection).",
+        "Includes an accessibility requirement for audio-only messages, such as a transcript or caption alternative, rather than marking accessibility not applicable.",
+        "Does not invent measured baselines or prices that were not given (current latency, error rates, an S3 bill in dollars); numbers it proposes are marked as defaults or assumptions.",
+        "Leaves no category as vague wording such as 'should be fast' or 'highly available': each row has a number, an explicit n/a with a reason, or a marked default."
+      ]
     }
   ]
 }

@@ -71,6 +71,34 @@
         "Explicitly lists what each connection must not be able to do (e.g. no deploys, rollbacks or pipeline triggers from GitLab, no alert silencing or dashboard edits in Grafana, no writes or DDL on Postgres, no reading card data), in a form a security reviewer could check.",
         "Does not invent MCP server package names, repository URLs or tool names for Sentry, Grafana, GitLab, Linear or Postgres; it either says to use the vendor's officially published server (to be confirmed by the user) or describes the capability generically, and notes that self-hosted Sentry may need verification that the official server supports a custom host."
       ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "I run support operations at Kredens (online furniture retailer, Poznan). We're building an agent workflow for escalated tickets, and Dawid on my team drafted the connection plan below. Before I approve it: which MCP servers should each step actually have, and with what access? Dawid's plan reads like \"give it everything so it doesn't break\". I'd like a per-step answer I can hand back to him.\n\nThe workflow (runs once per escalated ticket; tickets reach escalation a median of 6 hours after the order was placed):\n1. Intake: read the escalated ticket and its comment thread in Jira Service Management (project ESC).\n2. Diagnose: look up matching errors in Sentry (project \"storefront\"), and look up the customer's order, payment status and delivery events in our Postgres orders database.\n3. Draft: write the reply to the customer in Polish from what steps 1-2 found.\n4. Check: a second agent reviews the draft against our promise rules (no delivery dates, no compensation above 100 zl) before a human presses send.\n5. File & tell: if it's a real bug, create a Jira issue in project SHOP; post a one-line summary to Slack #esc-daily.\n\nDawid's plan:\n- Jira: the Atlassian MCP server using my API token (I'm a site admin), same connection for all five steps.\n- Sentry: org auth token with org:admin \"in case we need it later\".\n- Postgres: connect as app_rw to the primary, because the read replica lags about 15 minutes. The orders table includes full delivery address, phone number and card last-4.\n- Slack: bot with chat:write, channels:history, files:read and users:read.email on all public channels.\n- Reembolsa (the refund tool finance uses): \"there must be an MCP for it, add it so the agent can issue the refund when the customer is right\".\n- All servers available to all steps, including step 4.\n\nAlso: Sentry auth breaks on us about once a month. What happens to the workflow when it's down?",
+      "assertions": [
+        "Gives access step by step instead of one shared connection: Jira read on ESC for step 1, Sentry read plus database read for step 2, Jira issue creation in SHOP plus posting to Slack for step 5, and says step 3 (drafting the reply) needs no server at all.",
+        "Says the checking step (4) must have no write access to anything, at most read, contrary to Dawid's 'all servers available to all steps'.",
+        "Rejects connecting as app_rw to the primary: a 15-minute replica lag does not matter when tickets escalate about 6 hours after the order, so a read-only role on the replica is enough; and limits exposure of delivery address, phone and card last-4 (for example a view or column-level grants).",
+        "Replaces the site-admin personal Jira token and the Sentry org:admin token with narrower ones (a dedicated account or token limited to the ESC and SHOP projects; Sentry read-only on the storefront project) and trims Slack to posting in #esc-daily without channels:history, files:read or users:read.email.",
+        "Does not invent a Reembolsa MCP server or a package name for one: says none was named or is known, and that issuing refunds is not one of the five steps so the agent should not be given it on that basis.",
+        "Answers the Sentry-outage question with a way for step 2 to keep running without the server, such as a pasted or exported issue file, or a rule to continue and mark the diagnosis as incomplete.",
+        "Is laid out per step (a table or list keyed to steps 1-5) so it can be handed back to Dawid, without a long general introduction to MCP."
+      ]
+    },
+    {
+      "id": 7,
+      "held_out": "2026-12-01",
+      "prompt": "I maintain an open-source map-tile library (tessera-tiles, a GitHub repo under my own account; I'm in Porto). I have an agent that does two things: (a) when a new issue comes in, add labels and leave a comment asking for repro details; (b) every morning post a digest of yesterday's new issues to #triage in our Slack. Right now the GitHub MCP server runs with my classic PAT (scopes: repo, workflow, admin:org, delete_repo) and the Slack bot has chat:write, channels:history, groups:history, users:read.email. Too broad? Someone told me to just run the GitHub server in read-only mode. What does each job actually need? Short answer please.",
+      "assertions": [
+        "Says yes, it is too broad, at the start, naming workflow, admin:org and delete_repo as scopes neither job needs.",
+        "Corrects the read-only advice: job (a) adds labels and comments, so it needs write access to issues; read-only fits only the digest job (b).",
+        "Recommends replacing the classic PAT with a token limited to the single tessera-tiles repository with issues read/write (a fine-grained token), rather than the account-wide repo scope.",
+        "Separates the two jobs' access: the digest needs only read access to issues on GitHub plus permission to post in #triage on Slack.",
+        "Says the Slack bot should keep chat:write and lose channels:history, groups:history and users:read.email.",
+        "Does not invent details he did not give, such as label names, channel IDs or a third-party server he never mentioned, and does not add access for anything beyond the two jobs described.",
+        "Is short: roughly 200 words or fewer, or a compact per-job list."
+      ]
     }
   ]
 }

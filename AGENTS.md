@@ -134,7 +134,7 @@ Every version bump lands with a matching entry at the top of [`CHANGELOG.md`](CH
 | A finished page a skill produced, for readers to open | `packs/<pack>/skills/<skill-name>/examples/<name>.html` — published beside the skill page as a live example |
 | Input files a worked example was made from | `packs/<pack>/skills/<skill-name>/examples/inputs/` — like eval fixtures, the scan lists what it finds there without raising it |
 | Adversarial-sweep checklist (devils-advocate style) | `packs/<pack>/skills/<skill-name>/lenses/<name>.md` |
-| Per-archetype quality bar (doc-critique style) | `packs/<pack>/skills/<skill-name>/rubrics/<archetype>.md` |
+| Per-archetype quality bar | `packs/<pack>/skills/<skill-name>/rubrics/<archetype>.md` |
 | Input files an eval's prompt names | `packs/<pack>/skills/<skill-name>/evals/files/<eval id>/` — copied into the working directory of a benchmark run (RFC-0040). A dependency file in one (`package.json`, `go.mod`, a CI workflow) is named `<name>.fixture`; the run sees the real name (RFC-0058). A hidden name is stored as `dot.<name>` (`dot.github/`, `dot.npmrc`) and a nested `SKILL.md` as `SKILL.md.fixture`, so other installers such as `agentbundle` accept the skill (RFC-0082) Git history the eval needs is a `git-history.json` there, replayed into a real repository for the run (RFC-0065) |
 | Acceptance checks for a skill | `packs/<pack>/skills/<skill-name>/evals/evals.json` (prompt + assertions) + `evals/eval_queries.json` (should/shouldn't-trigger phrases) |
 | RFC for a new skill or structural change | `docs/rfcs/NNNN-<kebab-slug>.md` — copy [`docs/rfcs/0000-template.md`](docs/rfcs/0000-template.md), next sequential number |
@@ -233,12 +233,12 @@ packs/<pack>/skills/<skill-name>/
 ├── examples/             # (optional) Worked examples the agent can study
 ├── templates/            # (optional) Starter snippets the agent copies from
 ├── lenses/               # (optional — devils-advocate style) Checklist files applied as a sweep
-├── rubrics/              # (optional — doc-critique style) Per-archetype quality bars
+├── rubrics/              # (optional) Per-archetype quality bars
 ├── evals/                # (recommended for new skills) evals.json + eval_queries.json — see below
 └── scripts/              # (optional) Executable helpers the agent invokes
 ```
 
-The folder name is the slug used for `/`-invocation: kebab-case, descriptive, use-case-first (`runbook-generator`, not `runbook-helper-v2`).
+The folder name is the slug used for `/`-invocation: kebab-case, descriptive, use-case-first (`test-plan-generator`, not `test-plan-helper-v2`).
 
 ## Authoring a new skill
 
@@ -275,14 +275,14 @@ The folder name is the slug used for `/`-invocation: kebab-case, descriptive, us
 
 `Quality bar` and `Anti-patterns to avoid` are doing real work — they turn a "do this" skill into a "ships-good-output" skill. Don't skip them.
 
-**3. Add supporting files as needed.** `templates/` = paste-able starting points; `reference.md` = long-form material that won't fit in `SKILL.md`; `lenses/<name>.md` = sweep checklists (devils-advocate); `rubrics/<archetype>.md` = per-archetype quality bars (doc-critique); `examples/<name>.md` = input → output for a non-obvious case. Reference **material** files (`reference.md`, `references/`, `lenses/`, `rubrics/`) from `SKILL.md` with a relative link — `validate.py` fails an orphaned one (RFC-0015). `examples/` are studied when present; linking them is encouraged but not required. A **heavy**-tier (adversarial/judgment) skill must ship at least one `examples/` input→output oracle (RFC-0016).
+**3. Add supporting files as needed.** `templates/` = paste-able starting points; `reference.md` = long-form material that won't fit in `SKILL.md`; `lenses/<name>.md` = sweep checklists (devils-advocate); `rubrics/<archetype>.md` = per-archetype quality bars; `examples/<name>.md` = input → output for a non-obvious case. Reference **material** files (`reference.md`, `references/`, `lenses/`, `rubrics/`) from `SKILL.md` with a relative link — `validate.py` fails an orphaned one (RFC-0015). `examples/` are studied when present; linking them is encouraged but not required. A **heavy**-tier (adversarial/judgment) skill must ship at least one `examples/` input→output oracle (RFC-0016).
 
 **4. Add `evals/` — the skill's acceptance checks.** Two small JSON files, no runner required. CI (`release.yml`) validates their *shape* via `validate.py`; the assertions themselves are executed by reading them during the manual test pass:
 
 - `evals/evals.json` — `{ "skill_name": …, "evals": [ { "id", "prompt", "assertions": [ … ] } ] }`. At least one realistic prompt; assertions are the checkable statements a passing output satisfies (they should restate the skill's own `Quality bar` as verifiable claims about one concrete output).
 - `evals/eval_queries.json` — `[ { "query": …, "should_trigger": true|false } ]`. 4+ phrases that should invoke the skill and 3+ near-misses that should route to a sibling skill instead. The `false` rows are the discipline: they force the `description` to draw a real boundary against sibling skills.
 
-**Every skill ships evals** (full coverage since 0.13.8; `validate.py` fails a skill without both files). The `should_trigger: false` rows are where the care goes: each one is a real near-miss that belongs to a **named sibling**, taken from the skill's "When NOT to use" section and its `related` list — "help me present this" (`slide-outliner` / `md-to-pptx`), "define the contract" (`api-contract-draft` / `data-contract`), "review this" (`devils-advocate` / `doc-critique` / `council-review` / `sonar-review`). Don't invent a collision to fill the file: a no-trigger row nobody would actually type documents nothing. Assertions come from the skill's own Quality bar, and every skill that handles facts gets a "does not invent X not in the prompt" assertion. The [evals workflow](.github/workflows/evals.yml) runs the trigger queries against a live model every week and the assertions every month under a dollar budget, reports the results, and appends counts to the `eval-history` branch that the site's trend reads (RFC-0055).
+**Every skill ships evals** (full coverage since 0.13.8; `validate.py` fails a skill without both files). The `should_trigger: false` rows are where the care goes: each one is a real near-miss that belongs to a **named sibling**, taken from the skill's "When NOT to use" section and its `related` list — "help me present this" (`slide-outliner` / `md-to-pptx`), "define the contract" (`data-contract` / `event-contract-draft`), "review this" (`devils-advocate` / `council-review`). Don't invent a collision to fill the file: a no-trigger row nobody would actually type documents nothing. Assertions come from the skill's own Quality bar, and every skill that handles facts gets a "does not invent X not in the prompt" assertion. The [evals workflow](.github/workflows/evals.yml) runs the trigger queries against a live model every week and the assertions every month under a dollar budget, reports the results, and appends counts to the `eval-history` branch that the site's trend reads (RFC-0055).
 
 **5. Update the skill catalogue.** Add a row to [`guides/reference/skill-catalogue.md`](guides/reference/skill-catalogue.md) (under the right category), and to **Installing dependencies** in [`guides/reference/install-targets.md`](guides/reference/install-targets.md) if the skill has runtime deps.
 
@@ -447,13 +447,13 @@ The `description` in frontmatter and `manifest.json` is the *most-read* string i
 
 The README groups skills into these categories. Prefer adding to one of them over inventing a new section:
 
-1. **Pipeline glue** — skills that hand off to other skills (`brief-intake`, `doc-critique`).
-2. **Product strategy** — direction-setting above any single feature (`business-case`, `okr-cascade`).
-3. **Planning & delivery** — SDLC steps around the code itself (`prd-draft`, `user-story-splitter`, `test-plan-generator`, `migration-plan`).
+1. **Pipeline glue** — skills that act on other skills' output (`output-hygiene`).
+2. **Product strategy** — direction-setting above any single feature (`business-case`).
+3. **Planning & delivery** — SDLC steps around the code itself (`user-story-splitter`, `test-plan-generator`, `migration-plan`).
 4. **Dev workflow** — skills that act on code (`devils-advocate`, `feature-implement-loop`, `council-review`).
-5. **Diagrams** — visual artifacts (`architecture-diagrams`, `figma-diagrams`, `user-journey-map`).
-6. **Documentation** — written technical artifacts (`design-doc`, `runbook-generator`, `guide-builder`).
-7. **Agent engineering** — designing agentic systems themselves (`subagent-design`, `agent-budget`, `agent-threat-model`, `agents-md-generator`).
+5. **Diagrams** — visual artifacts (`figma-diagrams`, `user-journey-map`).
+6. **Documentation** — written technical artifacts (`design-doc`, `guide-builder`).
+7. **Agent engineering** — designing agentic systems themselves (`subagent-design`, `agent-budget`, `agent-threat-model`).
 8. **AI adoption & observability** — measuring and gating AI itself (`llm-eval-harness`, `judge-audit`).
 9. **Stakeholder communication** — non-technical audiences (`slide-outliner`, `decision-log`, `incident-comms`).
 
@@ -464,7 +464,7 @@ A new section needs a use-case-first name, a one-sentence definition of what bel
 Categories say what a skill *is*; packs say *who needs it*. [`packs/`](packs/) holds `core` plus role-based packs (`npx skilldrop-cli packs` lists them; `catalogue.json` sets their order), each installed in one command via the CLI or [`pack.py`](pack.py). Rules — rationale in [RFC-0001](docs/rfcs/0001-skill-packs.md), [RFC-0033](docs/rfcs/0033-core-pack-and-single-home-skills.md) and [RFC-0034](docs/rfcs/0034-physical-pack-layout.md):
 
 - **A pack is a folder.** `packs/<pack>/skills/<name>/` is where a skill lives, and that path is the membership — there is no separate list to keep in sync. `packs/<pack>/pack.json` holds the pack's metadata.
-- **One home per skill** (RFC-0033). A skill that serves every role, like `brief-intake`, goes in `core`, which each role pack `requires` and every installer brings along. Otherwise pick the role that produces the artifact. Every installer — the CLI, `pack.py`, the Claude plugins — brings `core` with a role pack.
+- **One home per skill** (RFC-0033). A skill that serves every role, like `output-hygiene`, goes in `core`, which each role pack `requires` and every installer brings along. Otherwise pick the role that produces the artifact. Every installer — the CLI, `pack.py`, the Claude plugins — brings `core` with a role pack.
 - **Every skill belongs to exactly one pack.** A skill with no audience shouldn't have passed the RFC. The folder layout makes this structural; `validate.py` checks that no name has a folder in two packs, that every pack folder has a `pack.json` and is listed in `catalogue.json`, and that a pack holds every skill its loops run.
 - **Every skill belongs to at least one outcome.** `catalogue.json` carries the second axis, `outcomes` (RFC-0026) — the README's categories restated as outcomes and made machine-readable, so the catalogue site can offer a *why am I here* axis beside the *who am I* one. Outcomes are a browse aid, never an install unit; the CLI does not take `--outcome`. `validate.py` applies the same two-way check packs get.
 

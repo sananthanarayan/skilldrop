@@ -41,7 +41,6 @@ A sample per tier; `model-routing.json` has every skill. Since RFC-0073, a tier 
 ### 🟢 light — mechanical
 | Skill | Why |
 |---|---|
-| `architecture-diagrams` | Prose → diagram syntax. Correctness matters, reasoning bounded. |
 | `design-doc` | Synthesizes a design doc. *Escalates to heavy* on big/contested inputs. |
 | `figma-diagrams` | API calls + spec generation. Bounded transformation. |
 | `slide-outliner` | Outlines a deck to a time budget. |
@@ -50,16 +49,12 @@ A sample per tier; `model-routing.json` has every skill. Since RFC-0073, a tier 
 | Skill | Why |
 |---|---|
 | `decision-log` | Extracts decisions, owners and dates from notes. Light fell behind in both tier trials (RFC-0073). |
-| `brief-intake` | Extraction + `[explicit]/[implied]/[inferred]` tagging. Tagging needs care. |
 | `guide-builder` | Shapes notes into a styled guide. |
-| `runbook-generator` | Operational doc from service facts. |
-| `sonar-review` | Formats Sonar API findings into a report. The hard analysis is Sonar's. |
 
 ### 🟣 heavy — reasoning (never downgraded)
 | Skill | Why |
 |---|---|
 | `devils-advocate` | Adversarial code review. Cheaper models miss edge cases + under-call severity. |
-| `doc-critique` | Adversarial doc review. The value is catching what a fast pass misses. |
 | `business-case` | Weighted multi-option judgment. Mis-weighting costs and benefits is the failure mode. |
 
 ## Escalation rules (mechanical — no LLM call)
@@ -84,7 +79,7 @@ For deterministic, offline routing — usable from any tool, a CI step, or a git
 
 ```bash
 python3 route.py --skill devils-advocate --input diff.txt
-git diff | python3 route.py --skill sonar-review --files 12
+git diff | python3 route.py --skill pre-merge-review --files 12
 python3 route.py --skill business-case --text "make the case to the board" --json
 python3 route.py --skill design-doc --input brief.md --provider cursor
 python3 route.py --list          # every skill + its declared tier

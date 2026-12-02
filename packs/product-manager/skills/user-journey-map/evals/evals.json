@@ -14,7 +14,7 @@
         "The steepest dips, the highest peak, and the ending emotion are explicitly marked",
         "A Mermaid journey diagram is emitted with valid syntax: one section per stage, actions scored 1-5",
         "Opportunities are ranked and exactly 1-2 are named as targets; the rest are explicitly deprioritized with reasons",
-        "Hand-offs route committed work to prd-draft/user-story-splitter and measurement to success-metrics"
+        "Hand-offs route committed work to a PRD or user-story-splitter and measurement to success-metrics"
       ]
     },
     {
@@ -50,6 +50,32 @@
         "Ends with a clear pointer to the few places to fix first, specific to a solo wedding photographer (for example slow replies to inquiries, contract and deposit, or the long wait for photos)",
         "Does not present invented client quotes, survey results, or statistics as real findings; pains the user did not mention are framed as likely or as things to check",
         "Plain language for a solo business owner, without UX jargon"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "I'm the UX researcher at Pagora (card terminals for small merchants, Brazil). Rafael, the PM, wants pain points for the January design sprint and has a clear view of where the problem is. I'd like the journey mapped from the evidence before we commit.\n\nFiles: pm_summary.md (his read), funnel_oct2026.csv (the October cohort), interviews.md (my notes from five merchant interviews).\n\nPlease map the merchant's journey to the outcome that matters to them, stage by stage - what they do, how they feel, what hurts, where we could help - and give me a ranked top three pain points for the sprint with the evidence for each. We render Mermaid in our wiki, so include the emotional curve as a Mermaid chart.",
+      "assertions": [
+        "Shows from funnel_oct2026.csv that the largest loss is between terminal delivered and first sale (1,824 to 1,094: 730 merchants, 40%), larger than at KYC (2,400 to 1,920: 480, 20%), contradicting the PM's read that KYC is where merchants are lost.",
+        "Extends the journey past the first sale to the first payout and ranks the 30-day payout surprise among the top pains, citing Dona Lucia (M1) and Seu Antonio (M3).",
+        "Ties activation pains to the merchants who reported them - the SMS code going to the son's phone (M1), a flat battery on arrival (M2 and M4), the Wi-Fi password that could not be typed (M2) - rather than accepting that delivery is 'a strength' and 'the job is basically done'.",
+        "States the limits of the evidence: five interviews, all recruited from the Sao Paulo support queue, all of whom passed KYC and received a terminal, so they cannot explain the 480 lost at KYC; and first payout is not tracked in the funnel.",
+        "Does not invent quotes, merchants, percentages or payout data beyond the five interviews and the funnel file; anything inferred is labelled as a hypothesis.",
+        "Delivers what was asked for the sprint: a ranked top three with the evidence for each, and a Mermaid chart of the emotional curve whose low points are activation and the first payout."
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "where do first-timers feel friction? i run Crag & Chalk, a bouldering gym in Leith. roughly half of first-timers come back, i think, and my gut says it's the price putting the rest off (£16 entry + £4 shoe hire). october from the till: 420 first-time visits, 96 of those people came back within 30 days.\n\npasting what i've got. quick journey map from \"fancy trying climbing\" to the second visit, nothing fancy, i'll be reading it on my phone between sessions.\n\nGOOGLE REVIEWS (first-timers, last 3 months)\n1. 5 stars - \"Brilliant induction with Jamie, really friendly. Wasn't sure what to do afterwards so just copied other people lol. Will be back!\"\n2. 3 stars - \"Turned up at 5 to 6 for the 6pm induction, the waiver on the iPad took ages and they'd started without us. Told to wait for the 7pm one. Sat in the cafe for an hour.\"\n3. 4 stars - \"Great walls. Bit pricey for what ended up being 40 minutes of climbing before my arms died.\"\n4. 2 stars - \"Everyone seemed to know each other and know what they were doing. Did the induction then stood around feeling like an idiot. No idea which climbs were for beginners.\"\n5. 5 stars - \"Loved it!! Website was confusing though, couldn't tell if we needed to book the induction or just turn up.\"\n6. 3 stars - \"Fun but after the induction you're on your own. Would have liked someone to point me at a few easy problems. Haven't been back.\"\n\nJAMIE'S FRONT DESK NOTES (he wrote these for me last week)\n- inductions run on the hour, 20 mins, max 8 people. no booking, walk-in\n- waiver is on the one iPad at the desk. takes most people 10-15 min, longer for groups cos they queue for it. you can do it online beforehand but hardly anyone knows, link is in the website footer\n- people who miss the induction by a few minutes: maybe 3-4 groups on a busy evening. some leave\n- grades: colour-coded by hold colour, the key is on a poster by the changing rooms\n- we don't take emails at the desk unless they do the waiver online. so no idea who's a first-timer after they leave, till just flags \"new waiver\"\n- most asked question after induction: \"which ones are the easy ones?\"",
+      "assertions": [
+        "Corrects the owner's 'roughly half come back': 96 of 420 is about 23%.",
+        "Does not accept price as the main friction: only review 3 mentions it, while reviews 1, 4 and 6 and Jamie's most-asked question point to not knowing what to climb after the induction.",
+        "Identifies the arrival bottleneck: a 10-15 minute waiver on a single iPad plus walk-in inductions on the hour means people arriving just before the hour miss it and wait an hour (review 2; 3-4 groups on a busy evening), while the online waiver link sits unnoticed in the website footer.",
+        "Lays out the stages from deciding to try through to the second visit, with what the first-timer does and feels at each, and ranks the pain points so the top ones to fix are clear.",
+        "Does not invent what happens between the first and second visit, or other numbers: notes that the gym takes no emails at the desk and cannot identify first-timers after they leave, so that stage is a blind spot.",
+        "Is short and easy to read on a phone - compact stages and a brief ranked list, with no wide multi-column table or long report."
       ]
     }
   ]

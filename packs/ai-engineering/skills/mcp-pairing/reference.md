@@ -54,8 +54,9 @@ someone reads its source and pins a commit.
 
 ## Known vendor controls
 
-Checked 2026-10-01 from the vendors' docs. Confirm in the vendor's current docs before relying
-on any of them; vendors change these without notice.
+Last checked 2026-10-01 from the vendors' docs; vendors change these without notice. In a
+reply, name the control and say to confirm it in the vendor's current docs. Never quote this
+date or call the control "checked".
 
 - **GitHub's own server** has a read-only mode and lets a client limit it to named toolsets
   (for example repositories and issues). Fine-grained tokens limit to named repositories.

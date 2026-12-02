@@ -27,14 +27,15 @@ The change: *"Enterprise customers keep hitting our API limits and complaining."
 
 ## Find the problem worth solving
 
-### `requirements-interview` → `brief-intake` → `prd-draft` → **you agree it**
+### `requirements-interview` → the brief → the PRD → **you agree it**
 
 **gather.** The signal arrived as a complaint from an account manager, so this is a
 conversation, not a journey map. Run [`requirements-interview`](../../packs/product-manager/skills/requirements-interview/SKILL.md).
 It comes back with the thing that matters: nobody has said *which* limit, *which* customers,
 or what "keep hitting" means numerically.
 
-**structure.** Run [`brief-intake`](../../packs/core/skills/brief-intake/SKILL.md). Every field gets a tag:
+**structure.** Ask the agent to write the brief from the interview and tag every field as
+explicit, inferred or missing:
 
 ```
 Problem     [explicit]  "Enterprise customers hit API limits" — AM, Slack, 12 Sep
@@ -43,13 +44,13 @@ Threshold   [missing]   no current limit documented
 Impact      [missing]   how many customers, how often
 ```
 
-> 🚩 **Missing for downstream:** `prd-draft` will refuse to write requirements without
+> 🚩 **Missing for downstream:** a PRD cannot state requirements without
 > a measured threshold and an affected-customer count.
 
 **This is the order doing its job.** Two `[missing]` tags are worth more than a confident PRD
 built on a guess. Go get the numbers: 3 customers, ~40 rejections/day, current limit 100 req/min.
 
-**specify.** Run [`prd-draft`](../../packs/product-manager/skills/prd-draft/SKILL.md) on the now-complete brief.
+**specify.** Ask the agent to draft the PRD from the now-complete brief.
 
 **You agree it.** A person agrees that *tiered limits per plan* is the problem worth
 solving. No script can tell you that you solved the wrong problem well, so this decision is
@@ -63,14 +64,14 @@ interview: re-briefing cannot fix a wrong problem.
 
 ## Decide how to build it
 
-### `nfr-spec` → `design-doc` + `architecture-diagrams` → `threat-model` → `council-review` → the ADR
+### `nfr-spec` → `design-doc` + a diagram → `threat-model` → `council-review` → the ADR
 
 **constrain first, always.** [`nfr-spec`](../../packs/solution-architect/skills/nfr-spec/SKILL.md) before any
 structure: *limit decisions add ≤5ms p99; the limiter survives a Redis failure read-only.*
 Design produced before its numbers exist gets judged on taste, and taste loses to a panel.
 
-**shape.** [`design-doc`](../../packs/solution-architect/skills/design-doc/SKILL.md) and
-[`architecture-diagrams`](../../packs/solution-architect/skills/architecture-diagrams/SKILL.md) together — one artifact
+**shape.** [`design-doc`](../../packs/solution-architect/skills/design-doc/SKILL.md), and a diagram you ask
+the agent to draw from it — one artifact
 in two renderings. A diagram that disagrees with the doc is a defect in both.
 
 **threat.** [`threat-model`](../../packs/solution-architect/skills/threat-model/SKILL.md) *before* the panel, never
@@ -123,13 +124,13 @@ skills in this order did better without it.
 
 ## Run it
 
-### `observability-plan` → `runbook-generator` → `incident-comms` → `postmortem-generator`
+### `observability-plan` → the runbook → `incident-comms` → the postmortem
 
 **instrument.** [`observability-plan`](../../packs/sre-oncall/skills/observability-plan/SKILL.md): alert when
 429 rate exceeds 5% for any single key over 10 minutes. You cannot respond to what you never
 detected.
 
-**document.** [`runbook-generator`](../../packs/sre-oncall/skills/runbook-generator/SKILL.md) writes the
+**document.** Ask the agent to write the
 procedure for that alert. An alert with no procedure wakes someone who then has to think.
 
 **respond.** Two weeks later the alert fires — a customer's retry loop is hammering the API.
@@ -137,9 +138,9 @@ procedure for that alert. An alert with no procedure wakes someone who then has 
 *resolve* have different audiences and different truths.
 
 **learn, and the feedback edge that matters.**
-[`postmortem-generator`](../../packs/sre-oncall/skills/postmortem-generator/SKILL.md) is blameless and ends in
+Ask the agent for a postmortem that is blameless and ends in
 **runbook deltas**. The finding: the runbook said "raise the limit," which treats the symptom.
-Feed those deltas back to `runbook-generator`, and only then close the incident.
+Have the agent apply those deltas to the runbook, and only then close the incident.
 
 **What you refuse:** a postmortem that changes no procedure — that is a story about an outage.
 And never guess the numbers to finish one; state the gap, because a postmortem's entire value

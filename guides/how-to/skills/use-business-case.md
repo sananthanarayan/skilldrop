@@ -57,7 +57,7 @@ A good result:
 
 ## Use something else when
 
-- The investment decision is already made — go to `prd-draft`
+- The investment decision is already made — write the PRD
 - Choosing between technologies for an approved initiative — the investment is already decided; compare the options directly
 - Compressing an existing case into a summary for execs — that's a summary, not a case
 - Trivial cost ("should we buy a $400/yr tool") — the case costs more than the decision; just decide
@@ -66,4 +66,3 @@ A good result:
 
 - [SKILL.md](../../../packs/product-manager/skills/business-case/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/business-case/)
-- Related: [prd-draft](use-prd-draft.md)

@@ -1,6 +1,6 @@
 # Interview-kit template
 
-One kit per stakeholder. 30-minute shape: episode opener → ranked questions → kill-question → referral close. Capture verbatim quotes — they become `prd-draft` evidence tags.
+One kit per stakeholder. 30-minute shape: episode opener → ranked questions → kill-question → referral close. Capture verbatim quotes — they become the PRD's evidence tags.
 
 ```markdown
 # Interview kit: {feature idea}
@@ -47,9 +47,9 @@ n. "If this never gets built, what would you do instead — honestly, how bad is
 
 ## Synthesis path (the kit isn't done until this runs)
 
-1. Each interview's notes → `brief-intake` (one brief per interview; quotes verbatim).
+1. Each interview's notes → a brief (one brief per interview; quotes verbatim).
 2. Merge briefs; conflicts between stakeholders are surfaced as open questions, not averaged away.
-3. Decisions and follow-ups → `decision-log`. Requirements → `prd-draft`.
+3. Decisions and follow-ups → `decision-log`. Requirements → the PRD.
 ```
 
 ## Question-shape cheat-sheet

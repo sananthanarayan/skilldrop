@@ -45,7 +45,7 @@ Default: single-locale launch is fine **if stated**; unicode-correct storage is 
 
 ### 8. Observability
 Requirement shape: the 3am questions — `on-call can answer {question} within {time}` — plus alert conditions with thresholds and a paging severity. Tool names excluded.
-Default minimum: error rate, latency, and saturation per surface; alert before users notice (burn-rate, not static threshold, for SLO'd surfaces); every alert maps to a runbook entry (→ `runbook-generator`).
+Default minimum: error rate, latency, and saturation per surface; alert before users notice (burn-rate, not static threshold, for SLO'd surfaces); every alert maps to a runbook entry.
 
 ### 9. Operability
 Deploy/rollback time targets, config-change blast radius, feature-flag kill switch, dependency-down behavior (degrade vs fail closed — chosen per dependency).
@@ -53,7 +53,7 @@ Default: rollback ≤ 15 min; every new external dependency gets an explicit dow
 
 ### 10. Compatibility
 Browsers/devices/OS floor; API consumer versions honored; data-format backward compatibility window.
-Default: SaaS = last 2 major browser versions; API = no breaking change without version bump (→ `api-contract-draft` policy).
+Default: SaaS = last 2 major browser versions; API = no breaking change without version bump.
 
 ### 11. Cost
 Target shape: `≤ $N/month at target volume; alert at 80%`. Include the per-unit driver (per-tenant, per-GB, per-1k-requests).

@@ -51,4 +51,4 @@ Out of scope: {what was cut to make the question answerable in time}
 
 ## Assumptions to confirm
 
-- [assumption] {anything inferred rather than given}
+- {anything inferred rather than given, one line each}

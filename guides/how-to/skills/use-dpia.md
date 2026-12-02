@@ -59,7 +59,7 @@ A good result:
 
 - Security threats against a system design: use `threat-model`, and feed its findings into the measures section here
 - Threats to an AI agent's tools and prompts: use `agent-threat-model`
-- Rules for staff using AI tools: use `ai-usage-policy`
+- Rules for staff using AI tools: that's an AI usage policy, not a DPIA
 - Business risks to the company, scored for the company: use `risk-register`
 - Mapping controls to SOC 2 audit evidence: use `soc2-evidence-map`
 
@@ -71,4 +71,4 @@ A good result:
 
 - [SKILL.md](../../../packs/grc/skills/dpia/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/dpia/)
-- Related: [agent-threat-model](use-agent-threat-model.md), [ai-usage-policy](use-ai-usage-policy.md), [risk-register](use-risk-register.md), [soc2-evidence-map](use-soc2-evidence-map.md), [threat-model](use-threat-model.md)
+- Related: [agent-threat-model](use-agent-threat-model.md), [risk-register](use-risk-register.md), [soc2-evidence-map](use-soc2-evidence-map.md), [threat-model](use-threat-model.md)

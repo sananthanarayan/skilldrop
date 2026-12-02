@@ -41,6 +41,34 @@
         "Keeps the skill and the explanation short",
         "Explains how to use it in plain language for a non-developer"
       ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "Turn our migration review checklist into a skill. We're the platform team at Kestrel Freight (Rotterdam). Engineers use Cursor day to day, and we also want the same skill to run in a nightly Codex job that goes over open PRs with nobody watching it and leaves a verdict on each. Below is the wiki page as it stands today, copied as is. Dmitri wrote it, Saskia has edited it since.\n\n--- wiki: \"Reviewing DB migrations\" ---\nApplies to: every file under db/migrations/ that a PR adds or changes. (Postgres 15.)\n\n1. ALTER TABLE on a big table must set lock_timeout first. Use 5s.\n2. Big tables = more than 5M rows. Right now: shipments, tracking_events, invoice_lines.\n3. CREATE INDEX must be CONCURRENTLY. Always. No exceptions for \"small\" tables, we got burned.\n4. No adding a NOT NULL column without a DEFAULT on a big table.\n5. Every migration needs a matching down migration.\n6. Run the linter on the file: /home/dmitri/bin/lint_migrations.py <file>   (it catches some of the above, not sure which - D.)\n7. Check how long it takes against the replica:\n   psql \"postgres://migrator:Rk9!vTq2@replica-02.internal.example.com:5432/kestrel\" -f <file>\n8. If you're not sure about something, ping the PR author on Slack and wait for them to answer before you decide.\n9. Leave ONE comment on the PR: PASS or BLOCK, then the reasons, one line each with the file and line number.\n\nEdit (Saskia, 3 March): after the February incident lock_timeout must be 3s or lower. 5s is what took down tracking.\nEdit (Saskia, 3 March): data backfills are NOT migrations. They live in db/backfills/ and go through the backfill runbook, don't review them with this.\nEdit (Dmitri, 9 Sept): down migrations - not needed for migrations that only add an index.\n--- end ---\n\nGive me the whole thing ready to commit.\n",
+      "assertions": [
+        "Keeps the replica password (Rk9!vTq2) out of the skill: the connection string comes from an environment variable or secret, and the team is told the credential is sitting in the wiki page.",
+        "Stops relying on /home/dmitri/bin/lint_migrations.py, an absolute path on one person's machine: the linter is shipped inside the skill folder or referenced by a repo-relative path, with the reason given.",
+        "Replaces 'ping the author on Slack and wait' with a rule that works unattended in the nightly Codex job, such as blocking or marking the PR as needing a human, with the open question written into the PR comment.",
+        "Resolves the lock_timeout conflict in favour of Saskia's 3 March edit (3s or lower) or flags it for confirmation; it does not leave 5s standing as the rule.",
+        "States that files under db/backfills/ are out of scope for the skill and carries Dmitri's 9 September exception that index-only migrations need no down migration.",
+        "Does not invent rules, table names or thresholds that are not on the wiki page (for example extra 'big tables' or a row limit other than 5M), and does not claim to know what Dmitri's lint_migrations.py checks.",
+        "Delivers the complete SKILL.md text ready to commit (not an outline) and says where the skill folder goes for both tools named, Cursor and Codex."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "hi! can you turn this into a skill for me? I use Claude Code (my nephew set it up, I'm not technical). I already have one called rent-reminder that does the friendly \"your rent is due in 5 days\" message. this new one is for when a tenant is actually late.\n\nhow I do arrears letters at the moment:\n- I look the tenant up in my arrears sheet (name, unit, amount owed, days late) and paste the row in\n- 1st letter at 14 days late. polite. states the amount and adds the usual late fee\n- 2nd letter at 30 days late. firmer. says we may refer the matter to the Small Claims Tribunals\n- never mention legal action before day 45, the owners' lawyer was very clear on this\n- always in English, under one page, no bold or capitals shouting at people\n- signed Mei Ling Tan, Harbourline Property Management\n\nhere's the last one I sent so you can see the tone:\n\n\"Dear Mr Arjun Pillai, I am writing regarding Unit #08-14, Tanglin Crest. Our records show that rent of S$2,350 due on 1 November remains unpaid. Please arrange payment within 7 days. If you are facing difficulty, do call me and we can work something out. Yours sincerely, Mei Ling Tan\"\n\nthanks!!\n",
+      "assertions": [
+        "Points out that the 30-day letter mentioning the Small Claims Tribunals contradicts 'never mention legal action before day 45', and either asks her which holds or states clearly which way it was resolved, rather than writing both rules into the skill.",
+        "Does not invent the late fee (an amount or a percentage), a legal basis for it, or phone numbers and addresses she did not give; the late fee is left as a value she must supply.",
+        "Tells the skill when not to be used, naming rent-reminder for tenants whose rent is not yet late, so the two skills do not answer the same request.",
+        "Keeps Mr Arjun Pillai's name, Unit #08-14 and the S$2,350 out of the skill itself, using placeholders or a made-up tenant to show the tone.",
+        "Carries her rules into the skill: letters at 14 and 30 days late, English, under one page, no bold or capitals, signed Mei Ling Tan, Harbourline Property Management.",
+        "Includes a few example requests or test cases she can try to check the skill behaves, for instance a tenant 14 days late and one 30 days late.",
+        "Gives the full SKILL.md text and explains in plain, non-technical words where to save it so that Claude Code picks it up."
+      ]
     }
   ]
 }

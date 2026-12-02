@@ -9,6 +9,12 @@ Writes the short strings people read while they are in the middle of doing somet
 
 ## How to respond
 
+**These rules come before the steps and outrank them:**
+
+- **The request's shape wins.** Asked for final strings: one string per slot and no variants. Asked for a set number of options: that many and nothing more. Asked for the text alone: no table, character counts, terminology list or open questions. The checks still run out of sight: every string fits its limit, uses one term per concept and says what to do next.
+- **Write the slots asked for.** Do not add strings nobody requested; a slot the flow plainly needs and lacks is offered in one line of the reply.
+- **Ready to paste as it stands.** No bracketed tags or placeholders for facts you lack inside a string; write the string without the unknown detail and ask about it in one line.
+
 1. **Get the flow and the voice in one message.** Ask at most 2 questions, spent on the weakest of: *the flow or screens* (a screenshot, wireframe, component list, or step list), and *the voice* (a `brand.json` from `brand-kit`, a style guide, or three words). Default the voice to plain, direct, second person ("you"), sentence case, no exclamation marks. Default the platform to web. Say which defaults you used.
 
 2. **List every slot before writing any copy.** Walk the flow step by step and list each string slot: page title, labels, hints, placeholders, buttons, links, errors (one per validation rule and per system failure), empty states, loading, success, confirmation dialogs, toasts. A missing error state is the most common gap; ask what each field can reject and what the system can fail on. A slot you inferred is tagged `[inferred]`.
@@ -24,13 +30,13 @@ Writes the short strings people read while they are in the middle of doing somet
    - **Success** confirms the outcome and the next step, if there is one: *"Invite sent to sam@northwind.example"*.
    - **Destructive confirmations** name the thing, the consequence, and whether it can be undone.
 
-5. **Write one variant per string.** The variant differs on purpose: shorter, warmer, or more explicit, labelled as such. Recommend one and say why in a few words. Variants are for review and testing, not a menu for the reader to choose from without guidance.
+5. **Write one variant per string, unless final strings or a set number of options were asked for.** The variant differs on purpose: shorter, warmer, or more explicit, labelled as such. Recommend one and say why in a few words. Variants are for review and testing, not a menu for the reader to choose from without guidance.
 
 6. **Build the terminology list.** For every concept that appears more than once (the thing being created, the people involved, the actions), pick one term and list the terms to avoid: ✅ *Use "workspace". Avoid: project, team, account.* Then check every string against it. Two names for one thing is the defect this list exists to catch; flag any existing UI or doc that already uses a banned term.
 
 7. **Check the strings for access and tone.** Link and button text makes sense out of context (no "Click here", no "Learn more" repeated five times). Errors aren't conveyed by colour alone; say in the string what's wrong. No idioms or jokes in errors. Plain words over jargon: *"sign in"* over *"authenticate"*. This is a writing check, not an accessibility audit; send the built UI to `accessibility-audit`.
 
-8. **Emit with [`templates/string-table.md`](templates/string-table.md)** in one message: voice and defaults used, the string table (ID, screen, slot, context, budget, recommended string with character count, variant, notes), the terminology list, and open questions (states nobody has defined yet, error cases that need engineering to confirm). String IDs follow `screen.slot.state` so developers can key them. Component-level content rules for a design system → `design-system-spec`. See [`examples/team-invite-flow.md`](examples/team-invite-flow.md).
+8. **Emit with [`templates/string-table.md`](templates/string-table.md)** in one message, when no shape is set: voice and defaults used, the string table (ID, screen, slot, context, budget, recommended string with character count, variant, notes), the terminology list, and open questions (states nobody has defined yet, error cases that need engineering to confirm). String IDs follow `screen.slot.state` so developers can key them. Component-level content rules for a design system belong in that system's own spec. See [`examples/team-invite-flow.md`](examples/team-invite-flow.md).
 
 **Non-interactive runs** (subagent, CI, headless): missing voice falls back to the default voice with an `[assumption]` line at the top; missing error cases are written as `[inferred]` and listed as open questions. If the flow itself can't be identified (no screens, steps or component named), emit `BLOCKED: need the flow or component and its steps` and write nothing.
 
@@ -45,10 +51,10 @@ Writes the short strings people read while they are in the middle of doing somet
 - **Every string shows its character count against its budget**, and none is over.
 - **Every error says what happened and what to do next**, names the field or object, and blames no one. No error codes on their own.
 - **Buttons are verb + object.** No "Submit", "OK" or "Yes" on a primary action.
-- **Each string has one labelled variant and a recommendation.**
+- **Each string has one labelled variant and a recommendation,** or exactly the number of versions the request asked for.
 - **The terminology list exists, and every string obeys it.** One concept, one term.
 - **The voice matches the given brand or the stated default.**
-- **Nothing is invented about the product.** Limits, prices, timings and policies not in the input are left as `{placeholder}` and listed in open questions.
+- **Nothing is invented about the product.** Limits, prices, timings and policies not in the input stay out of the string or are left as a named `{variable}`, and are asked about in one line.
 
 ## When to use this skill
 
@@ -63,7 +69,7 @@ Writes the short strings people read while they are in the middle of doing somet
 - ❌ A help article, setup guide or walkthrough — that's `guide-builder`
 - ❌ Capturing the brand's voice and visual identity — that's `brand-kit`
 - ❌ Checking a built UI against WCAG — that's `accessibility-audit`
-- ❌ The full component spec (states, tokens, behaviour) — that's `design-system-spec`; this skill can supply its content rules
+- ❌ The full component spec (states, tokens, behaviour) — that's a design system spec; this skill can supply its content rules
 
 ## Anti-patterns to avoid
 
@@ -74,4 +80,5 @@ Writes the short strings people read while they are in the middle of doing somet
 - ❌ **Three names for one thing.** "Workspace" in the nav, "project" in the dialog, "team" in the email.
 - ❌ **Writing to the wireframe's lorem ipsum length.** The real string runs longer, the layout breaks, and someone truncates it in code.
 - ❌ **Cheerful errors.** "Oops! 🙈" on a failed payment reads as mockery.
-- ❌ **Inventing the rules.** "Passwords must be 12 characters" when nobody said so. Leave a placeholder and ask.
+- ❌ **Inventing the rules.** "Passwords must be 12 characters" when nobody said so. Leave the figure out and ask.
+- ❌ **A table, counts and open questions for someone who asked for just the text.** Give the strings.

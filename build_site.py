@@ -55,11 +55,11 @@ def _pack_total(name):
 PITCH = {
     "hero_h1": "Your agent can draft anything. What ships is still your call.",
     # Search results cut a description off around 160 characters; the hero lede runs twice that.
-    "meta_description": "Portable AI-agent skills for ADRs, PRDs, runbooks, decks and reviews, measured against the agent without them. Copy one folder into Claude Code, Cursor or Kiro.",
+    "meta_description": "Portable AI-agent skills for design docs, threat models, decks and reviews, measured against the agent without them. Copy one folder into Claude Code, Cursor or Kiro.",
     # No counts in the pitch: a number tells a newcomer nothing about what they get back, and it
     # goes stale. Counts stay where they help a choice (pack sizes, catalogue filters).
     "hero_lede": (
-        "Skills that produce the files your work actually ships — ADRs, PRDs, runbooks, decks, "
+        "Skills that produce the files your work actually ships — design docs, threat models, decks, "
         "reviews — each with a quality bar it is held to, and loops whose gates can say no: a "
         "script, a review panel, or you, chosen by how expensive the mistake is to undo. Every skill "
         "is a plain folder you copy into your agent, and every skill is measured against the agent "
@@ -125,7 +125,7 @@ TEAM = [
 ]
 
 # The home page's proof: one real worked example, input then output, from a skill's examples/.
-PROOF_SKILL = "launch-readiness"
+PROOF_SKILL = "pre-merge-review"
 
 
 # Gemini CLI is absent on purpose, not by omission: Google retired it for free, AI Pro, Ultra
@@ -1425,8 +1425,8 @@ a {{ color:var(--accent-700); }}
 <section class="section section--alt" id="proof">
   <div class="inner">
     <p class="eyebrow">See it work</p>
-    <h2>One real run: a launch that is not ready yet.</h2>
-    <p class="lede">The input is what a team would paste. The output is what <a href="skills/{PROOF_SKILL}/"><code>{PROOF_SKILL}</code></a> returns, unedited, from its worked example. The rollback is fine, so it does not block, but two failure modes nothing would detect send it back.</p>
+    <h2>One real run: a branch that is not ready to merge.</h2>
+    <p class="lede">The input is what a team would paste. The output is what <a href="skills/{PROOF_SKILL}/"><code>{PROOF_SKILL}</code></a> returns, unedited, from its worked example. The lint and the type check pass, but one test fails and any signed-in user could export another user's records, so it comes back <code>NOT READY</code>.</p>
     {proof_html}
     {('<h3 class="gal__head" id="live">Or open one: pages a skill made, live</h3><p>Each one is a single file that works offline. Click a part to see the source it came from.</p>' + gallery(live_examples_all())) if live_examples_all() else ''}
   </div>

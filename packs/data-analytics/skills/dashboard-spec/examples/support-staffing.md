@@ -10,7 +10,7 @@ No questions asked: the audience, the decision and its cadence, and the defined 
 
 # Dashboard spec: Weekly queue staffing
 
-**Audience:** regional support leads · **Owner:** support operations lead `[assumption]` · **Tool:** not chosen
+**Audience:** regional support leads · **Owner:** not named in the request · **Tool:** not chosen
 **Decision:** Regional support leads decide every Monday which queues get more or fewer agents for the week.
 
 ## Questions, in priority order
@@ -25,13 +25,13 @@ No questions asked: the audience, the decision and its cadence, and the defined 
 
 ## Charts
 
-| # | Chart | Type | Why this type | Metric (defined name) | Grain · window · comparison |
+| # | Chart | Type | Why this type | Metric (agreed name, or proposed definition) | Grain · window · comparison |
 |---|---|---|---|---|---|
 | 1 | Which queues missed the 4h response target last week? | Sorted horizontal bar with a target line at 4h | Ranking against a threshold; the worst queue reads first | `first_response_hours_p90` | queue · last complete week · vs 4h target |
 | 2 | Open backlog by queue, Monday 06:00 | Sorted horizontal bar | Ranking by size | `open_backlog_tickets` | queue · snapshot · vs same time last week |
-| 3 | Incoming tickets per queue, last 8 weeks | Line chart, one line per queue (small multiples if more than five queues) | Change over time | `undefined: needs a spec before build` (incoming tickets: created time? merged tickets? spam?) | queue · weekly · last 8 weeks |
-| 4 | Tickets handled per agent-week by queue | Number tiles, one per queue | Single current value per queue, used for arithmetic | `undefined: needs a spec before build` (what counts as handled; how agent-weeks are counted for part-timers) | queue · last complete week · vs 4-week average |
-| 5 | Queue detail | Table, sorted by response time over target | Exact values for lookup | `first_response_hours_p90`, `open_backlog_tickets`, and the two undefined metrics | queue · last complete week |
+| 3 | Incoming tickets per queue, last 8 weeks | Line chart, one line per queue (small multiples if more than five queues) | Change over time | Proposed: incoming tickets = tickets created in the week (created time, London time), excluding spam and tickets merged into another | queue · weekly · last 8 weeks |
+| 4 | Tickets handled per agent-week by queue | Number tiles, one per queue | Single current value per queue, used for arithmetic | Proposed: tickets solved in the week ÷ agents assigned to the queue that week, a part-time agent counted by their share of a full week | queue · last complete week · vs 4-week average |
+| 5 | Queue detail | Table, sorted by response time over target | Exact values for lookup | `first_response_hours_p90`, `open_backlog_tickets`, and the two proposed metrics | queue · last complete week |
 
 ## Filters
 
@@ -46,7 +46,7 @@ Left off as filters: channel and tag. A ticket can carry several tags, so a tag 
 
 - **Refresh:** nightly, matching the existing Snowflake load
 - **Freshness SLA:** Sunday's data loaded by 06:00 London time on Monday, three hours before the meeting
-- **When stale:** a red banner across the top naming the support operations lead
+- **When stale:** a red banner across the top naming the dashboard owner
 - **"Data as of" timestamp:** top right, on every view
 
 ## Layout
@@ -79,6 +79,6 @@ Left off as filters: channel and tag. A ticket can carry several tags, so a tag 
 
 ## Open questions
 
-- [ ] Incoming tickets needs a written definition (created time, merged and spam tickets). Owner: support operations lead.
-- [ ] Tickets handled per agent-week needs a spec (what "handled" means, part-time agents). Owner: support operations lead.
-- [ ] Confirm the dashboard owner.
+- [ ] Incoming tickets: confirm that spam and merged tickets are excluded.
+- [ ] Tickets handled per agent-week: confirm that "handled" means solved, and how part-time agents are counted.
+- [ ] Name the dashboard owner; nobody is named in the request.

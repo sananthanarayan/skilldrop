@@ -5,7 +5,7 @@ description: Build a business case for a build/buy/defer investment decision —
 
 # business-case
 
-Produces the document a sponsor can approve, challenge, or kill on its merits — because every benefit shows its arithmetic, every option includes the one nobody advocates for (doing nothing), and the case names the single assumption that flips the recommendation. Decides *whether to invest*; picking between technologies comes after, `prd-draft` captures requirements after.
+Produces the document a sponsor can approve, challenge, or kill on its merits — because every benefit shows its arithmetic, every option includes the one nobody advocates for (doing nothing), and the case names the single assumption that flips the recommendation. Decides *whether to invest*; picking between technologies comes after, the PRD captures requirements after.
 
 ## How to respond
 
@@ -55,7 +55,7 @@ only when they ask for the full document or set no length.
 
 ## When NOT to use this skill
 
-- ❌ The investment decision is already made — go to `prd-draft`
+- ❌ The investment decision is already made — write the PRD
 - ❌ Choosing between technologies for an approved initiative — the investment is already decided; compare the options directly
 - ❌ Compressing an existing case into a summary for execs — that's a summary, not a case
 - ❌ Trivial cost ("should we buy a $400/yr tool") — the case costs more than the decision; just decide

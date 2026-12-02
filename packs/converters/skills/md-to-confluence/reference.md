@@ -6,7 +6,7 @@
 |---|---|
 | `#` to `######`, setext `===` / `---` | `<h1>` to `<h6>`. The first `#` heading becomes the page title and leaves the body (Confluence prints the title above the page); `--keep-h1` keeps it |
 | `**bold**`, `*italic*`, `~~strike~~`, `` `code` `` | `<strong>`, `<em>`, line-through span, `<code>` |
-| Inline, reference-style and bare links | `<a href>`. `javascript:`, `data:`, `file:` targets are dropped (text kept). `#anchor` links become plain text: Confluence names heading anchors after the page title, so a Markdown slug never matches |
+| Inline, reference-style and bare links | `<a href>`. `javascript:`, `data:`, `file:` targets are dropped (text kept). `#anchor` links become plain text: Confluence names heading anchors after the page title, so a Markdown slug never matches. A link to a local file (`other.md`, `../docs/x.pdf`) becomes plain text with a warning, because the path does not exist in Confluence; full addresses and paths starting with `/` stay links |
 | `-` and `1.` lists, nested | `<ul>` / `<ol>`. A list that starts at 2 or later restarts at 1, with a warning |
 | A list made only of `- [ ]` / `- [x]` items | `<ac:task-list>`, one `<ac:task>` per item, complete or incomplete. Mixed with plain items: written as ☐ / ☑ text, with a warning |
 | Pipe table | `<table>`, first row as `<th>`; `:---:` / `---:` alignment kept as a paragraph style in each cell |
@@ -17,7 +17,9 @@
 | An image with an `https://` address | `<ac:image><ri:url/></ac:image>`, with a warning: it breaks if that site moves or needs a login |
 | `---` | `<hr />` |
 | `--toc` | `toc` macro at the top |
-| **Dropped, with a WARN line** | raw HTML blocks (whole), inline HTML tags (text kept; `<br>` kept), footnotes, `data:` images, YAML front matter (its `title:` is used as the page title) |
+| `[^1]` and `[^1]: note` | A superscript number linking to an anchor in an ordered notes list after a rule at the foot of the page; each note links back to its first reference. Numbered in reading order. A marker with no definition stays as text, and a note never referenced is kept last in the list, each with a warning |
+| `<details>` with an optional `<summary>`, closed by `</details>` ending its line | `expand` macro, summary as the title, the Markdown inside converted; nested blocks work |
+| **Dropped, with a WARN line** | other raw HTML blocks (whole), a `<details>` that is never closed, inline HTML tags (text kept; `<br>` kept), `data:` images, YAML front matter (its `title:` is used as the page title) |
 
 Text is escaped once, after `&amp;`-style references are decoded, so nothing in the Markdown
 can open a macro or a tag in the page. Before writing, the script parses its own output as XML

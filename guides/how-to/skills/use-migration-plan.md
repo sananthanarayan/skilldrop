@@ -49,6 +49,7 @@ A good result:
 - **Backfill is idempotent, resumable, rate-limited, parity-checked** — all four stated, none implied.
 - **The contract phase has a date, an owner, and a gate.** Plans that end at "100% on new path" are unfinished.
 - **Rollback steps are tested, not asserted.** Each rollback names when it was (or will be) rehearsed; an unrehearsed rollback is a hypothesis.
+- **The plan fits the length asked for and every deadline given,** and carries no placeholder.
 
 ## Use something else when
 

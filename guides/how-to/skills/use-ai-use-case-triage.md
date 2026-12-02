@@ -10,7 +10,7 @@ kind: how-to
 
 Turn a pile of candidate AI use cases into a ranked portfolio — each scored on value, feasibility, and risk with the weights shown, a recommended first slice that can prove or kill the thesis, and an explicit not-yet list with the condition that would promote each entry.
 
-**Reach for it when** a team has more AI ideas than capacity and needs to choose, or asks "where should we actually start with AI". Do NOT use to assess whether the organisation is ready at all (that's ai-readiness-assessment) or to price a single decision (that's business-case).
+**Reach for it when** a team has more AI ideas than capacity and needs to choose, or asks "where should we actually start with AI". Do NOT use to assess whether the organisation is ready at all (that's a readiness assessment, not a ranking) or to price a single decision (that's business-case).
 
 ## Install it
 
@@ -52,13 +52,13 @@ A good result:
 
 ## Use something else when
 
-- Assessing whether the organisation can adopt anything yet — that's [`ai-readiness-assessment`](../../../packs/ai-engineering/skills/ai-readiness-assessment/SKILL.md).
+- Assessing whether the organisation can adopt anything yet — that's a readiness assessment, not a ranking.
 - Pricing one option properly (build vs buy, Option 0, cost layers) — that's `business-case`.
 - Planning the human rollout of a chosen use case — that's [`ai-adoption-rollout`](../../../packs/ai-engineering/skills/ai-adoption-rollout/SKILL.md).
-- Writing requirements for the thing you picked — that's `prd-draft`.
+- Writing requirements for the thing you picked — that's a PRD, written after the ranking.
 
 ## Next
 
 - [SKILL.md](../../../packs/ai-engineering/skills/ai-use-case-triage/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/ai-use-case-triage/)
-- Related: [ai-adoption-rollout](use-ai-adoption-rollout.md), [ai-readiness-assessment](use-ai-readiness-assessment.md), [business-case](use-business-case.md), [llm-eval-harness](use-llm-eval-harness.md), [prd-draft](use-prd-draft.md), [success-metrics](use-success-metrics.md)
+- Related: [ai-adoption-rollout](use-ai-adoption-rollout.md), [business-case](use-business-case.md), [llm-eval-harness](use-llm-eval-harness.md), [success-metrics](use-success-metrics.md)

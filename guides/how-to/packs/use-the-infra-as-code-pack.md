@@ -58,8 +58,6 @@ A session takes about 20 to 45 minutes.
 2. **`terraform-plan-review`**: Run terraform plan, save it with terraform show -json, and hand it over with the intent of the change.
    You get: Counts, every destroy and replace with its cause, stateful and access changes, drift, out-of-scope changes and a verdict.
    **You decide:** Apply, apply after the listed checks, or fix the code and re-plan.
-3. **`doc-critique`**: Optionally, run it on the module README before you publish the module to other teams.
-   You get: Severity-tagged findings on gaps and unclear inputs, with a fix for each.
 
 You end with: A reusable module with safe defaults, and a reviewed plan with a clear apply decision.
 

@@ -140,6 +140,89 @@ class MarkdownTest(unittest.TestCase):
         self.assertIn("has no pipe tables", se)
 
 
+class TimeTest(unittest.TestCase):
+    def test_times_and_durations_are_real_time_values(self):
+        md = ("## T\n\n| v | w |\n|---|---|\n| 14:30 | 09:05:12 |\n| 9:05 PM | 31:00:05 |\n| 26:15 | |\n"
+              "| 4:07.25 | |\n| 12:75 | |\n| 3:2 | |\n")
+        code, so, se, book = convert("t.md", md)
+        self.assertEqual(code, 0, se)
+        c, f = book.cells["T"], book.fmts["T"]
+        day = 86400.0
+        for ref, seconds, fmt in (("A2", 14 * 3600 + 30 * 60, "hh:mm"), ("B2", 9 * 3600 + 5 * 60 + 12, "hh:mm:ss"),
+                                  ("A3", 21 * 3600 + 5 * 60, "h:mm AM/PM"), ("B3", 31 * 3600 + 5, "[h]:mm:ss"),
+                                  ("A4", 26 * 3600 + 15 * 60, "[h]:mm"), ("A5", 4 * 60 + 7.25, "[m]:ss.00")):
+            self.assertAlmostEqual(c[ref], seconds / day, places=9, msg=ref)
+            self.assertEqual(f[ref], fmt, ref)
+        self.assertEqual((c["A6"], c["A7"]), ("12:75", "3:2"))  # not a time: left as written
+        self.assertIn("6 times, 2 text", so)
+
+    def test_two_part_times_are_minutes_and_seconds_beside_h_mm_ss(self):
+        # 58:12 in a column that also holds 1:02:33 is 58 minutes, so it sorts before the hour
+        code, _, se, book = convert("r.csv", "runner,finish,start\nA,1:02:33,09:30\nB,58:12,10:15\n")
+        self.assertEqual(code, 0, se)
+        c, f = book.cells["r"], book.fmts["r"]
+        self.assertAlmostEqual(c["B2"], 3753 / 86400.0, places=9)
+        self.assertAlmostEqual(c["B3"], 3492 / 86400.0, places=9)
+        self.assertLess(c["B3"], c["B2"])
+        self.assertEqual((f["B2"], f["B3"]), ("h:mm:ss", "[mm]:ss"))
+        self.assertAlmostEqual(c["C3"], (10 * 60 + 15) / 1440.0, places=9)  # a column of its own: hours:minutes
+
+    def test_json_time_strings_are_typed_like_dates(self):
+        code, _, se, book = convert("rows.json", '[{"at": "07:45", "code": "0745"}]')
+        self.assertEqual(code, 0, se)
+        self.assertAlmostEqual(book.cells["rows"]["A2"], (7 * 60 + 45) / 1440.0, places=9)
+        self.assertEqual(book.cells["rows"]["B2"], "0745")
+
+
+class TotalRowTest(unittest.TestCase):
+    MD = ("## Costs\n\n| Item | Fuel | Share | Note |\n|---|---|---|---|\n| a | £1,200.50 | 60% | x |\n"
+          "| b | £800.25 | 40% | y |\n| **Total** | FUEL | 100% | |\n")
+
+    def test_total_row_sits_below_the_filter_with_a_live_sum(self):
+        code, so, se, book = convert("t.md", self.MD.replace("FUEL", "£2,000.75"))
+        self.assertEqual(code, 0, se)
+        c, xml = book.cells["Costs"], book.xml["Costs"]
+        self.assertIn('<autoFilter ref="A1:D3"/>', xml)
+        self.assertIn("'Costs'!$A$1:$D$3", book.parts["xl/workbook.xml"])
+        self.assertNotIn("A4", c)  # a blank row keeps the total out of any sort
+        self.assertEqual((c["A5"], c["B5"], c["C5"]), ("Total", ("formula", "SUM(B2:B3)"), 1.0))
+        self.assertIn("<f>SUM(B2:B3)</f><v>2000.75</v>", xml)  # the result is stored, for previews
+        self.assertEqual(book.fmts["Costs"]["B5"], '"£"#,##0.00')
+        self.assertIn('<dimension ref="A1:D5"/>', xml)
+        self.assertIn('<calcPr fullCalcOnLoad="1"/>', book.parts["xl/workbook.xml"])
+        self.assertIn("2 rows + a total row x 4 cols", so)
+        self.assertIn("(1 live SUM, 0 kept as written)", so)
+        self.assertNotIn("WARN", se)
+
+    def test_total_that_disagrees_with_its_rows_is_reported(self):
+        code, so, se, book = convert("t.md", self.MD.replace("FUEL", "£2,007.05"))
+        self.assertEqual(code, 0, se)
+        self.assertEqual(book.cells["Costs"]["B5"], 2007.05)
+        self.assertIn("the Total row says 2,007.05 under 'Fuel' but the rows above sum to 2,000.75", se)
+        self.assertIn('--sum-total "Fuel"', se)
+        self.assertIn("(0 live SUM, 1 kept as written)", so)
+
+    def test_sum_total_writes_the_sum_in_the_named_column_and_still_reports(self):
+        md = ("| Item | Fuel | Avg |\n|---|---|---|\n| a | 1,200.50 | 30 |\n| b | 800.25 | 20 |\n"
+              "| Total | 2,007.05 | 25 |\n")
+        code, so, se, book = convert("t.md", md, "--sum-total", "fuel")
+        self.assertEqual(code, 0, se)
+        c = book.cells["Table 1"]
+        self.assertEqual((c["B5"], c["C5"]), (("formula", "SUM(B2:B3)"), 25.0))  # the average is not a sum
+        self.assertIn("<f>SUM(B2:B3)</f><v>2000.75</v>", book.xml["Table 1"])
+        self.assertIn("under 'Fuel' but the rows above sum to 2,000.75; the workbook has the live SUM", se)
+        self.assertIn('under \'Avg\' but the rows above sum to 50; kept as written', se)
+        self.assertIn("(1 live SUM, 1 kept as written)", so)
+
+    def test_only_a_closing_labelled_row_is_a_total(self):
+        md = "## T\n\n| Quarter | Total |\n|---|---|\n| Total | 5 |\n| Q2 | 7 |\n| Q3 | 12 |\n"
+        code, so, se, book = convert("t.md", md)
+        self.assertEqual(code, 0, se)
+        self.assertIn('<autoFilter ref="A1:B4"/>', book.xml["T"])
+        self.assertEqual(book.cells["T"]["B4"], 12.0)
+        self.assertNotIn("total row", so)
+
+
 class CsvJsonTest(unittest.TestCase):
     def test_semicolon_csv_detected(self):
         code, so, se, book = convert("sales.csv", "region;amount;note\nNorth;1200;\"a;b\"\nSouth;3,5;x\n")

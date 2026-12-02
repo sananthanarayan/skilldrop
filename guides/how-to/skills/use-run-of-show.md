@@ -50,7 +50,8 @@ A good result:
 - **Nothing runs outside its room's hours,** setup included.
 - **Breaks, doors and changeovers are items,** with times, not gaps someone has to infer.
 - **The reply leads with the running order,** in a table the crew could print.
-- **Nothing is invented:** no speaker, session or venue time that wasn't given.
+- **Nothing is invented:** no speaker, session, venue time or crew instruction that wasn't given.
+- **Every leave-by time and hard stop has margin,** and every figure and date in the reply has been checked against the input.
 - **The running order comes back in the person's format,** with every field they gave and each sheet they asked for.
 - **Their notes and every supplier limit hold,** and their own order changes only where a rule forces it.
 - **No working file is left in their folder.**
@@ -61,7 +62,7 @@ A good result:
 
 ## Use something else when
 
-- Who sits where at the dinner: that's `seating-plan`
+- Who sits where at the dinner: that's a seating plan, not a running order
 - Staff shifts across a week with hours rules: that's a rota, not a running order
 - Writing the speeches or the event announcement
 - The budget or the supplier list
@@ -70,4 +71,3 @@ A good result:
 
 - [SKILL.md](../../../packs/event-planner/skills/run-of-show/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/run-of-show/)
-- Related: [seating-plan](use-seating-plan.md)

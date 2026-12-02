@@ -47,7 +47,8 @@ A good result:
 - **Name equals folder name**, kebab-case, at most 64 characters.
 - **Every near-miss sibling the user named appears twice:** in a When NOT line and in a should-not-trigger query.
 - **Steps decide.** No "consider", "you might", or "depending on preference"; at most two clarifying questions.
-- **A quality bar and anti-patterns are present**, and the evals' assertions restate the quality bar as checkable claims.
+- **The files named in the reply exist at the paths given**, and the install command runs as pasted.
+- **A quality bar and anti-patterns are present**, and where evals are written their assertions restate the quality bar as checkable claims.
 - **Portable:** every script appears in both the `${CLAUDE_SKILL_DIR}` form and the plain relative form; no absolute paths; no tool-only syntax without saying what other tools do.
 - **Nothing is invented.** Install paths come from the reference table, and example outputs come from real runs.
 
@@ -60,10 +61,10 @@ A good result:
 - Adding a skill to the skilldrop catalogue itself, with its manifest, pack and `validate.py` rules: follow that repo's `AGENTS.md` and run `python3 validate.py`
 - Auditing a skill that already exists: use `skill-review`
 - Adding evals to an existing skill without changing it: use `eval-harness-generator`
-- Repo-wide always-on rules for agents (commands, conventions, forbidden actions): use `agents-md-generator`
+- Repo-wide always-on rules for agents (commands, conventions, forbidden actions): those belong in the repo's `AGENTS.md`, not in a skill
 
 ## Next
 
 - [SKILL.md](../../../packs/skill-engineering/skills/skill-author/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/skill-author/)
-- Related: [agents-md-generator](use-agents-md-generator.md), [eval-harness-generator](use-eval-harness-generator.md), [skill-review](use-skill-review.md)
+- Related: [eval-harness-generator](use-eval-harness-generator.md), [skill-review](use-skill-review.md)

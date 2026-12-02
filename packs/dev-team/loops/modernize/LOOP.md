@@ -21,7 +21,7 @@ can accept what the recordings don't cover and approve every intended change.
 | 3 | `capture` | generate | [`behaviour-equivalence`](../../skills/behaviour-equivalence/SKILL.md) | — |
 | 4 | `rebuild` | generate | [`feature-implement-loop`](../../skills/feature-implement-loop/SKILL.md) | — |
 | 5 | `prove` | verify | [`behaviour-equivalence`](../../skills/behaviour-equivalence/SKILL.md) | **G10** mechanical |
-| 6 | `cutover` | gate | [`launch-readiness`](../../skills/launch-readiness/SKILL.md) | **G10.1** human |
+| 6 | `cutover` | gate | — (the loop does it) | **G10.1** human |
 
 ## How to run this loop
 
@@ -65,8 +65,17 @@ can accept what the recordings don't cover and approve every intended change.
    in `accepted.json`), `1` is `NOT READY`, `2` is `BLOCKED` (the recordings or rules can't
    be read). `NOT READY` returns to `rebuild` with the differences the script lists. Adding a
    normalisation rule to make a difference disappear is a return to `capture`, not a fix.
-6. **Decide the cutover at G10.1.** Run `launch-readiness` for the switch itself: rollback to
-   the old component, detection, the data cutover. Then show the person:
+6. **Decide the cutover at G10.1.** Check the switch itself, each point with evidence and
+   what that evidence covered:
+   - a tested way back to the old component, and what happens to data written after the
+     switch;
+   - an alert for each way the new component could fail, firing before users notice, and
+     who responds to it;
+   - the data cutover: its order, its check, and its point of no return if it has one;
+   - a staged first exposure, or the reason all at once is safe.
+
+   A point with no evidence is open, not passed. Lead with what would hurt people most, and
+   use only the owners, dates and figures the input gives. Then show the person:
    - the G10 result;
    - what the recordings cover and what they don't;
    - every entry in `accepted.json`, with the approver each one names.

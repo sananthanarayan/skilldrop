@@ -15,7 +15,7 @@ being folded into either neighbour.
 | # | Stage | Type | Skills | Gate |
 |---|---|---|---|---|
 | 1 | `plan` | generate | [`migration-plan`](../../skills/migration-plan/SKILL.md), [`rollout-plan`](../../skills/rollout-plan/SKILL.md) | — |
-| 2 | `ready` | verify | [`launch-readiness`](../../skills/launch-readiness/SKILL.md) | **G3** review |
+| 2 | `ready` | verify | — (the loop does it) | **G3** review |
 | 3 | `announce` | generate | — (the loop does it) | — |
 | 4 | `go` | gate | [`council-review`](../../../core/skills/council-review/SKILL.md) | **G3.1** human |
 
@@ -27,10 +27,22 @@ being folded into either neighbour.
    steps, the metric and threshold that decide each one, how long each must run to detect a
    regression, and what turning the flag off doesn't undo. A change that does both gets both.
    The plan can be short, but it has to exist.
-2. **Judge readiness at G3.** `launch-readiness` lists the change's own failure modes, then
-   checks rollback, detection, response, measured targets, data and privacy, comms and
-   exposure, each with evidence. `REVISE` returns to `plan`, and the report names which gap to
-   close and which skill closes it. A missing rollback is `BLOCKED` on its own.
+2. **Judge readiness at G3.** First list three to five ways this change could hurt users or
+   data once it is live, read from the diff, the design or the plan. Then check each point
+   below against that list, with evidence (a link, a command's output, a file) that covers
+   the path the failure touches:
+   - rollback: a tested way back, with what happens to data stated;
+   - detection: an alert for each failure, firing before users complain;
+   - response: instructions for whoever that alert pages;
+   - targets: latency, availability and scale measured by a load test or a canary, not asserted;
+   - data and privacy: a named sign-off for new personal data, retention or processors;
+   - comms: notes drafted and support briefed;
+   - exposure: a staged first step, or the reason all at once is safe.
+
+   A point with no evidence is not met, however confident anyone sounds. Lead with what
+   would hurt people most, and keep a problem the evidence shows apart from a check nobody
+   has sent evidence for. Use only the owners, dates and figures the input gives. `REVISE`
+   returns to `plan` and names the gap to close. A missing rollback is `BLOCKED` on its own.
 3. **Announce only once it is ready.** Draft the notes for each audience you name, from the
    git range or the list of changes, in the channel and length asked for:
    - only what shipped: a change reverted later in the range stays out, and a later commit
@@ -45,8 +57,8 @@ being folded into either neighbour.
    `council-review`. `RECONSIDER` means it is ready but this is the wrong time, and the work
    waits instead of going back to `plan`.
 
-After `PROCEED`, the change is live and the work moves to running it. Gaps that G3 sent to
-`observability-plan` or `runbook-generator` are the first things to pick up there.
+After `PROCEED`, the change is live and the work moves to running it. The detection and
+response gaps G3 left open are the first things to pick up there.
 
 ## What the reply says
 

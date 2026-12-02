@@ -5,14 +5,14 @@
     "url": "https://github.com/sananthanarayan"
   },
   "metadata": {
-    "description": "Portable AI-agent skills, measured against the agent without them. ADRs, PRDs, runbooks, decks and reviews, installable into Claude Code, Cursor, Kiro, and any IDE that takes custom instructions. One command per skill or per role-based pack."
+    "description": "Portable AI-agent skills, measured against the agent without them. Design docs, threat models, decks and reviews, installable into Claude Code, Cursor, Kiro, and any IDE that takes custom instructions. One command per skill or per role-based pack."
   },
   "plugins": [
     {
       "name": "skilldrop",
       "source": ".",
-      "description": "Portable AI-agent skills, measured against the agent without them. ADRs, PRDs, runbooks, decks and reviews, installable into Claude Code, Cursor, Kiro, and any IDE that takes custom instructions. One command per skill or per role-based pack.",
-      "version": "1.22.1",
+      "description": "Portable AI-agent skills, measured against the agent without them. Design docs, threat models, decks and reviews, installable into Claude Code, Cursor, Kiro, and any IDE that takes custom instructions. One command per skill or per role-based pack.",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -26,18 +26,18 @@
         "path": "packs/core",
         "ref": "plugins"
       },
-      "description": "The cross-role toolkit every pack builds on: structured intake, document critique, the review council, output hygiene, and the decision graph behind a codebase, plus the ship-a-draft wrapper. Installed automatically with every role pack. (5 skills)",
-      "version": "1.22.1",
+      "description": "The cross-role toolkit every pack builds on: the review council, output hygiene, and the decision graph behind a codebase, plus the ship-a-draft wrapper that takes rough notes to a finished document. Installed automatically with every role pack. (3 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
       },
       "keywords": [
-        "intake",
-        "critique",
         "review",
+        "council",
         "hygiene",
-        "decisions"
+        "decisions",
+        "ship-a-draft"
       ],
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/core/"
     },
@@ -49,8 +49,8 @@
         "path": "packs/solution-architect",
         "ref": "plugins"
       },
-      "description": "Design-phase artifacts: diagrams, decision records, design docs, contracts, schemas, threat models, and the reviews that gate them. (14 skills)",
-      "version": "1.22.1",
+      "description": "Design-phase artifacts: diagrams, decision records, design docs, contracts, schemas, threat models, and the reviews that gate them. (10 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -72,17 +72,17 @@
         "path": "packs/product-manager",
         "ref": "plugins"
       },
-      "description": "Direction to requirements: business cases, OKRs, interviews, PRDs, journey maps, feedback synthesis and success measurement. (12 skills)",
-      "version": "1.22.1",
+      "description": "Direction to requirements: business cases, interviews, journey maps, feedback synthesis and success measurement. (8 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
       },
       "keywords": [
-        "prd",
         "strategy",
-        "okr",
-        "discovery"
+        "discovery",
+        "business-case",
+        "success-metrics"
       ],
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/product-manager/"
     },
@@ -94,8 +94,8 @@
         "path": "packs/dev-team",
         "ref": "plugins"
       },
-      "description": "Build-and-ship: story splitting, implementation with adversarial review, test plans, triage, pull request descriptions, a ranked technical-debt register, migrations, launch readiness, release notes, agent-policy files, and code-quality gates. (22 skills)",
-      "version": "1.22.1",
+      "description": "Build-and-ship: story splitting, implementation with adversarial review, test plans, pull request descriptions, a ranked technical-debt register, migrations, launch readiness, release notes, and merge gates. (16 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -117,18 +117,17 @@
         "path": "packs/sre-oncall",
         "ref": "plugins"
       },
-      "description": "Operate the service: runbooks, observability design, incident communications, postmortems, and capacity/cost models. (13 skills)",
-      "version": "1.22.1",
+      "description": "Operate the service: observability design, incident communications, and capacity/cost models. (6 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
       },
       "keywords": [
-        "runbook",
         "incident",
-        "postmortem",
         "observability",
-        "slo"
+        "slo",
+        "capacity"
       ],
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/sre-oncall/"
     },
@@ -140,8 +139,8 @@
         "path": "packs/stakeholder-comms",
         "ref": "plugins"
       },
-      "description": "Non-technical audiences: decision logs and guides people can follow. Decks live in the design pack. (7 skills)",
-      "version": "1.22.1",
+      "description": "Non-technical audiences: decision logs and guides people can follow. Decks live in the design pack. (5 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -161,8 +160,8 @@
         "path": "packs/design",
         "ref": "plugins"
       },
-      "description": "On-brand visual work: capture a brand once as a brand.json the Word and PowerPoint converters apply, and plan a deck slide by slide for its audience. (7 skills)",
-      "version": "1.22.1",
+      "description": "On-brand visual work: capture a brand once as a brand.json the Word and PowerPoint converters apply, and plan a deck slide by slide for its audience. (5 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -184,8 +183,8 @@
         "path": "packs/ai-engineering",
         "ref": "plugins"
       },
-      "description": "Adopt and build AI systems: readiness assessment, use-case triage, rollout and acceptable-use policy, plus agent loop design, subagent orchestration, spend budgets, agent security review, eval harnesses, and AI-usage reporting. (18 skills)",
-      "version": "1.22.1",
+      "description": "Adopt and build AI systems: use-case triage and rollout, plus agent loop design, subagent orchestration, spend budgets, agent security review, eval harnesses, and AI-usage reporting. (13 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -207,8 +206,8 @@
         "path": "packs/api-builder",
         "ref": "plugins"
       },
-      "description": "Skills for teams building on the Anthropic API — prompt caching, token budgeting, eval generation for skills, and tool-use schema writing. (4 skills)",
-      "version": "1.22.1",
+      "description": "Skills for teams building on the Anthropic API — prompt caching, token budgeting, and eval generation for skills. (3 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -217,7 +216,6 @@
         "anthropic",
         "prompt-caching",
         "tokens",
-        "tool-use",
         "evals"
       ],
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/api-builder/"
@@ -230,8 +228,8 @@
         "path": "packs/converters",
         "ref": "plugins"
       },
-      "description": "Turn Markdown into Word, Excel, PowerPoint and Confluence files that people outside engineering can open, and turn their files back into Markdown. Standard-library Python scripts, with nothing to install. (10 skills)",
-      "version": "1.22.1",
+      "description": "Turn Markdown into Word, Excel, PowerPoint and Confluence files that people outside engineering can open, and turn their files back into Markdown. Standard-library Python scripts, with nothing to install. (8 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -256,8 +254,8 @@
         "path": "packs/experience-design",
         "ref": "plugins"
       },
-      "description": "The experience around a product: the structure people navigate, the content and interface words they read, and the components they use. The clarify loop traces complaints to the service behind the page. (10 skills)",
-      "version": "1.22.1",
+      "description": "The experience around a product: the structure people navigate, and the content and interface words they read. The clarify loop traces complaints to the service behind the page. (7 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -267,7 +265,6 @@
         "information-architecture",
         "ux-writing",
         "content-design",
-        "design-system",
         "service-design"
       ],
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/experience-design/"
@@ -280,8 +277,8 @@
         "path": "packs/research",
         "ref": "plugins"
       },
-      "description": "Take a question from vague to answered: plan the research around the decision it serves, synthesise the sources with every claim cited, and rank rival explanations by the evidence against them. (9 skills)",
-      "version": "1.22.1",
+      "description": "Take a question from vague to answered: plan the research around the decision it serves, synthesise the sources with every claim cited, and rank rival explanations by the evidence against them. (7 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -304,8 +301,8 @@
         "path": "packs/trackers",
         "ref": "plugins"
       },
-      "description": "For leads and PMs who run work in Jira, Linear or GitHub Projects: load a PRD into the tracker, triage the backlog, write the weekly status report, and check the tracker still matches the doc, all from an export or an MCP tool, with the numbers computed rather than estimated. (8 skills)",
-      "version": "1.22.1",
+      "description": "For leads and PMs who run work in Jira, Linear or GitHub Projects: triage the backlog from an export or an MCP tool, with the numbers computed rather than estimated. (4 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -315,9 +312,7 @@
         "linear",
         "github-projects",
         "backlog",
-        "status-report",
-        "triage",
-        "prd"
+        "triage"
       ],
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/trackers/"
     },
@@ -329,8 +324,8 @@
         "path": "packs/data-analytics",
         "ref": "plugins"
       },
-      "description": "For analysts and the people who rely on their numbers: review SQL for the bugs that quietly inflate a figure, and spec dashboards around a decision instead of every chart that was easy to make. (7 skills)",
-      "version": "1.22.1",
+      "description": "For analysts and the people who rely on their numbers: review SQL for the bugs that quietly inflate a figure, and spec dashboards around a decision instead of every chart that was easy to make. (5 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -353,8 +348,8 @@
         "path": "packs/grc",
         "ref": "plugins"
       },
-      "description": "Governance, risk and compliance drafts for compliance leads, DPOs and risk owners: a risk register with a checked heat map, a GDPR data protection impact assessment, a SOC 2 control-to-evidence map, and answers to a customer security questionnaire drawn from your own evidence, each prepared for a qualified person to review. (9 skills)",
-      "version": "1.22.1",
+      "description": "Governance, risk and compliance drafts for compliance leads, DPOs and risk owners: a risk register with a checked heat map, a GDPR data protection impact assessment, a SOC 2 control-to-evidence map, and answers to a customer security questionnaire drawn from your own evidence, each prepared for a qualified person to review. (7 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -379,8 +374,8 @@
         "path": "packs/infra-as-code",
         "ref": "plugins"
       },
-      "description": "Terraform you can hand to another team and plans you can trust before apply: reusable modules with secure defaults, and a plan review that catches destroys, data loss, access widening and drift. (7 skills)",
-      "version": "1.22.1",
+      "description": "Terraform you can hand to another team and plans you can trust before apply: reusable modules with secure defaults, and a plan review that catches destroys, data loss, access widening and drift. (5 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -405,8 +400,8 @@
         "path": "packs/frontend",
         "ref": "plugins"
       },
-      "description": "For frontend engineers and the people who review their pages: read a Lighthouse report for what actually slows the page, find what makes a JavaScript bundle heavy, and choose how each route is rendered from what it needs. (8 skills)",
-      "version": "1.22.1",
+      "description": "For frontend engineers and the people who review their pages: read a Lighthouse report for what actually slows the page, find what makes a JavaScript bundle heavy, and choose how each route is rendered from what it needs. (6 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -429,8 +424,8 @@
         "path": "packs/skill-engineering",
         "ref": "plugins"
       },
-      "description": "For people writing Agent Skills in their own repos: write a portable SKILL.md folder from a described task, then audit any skill for routing, portability, safety, structure and evals before you share it. (7 skills)",
-      "version": "1.22.1",
+      "description": "For people writing Agent Skills in their own repos: write a portable SKILL.md folder from a described task, then audit any skill for routing, portability, safety, structure and evals before you share it. (5 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -456,8 +451,8 @@
         "path": "packs/career",
         "ref": "plugins"
       },
-      "description": "Job applications, for any occupation: a shortlist of which of an employer's roles to go for, an honest check of your resume against the posting, a tailored resume and a cover letter that say nothing you didn't, the application form's answers drafted from your resume, and a script that lists every figure and name in a draft that your own resume doesn't contain. (9 skills)",
-      "version": "1.22.1",
+      "description": "Job applications, for any occupation: a shortlist of which of an employer's roles to go for, an honest check of your resume against the posting, a tailored resume and a cover letter that say nothing you didn't, the application form's answers drafted from your resume, and a script that lists every figure and name in a draft that your own resume doesn't contain. (7 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -482,8 +477,8 @@
         "path": "packs/civil-architect",
         "ref": "plugins"
       },
-      "description": "Building design from a client's room list and a footprint: a schematic floor plan placed at real sizes and drawn as a dimensioned SVG, shown only once a script has checked it for overlapping rooms, rooms outside the footprint, doors on no shared wall, rooms no one can reach and habitable rooms with no window. (6 skills)",
-      "version": "1.22.1",
+      "description": "Building design from a client's room list and a footprint: a schematic floor plan placed at real sizes and drawn as a dimensioned SVG, shown only once a script has checked it for overlapping rooms, rooms outside the footprint, doors on no shared wall, rooms no one can reach and habitable rooms with no window. (4 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -509,8 +504,8 @@
         "path": "packs/operations-manager",
         "ref": "plugins"
       },
-      "description": "Staff rotas from who is available, what each shift needs and the working-time rules: a week or fortnight built and drawn as a grid, shown only once a script has checked every shift's cover and skills, and every person's hours, rest between shifts and days in a row. (6 skills)",
-      "version": "1.22.1",
+      "description": "Staff rotas from who is available, what each shift needs and the working-time rules: a week or fortnight built and drawn as a grid, shown only once a script has checked every shift's cover and skills, and every person's hours, rest between shifts and days in a row. (4 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -535,8 +530,8 @@
         "path": "packs/event-planner",
         "ref": "plugins"
       },
-      "description": "Seated dinners and event days that hold together: a table plan where every guest has one seat and every together, keep-apart and access request holds, and a run of show where no room or person is booked twice and every changeover has the time it needs, each checked by a script and drawn before anyone prints it. (7 skills)",
-      "version": "1.22.1",
+      "description": "Event days that hold together: a run of show where no room or person is booked twice and every changeover has the time it needs, checked by a script and drawn before anyone prints it. (4 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -544,8 +539,6 @@
       "keywords": [
         "events",
         "event planning",
-        "seating plan",
-        "table plan",
         "wedding",
         "run of show",
         "running order",
@@ -555,33 +548,6 @@
       "homepage": "https://sananthanarayan.github.io/skilldrop/packs/event-planner/"
     },
     {
-      "name": "interior-designer",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sananthanarayan/skilldrop.git",
-        "path": "packs/interior-designer",
-        "ref": "plugins"
-      },
-      "description": "Furniture plans for one room: every piece at its real size and facing the way it's used, drawn as a dimensioned SVG, and shown only once a script has checked it for overlaps, pieces in a door's swing, blocked bed sides, chair pull-backs and wardrobe doors, and a clear walking route to everything. (6 skills)",
-      "version": "1.22.1",
-      "author": {
-        "name": "Sanjay Ananthanarayan",
-        "url": "https://github.com/sananthanarayan"
-      },
-      "keywords": [
-        "interior design",
-        "furniture",
-        "layout",
-        "space planning",
-        "clearances",
-        "room plan",
-        "bedroom",
-        "living room",
-        "office fit-out"
-      ],
-      "homepage": "https://sananthanarayan.github.io/skilldrop/packs/interior-designer/"
-    },
-    {
       "name": "startup-legal",
       "source": {
         "source": "git-subdir",
@@ -589,8 +555,8 @@
         "path": "packs/startup-legal",
         "ref": "plugins"
       },
-      "description": "Legal groundwork for a startup that can't yet pay a lawyer for everything: an agreement checked before you sign it (blanks, broken cross-references, mismatched amounts, the renewal date, and the clauses that hurt a small company, with wording to ask for), your cap table modelled through SAFEs, notes and a priced round, vesting schedules with leavers, acceleration and the 83(b) deadline, and your first office lease turned into its real commitment and exit dates. Each says what is worth a lawyer's hour. (9 skills)",
-      "version": "1.22.1",
+      "description": "Legal groundwork for a startup that can't yet pay a lawyer for everything: an agreement checked before you sign it (blanks, broken cross-references, mismatched amounts, the renewal date, and the clauses that hurt a small company, with wording to ask for), your cap table modelled through SAFEs, notes and a priced round, vesting schedules with leavers, acceleration and the 83(b) deadline, and your first office lease turned into its real commitment and exit dates. Each says what is worth a lawyer's hour. (7 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"
@@ -618,8 +584,8 @@
         "path": "packs/educator",
         "ref": "plugins"
       },
-      "description": "Assessments that hold up in the exam room and at moderation: an exam paper and its mark scheme checked by a script for totals that don't add up, either/or questions worth different marks, numbering that skips, parts the scheme misses or marks differently, and objectives off their weighting, then read for wording and fairness. (6 skills)",
-      "version": "1.22.1",
+      "description": "Assessments that hold up in the exam room and at moderation: an exam paper and its mark scheme checked by a script for totals that don't add up, either/or questions worth different marks, numbering that skips, parts the scheme misses or marks differently, and objectives off their weighting, then read for wording and fairness. (4 skills)",
+      "version": "1.23.0",
       "author": {
         "name": "Sanjay Ananthanarayan",
         "url": "https://github.com/sananthanarayan"

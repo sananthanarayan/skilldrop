@@ -13,17 +13,17 @@ skilldrop ships **loops**, not just parts. A loop is a named sequence of stages 
 
 A loop *sequences* skills — it never contains one. Every skill stays independently installable and runnable on its own, which is what keeps a single-folder copy working in Cursor, Kiro, or Aider.
 
-The lifecycle has five stages, separated by **reversibility**: how expensive the mistake is to unwind. One of them has a loop: shipping it. The loops for finding the problem, deciding how to build it, building it and running it were retired ([RFC-0074](../../docs/rfcs/0074-loops-measured-four-retired.md), [RFC-0085](../../docs/rfcs/0085-build-retired-design-kept.md), [RFC-0086](../../docs/rfcs/0086-design-retired.md)), because on held-out evals their own skills, used without the loop, were preferred. Those stages use their skills in order: `feedback-synthesis`, `requirements-interview` or `user-journey-map`, then `prd-draft`; `context-graph` and `nfr-spec`, then `design-doc` and `architecture-diagrams`, then `threat-model` and `council-review`, then an ADR per decision in your repo's format; `user-story-splitter` or `bug-triage` (with `codebase-tour` in an unfamiliar repository), then `feature-implement-loop`, then `pre-merge-review`, whose gate script decides and whose merge is yours; and `observability-plan`, `runbook-generator`, `incident-comms`, then `postmortem-generator`.
+The lifecycle has five stages, separated by **reversibility**: how expensive the mistake is to unwind. One of them has a loop: shipping it. The loops for finding the problem, deciding how to build it, building it and running it were retired ([RFC-0074](../../docs/rfcs/0074-loops-measured-four-retired.md), [RFC-0085](../../docs/rfcs/0085-build-retired-design-kept.md), [RFC-0086](../../docs/rfcs/0086-design-retired.md)), because on held-out evals their own skills, used without the loop, were preferred. Those stages use their skills in order: `feedback-synthesis`, `requirements-interview` or `user-journey-map`, then a PRD you ask your agent for; `context-graph` and `nfr-spec`, then `design-doc`, then `threat-model` and `council-review`, then an ADR per decision in your repo's format; `user-story-splitter` (with `codebase-tour` in an unfamiliar repository), then `feature-implement-loop`, then `pre-merge-review`, whose gate script decides and whose merge is yours; and `observability-plan`, then `incident-comms` when something breaks.
 
 | Loop | Takes | Gate | Produces | Mistake costs |
 |---|---|---|---|---|
-| [`release`](../../packs/dev-team/loops/release/LOOP.md) | merged code | **G3** review — `launch-readiness` on evidence; **G3.1** human go/no-go | a live, reversible rollout | users and data, often irreversible |
+| [`release`](../../packs/dev-team/loops/release/LOOP.md) | merged code | **G3** review — readiness judged on evidence; **G3.1** human go/no-go | a live, reversible rollout | users and data, often irreversible |
 
 Plus one **wrapper**, which is not a lifecycle stage but the two passes either side of *any* generator:
 
 | Wrapper | Takes | Gate | Produces |
 |---|---|---|---|
-| [`ship-a-draft`](../../packs/core/loops/ship-a-draft/LOOP.md) | raw notes, a transcript, a ticket | **G5** review — `doc-critique`'s verdict | a stakeholder-ready artifact |
+| [`ship-a-draft`](../../packs/core/loops/ship-a-draft/LOOP.md) | raw notes, a transcript, a ticket | **G5** review — the loop's critique of the draft | a stakeholder-ready artifact |
 
 And seven loops outside the delivery lifecycle, each for one job that runs alongside it:
 
@@ -56,7 +56,7 @@ flowchart LR
     classDef ship   fill:#E6F7EC,stroke:#34A853,stroke-width:2px,color:#0F6B33,font-weight:bold;
 
     plan["plan<br/><small>migration-plan·rollout-plan</small>"]:::gen
-    ready["ready<br/><small>launch-readiness</small>"]:::review
+    ready["ready<br/><small>the loop itself</small>"]:::review
     announce["announce<br/><small>the loop itself</small>"]:::gen
     go["go<br/><small>council-review</small>"]:::gate
     G3{"G3 · review"}:::gate
@@ -90,9 +90,9 @@ flowchart LR
     classDef gate   fill:#FBE3A2,stroke:#D9971E,stroke-width:2px,color:#6B4500,font-weight:bold;
     classDef ship   fill:#E6F7EC,stroke:#34A853,stroke-width:2px,color:#0F6B33,font-weight:bold;
 
-    intake["intake<br/><small>brief-intake</small>"]:::gen
+    intake["intake<br/><small>the loop itself</small>"]:::gen
     draft["draft<br/><small>*</small>"]:::gen
-    critique["critique<br/><small>doc-critique</small>"]:::review
+    critique["critique<br/><small>the loop itself</small>"]:::review
     polish["polish<br/><small>output-hygiene</small>"]:::review
     G5{"G5 · review"}:::gate
     DONE(["complete"]):::ship
@@ -156,7 +156,7 @@ flowchart LR
     assess["assess<br/><small>dpia</small>"]:::gen
     evidence["evidence<br/><small>soc2-evidence-map</small>"]:::gen
     check["check<br/><small>risk-register</small>"]:::review
-    sign-off["sign-off<br/><small>doc-critique</small>"]:::gate
+    sign-off["sign-off<br/><small>the loop itself</small>"]:::gate
     G8{"G8 · mechanical"}:::gate
     G8_1{"G8.1 · human"}:::gate
     DONE(["complete"]):::ship
@@ -191,7 +191,7 @@ flowchart LR
 
     spec["spec<br/><small>dashboard-spec</small>"]:::gen
     review["review<br/><small>sql-review</small>"]:::review
-    sign-off["sign-off<br/><small>doc-critique</small>"]:::gate
+    sign-off["sign-off<br/><small>the loop itself</small>"]:::gate
     G9{"G9 · review"}:::gate
     G9_1{"G9.1 · human"}:::gate
     DONE(["complete"]):::ship
@@ -227,7 +227,7 @@ flowchart LR
     capture["capture<br/><small>behaviour-equivalence</small>"]:::gen
     rebuild["rebuild<br/><small>feature-implement-loop</small>"]:::gen
     prove["prove<br/><small>behaviour-equivalence</small>"]:::review
-    cutover["cutover<br/><small>launch-readiness</small>"]:::gate
+    cutover["cutover<br/><small>the loop itself</small>"]:::gate
     G10{"G10 · mechanical"}:::gate
     G10_1{"G10.1 · human"}:::gate
     DONE(["complete"]):::ship

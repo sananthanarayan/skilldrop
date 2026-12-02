@@ -49,14 +49,14 @@ v1.0-2026 (IDs and titles from the project's repository) and the
 | Risk | What skilldrop does | Coverage | Gap |
 |---|---|---|---|
 | **LLM01:2025 Prompt Injection** | The scan's prose rules flag injection-shaped instructions in a skill's own files. Advisory: `agent-threat-model` builds the lethal-trifecta matrix, keeps a bank of injection vectors, and holds that a system prompt is not a boundary. | Partial | No run-time defence. SECURITY.md puts injection against your agents out of scope. |
-| **LLM02:2025 Sensitive Information Disclosure** | The scan's credential and exfiltration rules. The `security-reviewer` agent checks diffs for secrets and needless PII. `agent-threat-model` sweeps egress, including rendered markdown. `ai-usage-policy` sets data tiers. | Partial | Detection and advice; nothing redacts. |
+| **LLM02:2025 Sensitive Information Disclosure** | The scan's credential and exfiltration rules. The `security-reviewer` agent checks diffs for secrets and needless PII. `agent-threat-model` sweeps egress, including rendered markdown. | Partial | Detection and advice; nothing redacts. |
 | **LLM03:2025 Supply Chain** | skilldrop's own distribution, listed under AST02. Third-party catalogs get the structural gate, a review warning and the scan. | Partial | Nothing covers model, dataset or adapter provenance, which is the core of LLM03. |
 | **LLM04:2025 Data and Model Poisoning** | `agent-threat-model` names poisoned retrieval documents as an injection vector. | Not covered | No guidance on training or embedding data provenance. |
 | **LLM05:2025 Improper Output Handling** | `security-reviewer` traces source to sink in diffs. `agent-threat-model` names rendered egress. | Partial | No skill specific to treating model output as untrusted input to SQL, shell or HTML. |
 | **LLM06:2025 Excessive Agency** | `agent-threat-model` inventories capability, transitive reach and inherited capability, and checks that human gates show the real payload. `agent-budget` sets caps. The installer never executes content and makes hooks opt-in. | Covered | Advisory: nothing enforces least privilege at run time. |
 | **LLM07:2025 System Prompt Leakage** | `agent-threat-model` refuses the system prompt as a security boundary and tags paths that rely on one. | Partial | No leakage testing. |
 | **LLM08:2025 Vector and Embedding Weaknesses** | `agent-threat-model` tags writable retrieval sources. | Not covered | No skill on access control or tenant isolation in vector stores. |
-| **LLM09:2025 Misinformation** | `llm-eval-harness` builds golden sets with adversarial cases and a validated judge for faithfulness. `ai-usage-policy` sets human review by consequence. | Partial | No grounding or citation check at run time. |
+| **LLM09:2025 Misinformation** | `llm-eval-harness` builds golden sets with adversarial cases and a validated judge for faithfulness. | Partial | No grounding or citation check at run time. |
 | **LLM10:2025 Unbounded Consumption** | `agent-budget` sets per-stage token caps that abort rather than warn, under a run-level cap. | Partial | Covers agent loops only, not public endpoints or rate limits. |
 
 **Covered 1 · Partial 7 · Not covered 2.**

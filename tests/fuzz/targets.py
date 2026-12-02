@@ -65,21 +65,10 @@ TARGETS = [
         b'{"name":"Fernvale Trust","colors":{"primary":"#1a4d2e","text":"#111111","background":"#ffffff",'
         b'"accent":"#f2a541"},"fonts":{"heading":"Georgia","body":"Arial"},"logo":{"path":"logo.svg","alt":"Fernvale"}}',
     ]),
-    ("cloud-cost", "cloud-cost-review", "cost_summary.py", ["{in}", "--format", "auto"], ".csv", (0, 1, 2), [
-        b"lineItem/UsageAccountId,lineItem/ProductCode,lineItem/UsageType,lineItem/UnblendedCost,lineItem/UsageStartDate\n"
-        b"111111111111,AmazonEC2,USE1-BoxUsage:m5.large,12.50,2026-08-01T00:00:00Z\n"
-        b"111111111111,AmazonEC2,USE1-SpotUsage:m5.large,3.10,2026-08-01T00:00:00Z\n"
-        b"111111111111,AmazonS3,USE1-TimedStorage-ByteHrs,0.75,2026-08-02T00:00:00Z\n",
-    ]),
     ("backlog", "backlog-triage", "triage_backlog.py", ["{in}", "--as-of", "2026-10-01", "-o", "{out}"], ".csv", (0, 1, 2), [
         b"Issue key,Summary,Status,Priority,Assignee,Created,Updated,Description\n"
         b"CHK-1,Guest checkout,To Do,High,,2026-01-05,2026-02-01,\n"
         b"CHK-2,Guest check out,In Progress,Medium,Ana,2026-06-01,2026-09-30,As a guest I can pay\n",
-    ]),
-    ("status", "team-status-report", "status_counts.py", ["{in}", "--from", "2026-09-01", "--to", "2026-09-14", "-o", "{out}"], ".csv", (0, 1, 2), [
-        b"Issue key,Summary,Status,Issue Type,Sprint,Resolved,Created,Flagged\n"
-        b"CHK-1,Pay,Done,Story,CHK Sprint 1,2026-09-03,2026-08-20,\n"
-        b"CHK-2,Email,Blocked,Story,CHK Sprint 14,,2026-08-25,Impediment\n",
     ]),
     ("risk-register", "risk-register", "check_register.py", ["{in}", "--as-of", "2026-10-01", "--out", "{out}"], ".csv", (0, 1, 2), [
         b"id,title,owner,likelihood,impact,inherent,treatment,controls,residual,due_date,next_review,status\n"
@@ -106,14 +95,8 @@ TARGETS = [
     ("roster", "shift-roster", "roster_check.py", ["{in}", "--svg", "{out}"], ".json", (0, 1, 2), [
         b'{\n  "$comment": "One week at a small shop. Days are Mon..Sun (add \\"week\\": 2 for a fortnight), or use \\"date\\": \\"2026-11-09\\" everywhere instead. A shift that ends before it starts runs past midnight. needs maps a skill to how many people with it the shift must have; each person fills one need. \\"any\\" matches everyone. An assignment can be a plain id, or {\\"id\\": ..., \\"as\\": skill} to fix the role. rules left out default to 11 h rest, 6 days in a row and 12 h a day.",\n  "rules": { "min_rest_hours": 11, "max_consecutive_days": 6, "max_hours_per_day": 12 },\n  "staff": [\n    { "id": "amira", "name": "Amira", "skills": ["keyholder", "till"], "max_hours": 40, "contracted_hours": 37.5 },\n    { "id": "ben", "name": "Ben", "skills": ["till"], "max_hours": 30, "contracted_hours": 24,\n      "unavailable": [ { "day": "Wed", "reason": "college" } ] },\n    { "id": "chloe", "name": "Chloe", "skills": ["till", "stock"], "max_hours": 40, "contracted_hours": 30,\n      "unavailable": [ { "day": "Sat", "start": "16:00", "end": "23:59", "reason": "childcare" } ] },\n    { "id": "dev", "name": "Dev", "skills": ["keyholder", "stock"], "max_hours": 40, "contracted_hours": 37.5 }\n  ],\n  "shifts": [\n    { "id": "mon-early", "day": "Mon", "start": "07:00", "end": "15:00", "needs": { "keyholder": 1, "till": 1 } },\n    { "id": "mon-late", "day": "Mon", "start": "14:00", "end": "22:00", "needs": { "keyholder": 1, "till": 1 } },\n    { "id": "tue-night", "day": "Tue", "start": "22:00", "end": "06:00", "label": "Tue delivery", "needs": { "stock": 2 } }\n  ],\n  "assignments": {\n    "mon-early": ["amira", "ben"],\n    "mon-late": ["dev", { "id": "chloe", "as": "till" }],\n    "tue-night": ["chloe", "dev"]\n  }\n}\n',
     ]),
-    ("seating", "seating-plan", "seating_check.py", ["{in}", "--svg", "{out}"], ".json", (0, 1, 2), [
-        b'{"tables":[{"id":"A","capacity":2}],"guests":[{"id":"g","name":"G"}],"assignments":{"A":["g"]}}',
-    ]),
     ("show", "run-of-show", "show_check.py", ["{in}", "--svg", "{out}"], ".json", (0, 1, 2), [
         b'{"items":[{"title":"X","room":"R","start":"09:00","end":"10:00"}]}',
-    ]),
-    ("furniture-layout", "furniture-layout", "layout_check.py", ["{in}", "--svg", "{out}", "--max-seconds", "5"], ".json", (0, 1, 2), [
-        b'{"size":[4,3.5],"doors":[{"at":[3.4,0],"width":0.8,"hinge":"right"}],"furniture":[{"name":"Bed","type":"bed","width":1.6,"depth":2,"at":[1.2,1.5],"facing":"S"}]}',
     ]),
     ("locale-json", "locale-check", "locale_check.py", ["{in}", "{in}", "--json", "-o", "{out}"], ".json", (0, 1, 2), [
         b'{"a":{"x_one":"{{count}} x","x_other":"{{count}} xs","g":"{n, plural, one {# a} other {# b}}","t":"<b>{v}</b> %1$s"}}',

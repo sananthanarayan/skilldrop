@@ -13,7 +13,7 @@ Governance, risk and compliance drafts for compliance leads, DPOs and risk owner
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack grc` |
-| Skills | 4 plus 5 from core |
+| Skills | 4 plus 3 from core |
 | Loops | comply |
 | How-to | [Use the Governance, risk and compliance pack](../../how-to/packs/use-the-grc-pack.md) |
 
@@ -23,7 +23,7 @@ Governance, risk and compliance drafts for compliance leads, DPOs and risk owner
 
 Draft a data protection impact assessment (DPIA) for one processing activity in the structure GDPR Article 35(7) requires — a systematic description of the processing and its purposes, necessity and proportionality, risks to the rights and freedoms of individuals, and the measures to address them — with a data inventory (categories, special category data, data subjects, sources, recipients, transfers outside the EEA, retention), the lawful basis per purpose, a likelihood × severity risk table scored for harm to people, residual risk, a view on prior consultation, and the open questions for the DPO.
 
-Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/grc/skills/dpia/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/dpia/)
+Tier **heavy** · v0.1.1 · [SKILL.md](../../../packs/grc/skills/dpia/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/dpia/)
 
 **Use it when** the user needs a DPIA or PIA, is launching something that processes personal data in a new or risky way, or asks "do we need a DPIA", "write the DPIA for…", "privacy impact assessment".
 
@@ -43,7 +43,7 @@ Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/grc/skills/dpia/SKILL.md) 
 
 - Security threats against a system design: use `threat-model`, and feed its findings into the measures section here
 - Threats to an AI agent's tools and prompts: use `agent-threat-model`
-- Rules for staff using AI tools: use `ai-usage-policy`
+- Rules for staff using AI tools: that's an AI usage policy, not a DPIA
 - Business risks to the company, scored for the company: use `risk-register`
 - Mapping controls to SOC 2 audit evidence: use `soc2-evidence-map`
 
@@ -51,7 +51,7 @@ Tier **heavy** · v0.1.0 · [SKILL.md](../../../packs/grc/skills/dpia/SKILL.md) 
 
 Build or update an enterprise or project risk register — each risk written as cause, event and consequence, scored for likelihood and impact on a defined scale, inherent and residual ratings, a named owner, a treatment (avoid, reduce, transfer, accept), controls, a due date and a review trigger — with a heat map, the top risks that need a decision, and a stdlib script that validates the register CSV and flags overdue reviews.
 
-Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/grc/skills/risk-register/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/risk-register/)
+Tier **standard** · v0.1.3 · [SKILL.md](../../../packs/grc/skills/risk-register/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/risk-register/)
 
 **Use it when** the user wants a risk register, a risk log, a RAID log's risk section, a heat map, or says "what are our top risks", "update the risk register", "score these risks".
 
@@ -64,7 +64,7 @@ Tier **standard** · v0.1.2 · [SKILL.md](../../../packs/grc/skills/risk-registe
 - **Inherent and residual are both scored,** and residual counts only controls in place today.
 - **Every open risk has a named owner** (a person or a role a person holds) and a next review date.
 - **Every treatment has an action and a date,** except `accept`, which names who accepted it.
-- **The script passes with zero errors** before the register is shown, and its heat map is pasted, not redrawn by hand.
+- **The register was checked before it is shown:** zero errors, or each one left listed for its owner. Heat-map counts are the check's, not redrawn by hand.
 - **The decision list is short:** five or fewer, each naming the decision and the decider.
 
 **Hands off to:** `decision-log` when the committee has decided on the top risks.
@@ -105,7 +105,7 @@ Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/grc/skills/security-que
 
 Map an organisation's controls to the SOC 2 Trust Services Criteria in scope (Security always, plus Availability, Confidentiality, Processing Integrity or Privacy if chosen), and for each control list the evidence an auditor will ask for, the system it lives in, the owner, how often it is produced, and the gaps — distinguishing Type I (designed and in place at a date) from Type II (operating over a period, sampled from a full population) — as a table and a CSV the team can work from.
 
-Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/grc/skills/soc2-evidence-map/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/soc2-evidence-map/)
+Tier **standard** · v0.1.1 · [SKILL.md](../../../packs/grc/skills/soc2-evidence-map/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/soc2-evidence-map/)
 
 **Use it when** the user is preparing for a SOC 2 audit or readiness assessment, says "SOC 2 evidence", "map our controls to the TSC", "what will the auditor ask for", "SOC 2 gap analysis".
 
@@ -116,18 +116,18 @@ Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/grc/skills/soc2-evidenc
 - **Evidence is specific to the report type:** Type I names design evidence; Type II names the population, its source system, and the per-sample record.
 - **Criteria IDs appear only where reference.md gives them;** anything else is described in words.
 - **System, owner and frequency are filled for every row,** or the blank is itself a gap.
-- **Status is honest:** a control with no record, or one that started mid-period, is not `in place`.
-- **Proposed controls are marked `proposed`,** never presented as existing.
+- **Status is honest:** a control with no record, one nobody has checked, or one that started mid-period, is not `in place`.
+- **Proposed controls are marked `proposed`,** never presented as existing or mixed into a tracker of existing controls.
 
 **Hands off to:** `risk-register` when the company has no risk assessment, which the risk assessment criteria expect.
 
 **Not for:**
 
 - Finding security threats in a system design: use `threat-model`
-- Scoring business risks for a risk committee: use `risk-register`; SOC 2's risk assessment criteria expect one, and this map can point to it
+- Scoring business risks for a risk committee: use `risk-register`; SOC 2's risk assessment criteria expect one, and this map says in plain words when it is missing
 - A GDPR assessment of one processing activity: use `dpia`
 - Writing the security or reliability targets for a service: use `nfr-spec`
-- A policy for staff use of AI tools: use `ai-usage-policy`
+- A policy for staff use of AI tools: that's an AI usage policy, not an evidence map
 
 ## Loops
 
@@ -141,7 +141,7 @@ Take a change that carries risk (a launch, a new vendor, a new use of personal d
 | assess | `dpia` | — |
 | evidence | `soc2-evidence-map` | — |
 | check | `risk-register` | G8 mechanical: READY / NOT READY / BLOCKED |
-| sign-off | `doc-critique` | G8.1 human: PROCEED / PROCEED WITH CONDITIONS / REVISE / RECONSIDER / BLOCKED |
+| sign-off |  | G8.1 human: PROCEED / PROCEED WITH CONDITIONS / REVISE / RECONSIDER / BLOCKED |
 
 Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/grc/loops/comply/LOOP.md)
 
@@ -149,8 +149,6 @@ Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/grc/loops/comply/LOOP.
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

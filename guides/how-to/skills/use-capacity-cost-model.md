@@ -10,7 +10,7 @@ kind: how-to
 
 Build a capacity and cost model for a service or feature — sized from a demand driver and its growth curve, not from instance types; unit economics (cost per request/tenant/GB); peak-vs-average and headroom as explicit decisions; cost at 1×/3×/10× with scaling cliffs named; and the forgotten line items (egress, logging, NAT, non-prod) checklisted.
 
-**Reach for it when** the user needs to estimate cloud/infra cost, size capacity for launch or growth, project the bill at scale. For reviewing a bill you already have, use cloud-cost-review.
+**Reach for it when** the user needs to estimate cloud/infra cost, size capacity for launch or growth, project the bill at scale. Not for reviewing a bill you already have.
 
 ## Install it
 
@@ -55,11 +55,11 @@ A good result:
 - Deciding whether to build/buy/invest at all — that's `business-case` (this can feed its run-cost line)
 - Setting the performance/availability targets — that's `nfr-spec` (this sizes to meet them)
 - The migration/rollout sequence — that's `migration-plan`
-- Finding waste in a bill you already pay — that's `cloud-cost-review`, which works from the cost export
+- Finding waste in a bill you already pay — that's a cost review, which works from the cost export
 - A fixed-price SaaS seat with no scaling math — just read the price sheet
 
 ## Next
 
 - [SKILL.md](../../../packs/sre-oncall/skills/capacity-cost-model/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/capacity-cost-model/)
-- Related: [business-case](use-business-case.md), [cloud-cost-review](use-cloud-cost-review.md), [migration-plan](use-migration-plan.md), [nfr-spec](use-nfr-spec.md), [success-metrics](use-success-metrics.md)
+- Related: [business-case](use-business-case.md), [migration-plan](use-migration-plan.md), [nfr-spec](use-nfr-spec.md), [success-metrics](use-success-metrics.md)

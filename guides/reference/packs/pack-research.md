@@ -13,7 +13,7 @@ Take a question from vague to answered: plan the research around the decision it
 | | |
 |---|---|
 | Install | `npx skilldrop-cli install --pack research` |
-| Skills | 4 plus 5 from core |
+| Skills | 4 plus 3 from core |
 | Loops | research |
 | How-to | [Use the Research pack](../../how-to/packs/use-the-research-pack.md) |
 
@@ -23,7 +23,7 @@ Take a question from vague to answered: plan the research around the decision it
 
 Compare rival explanations for an observation with analysis of competing hypotheses (ACH) — list the hypotheses and the evidence, build a consistency matrix (consistent / inconsistent / neutral), rank hypotheses by how little evidence contradicts them rather than how much supports them, name the diagnostic evidence and the linchpins, and say which next observation would tell the leaders apart.
 
-Tier **heavy** · v0.1.5 · [SKILL.md](../../../packs/research/skills/hypothesis-comparison/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/hypothesis-comparison/)
+Tier **heavy** · v0.1.6 · [SKILL.md](../../../packs/research/skills/hypothesis-comparison/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/hypothesis-comparison/)
 
 **Use it when** the user asks "why did X happen", "which explanation fits the evidence", "what's really causing this", wants to stop arguing over a favourite theory, or says "compare these hypotheses", "competing explanations", "ACH".
 
@@ -47,8 +47,8 @@ Tier **heavy** · v0.1.5 · [SKILL.md](../../../packs/research/skills/hypothesis
 - Market or competitive position, SWOT, Five Forces — a strategy framework, not a test of explanations
 - Planning what evidence to collect before you have any — `research-plan`
 - Summarising what a set of sources says — `source-synthesis`
-- Reviewing someone's written argument for weak spots — `doc-critique`
-- Writing up an incident's timeline and causes once they're known — `postmortem-generator`
+- Reviewing someone's written argument for weak spots — that's a document review, not a test of explanations
+- Writing up an incident's timeline and causes once they're known — that's a postmortem, not a test of explanations
 
 ### `manuscript-check`
 
@@ -80,7 +80,7 @@ Tier **standard** · v0.1.0 · [SKILL.md](../../../packs/research/skills/manuscr
 
 Turn a vague research question into a research plan — the decision the research serves, the precise question and sub-questions, what finding would change the decision, a method per sub-question (desk research, interviews, data pull, experiment), source types with inclusion and exclusion criteria, ready-to-run search strings, a stopping rule for when you have enough, and the deliverable. Starts by asking what decision the research is for.
 
-Tier **light** · v0.1.3 · [SKILL.md](../../../packs/research/skills/research-plan/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/research-plan/)
+Tier **light** · v0.1.4 · [SKILL.md](../../../packs/research/skills/research-plan/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/research-plan/)
 
 **Use it when** the user says "I need to research X", "help me scope this research", "how should I investigate…", "what should I look into before deciding…", or wants a research or discovery plan.
 
@@ -90,8 +90,8 @@ Tier **light** · v0.1.3 · [SKILL.md](../../../packs/research/skills/research-p
 - **The question is precise:** population, intervention or topic, comparison, timeframe.
 - **Each sub-question has a "would change the decision" finding,** written before research starts, with a threshold where one makes sense.
 - **Each sub-question has a method, a scope, an owner and a time,** and the method is the cheapest one that can answer it.
-- **Inclusion and exclusion criteria are explicit** for desk research: dates, geography, population, source type.
-- **Search strings are ready to paste,** with synonyms and where to run them.
+- **The plan fits the length, shape and reader the request named.** That comes before every line below.
+- **In a full plan with desk research, inclusion and exclusion criteria are explicit** (dates, geography, population, source type) **and search strings are ready to paste,** with synonyms and where to run them.
 - **There is a stopping rule** with both a sufficiency test and a budget cap.
 - **Nothing in the plan states findings.** It doesn't present a guess at the answer as known.
 
@@ -103,13 +103,13 @@ Tier **light** · v0.1.3 · [SKILL.md](../../../packs/research/skills/research-p
 - Ranking rival explanations for something that already happened — `hypothesis-comparison`
 - Writing the interview scripts for stakeholders — `requirements-interview`
 - A strategy framework such as SWOT or Five Forces on a market — that's analysis, not a research plan
-- Turning a messy thread into a brief for another skill — `brief-intake`
+- Turning a messy thread into a brief — that's structuring what was said, not a research plan
 
 ### `source-synthesis`
 
 Answer a question from a set of sources the user supplied — papers, reports, articles, interview notes, emails — saying only what the material supports, labelling anything that comes from elsewhere where it appears, counting a source that repeats another once, and giving a labelled estimate when the user needs a figure the sources don't settle. Written in the length and format the user asked for; a full cited literature review only when that is the ask.
 
-Tier **light** · v0.2.2 · [SKILL.md](../../../packs/research/skills/source-synthesis/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/source-synthesis/)
+Tier **light** · v0.2.3 · [SKILL.md](../../../packs/research/skills/source-synthesis/SKILL.md) · [skill page](https://sananthanarayan.github.io/skilldrop/skills/source-synthesis/)
 
 **Use it when** the user hands over several sources and asks to "synthesise these", "what do these papers say", "pull together what we know", "literature review", or "where do the sources agree and disagree".
 
@@ -130,10 +130,10 @@ Tier **light** · v0.2.2 · [SKILL.md](../../../packs/research/skills/source-syn
 
 - Deciding what to research, which sources to look for and when to stop — `research-plan`
 - Ranking rival explanations for something that happened — `hypothesis-comparison`
-- Turning one thread or transcript into a brief for another skill — `brief-intake`
+- Turning one thread or transcript into a brief — that's structuring one input, not synthesis of sources
 - Pulling decisions and action items out of meeting notes — `decision-log`
 - A market or competitor analysis with a framework — that's analysis, not synthesis of sources
-- Reviewing a document someone else wrote — `doc-critique`
+- Reviewing a document someone else wrote — that's a review, not synthesis of sources
 
 ## Loops
 
@@ -153,8 +153,6 @@ Cap: 3 returns before `BLOCKED`. [LOOP.md](../../../packs/research/loops/researc
 
 Installed with this pack. Details: [Core pack reference](pack-core.md).
 
-- `brief-intake`: Turn raw mess — a Slack thread, meeting transcript, Jira ticket, half-written Notion page, email chain, or paragraph of free-form context — into a structured brief that the downstream skill (design-doc, runbook-generator, slide-outliner, an ADR or an executive summary) can consume without further intake.
 - `context-graph`: Map the decisions behind a codebase from its ADRs, RFCs and design records — each record's status and date, what supersedes or amends what, which records cite which, the files and folders each decision governs, and with git the commits that implemented it and the commits that changed each decision's code since it was made, and who made them — then answer "why is it like this?" from the record and check the record is still true. Finds supersessions only one side records, current decisions pointing at code that is gone, code that has drifted from its decision, two current decisions governing the same path, and references to records that don't exist.
 - `council-review`: Convene a council of distinct senior-engineer personas (Architect, Security, Operator/SRE, Pragmatist, User-Advocate, plus optional bench seats) to deliberate a decision, design, or code change — each takes an independent stance, the genuine disagreements are surfaced as named cruxes, and a Chair issues a reconciled verdict that records dissents and states what would change the decision. The "Claude Council."
-- `doc-critique`: Review an existing document — ADR, design doc, runbook, exec summary, tech-comparison matrix, deck outline, decision log — and produce a structured critique against the same quality bars the skilldrop generators enforce. Categorizes findings by severity (blocker / major / minor / nit), points to the exact section/line, and suggests a concrete fix for each.
 - `output-hygiene`: Review agent-written text before it ships and strip the machine artifacts it carries — invisible Unicode, non-breaking spaces, homoglyphs, harness-added provenance trailers, trailing chat closers — then flag the prose tells a script cannot catch, each quoted with a rewrite.

@@ -55,11 +55,11 @@ A good result:
 
 - Business/product success metrics — that's `success-metrics`
 - Customer/stakeholder comms during an outage — that's `incident-comms`
-- The post-incident analysis — that's `postmortem-generator`
+- The post-incident analysis — that's a postmortem
 - The one-line observability *requirement* in a spec — that's `nfr-spec`; this is the full design beneath it
 
 ## Next
 
 - [SKILL.md](../../../packs/sre-oncall/skills/observability-plan/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/observability-plan/)
-- Related: [capacity-cost-model](use-capacity-cost-model.md), [incident-comms](use-incident-comms.md), [nfr-spec](use-nfr-spec.md), [postmortem-generator](use-postmortem-generator.md), [runbook-generator](use-runbook-generator.md), [success-metrics](use-success-metrics.md)
+- Related: [capacity-cost-model](use-capacity-cost-model.md), [incident-comms](use-incident-comms.md), [nfr-spec](use-nfr-spec.md), [success-metrics](use-success-metrics.md)

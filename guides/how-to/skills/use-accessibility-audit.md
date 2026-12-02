@@ -46,7 +46,8 @@ A good result:
 - **Every finding cites a specific success criterion** (number + name + level). Uncited "issues" are opinions.
 - **Every finding names the user group and assistive tech it blocks.** No victim, no finding.
 - **Severity reflects task-completion impact**, calibrated — not everything is a blocker, and a real keyboard trap is never a minor.
-- **Contrast and target-size claims are computed numbers** against the threshold, not visual guesses.
+- **Contrast and target-size claims are computed numbers** against the threshold, not visual guesses. Every ratio quoted, including the fix's, was calculated against the real background.
+- **Fix code works as pasted** and the answer fits the length, scope and reader the request set.
 - **Coverage limits are stated** and unverifiable checks are listed as must-test-with-AT, never silently passed. A screenshot audit never claims keyboard operability is fine.
 - **`[auto]` vs `[manual]` is tagged**, so CI-gateable findings are separated from the human-only ones.
 - **"What's solid" is present**, so good semantics survive the next refactor.
@@ -66,4 +67,4 @@ A good result:
 
 - [SKILL.md](../../../packs/dev-team/skills/accessibility-audit/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/accessibility-audit/)
-- Related: [devils-advocate](use-devils-advocate.md), [doc-critique](use-doc-critique.md), [feature-implement-loop](use-feature-implement-loop.md), [nfr-spec](use-nfr-spec.md), [threat-model](use-threat-model.md)
+- Related: [devils-advocate](use-devils-advocate.md), [feature-implement-loop](use-feature-implement-loop.md), [nfr-spec](use-nfr-spec.md), [threat-model](use-threat-model.md)

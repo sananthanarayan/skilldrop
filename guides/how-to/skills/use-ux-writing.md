@@ -47,10 +47,10 @@ A good result:
 - **Every string shows its character count against its budget**, and none is over.
 - **Every error says what happened and what to do next**, names the field or object, and blames no one. No error codes on their own.
 - **Buttons are verb + object.** No "Submit", "OK" or "Yes" on a primary action.
-- **Each string has one labelled variant and a recommendation.**
+- **Each string has one labelled variant and a recommendation,** or exactly the number of versions the request asked for.
 - **The terminology list exists, and every string obeys it.** One concept, one term.
 - **The voice matches the given brand or the stated default.**
-- **Nothing is invented about the product.** Limits, prices, timings and policies not in the input are left as `{placeholder}` and listed in open questions.
+- **Nothing is invented about the product.** Limits, prices, timings and policies not in the input stay out of the string or are left as a named `{variable}`, and are asked about in one line.
 
 ## See a worked example
 
@@ -62,7 +62,7 @@ A good result:
 - A help article, setup guide or walkthrough — that's `guide-builder`
 - Capturing the brand's voice and visual identity — that's `brand-kit`
 - Checking a built UI against WCAG — that's `accessibility-audit`
-- The full component spec (states, tokens, behaviour) — that's `design-system-spec`; this skill can supply its content rules
+- The full component spec (states, tokens, behaviour) — that's a design system spec; this skill can supply its content rules
 
 ## Where a loop runs it
 
@@ -72,4 +72,4 @@ A good result:
 
 - [SKILL.md](../../../packs/experience-design/skills/ux-writing/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/ux-writing/)
-- Related: [accessibility-audit](use-accessibility-audit.md), [brand-kit](use-brand-kit.md), [content-design](use-content-design.md), [design-system-spec](use-design-system-spec.md), [guide-builder](use-guide-builder.md)
+- Related: [accessibility-audit](use-accessibility-audit.md), [brand-kit](use-brand-kit.md), [content-design](use-content-design.md), [guide-builder](use-guide-builder.md)

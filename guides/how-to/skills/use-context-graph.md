@@ -70,7 +70,7 @@ A good result:
 
 - Writing a new ADR or fixing one: that's writing a record, not reading the ones in force
 - How the code works now, with no decision history: use `codebase-tour`
-- Recovering the architecture from code with no records: use `architecture-diagrams`
+- Recovering the architecture from code with no records: that's a diagram of the code as it is
 - A record of business or product decisions for stakeholders: use `decision-log`
 
 ## Where a loop runs it
@@ -81,4 +81,4 @@ A good result:
 
 - [SKILL.md](../../../packs/core/skills/context-graph/SKILL.md), the instructions the agent reads
 - [Its page on the site](https://sananthanarayan.github.io/skilldrop/skills/context-graph/)
-- Related: [architecture-diagrams](use-architecture-diagrams.md), [codebase-tour](use-codebase-tour.md), [decision-log](use-decision-log.md)
+- Related: [codebase-tour](use-codebase-tour.md), [decision-log](use-decision-log.md)

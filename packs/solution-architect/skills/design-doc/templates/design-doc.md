@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | {Draft / In Review / Approved / Implemented} |
-| Author(s) | {Names the brief gives; leave blank if it gives none} |
+| Author(s) | {Names the brief gives; drop this row if it gives none} |
 | Reviewers | {Names — list the people whose approval you need} |
 | Date | {YYYY-MM-DD} |
 | Related | {Links to ADRs, prior design docs, tickets} |
@@ -86,7 +86,7 @@ flowchart LR
 
 - **New metrics:** {what we'll instrument}
 - **New alerts:** {pages on what conditions}
-- **Dashboard:** {link, or "TBD before launch"}
+- **Dashboard:** {link; drop this line if there is none yet}
 
 ## Open questions
 

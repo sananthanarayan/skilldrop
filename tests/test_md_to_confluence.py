@@ -144,13 +144,72 @@ class ConvertTest(unittest.TestCase):
         self.assertTrue(any("unsafe link target dropped" in w for w in ctx.warnings))
         self.assertTrue(any("in-page link to #sec" in w for w in ctx.warnings))
 
-    def test_dropped_html_and_footnotes_warn_with_line_numbers(self):
-        body, _, ctx, _ = self.convert("<details>\n<summary>x</summary>\n</details>\n\n"
-                                       "text <b>bold</b> end\n\nfoot[^1]\n\n[^1]: note\n")
-        self.assertEqual(body, "<p>text bold end</p><p>foot</p>")
+    def test_dropped_html_warns_with_line_numbers(self):
+        body, _, ctx, _ = self.convert("<div>\n<span>x</span>\n</div>\n\n"
+                                       "text <b>bold</b> end\n\n<details>\nnever closed\n")
+        self.assertEqual(body, "<p>text bold end</p>")
         self.assertIn("line 1: raw HTML block dropped (lines 1-3); rewrite it as Markdown to keep it", ctx.warnings)
-        self.assertIn("line 7: footnote reference [^1] dropped (footnotes are not supported)", ctx.warnings)
-        self.assertIn("line 9: footnote definition dropped (footnotes are not supported)", ctx.warnings)
+        self.assertIn("line 7: raw HTML block dropped (lines 7-8); rewrite it as Markdown to keep it", ctx.warnings)
+
+    def test_footnotes_become_numbered_links_with_a_notes_list(self):
+        body, _, ctx, _ = self.convert("one[^b] two[^a] again[^b] and `[^a]` in code\n\n"
+                                       "[^a]: second **note**\n[^b]: first note,\n    continued\n")
+        self.assertEqual(ctx.warnings, [])
+        root = parse(body)
+        refs = [l.get(AC + "anchor") for l in root.find("p").iter(AC + "link")]
+        self.assertEqual(refs, ["fn-1", "fn-2", "fn-1"])  # numbered in reading order, not by label
+        self.assertIn("<code>[^a]</code>", body)
+        notes = root.find("ol").findall("li")
+        self.assertEqual(len(notes), 2)
+        self.assertIn("first note,", "".join(notes[0].itertext()))
+        self.assertIn("<strong>note</strong>", body)
+        anchors = [p.text for p in root.iter(AC + "parameter") if p.get(AC + "name") == ""]
+        self.assertEqual(sorted(anchors), ["fn-1", "fn-2", "fnref-1-1", "fnref-1-2", "fnref-2-1"])
+        self.assertEqual([l.get(AC + "anchor") for l in root.find("ol").iter(AC + "link")], ["fnref-1-1", "fnref-2-1"])
+
+    def test_footnote_marker_without_definition_is_kept_as_text(self):
+        body, _, ctx, _ = self.convert("defined[^1] missing[^3]\n\n[^1]: note\n[^9]: spare\n")
+        self.assertIn("missing[^3]", body)
+        self.assertIn("line 1: footnote marker [^3] has no definition; kept as text", ctx.warnings)
+        self.assertIn("line 4: footnote [^9] is never referenced; kept at the end of the notes", ctx.warnings)
+        self.assertEqual(len(parse(body).find("ol").findall("li")), 2)
+        body, _, ctx, _ = self.convert("a class like [^abc] in prose\n")
+        self.assertEqual(body, "<p>a class like [^abc] in prose</p>")
+
+    def test_details_block_becomes_expand_macro(self):
+        body, _, ctx, _ = self.convert(
+            "before\n\n<details>\n<summary>Roll <b>back</b> &amp; verify</summary>\n\n1. Stop.\n\n"
+            "   ```bash\n   echo \"</details>\"\n   ```\n\n2. Restore.\n\n"
+            "<details><summary>Inner</summary>\ninner text\n</details>\n\n</details>\n\nafter\n")
+        self.assertEqual(ctx.warnings, [])
+        root = parse(body)
+        outer = [m for m in root.findall(AC + "structured-macro") if m.get(AC + "name") == "expand"]
+        self.assertEqual(len(outer), 1)
+        self.assertEqual(outer[0].find(AC + "parameter").text, "Roll back & verify")
+        rich = outer[0].find(AC + "rich-text-body")
+        self.assertEqual(len(rich.find("ol").findall("li")), 2)
+        self.assertIn('echo "</details>"', body)
+        inner = rich.find(AC + "structured-macro")
+        self.assertEqual(inner.find(AC + "parameter").text, "Inner")
+        self.assertEqual("".join(inner.find(AC + "rich-text-body").itertext()), "inner text")
+        self.assertTrue(body.startswith("<p>before</p>") and body.endswith("<p>after</p>"))
+
+    def test_details_on_one_line_with_summary_keeps_its_text(self):
+        body, _, ctx, _ = self.convert("<details><summary>Scale back down</summary>\nScale to 3.\n</details>\n")
+        self.assertEqual(ctx.warnings, [])
+        self.assertIn('<ac:parameter ac:name="title">Scale back down</ac:parameter>', body)
+        self.assertIn("<ac:rich-text-body><p>Scale to 3.</p></ac:rich-text-body>", body)
+
+    def test_local_file_link_kept_as_text_with_warning(self):
+        body, _, ctx, _ = self.convert("[matrix](docs/escalation.md#tiers) [ok](https://example.com/a) "
+                                       "[site](/wiki/x) [mail](mailto:a@example.com)\n")
+        self.assertNotIn("escalation.md", body)
+        self.assertIn("matrix ", body)
+        self.assertIn('<a href="https://example.com/a">ok</a>', body)
+        self.assertIn('<a href="/wiki/x">site</a>', body)
+        self.assertIn('<a href="mailto:a@example.com">mail</a>', body)
+        self.assertEqual(len(ctx.warnings), 1)
+        self.assertIn("link to the local file docs/escalation.md#tiers kept as plain text", ctx.warnings[0])
 
     def test_images_attach_by_name_and_flag_clashes(self):
         with workdir() as d:
