@@ -691,5 +691,30 @@ those requests, two trials, two judges, for about $68.
   least as often without the skill (for example `release`: 50% and 88% as shipped, 75% and
   100% inline), so the loops kept their stages and the skills went.
 
-The published page still shows the 1 December run of the 111 skills that existed then. It has
-not been re-run on the 87 that remain.
+## The catalogue on 2 December
+
+With 24 skills retired and 24 revised, the published run was re-made on the 87 that remain:
+every held-out eval, `claude-sonnet-5-5`, scripts free to run, one trial, two judges, for
+$55.85. Results for a skill that had not changed since 1 December came from the cache, so
+they are the same runs. [`latest.json`](../../docs/benchmarks/latest.json) is now this run;
+the 1 December run of 111 skills is in the repository's history.
+
+| | Assertions met, skill | Without | Preferred blind, judge 1 | Judge 2 |
+|---|---|---|---|---|
+| 1 December, 111 skills, 350 evals | 84% | 78% | 48% (43 to 54) | 44% (38 to 49) |
+| 2 December, 87 skills, 328 evals | 87% | 78% | 74% (69 to 78) | 79% (75 to 84) |
+
+Where the jump comes from, by skill (judge 1's average preference):
+
+- **The 24 retired skills are gone.** On 1 December they averaged 13%.
+- **The 24 revised skills went from 16% to 74%.** Read this with care: their evals now
+  include the two fresh requests per skill that decided whether they were kept, so these are
+  partly the same results that selected them. Their next re-measurement on new requests is
+  the fair test.
+- **28 skills changed in small ways** (references to retired skills removed, a version bump)
+  and were re-run: 64% then, 73% now. With about four evals each, that is within noise.
+- **35 skills did not change** and kept their results: 70%.
+
+Skills that ship a script and skills that are instructions alone now score alike (74% and 70%
+with judge 1, 87% and 88% of checks met). On 1 December the instruction-only skills lost about
+two pairs in three; the ones that lost were the ones revised or retired.
