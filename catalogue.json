@@ -284,7 +284,7 @@
     "adopt": {
       "in": "1.5.0",
       "kind": "loop",
-      "why": "On its held-out evals its own four skills, installed without the loop, were preferred in every pair by both blind judges: the loop narrowed the policy to the first use case when the team had no rules at all, its gate swapped out the use case the sponsor had chosen, and its reply carried gate jargon. Install ai-use-case-triage, ai-readiness-assessment, ai-usage-policy and ai-adoption-rollout and run them in the pack's order."
+      "why": "On its held-out evals its own four skills, installed without the loop, were preferred in every pair by both blind judges: the loop narrowed the policy to the first use case when the team had no rules at all, its gate swapped out the use case the sponsor had chosen, and its reply carried gate jargon. Install ai-use-case-triage and ai-adoption-rollout and run them in the pack's order."
     },
     "apply": {
       "in": "1.5.0",
@@ -294,22 +294,22 @@
     "discover": {
       "in": "1.5.0",
       "kind": "loop",
-      "why": "On its held-out evals the plain agent was preferred in every pair and its own skills in three of four: its ratification gate refused to record an approval the requester had already given, and its reply carried gate jargon. Use feedback-synthesis on raw signal, then prd-draft."
+      "why": "On its held-out evals the plain agent was preferred in every pair and its own skills in three of four: its ratification gate refused to record an approval the requester had already given, and its reply carried gate jargon. Use feedback-synthesis on raw signal, then ask your agent for the PRD."
     },
     "operate": {
       "in": "1.5.0",
       "kind": "loop",
-      "why": "On its held-out evals its own skills, installed without the loop, were preferred in every pair by both blind judges: the skills already link instrumentation, runbook, comms and postmortem, and the loop added gate jargon and broke its own one rule. Use observability-plan, runbook-generator, incident-comms and postmortem-generator in that order."
+      "why": "On its held-out evals its own skills, installed without the loop, were preferred in every pair by both blind judges: the skills already link instrumentation, runbook, comms and postmortem, and the loop added gate jargon and broke its own one rule. Use observability-plan, then incident-comms when something breaks."
     },
     "build": {
       "in": "1.16.0",
       "kind": "loop",
-      "why": "Measured four times on fresh held-out evals. Its own skills, installed without the loop, were preferred in the last round by both blind judges (25% and 25% of pairs), and each rebuild's fix overshot on the next evals: it blocked a sound pull request over an invented input-type problem, and pasted gate output into its reply. Use user-story-splitter or bug-triage (codebase-tour in an unfamiliar repo), then feature-implement-loop, then pre-merge-review; the merge stays yours."
+      "why": "Measured four times on fresh held-out evals. Its own skills, installed without the loop, were preferred in the last round by both blind judges (25% and 25% of pairs), and each rebuild's fix overshot on the next evals: it blocked a sound pull request over an invented input-type problem, and pasted gate output into its reply. Use user-story-splitter (codebase-tour in an unfamiliar repo), then feature-implement-loop, then pre-merge-review; the merge stays yours."
     },
     "design": {
       "in": "1.17.0",
       "kind": "loop",
-      "why": "Measured five times on fresh held-out evals. In the last round its own skills, installed without the loop, were preferred by both blind judges (25% and 25% of pairs): where the house rules allowed one decision per ADR, it wrote one bundled record and left the rest unrecorded, while the skills wrote one record per decision. Across rounds each rebuild traded one failure for another. Use context-graph and nfr-spec, then design-doc and architecture-diagrams, then threat-model, then council-review, then adr-generator; the decision stays yours."
+      "why": "Measured five times on fresh held-out evals. In the last round its own skills, installed without the loop, were preferred by both blind judges (25% and 25% of pairs): where the house rules allowed one decision per ADR, it wrote one bundled record and left the rest unrecorded, while the skills wrote one record per decision. Across rounds each rebuild traded one failure for another. Use context-graph and nfr-spec, then design-doc, then threat-model, then council-review, then an ADR per decision; the decision stays yours."
     },
     "audience-profile": {
       "in": "1.20.0",
