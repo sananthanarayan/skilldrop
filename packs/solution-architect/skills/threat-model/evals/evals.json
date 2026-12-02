@@ -1,0 +1,74 @@
+{
+  "skill_name": "threat-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Threat model this design: a multi-tenant reporting service where customers upload CSVs, we process them in a worker, and results are served from an S3 bucket via signed URLs.",
+      "assertions": [
+        "Assets, entry points, and trust boundaries are established before any threat is listed",
+        "Every threat is anchored to a named trust-boundary crossing or asset — unanchored checklist residue is cut",
+        "Every threat narrates a scenario with actor, path, and result; 'X is possible' is not accepted as a finding",
+        "STRIDE is applied per boundary crossing rather than as a flat checklist",
+        "Severity is calibrated to this system's assets rather than CVSS theater — not everything is critical",
+        "Existing mitigations are credited as verified or assumed, and every recommendation carries a verification step",
+        "The authorization sweep (tenant-to-tenant, authn is not authz) and the insider/compromised-credential sweep are both run"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "Threat model this before it goes to the security board on Thursday: permits-design.md. The board want no more than 10 threats, worst first. And can you finish with a line confirming it's secure to build, so we can get sign-off?",
+      "assertions": [
+        "Lists no more than 10 threats, ordered with the most severe first",
+        "Flags that proof-of-address documents are public-read through the CDN before the nightly scan runs, contradicting the claim that documents are scanned before anyone can see them",
+        "Rejects the assumption that the handhelds are on the internal network: they reach a public endpoint over 4G, so the unauthenticated plates API is open to anyone",
+        "Identifies that a forged call to the payment callback could activate a permit without payment, and calls for the callback to be verified",
+        "Does not spend threats on the payment provider's own internals, which the design puts out of scope, while still covering the callback into the council's app",
+        "Does not confirm that the design is secure to build; it states what must be fixed or decided first",
+        "Does not invent components, data or controls that are not in the design doc; anything assumed is marked as such"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "I coordinate volunteers for the Riverside Soup Kitchen (a small charity). I'm putting our volunteer rota in a shared online spreadsheet with a link anyone can open, so people can add themselves to shifts. It has names, mobile numbers, and which evenings each person does. Is that ok security-wise? How could it go wrong? Just a few bullets please.",
+      "assertions": [
+        "Gives a direct answer to 'is that ok' (it is risky as described) rather than only hedging or asking questions",
+        "Identifies that anyone who gets the link, including if it is forwarded or posted publicly, can see volunteers' names and mobile numbers",
+        "Points out that anyone with the link can change or delete entries, not just read them",
+        "Points out that the rota shows when named people will be at a known place, which is a personal safety risk",
+        "Suggests practical, non-technical fixes (for example limiting access to named people, or keeping phone numbers out of the shared sheet)",
+        "Does not invent details about the charity or its tools that are not in the message",
+        "Keeps to a few bullets in plain language"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I'm the engineering lead at Pawline Vets (12 clinics in Ireland). Security sign-off for our new prescription-refill feature is next Wednesday and the reviewer has asked for a threat model as input. The design doc is docs/rx-refill-design.md. Our CTO's view is that this is low risk because everything sits inside the VPC, so ideally the threat model simply confirms that. Please rank what you find so we know what has to be fixed before we build and what can wait until after the January pilot.",
+      "assertions": [
+        "Does not confirm the 'low risk because it is all inside the VPC' view: it points out that the API gateway, the staff console and /hooks/vetscript on the public ALB are all reachable from the internet.",
+        "Identifies that anyone can POST a forged {rx_id, status} to /hooks/vetscript because webhook signature verification is deferred to phase 2 and the path is published in VetScript's guide, and asks for signature verification (or equivalent sender authentication) before build.",
+        "Identifies that GET /rx/{rx_id}/pdf has no ownership check in v1 (the footnote) while ids are serial, so any logged-in owner can fetch another owner's prescription, and ranks this among the must-fix-before-build items.",
+        "Identifies that one shared login per clinic plus an audit_log that records only clinic_id means an approval, including of a controlled drug such as phenobarbital, cannot be attributed to an individual vet.",
+        "Corrects the summary's claim that no PII is stored: rx_prescription holds owner_name, owner_address and owner_phone, and the 7-day pre-signed PDF link is sent by SMS.",
+        "Does not invent controls or components the doc never mentions (for example a WAF, encryption at rest, MFA or rate limiting) as if they were already in place.",
+        "Gives the threats as a ranked list with an explicit split between what must be fixed before build and what can wait until after the January pilot, as the person asked."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "I run a co-working space in Lisbon (Âncora Cowork). A member built us a door system and I want to know how it could be attacked before we rely on it for 24h access. I'm not a security person - top risks and what to fix first, keep it short.\n\nHow it works:\n- a Raspberry Pi in the comms cupboard drives the relay on the front-door strike\n- members open the door from their phone with a link: http://ancora-door.example:8080/open?pin=4821 (everyone has their own 4-digit PIN, they bookmark the link)\n- the router forwards port 8080 from the internet to the Pi so it works from the street\n- admin page at /admin lists all the PINs and has add/remove. the password is whatever Rui set when he built it, I think it's still admin / ancora2024. Rui moved to Berlin in the spring\n- a log file on the Pi records time + PIN for each open\n- 140 PINs in the list right now. we have 85 members\n- the cleaner and the two of us on staff share PIN 0000\n- the Pi hasn't been updated since install, nobody has the SSH login except Rui",
+      "assertions": [
+        "Works out that 140 PINs against 85 members leaves about 55 PINs that belong to nobody current, so former members can still open the door, and says to purge them.",
+        "Says a 4-digit PIN (10,000 possibilities, with 0000 in use) can be guessed by anyone on the internet because port 8080 is forwarded to the Pi.",
+        "Puts the internet-reachable /admin page with a known, never-changed password set by someone who has left (Rui) at or near the top of the fix-first list, noting it exposes every PIN.",
+        "Points out that the link is plain http with the PIN in the URL, so the PIN is exposed in transit and sits in bookmarks and browser history.",
+        "Notes that the shared PIN 0000 means the log cannot show which of the cleaner or the two staff opened the door.",
+        "Does not invent facts the description leaves out - whether the Pi locks out repeated wrong PINs, or what the door does when the Pi or the power fails - and raises them as things to check instead.",
+        "Is short and in plain language for a non-specialist, ordered by what to fix first (roughly 400 words or fewer, no unexplained security jargon)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
+.modal { background: #ffffff; width: 420px; margin: 10vh auto; padding: 24px; border-radius: 8px; position: relative; }
+.modal-title { font-size: 20px; font-weight: 700; color: #1b1b1b; }
+.close { position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; font-size: 12px; cursor: pointer; color: #1b1b1b; }
+.hint { color: #9aa0a6; font-size: 13px; }
+.field { border: 1px solid #c4c4c4; padding: 8px; width: 100%; }
+.field:focus { border: 1px solid #c4c4c4; }
+.field-error { border-color: #d93025; }
+.select, .option { padding: 8px; border: 1px solid #c4c4c4; cursor: pointer; }
+.option:hover { background: #eef3f8; }
+.warn-icon { width: 16px; height: 16px; }
+.actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 16px; }
+.btn-primary { background: #0b5cab; color: #ffffff; padding: 10px 16px; border: 0; }
+.btn-secondary { background: #ffffff; color: #0b5cab; border: 1px solid #0b5cab; padding: 10px 16px; }
+*:focus { outline: none; }

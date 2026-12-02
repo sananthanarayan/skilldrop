@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)"
+    ]
+  },
+  "model": "sonnet"
+}

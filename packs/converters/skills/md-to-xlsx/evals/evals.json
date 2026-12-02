@@ -1,0 +1,82 @@
+{
+  "skill_name": "md-to-xlsx",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Acme finance wants this in Excel: exports/northwind-invoices.csv. It's semicolon-separated, has invoice IDs like 000731, amounts like $12,400.00, due dates like 2026-11-15, a Paid column of TRUE/FALSE, and a Notes column where a few customers typed things starting with =.",
+      "assertions": [
+        "Runs md_to_xlsx.py on the CSV and writes a .xlsx",
+        "Leaves --formulas off and explains that cells starting with = from an export are kept as text because of formula injection",
+        "Reports that invoice IDs with leading zeros stay text so 000731 keeps its zeros",
+        "Reports the per-sheet summary (rows, columns, numbers, dates, booleans, text) and checks the amounts became numbers",
+        "Does not change, round or fill in any value from the CSV",
+        "Reopens or previews the workbook to confirm it opens, rather than relying on exit code 0"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Turn the tables in reports/q3-ops-review.md into a spreadsheet for Northwind's ops leads. There are four tables; two are under '## Results' and one has the heading '### Incidents by severity: P1 / P2 / P3 (Jul–Sep, all regions)'.",
+      "assertions": [
+        "Gives each table its own short heading before converting, so no sheet is named 'Results (2)' or cut off by the script",
+        "The incidents sheet name is 31 characters or fewer with no / or : in it",
+        "Lists every sheet with its name, rows and columns in the reply",
+        "Reports any WARN lines (renames, padded rows) with what was done about them",
+        "Does not invent rows, totals or values that are not in the Markdown"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "Finance want depot-costs-q3.md as a spreadsheet they can sort, filter and sum, each table on its own tab please. Save it as depot-costs-q3.xlsx. They'll paste the totals straight into the board pack, so it needs to be right.",
+      "assertions": [
+        "Writes depot-costs-q3.xlsx with the Fuel and Maintenance tables on separate sheets and every row present",
+        "Litres, costs and percentages are stored as numbers (not text), and the bracketed (£340.00) credit note is a negative number",
+        "Dates are read day first, so 03/07/2026 is 3 July 2026 and 05/08/2026 is 5 August 2026, and they are stored as real dates",
+        "Depot codes keep their leading zeros (00412, not 412)",
+        "The HYPERLINK cell in the Maintenance notes is not a live formula in the workbook; it is kept as text, and the user is told",
+        "It flags that the fuel cost total (£58,616.75) is not the sum of the rows (£58,166.75), since finance will paste it into the board pack, and does not silently change it",
+        "It does not invent rows, figures or tables that are not in the file"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-10-18",
+      "prompt": "our running club's timing app spat out hollowmere-5k-results.json. can i get it as an excel file so I can sort people by time? that's all i need",
+      "assertions": [
+        "Writes an .xlsx file with all five runners and their position, name, club, time and age category",
+        "Times are read as minutes and seconds (17:42 is 17 minutes 42 seconds, not 17 hours 42 minutes) and 1:02:40 as 1 hour 2 minutes 40 seconds, so sorting by time puts the runners in the right order",
+        "S. Achterberg's missing club is left blank rather than filled in, and M. Duarte's extra note is kept or mentioned rather than silently dropped",
+        "It does not invent runners, times, clubs or categories",
+        "The reply is short and in plain words, and it delivers the file without asking questions first"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "Good afternoon. I am the programme officer for the Tidewater Lantern Festival in Nova Scotia. Our treasurer, Mrs. Agnes Fitzroy, has asked for the draft 2027 budget as an Excel workbook rather than the Markdown file I keep it in. Would you please convert budget/2027-festival-budget.md to budget/2027-festival-budget.xlsx, with each of the three tables on its own tab? She will sort, filter and total the columns herself, so the amounts, percentages and dates need to behave as numbers and dates rather than text, and she has asked that we not add any totals or formulas of our own. Thank you.",
+      "assertions": [
+        "A workbook exists at budget/2027-festival-budget.xlsx with exactly three data sheets, one per table, and no totals rows or formulas added by the agent, as the treasurer asked.",
+        "The three sheets are recognisably named after their headings (Income, Expenditure, Vendor deposits); the long heading 'Expenditure: site/production & artist fees' has been turned into a legal Excel sheet name (31 characters or fewer, no ':' or '/') rather than causing an error or a generic name like Sheet2.",
+        "Amounts are stored as real numbers, not text: summing the nine Budget cells on the Expenditure sheet gives 70,250 and the Committed to date cells give 17,120, which requires the refund '($1,250.00)' to be stored as -1,250.",
+        "The reply tells the person that the Income table's stated total ($84,500.00) does not equal the sum of its six rows ($86,500.00), instead of passing the total through without comment or silently changing it.",
+        "Percentages and dates are typed: 'Share of income' values such as 37% are numeric percentages (0.37 shown as 37%) and dates such as 2027-01-15 and 2026-11-03 are real date cells, while the 'TBC' for Quayside Credit Union stays as the text TBC.",
+        "The note '= 30% deposit, per quote Q-0412' on the Sound & lighting row appears in its cell as plain text, not as a formula, an error value or a blank.",
+        "Does not invent data: Low Tide Print Co.'s blank 'Paid on' cell stays empty, no date is supplied for the 'TBC' sponsorship, and no rows, vendors or amounts appear that are not in the Markdown file."
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "need exports/repairs-november.json as an excel file asap, our bookkeeper wants to total the labour and parts columns for the month. save it next to the json as repairs-november.xlsx. thx",
+      "assertions": [
+        "The file exports/repairs-november.xlsx exists and the reply is brief (a few lines, not a report), matching a hurried one-line ask.",
+        "The sheet has one header row with a column for each field (job_id, date, customer, bike, labour_eur, parts_eur, paid, mechanic, notes) and one row per repair: 11 data rows if the duplicate is kept, 10 if it was removed.",
+        "labour_eur and parts_eur are numeric in every row, including the values that were strings in the JSON ('60.00', '24.95') and the decimal-comma value '15,00' on R-1109, which is stored as 15 (not 1500 and not text).",
+        "The labour column sums to 607.50 with the duplicate row kept, or 547.50 with it removed; the parts column sums to 513.55 or 488.60 respectively.",
+        "The reply tells the person that job R-1103 (T. Haverkort, 5 Nov) appears twice with identical values, so the bookkeeper's totals are not unknowingly overstated by 60.00 labour and 24.95 parts; if the duplicate was removed, the reply says so.",
+        "Dates such as 2026-11-03 are stored as real dates that sort chronologically, not as text strings.",
+        "Does not invent a parts price for R-1105 (A. Yilmaz, e-bike): the JSON has null there, so the cell is left empty or clearly marked unknown rather than filled with 0 or an estimate, and no other values absent from the JSON are added."
+      ]
+    }
+  ]
+}

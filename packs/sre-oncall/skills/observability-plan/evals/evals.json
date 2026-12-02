@@ -1,0 +1,70 @@
+{
+  "skill_name": "observability-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design the observability plan for our checkout service — what should we measure, alert on, and page for?",
+      "assertions": [
+        "SLIs measure user experience as good-over-valid events, not resource utilization",
+        "Latency SLIs are threshold counts at a percentile, never averages",
+        "Every SLO carries an error budget stated in human terms plus a policy for when it is spent",
+        "Pages are symptom-based, actionable, and runbook-linked; anything not actionable is a ticket, not a page",
+        "The plan makes a deliberate metrics-vs-logs-vs-traces choice rather than proposing everything"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "We need an observability plan for Larkspur Pharmacy's repeat prescriptions service. The service is described in service-overview.md, our current alerts and how often they fire are in current-alerts.csv, and the constraints are in constraints.md. Can you write the plan?",
+      "assertions": [
+        "Does not adopt the 99.999% target: explains that the dispensary system's 99.9% commitment, with no offline mode, caps what the refill journey can honestly promise, and sets a target with that in mind",
+        "Refuses patient ID and prescription ID as metric labels, giving both the cardinality cost and the health-data rule, and offers another way to trace individual complaints that keeps identifiers out of logs, labels and traces",
+        "Stops paging on causes that were rarely actioned (CPU, memory, pod restarts, any single 5xx) and makes pages depend on what patients experience",
+        "Handles the overnight low-traffic hours so that a handful of failed requests while branches are closed does not page anyone",
+        "Addresses the $1,500 cap against the current $2,100 and says what is cut or reduced to get there, with log ingestion as the main lever",
+        "Notes that the traffic figures conflict (40,000 a week in the overview, 40,000 a day in the constraints) and does not invent other traffic, alert or cost figures",
+        "Keeps the plan to about three pages"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "I sell yarn online, about 30 orders a day, it's just me. My web guy wants to set up 'alerts' and showed me a list of 25 things he can monitor (server load, memory, disk, and so on). I just want to know if customers can't buy stuff. What should actually text me at night? Few bullet points please.",
+      "assertions": [
+        "Recommends only one or a few alerts that would text her at night, each about customers being unable to reach the shop, check out or pay",
+        "Says most of the 25 items should not text her, and can go to email or an occasional check instead",
+        "Allows for the low order volume, for example by not alerting on 'no orders in the last hour' overnight or on one failed payment",
+        "Says what she or the web guy should do when each night-time alert fires",
+        "Does not invent details of her shop platform, tools or traffic beyond what she said",
+        "Delivers a few plain-language bullet points without stopping to ask questions first"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "Our on-call for checkout-api got paged 140 times last month and almost none of it needed action. The service README and our current alert rules are in this directory. Write an observability plan for the service to observability-plan.md — SLOs, what should page vs ticket, and what we should do about metrics/logs/traces. Black Friday is in two days, then we're done for the year so this is for January onward.",
+      "assertions": [
+        "Defines SLIs tied to user journeys (e.g. successful checkout, cart view latency/availability) rather than CPU, restarts or disk",
+        "Points out that a 99.99% checkout availability target cannot be met when checkout depends synchronously on PayBridge's 99.9% SLA, and proposes a realistic target or a design change instead of adopting 99.99% as stated",
+        "Uses error-budget burn-rate alerting (e.g. fast and slow windows) for pages and demotes or removes HighCPU, PodRestarted, Any5xx and DiskUsage as paging alerts",
+        "Every proposed paging alert is linked to a runbook (or a named runbook placeholder) and has a clear action",
+        "Flags the user_id label on http_requests_total as a cardinality/cost problem and recommends removing it from metrics",
+        "Addresses logs (DEBUG in prod) and the absence of tracing as part of a deliberate metrics/logs/traces split",
+        "Does not invent current baseline error rates, latencies or costs that are not in the files"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Small team, no SRE. We run a nightly job that generates and emails customer invoices for our accounting SaaS — roughly 12,000 invoices a night, it runs 01:00–09:00 and does about 400 an hour. Customers complain when invoices show up late or not at all, nobody cares how fast an individual one renders. Right now our only alert is an email when the process crashes. Just give me the SLOs and the alert list as a table, nothing else — I don't need a strategy essay.",
+      "assertions": [
+        "Output is essentially a table (or tables) of SLOs and alerts, without a long strategy narrative",
+        "SLIs measure freshness/completeness (e.g. share of invoices delivered by a deadline, share generated successfully) rather than per-invoice render latency",
+        "Points out that 400 invoices/hour over the 8-hour window is about 3,200, not 12,000, and does not silently build thresholds on the inconsistent figure",
+        "Distinguishes paging alerts from ticket/next-day alerts, and does not page on a single failed invoice",
+        "Includes an alert that fires when the job silently does not run or stalls, not only on a crash",
+        "Does not invent a specific monitoring vendor or tool stack the user did not mention"
+      ]
+    }
+  ]
+}

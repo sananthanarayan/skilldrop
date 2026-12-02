@@ -1,0 +1,32 @@
+{
+  "name": "subagent-design",
+  "version": "0.3.0",
+  "description": "Decide whether a task needs several agents and design them if it does — one-mission role cards with typed output contracts, a topology (pipeline / parallel / judge panel) chosen with a reason, context-isolation rationale, and a verification stage that is never a generator — or fold an existing multi-agent system back into one agent loop with skills and tools, one subagent at a time against an end-to-end eval. Use when the user wants to fan work out across multiple agents, design a multi-agent workflow or orchestration, asks \"should this be one agent or several\", or wants to simplify, consolidate or fold subagents.",
+  "entrypoint": "SKILL.md",
+  "deps": {
+    "npm": [],
+    "pip": []
+  },
+  "env": {
+    "required": [],
+    "optional": []
+  },
+  "related": [
+    "agent-budget",
+    "council-review",
+    "devils-advocate",
+    "feature-implement-loop"
+  ],
+  "tags": [
+    "subagents",
+    "orchestration",
+    "multi-agent",
+    "fan-out",
+    "agentic",
+    "role-cards"
+  ],
+  "model": {
+    "tier": "heavy",
+    "rationale": "Measured (RFC-0073): on its held-out evals the heavy tier met 100% and 100% of checks in two tier trials, against standard's 86% and light's 85% and 86%, more than 5 points ahead both times; moved once its examples/ oracle shipped (RFC-0074)."
+  }
+}

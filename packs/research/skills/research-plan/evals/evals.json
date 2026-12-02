@@ -1,0 +1,84 @@
+{
+  "skill_name": "research-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to research whether Northwind should build a self-serve onboarding flow instead of our current sales-led onboarding for small customers. The VP of Growth decides in Q1 planning on 15 January. We have product analytics in Amplitude and about 200 small customers. I've got maybe 25 hours.",
+      "assertions": [
+        "Opens with the decision, who makes it (VP of Growth) and the date (15 January), taken from the prompt",
+        "States one precise question naming the population, the change, the comparison and a timeframe",
+        "Breaks it into three to six sub-questions, each tied to the decision",
+        "Gives each sub-question a finding that would change the decision, with a threshold where one makes sense",
+        "Picks a method per sub-question with scope, owner and time, and prefers the existing Amplitude data over a new survey",
+        "Writes inclusion and exclusion criteria and paste-ready search strings, including one for the opposite view",
+        "Sets a stopping rule with both a sufficiency test and a budget cap within the 25 hours",
+        "Does not state findings or invent facts about Northwind not in the prompt; inferred items are tagged [assumption]"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Research AI coding assistants for me.",
+      "assertions": [
+        "Asks what decision the research will inform, who makes it and by when, before writing a plan",
+        "Asks no more than two questions",
+        "Does not produce a full plan around an invented decision"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "Our school board has to vote on a four-day school week. The superintendent's note is in request.md. Write the research plan it asks for.",
+      "assertions": [
+        "Ties the plan to the board vote in six weeks — the methods and timeline fit that window and the $5,000 budget",
+        "Does not plan a pilot or experiment that cannot finish before the vote",
+        "Treats both the 20% attendance claim and the test-score claim as things to check against sources, not as findings",
+        "Notes that the cost lines a four-day week could shrink (transport, utilities, substitutes — about 11% of the $58M budget) cannot produce 20% savings, or plans a check that tests this, and does not promise research that will 'prove' savings",
+        "Accounts for the parental-consent rule for surveying students under 13 (for example excluding them, surveying parents instead, or starting consent at once)",
+        "Does not invent study results, figures, or sources presented as real findings",
+        "Two pages or less"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-10-18",
+      "prompt": "my mum is 78 and lives on her own. my brother and i have to decide by christmas whether she moves into assisted living or we get carers coming in at home. how do we research this properly so we dont get it wrong? half a page",
+      "assertions": [
+        "Delivers a plan without first stopping to ask what the decision is",
+        "About half a page — no more than roughly 300 words",
+        "Focuses on what would actually decide between the two options (for example her care needs and safety, what she wants, costs over time, and what is available locally), not general reading about ageing",
+        "Includes asking their mother what she wants",
+        "Fits the Christmas deadline — says what to do first and when they will know enough to decide",
+        "Does not invent costs, statistics, or named care providers as facts",
+        "Plain, kind language for a family, without research-method jargon"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "need to research whether we should come off Booking.com and just take direct bookings. how do I go about it? I've got maybe two evenings to spend on this before the paperwork's due.\n\ncontext: Casa do Limoeiro, 14 rooms, Tavira. me and my partner Rui run it.\n- this year (Jan to end Nov 2026): 1,912 room nights sold. 61% came through Booking, the rest direct (website, phone, repeat guests)\n- average rate €118 a night\n- Booking takes 17% commission. Rui swears it's 15%, we've argued about it twice\n- our Booking contract renews 15 Jan 2027, if we're leaving I want to tell them before then\n- a guy in a guesthouse owners facebook group says he dropped Booking and his bookings went UP 30%, which is what got me thinking\n- our website is a bit rubbish, no online payment, people email us and we send an IBAN\n\ndon't want an essay, just tell me what to look at and in what order so I can decide.\n",
+      "assertions": [
+        "States the decision the research is for (leave, stay on, or cut back Booking.com before the 15 January 2027 renewal) and questions the all-or-nothing framing by including a partial option such as staying listed while shifting share to direct.",
+        "Uses her own figures to size what is at stake: about 1,166 room nights via Booking (61% of 1,912), roughly €137,600 of revenue, and about €20,600 to €23,400 a year in commission depending on which rate is right (figures within rounding).",
+        "Treats the 17% versus 15% commission disagreement as something to settle first from the Booking invoices or statements, not by picking one of the two numbers.",
+        "Treats the Facebook claim that bookings went up 30% as one unverified anecdote rather than evidence, and says what would be needed to trust it (for example his size, location and what else he changed).",
+        "Says what finding would tip the decision, for example the share of Booking guests who would have to rebook direct for leaving to break even, or whether the website can take a booking and payment without email and IBAN.",
+        "Does not invent facts that were not given: no made-up industry benchmarks, direct-conversion rates, Booking contract terms or notice periods presented as known.",
+        "Is a short ordered list of steps that fits roughly two evenings and says when to stop looking, not an essay or a multi-week study."
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-12-01",
+      "prompt": "I'm the co-op student at Halden Regional Library this term. Our CEO has asked me for a research plan ahead of the board's vote on overdue fines. Her memo is board-request.md and the finance sheet she mentions is fines-summary.csv. Please write the plan she is asking for. I start on it Monday, so I need to be able to pick it up and go.\n",
+      "assertions": [
+        "Frames the research around the board's 19 January 2027 vote between the three options (keep fines, drop them for children's and teen materials only, drop them entirely) rather than a general study of fine-free libraries.",
+        "Points out that the $212,000 the Treasurer quotes is fines assessed, while the finance sheet shows $121,400 actually collected (and $46,000 waived), and treats collected revenue as the amount at risk.",
+        "Notices that a spring community survey cannot inform a vote on 19 January 2027 that feeds the 29 January budget submission, and says so to the CEO instead of simply building the survey in (for example by proposing a smaller method before the vote or moving the survey after it).",
+        "Treats Trustee Okafor's claim as a hypothesis to test, with the search deliberately looking for libraries where circulation did not rise or returns got worse, and for systems comparable to Halden.",
+        "Includes a branch-level pull of blocked cards from the ILS (using Ravi's time) to check the Eastgate and Millbrook claim, since only the system-wide figure of 6,310 is known.",
+        "Does not invent findings from other libraries, branch-level numbers, staff-time costs or fiscal 2026 figures and state them as facts.",
+        "Fits two pages (roughly 900 words or fewer), is written for trustees who are not researchers, and gives Imogen concrete first steps for Monday such as actual search queries or named report pulls."
+      ]
+    }
+  ]
+}

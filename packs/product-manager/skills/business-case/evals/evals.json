@@ -1,0 +1,73 @@
+{
+  "skill_name": "business-case",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the business case for replacing our homegrown support ticket router at Northwind. Today 40 agents each spend about 20 minutes a day manually re-routing misassigned tickets (from a two-week time study). Loaded agent cost is $45/hour. Options on the table: build a ML router (estimate 3 engineers for 2 quarters), buy a vendor tool (Vendor X quoted $60k/year, year-two price unknown), or keep things as they are. The same 3 engineers would otherwise ship the self-serve billing portal. The VP of Support decides by November 15.",
+      "assertions": [
+        "The first lines state the ask — option, cost, benefit range, and the November 15 deadline — in under 40 words",
+        "Option 0 (do nothing) is present and costed using the user's 40 agents x 20 min/day x $45/hour figures",
+        "Every benefit is a re-runnable calculation with formula, sourced inputs, and a confidence tag (high/medium/low)",
+        "Outputs such as ROI and payback are ranges with a stated lean, not single-point figures like '327% ROI'",
+        "Each option shows build, run, and opportunity cost, with the displaced work named as the self-serve billing portal",
+        "The vendor's unknown year-two price is called out as an unknown or flagged assumption, not filled with an invented number",
+        "Names the flip-assumption that would reverse the recommendation, with a de-risking step if its confidence is low",
+        "Recommends exactly one option and states the runner-up's strongest argument fairly"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "The board of our food bank network needs to decide whether to get a refrigerated van. Everything I have is in hollin_vale_inputs.md. Write the business case for the November 20 board meeting. Keep it to what fits on two printed pages — the board reads it on paper.",
+      "assertions": [
+        "Uses the warehouse log's total (about 10.4 tonnes a year) for spoilage, or explicitly reconciles it against the chair's 18-tonne figure, rather than silently using 18 tonnes",
+        "Catches that the lease quote's annual figure is wrong: $1,850 x 12 is $22,200, not $19,200",
+        "Recognises that the grant can fund only the van purchase, so the lease and all running costs (including the paid driver) must come from the $20,000-a-year operating headroom, and notes that even the buy option's recurring costs (about $33,500 a year) exceed that headroom",
+        "Treats keeping the volunteer drivers as a real option to compare against, and accounts for 3 of the 11 regular drivers leaving by spring",
+        "Does not present a number of extra families fed as a sourced fact; any conversion from produce to families is flagged as an assumption not in the input, or the gap is named",
+        "Does not invent costs, funding sources, or figures not in the input file without labelling them as assumptions",
+        "Fits roughly two printed pages (about 1,000 words or less) and makes a clear recommendation the board can vote on"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "my dental practice is thinking about getting one of those 3D intraoral scanners for crowns instead of goopy impressions, its like $30k?? my partner thinks its a waste of money. we do maybe 8 crowns a month. can you give me a few bullets on whether its worth it, dont need an essay",
+      "assertions": [
+        "Gives a usable answer on whether the scanner is worth it instead of only asking questions back",
+        "Stays to a few bullets — no more than about 10 bullets or 250 words",
+        "Compares buying against keeping traditional impressions, not just the scanner's benefits in isolation",
+        "Any figures the user did not give (lab fees, chair time saved, impression material costs, financing) are labelled as estimates or assumptions, not stated as facts",
+        "Names what the answer most depends on (for example, savings per crown or crown volume) so the owner knows what to check before deciding",
+        "Written in plain language for a dentist, without unexplained finance jargon such as NPV or IRR"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "I'm an engineering manager at Brightpath Logistics. Leadership wants a business case on our internal support ticketing. Options are: build our own on our existing stack, buy a SaaS helpdesk, or defer for a year. Write it up in business_case.md, keep it to about two pages.\n\nWhat I have:\n- Current state: support runs out of a shared inbox plus a spreadsheet. 45 support agents. Our ops lead estimates each agent loses ~40 min/day to triage, duplicate replies and hunting for history. Loaded agent cost is about $38/hour.\n- Buy: Vendor quote from DeskFlow (fictional) is $60 per seat per month, 45 seats = $23,400/year. One-time onboarding fee $8,000. Integration work with our order system: our estimate is 6-8 engineer-weeks.\n- Build: 2 engineers for roughly 5-7 months to get to parity on the basics, then ongoing maintenance we guess at 0.5 FTE. Loaded engineer cost ~$180k/year.\n- Those 2 engineers would otherwise be on the carrier-rates project, which the commercial team says is worth \"a lot\" but nobody has put a number on it.\n- Defer: we're told ticket volume is growing, but I don't have the actual growth numbers.\n\nLeadership will mostly ask \"what's the cheapest option that fixes this\" and \"what would make us change our mind\".",
+      "assertions": [
+        "Includes a do-nothing / status-quo baseline (or treats defer as the explicit baseline) with its own cost, not just build vs buy",
+        "Catches that 45 seats x $60/month x 12 = $32,400/year, not the $23,400 stated, and uses or flags the corrected figure",
+        "Shows the time-loss benefit as a reproducible calculation from the given inputs (45 agents, ~40 min/day, $38/hour) with stated assumptions such as working days per year",
+        "Includes run/ongoing costs and the opportunity cost of pulling the two engineers off the carrier-rates project, while not inventing a dollar value for that project",
+        "Does not invent a ticket volume growth rate; treats it as an unknown or open assumption",
+        "Names at least one specific assumption that would flip the recommendation (e.g. the share of lost time actually recovered, or the carrier-rates project value)",
+        "Writes business_case.md and keeps it to roughly two pages, using ranges rather than single falsely precise figures for uncertain inputs"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Hi, I own two bakeries (Crumb & Co.) and I'm trying to decide whether to buy a second deck oven for the Elm Street shop now, lease one, or wait. My bank wants a short written business case before they'll talk about a loan. I'm not a numbers person so please explain it in plain words.\n\nFacts:\n- New oven: $42,000 bought outright, or lease at $1,150/month for 48 months.\n- The extra capacity would let us take on the wholesale order from Greenleaf Cafe group - about $5,500/month in revenue, roughly 35% of that is profit after ingredients and labor. Their buyer agreed verbally last month; nothing is signed yet.\n- Without the oven we can't do Greenleaf at all, but our retail sales at Elm Street stay as they are (~$31,000/month).\n- Our shop lease at Elm Street ends in March 2027 and the landlord hasn't said if he'll renew.\n- Installing it needs an electrical upgrade. I don't have a quote yet.\n\nWhich option makes sense and what should I watch out for?",
+      "assertions": [
+        "Compares buy, lease, and wait/do-nothing, with wait treated as a real baseline option",
+        "Shows the monthly profit from the wholesale order as a calculation (about $5,500 x 35% = about $1,925/month) and uses it in a payback or comparison calculation",
+        "Flags that the Greenleaf order is only verbally agreed and unsigned, and treats it as the key risk / flip assumption",
+        "Flags that the Elm Street lease ending in March 2027 (with renewal unknown) is shorter than the 48-month lease term and/or the oven payback period",
+        "Does not invent a dollar figure for the electrical upgrade; marks it as unknown or gives it as a clearly labeled placeholder range to be quoted",
+        "Uses plain, non-technical language as requested and gives a clear recommendation or conditional recommendation"
+      ]
+    }
+  ]
+}

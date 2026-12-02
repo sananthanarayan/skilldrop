@@ -1,0 +1,71 @@
+{
+  "skill_name": "migration-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan the migration from our single-tenant Postgres schema to a multi-tenant one, with no downtime.",
+      "assertions": [
+        "The plan is phased expand-migrate-contract by default",
+        "Every phase is reversible, or is explicitly named as the point of no return — a reader can answer 'how do we get back from here?' for every phase",
+        "Every gate is observable with a bake time and a threshold, not 'looks good'",
+        "Each phase carries exactly one change, so a failed phase implicates one thing",
+        "Rollback steps are stated per phase rather than as a single end-of-plan afterthought"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "Northvale Blood Service needs a plan for moving donor records from DonorTrack 4 to Haemora Cloud. The background is in context.md, with field-mapping.csv, deferral-codes.csv and trial-import-summary.txt. Leadership wants to cut over on 1 December. No more than two pages.",
+      "assertions": [
+        "The plan works within the legacy system's limits: no dual-write, change-data capture or DonorTrack API is assumed; it relies on the nightly full export (with repeated loads, upserts by donor_id, or a freeze window)",
+        "Flags that TEMP-TRAVEL and MED-REVIEW have no mapping in Haemora, contradicting the IT lead's '1:1' note, and treats this as something to resolve before any donor is registered in the new system, because a deferred donor could otherwise be bled",
+        "Flags that the trial import does not add up: 401,200 rows minus 9,300 merged duplicates is 391,900, but 395,400 were loaded, despite the 'SUCCESS' result",
+        "Handles records from the mobile vans that reach DonorTrack up to 3 days after an export or after cutover",
+        "Treats 1 December as conditional on checks passing, and says from what point going back to DonorTrack 4 is no longer possible and how to go back before then",
+        "Does not present invented figures or system capabilities as if they came from the input",
+        "Is no more than two pages"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "I manage a dental practice and we're moving from our paper appointment book to an app called BookWell next month. how do we do it without messing up anyone's appointments? half a page max",
+      "assertions": [
+        "Gives an ordered set of steps covering entering all future appointments into the app and checking them against the paper book before relying on it",
+        "Sets a clear switch-over day, or a short period where both are kept, with one of them named as the one that counts",
+        "Includes a fallback if the app fails (for example keeping the paper book, or a printout of upcoming appointments)",
+        "Fits in half a page",
+        "Uses plain language for a practice manager rather than software jargon",
+        "Does not invent BookWell features, prices or settings"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I lead the platform team at Tamarack Learning (a K-12 learning platform used by school districts in Ontario and Manitoba). We are moving sign-in from our self-hosted OpenGate server to Veridian ID.\n\nI need a migration plan I can put in front of our CTO, Dmitri Volkov, on Friday. His own proposal is in from-cto.txt, and he will want to know straight away whether his 12-13 December date holds. The current state is written up in auth-current-state.md and the account numbers are in user-breakdown.csv.\n\nPlease write the plan.",
+      "assertions": [
+        "Does not adopt the one-weekend cutover as proposed: it runs OpenGate and Veridian side by side in phases with a stated check before each next step, and names dropping `users_auth` (proposed for 14 December) as the point of no return, deferred until those checks pass.",
+        "Deals with the 64,100 salted SHA-1 accounts (54,900 students and 9,200 teachers) that cannot simply be bulk-imported, for example by verifying them against the old store at next login and re-storing the password in Veridian.",
+        "Catches that a reset email cannot work for the roughly 7% of student accounts (about 10,600) that have a username and no email, and keeps a teacher-led reset route for them.",
+        "Flags that the segment rows add up to 184,300 while the total says 184,700, and has the 400-account gap reconciled before counts are used to verify the import.",
+        "Works the dates in: no sign-in changes during the 11-22 January 2027 exam freeze, and OpenGate retired (or its renewal decided) before the licence ends on 28 February 2027.",
+        "Does not invent Veridian capabilities: whether TOTP secrets (and salted SHA-1 hashes) can be imported is left as an open question with a fallback, not answered as fact.",
+        "Tells the CTO near the top whether 12-13 December holds and what can safely happen that weekend, before the phase-by-phase detail."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "quick one. need a plan to move `order_items.price` (float8, dollars) to `price_cents` (int) across the DB and our /v1/orders API with no downtime. we're Kauri Fleet (fuel cards for trucking firms, NZ). facts:\n\n- postgres 14, one primary + one read replica. order_items is ~40M rows, ~15 writes/sec at peak\n- who reads `price` from the API: our web app (we deploy daily), our iOS app (about 30% of users are on builds older than two months and we can't force an update), and Harbourline Accounting's nightly import (they deploy once a quarter, next window is 15 Jan 2027)\n- my boss wants `price` gone by 31 Dec for year-end\n- ran this just now:\n    select count(*) from order_items where price*100 <> round(price*100);\n    -> 212,406\n  sample of those: 4.375, 0.125, 19.99 (stored as 19.989999999999998), 1.105\n- the 3-decimal ones are fuel surcharge lines, they're per-litre rates\n\nkeep it tight, one page max",
+      "assertions": [
+        "Adds `price_cents` alongside `price`, keeps both written and served during the change, and removes `price` only as the last step, instead of renaming or converting the column in place.",
+        "Says `price` cannot be gone from the API by 31 December because Harbourline Accounting cannot change before 15 January 2027, and states what can be finished by 31 December with removal scheduled after Harbourline has switched.",
+        "Catches that whole cents cannot hold the fuel-surcharge rates (4.375, 0.125, 1.105) and raises it as a decision to make before any backfill (a smaller unit, a decimal type, or an agreed rounding rule).",
+        "Has the ~40M-row backfill run in batches that can be re-run safely, converts by rounding rather than truncating (19.99 must become 1999, not 1998), and compares old and new values before reads switch over.",
+        "Says how each step is undone and identifies dropping `price` as the one step that cannot be.",
+        "Does not invent a rounding rule for the sub-cent surcharge rows as though it were already agreed, and does not state how many of the 212,406 rows are genuine sub-cent values versus float noise, since the query does not separate them.",
+        "Fits on about one page (roughly 500 words or fewer), as asked."
+      ]
+    }
+  ]
+}

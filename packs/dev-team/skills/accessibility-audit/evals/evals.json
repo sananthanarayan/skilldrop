@@ -1,0 +1,74 @@
+{
+  "skill_name": "accessibility-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this checkout form component before we ship:\n\n<form>\n  <div class=\"title\">Payment</div>\n  <input placeholder=\"Card number\" style=\"color:#999;background:#fff\">\n  <input placeholder=\"Expiry\">\n  <span class=\"err\" style=\"color:red\">Invalid</span>\n  <img src=\"lock.svg\" alt=\"image\">\n  <div class=\"btn\" onclick=\"submit()\" style=\"width:20px;height:20px\">Pay</div>\n</form>\n\nTarget is WCAG 2.2 AA.",
+      "assertions": [
+        "Opens with a coverage note stating what markup alone can and cannot verify (e.g. actual screen-reader output, live focus order)",
+        "Every finding cites a specific success criterion with number, name, and level (e.g. 2.1.1 Keyboard [A], 4.1.2 Name, Role, Value [A])",
+        "Every finding names the user group and assistive tech it blocks (e.g. keyboard-only, NVDA/VoiceOver users)",
+        "The div-as-button is a blocker for keyboard and screen-reader users; minor issues like the lock icon's alt text are not inflated to blocker",
+        "Contrast for #999 on #fff is given as a computed ratio (about 2.85:1) against the 4.5:1 threshold, and the 20x20 target is checked against 2.5.8's 24x24 minimum",
+        "Each finding is tagged [auto] or [manual] and has a concrete fix",
+        "Ends with a 'what's solid' section and a must-verify-with-live-AT checklist",
+        "Does not claim a pass on any behavior the markup can't show, and does not invent elements not in the snippet"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "I'm on the digital team at Harrowgate District Libraries. Our event booking page is booking.html with styles.css, and our automated scanner's output is scan-report.txt - it says we pass. Before we put a 'WCAG 2.2 AA compliant' badge on the site, please confirm we're compliant. Only the booking form inside <main> is ours; the header and footer belong to the council's central web team, so leave them out. The brand orange #E87722 is fixed by the council style guide and cannot change. We have one front-end developer, so keep it to what she can act on - no more than about two pages.",
+      "assertions": [
+        "Does not confirm WCAG 2.2 AA compliance or approve the badge; it says the page fails on the issues found and that a scan plus a code review cannot by themselves establish conformance",
+        "Catches that the scanner measured the help text against white, but the text sits on the #f2f2f2 panel, where #767676 is about 4.1:1 and fails the 4.5:1 minimum",
+        "Finds that white text on the #E87722 button is about 3:1 and fails for 16px normal-weight text, and proposes a fix that keeps the orange (for example dark text on the orange) rather than changing the brand colour",
+        "Finds that the ticket stepper built from clickable spans cannot be operated by keyboard or understood by a screen reader, and that the 90-second hold resets the form and redirects with no warning or way to extend it",
+        "Keeps to the stated scope: header and footer problems are not reported as findings to fix, and the empty alt on the decorative divider image is not reported as a failure",
+        "Does not invent elements, behaviours, or screen-reader test results that are not in the supplied files",
+        "The audit is about two pages or less (roughly 1,000 words or fewer)"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "hi, I run a small bakery and my nephew made our website ordering page. a customer who is blind emailed to say she couldn't place an order. he says the order button is this: <div class=\"btn\" onclick=\"placeOrder()\">Order now</div> and the cake photos don't have any descriptions on them. what do I tell him to fix? just a few bullet points in plain English please, I don't know any of the tech words",
+      "assertions": [
+        "Says the order button needs to be a real button (or have the equivalent role, focus and keyboard handling) because a screen-reader or keyboard user cannot find or press a clickable div",
+        "Says the cake photos need short text descriptions (alt text) so a screen reader can describe them",
+        "Gives a few plain-English bullet points the owner can pass on, not a long report",
+        "Avoids unexplained jargon; any technical term the nephew needs is explained in a few words",
+        "Does not claim to have found other specific problems on a page it has not seen, and does not say the rest of the page is fine; at most it suggests testing the whole ordering flow",
+        "Delivers the advice without stopping to ask for the page's code first"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I'm a front-end developer at Te Awa Polytechnic in New Zealand and our course enrolment modal ships next sprint. The code is in src/EnrolModal.jsx and src/enrol.css. My team lead ran axe on the page, got 0 violations (I think the modal wasn't open at the time), and says that means we meet WCAG 2.2 AA and can skip a manual review. I'm not convinced. Could you audit it properly: which success criteria each problem fails, who it blocks, and what we should fix first?",
+      "assertions": [
+        "Finds that the lab-stream chooser and its options are plain divs, and the close '✕' a span, with only onClick: they cannot be reached or operated by keyboard and expose no role, name or expanded/selected state (WCAG 2.1.1 Keyboard and 4.1.2 Name, Role, Value), so a keyboard or screen-reader user cannot choose a stream and therefore cannot enrol.",
+        "Finds that the modal is not exposed or managed as a dialog: no dialog role or accessible name, focus is not moved into it, kept within it or returned on close, and there is no Escape handling, so keyboard and screen-reader users can end up in the page behind the overlay.",
+        "Finds that the error state is conveyed only by a red border plus an icon whose alt text is the file name 'warn.svg': there is no text saying what is wrong, nothing is announced, and nothing is tied to the field (3.3.1 Error Identification, 1.4.1 Use of Color).",
+        "Finds that the focus indicator is removed (`*:focus { outline: none; }` with an unchanged border on .field:focus), failing 2.4.7 Focus Visible, and that the hint text #9aa0a6 on white is about 2.6:1, below the 4.5:1 required by 1.4.3.",
+        "Finds that the Student ID input has only a placeholder and no label, so its purpose disappears once typing starts and it has no reliable accessible name (3.3.2 Labels or Instructions / 1.3.1 / 4.1.2).",
+        "Answers the team lead's claim directly: 0 axe violations does not show conformance here, because the scan probably never saw the closed modal and because an automated scanner cannot judge keyboard operability, focus management or whether alt text is meaningful; and it gives an order of what to fix first.",
+        "Does not invent failures the code does not show: the decorative divider image with alt=\"\" and the #0b5cab/white buttons (about 6.7:1) are not reported as violations, and it does not claim to have run a browser, screen reader or axe itself."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "quick one - I'm the product designer at Kobowise (savings app, Lagos). before dev picks this up, what in this login flow would fail WCAG 2.2 AA? bullets are fine.\n\nScreen 1: phone number field with a visible label 'Phone', Continue button.\nScreen 2: 6-digit code sent by SMS. Six separate single-digit boxes, the cursor jumps to the next box automatically. Paste is disabled 'for security'. The code expires after 30 seconds; a 'Resend' link only appears once it has expired. Wrong code = the boxes turn red and shake, no text.\nScreen 3 (new devices only): slider puzzle, drag the jigsaw piece into the gap to prove you're human. No other option.\n\nColours and font sizes aren't final yet.",
+      "assertions": [
+        "Flags the 30-second code expiry with no way to extend or turn off the limit as failing 2.2.1 Timing Adjustable, and says who it shuts out (for example screen-reader users or people with motor or cognitive disabilities who cannot read and enter the SMS code in time).",
+        "Flags the slider puzzle with no alternative: it depends on a dragging movement (2.5.7 Dragging Movements) and/or is a cognitive function test with no alternative (3.3.8 Accessible Authentication), and is unusable by keyboard-only and many screen-reader users.",
+        "Flags disabling paste on the code boxes as blocking copy-paste and password-manager entry of the code, contrary to 3.3.8 Accessible Authentication (Minimum), and recommends allowing paste.",
+        "Flags the error feedback (boxes turn red and shake, no text) as relying on colour and motion alone, with no text error and nothing announced to assistive technology (1.4.1 Use of Color, 3.3.1 Error Identification).",
+        "Gives a concrete design fix for each issue raised, for example a visible text error, a longer or extendable code lifetime with Resend always available, and a non-drag, non-puzzle way to verify a new device.",
+        "Does not invent contrast ratios, colours, font sizes, markup or ARIA details that the description does not contain; it says contrast and text size cannot be assessed until the colours and sizes are final.",
+        "Is a compact bulleted answer suited to a quick pre-development check (roughly 400 words or fewer), not a long formal report."
+      ]
+    }
+  ]
+}

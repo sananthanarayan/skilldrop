@@ -1,0 +1,123 @@
+{
+  "skill_name": "nfr-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Sweep the non-functional requirements for our new checkout service.",
+      "assertions": [
+        "Every category in the catalog lands in one of three states — a target, not-applicable with a reason, or a tagged default; silence in any category is a failure",
+        "Every target states a percentile, a load condition, and how it will be verified — a latency number with no load condition is rejected",
+        "The availability target matches the honest answer to what an hour of downtime costs, not a marketing instinct",
+        "Privacy and retention are given concrete periods rather than 'per policy'",
+        "The output is a reviewable ledger covering all categories, not a prose paragraph about quality"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "Can you write the non-functional requirements for this? The brief is vehicle-booking-brief.md. It goes to the delivery team and the supplier next week. No more than two pages.",
+      "assertions": [
+        "Points out that 2,000 bookings a day does not imply 500 requests per second, and bases the load target on the evidence given (the 1 March opening rush of 6,000 bookings in the first hour)",
+        "Replaces '100% of the time' with a measurable availability target and explains why 100% is not a usable requirement",
+        "Requires ramp scanning to keep working when the mobile signal drops out at Harrick pier and Saltness slipway",
+        "Flags the conflict between keeping passenger details forever and the 3-year manifest deletion and marketing opt-in rules, and does not adopt 'forever'",
+        "Does not treat accessibility as not applicable, given passengers must be able to request an accessible space",
+        "Does not invent facts about the business not in the brief; any figure not derived from it is marked as an assumption",
+        "Fits within two pages"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "I own a small bakery (Crumb & Co, two shops). We're getting a website where people can order birthday cakes and collect them. The web guy asked me for 'non-functional requirements' and I have no idea what that means. What should I tell him? A few bullets in plain English please.",
+      "assertions": [
+        "Answers with bullets the owner can pass on directly, without asking questions first",
+        "Uses plain English; any technical term is explained or avoided",
+        "Gives concrete, checkable targets (for example a page-load time or how much downtime is acceptable) rather than only words like 'fast' or 'reliable'",
+        "Covers looking after customers' personal and payment details",
+        "Marks figures as suggestions to confirm, and does not state facts about the bakery (order volumes, opening hours, prices) that were not given",
+        "Stays to a few bullets (roughly 10 or fewer)"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "We're building SMS appointment reminders for Brightwell Health, a chain of 12 outpatient clinics. Before engineering estimates it, I need the non-functional requirements written down so nobody gets surprised later. Write them up as nfr-sms-reminders.md.\n\nFrom the PM brief:\n- Reminder SMS sent 24h before the appointment, and a second one 2h before\n- Patient can reply C to confirm or R to reschedule (R triggers a callback from the front desk)\n- Roughly 3,000 appointments/day across all clinics\n- Peak sending will be around 50,000 SMS per hour on Monday mornings\n- Messages include patient first name, clinic name, appointment time. No diagnosis info.\n- Clinics are in the US; about 30% of patients prefer Spanish\n- We'll use a third-party SMS provider (not chosen yet)\n- Ops wants to know if reminders stopped going out before patients start no-showing\n",
+      "assertions": [
+        "A file nfr-sms-reminders.md is written covering performance, throughput, availability, durability, privacy/retention, accessibility, i18n, observability, operability, compatibility and cost, each with a measurable target, an explicit n/a with reason, or a clearly tagged default/assumption.",
+        "Flags that 50,000 SMS/hour at peak is inconsistent with ~3,000 appointments/day (about 6,000 SMS/day at two reminders each) rather than adopting 50,000/hour unquestioned.",
+        "Privacy/retention addresses phone numbers and appointment data as sensitive health-related data, with a retention rule and a requirement that no diagnosis information is sent.",
+        "Includes Spanish-language reminders under i18n, plus timing requirements tied to the 24h and 2h sends (e.g. tolerance window, clinic local time zone).",
+        "Observability includes a measurable alert for reminders failing or stopping (e.g. send success rate or volume drop over a defined window).",
+        "Does not invent a specific SMS provider or per-message price as fact; cost targets are tagged as assumptions or TBD."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "quick one - give me an NFR table for the new \"Export to CSV\" endpoint in our internal admin tool. One row per category, max 15 rows, columns: category | requirement | target | source (stated / assumed). No prose beyond the table except a line or two of open issues.\n\nContext:\n- GET /admin/reports/{id}/export.csv, internal only, ~40 admin users, behind SSO\n- reports can be up to 2M rows; the 2M-row export takes ~4 min today and we're not changing the query\n- product says \"exports must complete within 10 seconds\"\n- existing admin API SLO is 99.5% monthly availability\n- some reports include customer emails and phone numbers\n- users open the files in Excel, a lot of them are in Germany and France\n",
+      "assertions": [
+        "Output is a table with the columns category | requirement | target | source, with at most 15 rows and at most a couple of lines of prose outside it.",
+        "Flags the conflict between the 10-second requirement and the ~4 minute 2M-row export with the query unchanged (e.g. proposes async export or a size-scoped target) rather than stating 10s for all exports as achievable.",
+        "Availability target uses the existing 99.5% admin API SLO and is marked as stated, not an invented higher figure.",
+        "Privacy row addresses customer emails/phone numbers in the export (e.g. access control, audit logging, file retention).",
+        "i18n/compatibility row addresses Excel in Germany/France (e.g. UTF-8 with BOM, delimiter or decimal-separator handling).",
+        "Every target not given in the context is labelled 'assumed' rather than 'stated', and no user count or volume figure is invented beyond the given ~40 users and 2M rows."
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-11-28",
+      "prompt": "We're building a new outbound webhook delivery service for our e-commerce platform (merchants subscribe to events like order.created, refund.issued and we POST them to the merchant's URL). Before we start, I need the non-functional requirements written up as a doc I can drop into the design review. Here's what we know:\n\n- Today we send ~3M webhooks/day, peaks around 5x average during flash sales\n- Merchants complain about events arriving out of order and about duplicates\n- Product wants \"99.99% availability\"\n- Ops says a monthly 2-hour maintenance window is fine for this service\n- Retries: currently 3 retries over 10 minutes, merchants want longer\n- Payloads can include customer email and shipping address\n- We have merchants in the EU and US\n- Merchants view delivery logs in our dashboard (web)\n- Budget: nobody's said anything about cost\n\nWrite it to docs/webhooks-nfr.md.",
+      "assertions": [
+        "The document is written to docs/webhooks-nfr.md.",
+        "It flags the conflict between a 99.99% availability target (about 4.3 minutes of downtime per month) and a 2-hour monthly maintenance window, rather than adopting both silently.",
+        "Throughput targets are derived from the given figures: ~3M/day is about 35 per second on average, and the 5x flash-sale peak is about 175 per second; any stated numbers are consistent with that.",
+        "Privacy/retention addresses the customer email and shipping address in payloads and delivery logs, but any retention period is marked as an assumption or default to confirm, not presented as a legal requirement the brief stated.",
+        "Every category (including cost, accessibility of the logs dashboard, and i18n) is either given a measurable target, marked n/a with a reason, or marked as a default/assumption, with none silently omitted.",
+        "Ordering and duplicate delivery are addressed with a specific, testable requirement (for example per-merchant or per-resource ordering and an idempotency key), not just 'events should be reliable'."
+      ]
+    },
+    {
+      "id": 7,
+      "held_out": "2026-11-28",
+      "prompt": "I'm a project manager at Maplewood Unified School District, not an engineer. We're hiring a vendor to build a parent portal where families top up their kids' school lunch accounts and see what they've bought. The vendor asked us for our \"non-functional requirements\" and I honestly don't know what to put. Give me a single table I can paste into the RFP: one row per requirement, with a plain-English target I can hold them to.\n\nFacts: about 4,000 students across 6 schools. The busiest time is 7:00-8:00am on Mondays when around 9,000 families log in to top up before school. Families use phones mostly, many on older Android phones. About a third of our families speak Spanish at home, and a smaller group speaks Vietnamese. Payments go by card. We get audited by the state. Our IT team is two people.",
+      "assertions": [
+        "The output is a single table with one requirement per row and a plain-English, measurable target in each row.",
+        "It notices that 9,000 families logging in is inconsistent with about 4,000 students (there cannot be more families than students), and sizes the peak on a corrected or confirmed figure rather than silently using 9,000.",
+        "Language support covers Spanish and Vietnamese explicitly.",
+        "Accessibility gives a named, checkable standard such as WCAG 2.1 or 2.2 level AA.",
+        "It does not invent specific legal or regulatory obligations as facts (e.g. a particular retention period required by state law or a specific PCI level); any such target is marked as something to confirm.",
+        "Operability reflects the two-person IT team (for example vendor-run support hours, alerting, or admin tasks that need no engineer)."
+      ]
+    },
+    {
+      "id": 8,
+      "held_out": "2026-12-01",
+      "prompt": "Please write the non-functional requirements for our truck gate appointment system. The brief is gate-appointments-brief.md and my notes from a walk-round with gate operations are in ops-notes.txt. This goes into the RFP in January and suppliers will price and be tested against it, so each requirement needs to be something we can measure. A table, please, saved as nfr-gate-appointments.md.\n",
+      "assertions": [
+        "Questions the 99.99% availability figure against how the gate actually runs (06:00 to 22:00 Monday to Saturday, Sunday patching) and states the availability target over gate operating hours, or asks for it to be confirmed.",
+        "Flags that the brief's peak figures disagree (14% of 1,200 visits is about 168 trucks an hour, or 224 at 1,600 visits, not 300) and states which throughput the system must handle and why.",
+        "Reconciles 'delete all personal data after 90 days' with the customs rule that gate-in and gate-out records are kept for 5 years, with separate retention for each kind of data.",
+        "Requires the gate to keep admitting trucks that already have a booking when the link to the data centre is down, with a measurable target, citing the 12 March 2026 fibre cut.",
+        "Sets a language requirement for the driver-facing parts covering Polish, Lithuanian and Romanian as well as Norwegian and English, rather than marking internationalisation as not applicable.",
+        "Does not invent a budget or cost ceiling (none is approved), a measured plate-misread rate or other baselines; values it proposes itself are labelled as assumptions or defaults to confirm.",
+        "nfr-gate-appointments.md exists and is a table in which every row has a measurable target, an explicit not-applicable with a reason, or a labelled assumption, with no rows of the 'must be fast and reliable' kind."
+      ]
+    },
+    {
+      "id": 9,
+      "held_out": "2026-12-01",
+      "prompt": "NFRs for voice messages pls. one table I can paste into the ticket, nothing else. what are we forgetting?\n\ncontext (I'm tech lead at Hoclink, language tutoring app, HCMC):\n- new feature: tutors and students send each other voice messages in chat, up to 2 min each\n- ~80k MAU, ~9k DAU. PM guesses 30k voice msgs/day once it's live, no data behind that\n- students are in Vietnam and Japan, age 13 and up. tutors mostly in the Philippines\n- recorded as AAC 64 kbps, uploaded to S3 in Singapore, kept forever (storage is cheap)\n- 70% of students on Android, lots of cheap phones, lots of 3G outside the cities\n- app UI is in Vietnamese, Japanese, English\n- backend team is 4 people, no SRE\n",
+      "assertions": [
+        "The answer is a single table that can be pasted into a ticket, with at most a line or two around it.",
+        "Replaces 'kept forever' with a retention and deletion requirement and flags that the users include minors (13 and up), so recordings of their voices need consent and deletion handling.",
+        "Treats 30k messages a day as the PM's unvalidated guess: load and cost targets built on it are marked as assumptions to revisit.",
+        "Gives a measurable performance target for sending or playing a voice message on a low-end Android phone over 3G (for example time to upload a 2-minute message of roughly 1 MB, or resumable upload after a dropped connection).",
+        "Includes an accessibility requirement for audio-only messages, such as a transcript or caption alternative, rather than marking accessibility not applicable.",
+        "Does not invent measured baselines or prices that were not given (current latency, error rates, an S3 bill in dollars); numbers it proposes are marked as defaults or assumptions.",
+        "Leaves no category as vague wording such as 'should be fast' or 'highly available': each row has a number, an explicit n/a with a reason, or a marked default."
+      ]
+    }
+  ]
+}

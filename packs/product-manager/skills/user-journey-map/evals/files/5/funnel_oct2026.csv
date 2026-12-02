@@ -1,0 +1,6 @@
+step,merchants,note
+signed_up,2400,October cohort (signed up 1-31 Oct)
+kyc_approved,1920,
+terminal_delivered,1824,median 3 days after approval
+first_sale,1094,within 14 days of delivery
+first_payout_received,,not tracked - Finance has it per merchant but nobody joins it to the funnel

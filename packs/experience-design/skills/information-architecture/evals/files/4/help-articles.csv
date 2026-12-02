@@ -1,0 +1,37 @@
+id,title,current_category,views_90d,last_updated,first_line
+1,Creating a Sales Document,Ledger,4210,2025-06-02,Go to Sales > New Sales Document to bill a customer.
+2,Issuing a Credit Note,Ledger,3890,2025-09-14,Use a credit note to refund or reduce a Sales Document you have already sent.
+3,Voiding a Sales Document,Ledger,1120,2023-02-20,A Sales Document can only be voided while it is a draft. Once sent it cannot be voided; issue a credit note instead.
+4,Chart of Accounts overview,Ledger,640,2024-11-05,Your chart of accounts is the list of categories your transactions are sorted into.
+5,Recurring Sales Documents,Ledger,980,2025-03-18,"Set a Sales Document to repeat weekly, monthly or yearly."
+6,Bank Feed Reconciliation,Ledger,5300,2026-07-01,Match the transactions from your bank feed to what is in Tallybird.
+7,Manual journal entries,Ledger,410,2024-02-11,For accountants: post a manual journal.
+8,Importing opening balances,Ledger,720,2025-01-23,Bring your balances across when you move from another system.
+9,Connecting a Payment Gateway,Payments,1450,2025-10-30,Let customers pay a Sales Document online by card.
+10,Pay Cycle Processing,Payments,2760,2025-07-07,Run a pay cycle to pay your employees.
+11,Remittance advice settings,Payments,310,2024-05-16,Choose whether suppliers get an email when you pay them.
+12,Supplier Batch Payments,Payments,890,2025-04-02,Pay several supplier bills in one bank file.
+13,Card surcharge settings,Payments,260,2024-08-19,Pass card fees on to your customers.
+14,Employee Onboarding,Payments,1340,2025-08-25,Add a new employee before their first pay cycle.
+15,Superannuation payments,Payments,1220,2026-06-12,Pay super for your employees each quarter.
+16,User Roles and Entitlements,Platform,1010,2024-09-09,Add people to your Tallybird organisation and choose what they can see.
+17,SSO configuration,Platform,120,2025-02-27,Set up single sign-on (Enterprise plan only).
+18,API keys,Platform,230,2025-05-13,Create and revoke API keys for integrations.
+19,Data export (CSV),Platform,1560,2025-11-21,"Export transactions, contacts or reports as CSV."
+20,Mobile app: capturing receipts,Platform,2140,2026-03-04,Photograph a receipt and attach it to an expense.
+21,Two-factor authentication,Platform,1780,2026-01-15,Turn on a second step when you log in.
+22,BAS lodgement,Compliance,4480,2026-07-20,Prepare and lodge your Business Activity Statement.
+23,Single Touch Payroll (STP) finalisation,Compliance,3120,2026-06-28,Finalise STP at the end of the financial year.
+24,GST settings,Compliance,1930,2025-07-01,Set your GST registration and default tax rates.
+25,End of financial year checklist,Compliance,2450,2026-05-30,What to do in Tallybird before and after 30 June.
+26,Audit log,Compliance,190,2024-10-08,See who changed what and when.
+27,Resetting your password,Miscellaneous,6870,2026-02-09,Forgot your password? Request a reset link from the login page.
+28,Changing your subscription plan,Miscellaneous,3340,2026-04-17,"Move between the Starter, Standard and Premium plans."
+29,Deleting invoices,Miscellaneous,2980,2026-08-04,"To remove an invoice, open it and choose Void from the menu. You can void an invoice at any time, including after it has been sent."
+30,Updating the card you pay Tallybird with,Miscellaneous,2210,2025-12-01,Change the credit card your Tallybird subscription is charged to.
+31,Cancel your account,Miscellaneous,1690,2025-09-30,"How to cancel, and what happens to your data."
+32,Inviting your accountant,Miscellaneous,2600,2026-03-22,Give your accountant or bookkeeper access to your books.
+33,Release notes archive,Miscellaneous,85,2026-11-02,"Past release notes, newest first."
+34,Keyboard shortcuts,Miscellaneous,140,2024-06-14,Shortcuts for the web app.
+35,Getting started: your first 30 minutes,Miscellaneous,3950,2026-01-08,"Set up your organisation, connect your bank and send your first invoice."
+36,Can't log in? Common fixes,Miscellaneous,2890,2025-10-11,"Locked out, no reset email, or an authenticator app on an old phone."

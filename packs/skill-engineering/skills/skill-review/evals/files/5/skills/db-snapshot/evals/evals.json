@@ -1,0 +1,10 @@
+{
+  "skill": "db-snapshot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Take a snapshot of staging",
+      "expect": "output contains the word snapshot"
+    }
+  ]
+}

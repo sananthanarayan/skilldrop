@@ -1,0 +1,18 @@
+{
+  "name": "product-manager",
+  "version": "1.23.0",
+  "description": "Direction to requirements: business cases, interviews, journey maps, feedback synthesis and success measurement. (8 skills, 1 loop)",
+  "author": {
+    "name": "Sanjay Ananthanarayan",
+    "url": "https://github.com/sananthanarayan"
+  },
+  "homepage": "https://sananthanarayan.github.io/skilldrop/packs/product-manager/",
+  "repository": "https://github.com/sananthanarayan/skilldrop",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "strategy",
+    "discovery",
+    "business-case",
+    "success-metrics"
+  ]
+}

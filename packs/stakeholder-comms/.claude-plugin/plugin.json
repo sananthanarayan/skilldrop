@@ -1,0 +1,17 @@
+{
+  "name": "stakeholder-comms",
+  "version": "1.23.0",
+  "description": "Non-technical audiences: decision logs and guides people can follow. Decks live in the design pack. (5 skills, 1 loop)",
+  "author": {
+    "name": "Sanjay Ananthanarayan",
+    "url": "https://github.com/sananthanarayan"
+  },
+  "homepage": "https://sananthanarayan.github.io/skilldrop/packs/stakeholder-comms/",
+  "repository": "https://github.com/sananthanarayan/skilldrop",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "decision-log",
+    "guide",
+    "audience"
+  ]
+}

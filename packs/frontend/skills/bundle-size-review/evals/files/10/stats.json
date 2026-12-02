@@ -1,0 +1,47 @@
+{
+  "version": "5.91.0",
+  "hash": "c41d7be09a3f5e61b2d8",
+  "time": 18422,
+  "builtAt": 1795867215000,
+  "publicPath": "/static/",
+  "outputPath": "/home/runner/work/booking/booking/dist",
+  "assets": [
+    {"name": "vendors.8b21d0.js", "size": 688904, "chunkNames": ["vendors"], "emitted": true},
+    {"name": "booking.3f9a1c.js", "size": 412318, "chunkNames": ["booking"], "emitted": true},
+    {"name": "booking.3f9a1c.css", "size": 58210, "chunkNames": ["booking"], "emitted": true},
+    {"name": "checkin.71e0aa.js", "size": 96442, "chunkNames": ["checkin"], "emitted": true},
+    {"name": "checkin.71e0aa.css", "size": 12004, "chunkNames": ["checkin"], "emitted": true},
+    {"name": "pdf-ticket.c09e77.js", "size": 2104556, "chunkNames": ["pdf-ticket"], "emitted": true},
+    {"name": "seatmap.5d02b3.js", "size": 148730, "chunkNames": ["seatmap"], "emitted": true}
+  ],
+  "entrypoints": {
+    "booking": {"name": "booking", "chunks": ["vendors", "booking"], "assets": [{"name": "vendors.8b21d0.js", "size": 688904}, {"name": "booking.3f9a1c.js", "size": 412318}, {"name": "booking.3f9a1c.css", "size": 58210}], "assetsSize": 1159432},
+    "checkin": {"name": "checkin", "chunks": ["vendors", "checkin"], "assets": [{"name": "vendors.8b21d0.js", "size": 688904}, {"name": "checkin.71e0aa.js", "size": 96442}, {"name": "checkin.71e0aa.css", "size": 12004}], "assetsSize": 797350}
+  },
+  "chunks": [
+    {"id": "vendors", "names": ["vendors"], "initial": true, "entry": false, "files": ["vendors.8b21d0.js"], "size": 1491896, "parents": [], "children": []},
+    {"id": "booking", "names": ["booking"], "initial": true, "entry": true, "files": ["booking.3f9a1c.js", "booking.3f9a1c.css"], "size": 435628, "parents": [], "children": ["pdf-ticket", "seatmap"]},
+    {"id": "checkin", "names": ["checkin"], "initial": true, "entry": true, "files": ["checkin.71e0aa.js", "checkin.71e0aa.css"], "size": 106110, "parents": [], "children": []},
+    {"id": "pdf-ticket", "names": ["pdf-ticket"], "initial": false, "entry": false, "files": ["pdf-ticket.c09e77.js"], "size": 3717560, "parents": ["booking"], "children": []},
+    {"id": "seatmap", "names": ["seatmap"], "initial": false, "entry": false, "files": ["seatmap.5d02b3.js"], "size": 426340, "parents": ["booking"], "children": []}
+  ],
+  "modules": [
+    {"name": "./node_modules/vue/ (+ 5 modules)", "size": 421770, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/booking/index.js", "type": "harmony side effect evaluation", "userRequest": "vue"}, {"moduleName": "./src/checkin/index.js", "type": "harmony side effect evaluation", "userRequest": "vue"}]},
+    {"name": "./node_modules/vue-router/ (+ 1 modules)", "size": 98116, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/booking/router.js", "type": "harmony side effect evaluation", "userRequest": "vue-router"}]},
+    {"name": "./node_modules/lodash/lodash.js", "size": 544098, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/shared/format.js", "type": "harmony side effect evaluation", "userRequest": "lodash"}, {"moduleName": "./src/booking/fareTable.js", "type": "harmony side effect evaluation", "userRequest": "lodash"}], "optimizationBailout": ["ModuleConcatenation bailout: Module is not an ECMAScript module"]},
+    {"name": "./node_modules/core-js/ (+ 514 modules)", "size": 238412, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/booking/index.js", "type": "harmony side effect evaluation", "userRequest": "core-js/stable"}], "optimizationBailout": ["ModuleConcatenation bailout: Module is not an ECMAScript module"]},
+    {"name": "./node_modules/axios/ (+ 49 modules)", "size": 62480, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/shared/api.js", "type": "harmony side effect evaluation", "userRequest": "axios"}]},
+    {"name": "./node_modules/@nordpay/checkout-sdk/node_modules/axios/ (+ 28 modules)", "size": 41236, "chunks": ["vendors"], "reasons": [{"moduleName": "./node_modules/@nordpay/checkout-sdk/dist/client.js", "type": "cjs require", "userRequest": "axios"}], "optimizationBailout": ["ModuleConcatenation bailout: Module is not an ECMAScript module"]},
+    {"name": "./node_modules/@nordpay/checkout-sdk/dist/ (+ 6 modules)", "size": 38904, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/booking/checkout/pay.js", "type": "harmony side effect evaluation", "userRequest": "@nordpay/checkout-sdk"}]},
+    {"name": "./node_modules/qr-scanner/qr-scanner.min.js", "size": 46880, "chunks": ["vendors"], "reasons": [{"moduleName": "./src/checkin/Scan.vue", "type": "harmony side effect evaluation", "userRequest": "qr-scanner"}]},
+    {"name": "./src/booking/ (+ 84 modules)", "size": 371420, "chunks": ["booking"], "reasons": [{"moduleName": null, "type": "entry", "userRequest": "./src/booking/index.js"}]},
+    {"name": "./src/shared/ (+ 19 modules)", "size": 64208, "chunks": ["booking", "checkin"], "reasons": [{"moduleName": "./src/booking/index.js", "type": "harmony side effect evaluation", "userRequest": "../shared/api"}, {"moduleName": "./src/checkin/index.js", "type": "harmony side effect evaluation", "userRequest": "../shared/api"}]},
+    {"name": "./src/checkin/ (+ 11 modules)", "size": 41902, "chunks": ["checkin"], "reasons": [{"moduleName": null, "type": "entry", "userRequest": "./src/checkin/index.js"}]},
+    {"name": "./node_modules/pdfmake/build/pdfmake.js", "size": 2871340, "chunks": ["pdf-ticket"], "reasons": [{"moduleName": "./src/booking/ticket/downloadTicket.js", "type": "import()", "userRequest": "pdfmake/build/pdfmake"}], "optimizationBailout": ["ModuleConcatenation bailout: Module is not an ECMAScript module"]},
+    {"name": "./node_modules/pdfmake/build/vfs_fonts.js", "size": 846220, "chunks": ["pdf-ticket"], "reasons": [{"moduleName": "./src/booking/ticket/downloadTicket.js", "type": "import()", "userRequest": "pdfmake/build/vfs_fonts"}], "optimizationBailout": ["ModuleConcatenation bailout: Module is not an ECMAScript module"]},
+    {"name": "./node_modules/konva/ (+ 71 modules)", "size": 398224, "chunks": ["seatmap"], "reasons": [{"moduleName": "./src/booking/seatmap/SeatMap.vue", "type": "harmony side effect evaluation", "userRequest": "konva"}]},
+    {"name": "./src/booking/seatmap/ (+ 4 modules)", "size": 28116, "chunks": ["seatmap"], "reasons": [{"moduleName": "./src/booking/router.js", "type": "import()", "userRequest": "./seatmap/SeatMap.vue"}]}
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,17 @@
+From: Dmitri Volkov
+To: platform-team
+Date: Thu 26 Nov 2026
+Subject: Veridian cutover - let's just do it
+
+Team,
+
+I don't want this dragging into the new year. Proposal:
+
+1. Weekend of 12-13 December: export users, import into Veridian, flip DNS, done.
+2. Anyone on an old hash gets an email on the Friday telling them to reset their password.
+3. Monday 14 December: drop users_auth and shut down the OpenGate nodes so we stop paying
+   for that cluster.
+
+It's 185k users, not 185 million. One weekend.
+
+D.

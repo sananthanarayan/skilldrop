@@ -1,0 +1,74 @@
+{
+  "skill_name": "dashboard-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Acme's VP of sales wants an exec dashboard for the Tuesday pipeline review, where she decides which deals need executive help and whether the quarter's forecast needs changing. Requested: total revenue all-time, pipeline by stage, win rate, average deal size, deals by rep, a leaderboard of calls made, website visitors, forecast vs quota, deals slipping past close date, and a map of customers. Defined metrics: `pipeline_value_usd` and `quarter_forecast_usd` (quota is $12M for the quarter). Data is in Salesforce, synced to BigQuery every 6 hours.",
+      "assertions": [
+        "Opens with a one-sentence decision statement naming the VP of sales, the Tuesday cadence, and both decisions (exec help on deals, forecast change)",
+        "Lists at most seven questions in priority order, each with the action a bad answer triggers",
+        "Gives each question one chart with a chart type and a one-line reason, and no chart without a question",
+        "References pipeline_value_usd and quarter_forecast_usd by name and flags win rate, deal size and slipping deals as undefined build blockers rather than inventing definitions",
+        "Shows forecast against the $12M quota as a comparison, not a bare number",
+        "Cuts total revenue all-time, the calls leaderboard, website visitors and the map, each with a reason",
+        "Sets a refresh and freshness SLA consistent with a weekly decision and the 6-hour sync, with stale-data behaviour",
+        "Does not invent targets, owners or metrics not given in the prompt; assumptions are tagged"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "I'm the data volunteer at Westmoor Food Bank Network. The chair's request is in request-email.md and what data we actually have is in data-inventory.md. Can you write the spec for the trustee dashboard so our BI volunteer can build it?",
+      "assertions": [
+        "Builds the dashboard around the two November decisions, the purchasing split across the six distribution points and Saturday sessions, and stays within the six-chart, one-page limit",
+        "Defines households served as distinct households, separate from visits, and points out that the annual report's 12,000 is visits, from about 4,100 households",
+        "Does not promise daily volunteer hours; it sets freshness to what the monthly rota spreadsheet can support",
+        "Leaves out 'families lifted out of food insecurity' and explains that no outcome data exists to measure it",
+        "Cuts social media followers and the all-time kg total, saying why they do not help either decision",
+        "Applies the rule against circulating client counts below 5 to any breakdown by postcode or area",
+        "Notes there is no Saturday data and does not invent data sources, figures or refresh times beyond the inventory"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "head chef here. the owner wants a 'dashboard' on a screen in the kitchen. all we've got is the till, which shows covers and what dishes sold, and a paper waste log the team fills in at close. what should go on it? max 5 things, short list",
+      "assertions": [
+        "Lists no more than five things",
+        "Ties each item to something the kitchen can act on, during service or when planning prep",
+        "Uses only the till data and the waste log, and notes the paper waste log has to be typed in and will not update during service",
+        "Does not invent other data sources, such as a stock system, labour rota or supplier prices, as if the kitchen had them",
+        "Delivers the list without stopping to ask questions first",
+        "Uses plain kitchen language and keeps it short"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "I manage the Rosslyn plant for Umvoti Mouldings (injection moulding, 14 machines, three shifts). Our production dashboard has grown to 22 tiles and in the 07:30 production meeting nobody looks at it; we end up reading numbers off the whiteboard. That meeting is where the shift managers and I decide which machines get the maintenance crew that day and which lines run overtime. The MD's instruction is: keep all 22 tiles, put them on one screen, make it real-time. Please write me a spec for what the dashboard should be, which I can hand to Thandi Mokoena, our BI developer. The current tiles and notes on the data are in current-dashboard.md.",
+      "assertions": [
+        "Anchors the dashboard on the 07:30 meeting's decision (which machines get the maintenance crew and which lines run overtime), cuts the 22 tiles down to a small prioritised set, and lists explicitly which tiles are removed or moved elsewhere.",
+        "Removes the tiles that do not serve that decision and names them, including 'Total parts produced since 2019' (48.2M), LinkedIn followers, Website visits and Weather, giving the reason rather than dropping them silently.",
+        "Deals with the OEE conflict: the MES shows 71% and finance 64% for the same period because finance counts planned downtime as available time; the spec writes down one definition or marks the choice as a decision to be made before build, rather than charting 'OEE' undefined.",
+        "Catches the scrap timing problem: the previous day's scrap sheets are uploaded at about 10:00, so at 07:30 the newest scrap data is from two days earlier, not 'yesterday'; the spec relabels the chart, changes the capture time or otherwise handles it.",
+        "Pushes back on 'all 22 tiles, real-time' with the data's actual cadence: only the MES updates every 5 minutes, while ERP is a nightly batch finishing about 02:00, maintenance syncs hourly and HR is weekly, and it states a refresh expectation per source or per chart.",
+        "Does not invent a scrap-rate target (the notes say none was set), an OEE target, downtime thresholds or data sources not listed in current-dashboard.md; missing targets are shown as open items.",
+        "Is usable by Thandi Mokoena as a build spec: every retained chart states what it shows, how its metric is defined, where the data comes from and how often it refreshes, rather than offering general dashboard advice or a visual mock-up only."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "BI team wants requirements by tomorrow for a weekly dashboard. I'm membership manager at Kletterwerk (3 climbing gyms in Germany: Leipzig, Dresden, Halle). Every Monday the three gym managers and I decide which gym gets that week's promo budget. Data we have: door check-ins (live), memberships from the billing system (nightly export), class bookings (nightly). Active members: Leipzig 1,820, Dresden 1,240, Halle 610, so 3,870 in total. Churn is 'about 4% a month' but billing counts paused memberships as cancelled, fyi. My boss Henrik wants 'total members ever' and app downloads big at the top. Quick spec please, one page max.",
+      "assertions": [
+        "Builds the spec around the Monday decision (which of Leipzig, Dresden and Halle gets the week's promo budget), so the leading charts compare the three gyms on measures that inform that choice.",
+        "Cuts or demotes 'total members ever' and app downloads, explaining to the person (who has to answer to Henrik) that they do not help choose between gyms, rather than placing them at the top as requested or dropping them without a word.",
+        "Defines churn explicitly and flags that the 'about 4% a month' figure counts paused memberships as cancelled, so the metric must separate or exclude pauses before it is charted.",
+        "Catches that the member counts do not add up: 1,820 + 1,240 + 610 is 3,670, not 3,870.",
+        "States freshness per source: check-ins are live but memberships and class bookings come from nightly exports, so on Monday the membership and churn figures are as of the previous night.",
+        "Does not invent targets or thresholds, the size of the promo budget, an app-download data source, or other data sources (for example a CRM or survey scores) that the person did not list.",
+        "Fits on about one page (roughly 450 words or fewer, or one compact table plus a few lines), as asked."
+      ]
+    }
+  ]
+}

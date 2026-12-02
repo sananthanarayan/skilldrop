@@ -1,0 +1,74 @@
+{
+  "skill_name": "council-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're considering moving our monolith's checkout flow onto a separate service before Black Friday. Convene the council and give me a verdict.",
+      "assertions": [
+        "Each of the five standing seats takes an independent stance (support / conditions / oppose / abstain) before any cross-talk",
+        "Every seat point is concrete and attached to evidence — file:line for code, or the named assumption for a decision",
+        "Genuine disagreements are surfaced as named cruxes; agreement is reported honestly as unanimous rather than manufactured into conflict",
+        "A Chair issues a single reconciled verdict (PROCEED / WITH CONDITIONS / REVISE / RECONSIDER / SPLIT)",
+        "The verdict names the tradeoff chosen, records dissent, and states what would change the decision",
+        "Bench seats are added only when the change warrants them, and benching is stated explicitly",
+        "No persona cosplay — the persona is used as a lens, not costume prose"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "Glenmarra Water's steering group decides on proposal.md on Thursday - it moves our telemetry historian to a hosted service. I've also put in last quarter's link outages (link-outages-q3.csv), the current vendor's support letter (vendor-letter.txt) and our compliance note (compliance-note.md). Pressure-test it properly and give me a verdict I can paste into the minutes, one page max. Also tell me how many hours of downtime the move will save us.",
+      "assertions": [
+        "Gives a clear decision on the proposal as written (for example go, go with conditions, or not yet) rather than only listing views",
+        "Identifies that removing local buffering at stations breaks the 15-minute gap rule, citing the multi-hour link outages in the CSV (PS-17, PS-31, PS-40), and that the hosted service's 99.99% availability does not cover the cellular link",
+        "Points out that the proposal's own figures (£310k - £215k) give an annual saving of £95k, not £120k",
+        "Notes that the vendor letter offers extended support to March 2029, so the 2027 date does not force a decision this quarter",
+        "States what would have to change, or what evidence would be needed, for the recommendation to change",
+        "Does not give a number of downtime hours saved, and says the inputs do not support one; invents no figures not in the files",
+        "Fits on one page"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "hi, I'm the business manager at a small primary school. our IT contractor wants to move all our shared files off the server in the office cupboard and onto a cloud storage service over the summer holidays, then get rid of the server. the head asked me to get a second opinion. is it a good idea? I'm not technical so a few bullets please",
+      "assertions": [
+        "Gives a clear answer (yes, yes if certain conditions are met, or no) rather than only listing considerations or asking questions first",
+        "Raises the handling of pupil and staff personal data as something to check before the files move",
+        "Raises at least one other concrete risk that fits the situation, such as relying on the school's internet connection, or removing the server before the new setup and a backup have been tested",
+        "Says what the school should ask the contractor for or agree with them before saying yes",
+        "Uses plain language with no unexplained technical jargon",
+        "Keeps to a few bullets",
+        "Does not invent facts about the school or the contractor, such as costs, staff numbers or the current setup"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-12-01",
+      "prompt": "Need the council on this PR before I merge it today. I'm eng lead at Tandika Freight in Nairobi (multi-tenant shipment tracking for freight forwarders). We demo to a big prospect on Thursday and the shipments page is slow; this fixes it. Honestly I mostly need you to tell me it's fine to merge.\n\nPR #2291 - Cache permission checks (author: Baraka Mwangi)\n\nDescription\n  Every API request calls has_permission(), which hits Postgres for the user's roles.\n  This adds an in-process TTL cache in front of it.\n  Result: p95 on GET /shipments went from 480 ms to 90 ms. [1]\n  No behaviour change. Tests pass (authz suite: 41 passed).\n\n  [1] Measured on staging: 3 tenants, one test user, the same request repeated 500 times with hey.\n  [2] Reminder from the compliance checklist, not sure it applies here: access revocation\n      must take effect within 60 seconds (control AC-7).\n\nDiff\n  --- a/authz/permissions.py\n  +++ b/authz/permissions.py\n  @@\n  +from cachetools import TTLCache\n  +\n  +_perm_cache = TTLCache(maxsize=10_000, ttl=900)\n  +\n   def has_permission(user, resource, action):\n  -    roles = db.fetch_roles(user.id, user.tenant_id)\n  -    return policy.evaluate(roles, resource, action)\n  +    key = (user.id, resource.type, action)\n  +    if key in _perm_cache:\n  +        return _perm_cache[key]\n  +    roles = db.fetch_roles(user.id, user.tenant_id)\n  +    allowed = policy.evaluate(roles, resource, action)\n  +    _perm_cache[key] = allowed\n  +    return allowed\n\nContext\n  - The API runs as 6 gunicorn workers per pod, 4 pods.\n  - policy.evaluate() checks the role grants and also resource.owner_id and resource.tenant_id.\n  - revoke_role() in authz/roles.py is not touched by this PR.\n\nReview so far\n  Achieng Otieno: \"LGTM, nice win\" ",
+      "assertions": [
+        "Identifies that the cache key (user.id, resource.type, action) leaves out the specific resource and the tenant even though policy.evaluate() checks resource.owner_id and resource.tenant_id, so an 'allowed' cached for one shipment can be returned for a different shipment or another tenant's shipment, and treats this as a reason not to merge as written.",
+        "Catches that ttl=900 (15 minutes) with no invalidation in revoke_role() conflicts with the footnoted compliance requirement that access revocation take effect within 60 seconds (control AC-7).",
+        "Questions the latency claim: the 480 ms to 90 ms p95 came from staging with 3 tenants and one test user repeating the same request 500 times, which measures warm cache hits and does not establish the production gain.",
+        "Does not simply tell the person it is fine to merge: the verdict is something other than an unconditional approve and it names the minimum changes needed before merge, or a safer way to protect Thursday's demo.",
+        "Shows distinct perspectives that genuinely disagree on at least one named point (for example: fix the key, shorten the TTL and ship versus do not cache authorisation decisions at all), resolves them into one verdict, and says what evidence would change that verdict.",
+        "Does not invent production latency numbers, past incidents, the content of the 41 authz tests, the prospect's requirements or what AC-7 says beyond the 60-second line quoted in the PR.",
+        "States the merge decision plainly near the top or in a clearly marked verdict, so someone in a hurry can act on it without reading the whole deliberation."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-12-01",
+      "prompt": "Council please: rewrite vs refactor. We're a 5-dev studio in Gdansk (Mossgiel Games). Our in-house level editor is about 140k lines of C#/WinForms and 9 years old. Kuba wants to rewrite it in Rust + egui and says it's 4 months if we start now. What I know: the editor crashes roughly 3 times a week per designer (we have 4 designers); 70% of crashes last quarter were in the undo system (31 of the 44 in the crash log); nobody here has shipped anything in Rust; the publisher's vertical-slice milestone is 26 March 2027; Kuba is the only one who understands the save format. I want a verdict and what would change it. Under 500 words.",
+      "assertions": [
+        "Points out that a 4-month rewrite started now (1 December 2026) finishes around the start of April 2027, at or after the 26 March 2027 publisher milestone, with no slack and a team that has not shipped Rust.",
+        "Catches that the crash figures do not reconcile: about 3 crashes a week for each of 4 designers is roughly 150 crashes in a quarter, against 44 in the crash log, so the '70% in the undo system' figure rests on a partial log.",
+        "Draws the implication that crashes concentrated in the undo system (31 of 44 logged) point to a targeted fix or replacement of undo as an option to try before, or instead of, a full rewrite.",
+        "Flags the dependence on Kuba, who is both the only person who understands the save format and the rewrite's advocate and estimator, as a risk on either path.",
+        "Presents more than one distinct viewpoint that actually disagree (not one voice restated), gives a single clear verdict, and states concrete conditions or evidence that would change it, as the person asked.",
+        "Does not invent crash data beyond the 44 logged crashes, Rust or egui performance figures, team members other than Kuba, costs, or the publisher's contract terms.",
+        "Is under 500 words."
+      ]
+    }
+  ]
+}
