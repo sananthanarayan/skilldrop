@@ -1,0 +1,16 @@
+---
+name: db-restore
+description: Restore a Mossgate database from a dump file. Use for anything to do with database snapshots, dumps, backups or restores - "snapshot staging", "restore last night's dump", "roll the db back".
+---
+
+# DB Restore
+
+1. Ask which dump file and which environment. Never restore into prod: refuse and point the user to the DBA on call.
+2. Before running anything, show the user the target host and the dump file and wait for a yes.
+3. Run `bash scripts/restore.sh <dump-file> <environment>` (path is relative to this skill's folder).
+4. Report the row counts the script prints for the players, inventories and matches tables.
+
+## When not to use
+
+- Schema migrations: use the migrations runbook.
+- Anything on prod.

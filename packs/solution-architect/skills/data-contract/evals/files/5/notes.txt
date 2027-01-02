@@ -1,0 +1,8 @@
+dim_customer notes - data platform team (owner: data-platform@example.com)
+
+- SCD type 2, one current row per crm_customer_id (valid_to is null)
+- daily batch. Load is guaranteed complete by 06:00 UTC so the 07:30 exec dashboards are fresh
+- source is the CRM nightly export, which lands in the bucket at 07:00 UTC
+- consumers: exec dashboards, churn model, marketing audiences
+- marketing wants to add `email` next quarter
+- segment values are fixed, adding a new one needs a heads-up to the churn model team

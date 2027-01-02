@@ -1,0 +1,19 @@
+{
+  "name": "ai-engineering",
+  "version": "1.23.0",
+  "description": "Adopt and build AI systems: use-case triage and rollout, plus agent loop design, subagent orchestration, spend budgets, agent security review, eval harnesses, and AI-usage reporting. (13 skills, 2 loops)",
+  "author": {
+    "name": "Sanjay Ananthanarayan",
+    "url": "https://github.com/sananthanarayan"
+  },
+  "homepage": "https://sananthanarayan.github.io/skilldrop/packs/ai-engineering/",
+  "repository": "https://github.com/sananthanarayan/skilldrop",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "ai-adoption",
+    "agents",
+    "evals",
+    "governance",
+    "budgets"
+  ]
+}

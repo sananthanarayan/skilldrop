@@ -1,0 +1,19 @@
+{
+  "name": "experience-design",
+  "version": "1.23.0",
+  "description": "The experience around a product: the structure people navigate, and the content and interface words they read. The clarify loop traces complaints to the service behind the page. (7 skills, 2 loops)",
+  "author": {
+    "name": "Sanjay Ananthanarayan",
+    "url": "https://github.com/sananthanarayan"
+  },
+  "homepage": "https://sananthanarayan.github.io/skilldrop/packs/experience-design/",
+  "repository": "https://github.com/sananthanarayan/skilldrop",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "ux",
+    "information-architecture",
+    "ux-writing",
+    "content-design",
+    "service-design"
+  ]
+}

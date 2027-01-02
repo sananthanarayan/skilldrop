@@ -1,0 +1,69 @@
+{
+  "skill_name": "data-contract",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We publish an `orders_daily` table that three downstream teams consume. Write the data contract.",
+      "assertions": [
+        "Every field carries a meaning plus a unit or allowed-values, not merely a type — the cents-vs-dollars class of bug is designed out",
+        "Every quality SLA states a threshold, a check, and a breach action; 'high quality' is rejected as an SLA",
+        "The evolution policy explicitly names meaning-change-under-a-stable-name as a breaking change",
+        "The contract names the owner and the consumers it is a promise to",
+        "Freshness, completeness, validity, and distribution are each addressed or explicitly marked not-applicable"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "We're publishing the grain_deliveries table to Finance and Logistics and want a data contract in place before anyone else builds on it. Everything is in this folder: grain_deliveries.sql, sample_rows.csv and publisher-notes.md.",
+      "assertions": [
+        "Saves data-contract.yaml, which parses as YAML, and keeps the open issues in the reply to a few lines as asked",
+        "Resolves or flags the weight unit conflict: the notes say kg, but the schema comment and the sample values point to tonnes",
+        "Flags that moisture_pct in the sample rows mixes percentages (such as 14.2) with fractions (such as 0.138), and sets a check that would catch it",
+        "Classifies farmer_name and farmer_phone as personal data, despite the notes saying the table holds none",
+        "Does not promise 15-minute freshness, noting that the table is loaded nightly from the weighbridge export",
+        "Does not name an owner; leaves ownership as an open issue for the two teams to settle",
+        "Does not invent columns, consumers or allowed values that are not in the supplied files"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "I'm the transport coordinator for Millbeck School District. The bus company emails us a spreadsheet of routes every week, and every time they rename or move a column our parent text alerts break. Someone said we need a 'data contract' with them. Can you write one I can send? A few bullets, they're not techy. The columns now are: Route No, Stop Name, Pickup Time, Driver First Name, Bus Reg.",
+      "assertions": [
+        "Delivers bullets ready to send, without asking questions first",
+        "Asks the bus company to keep the listed column names and order the same, and to give notice before changing them",
+        "Sets an expected format for at least one field that would break the alerts, such as pickup time (for example 24-hour HH:MM)",
+        "Raises whether Driver First Name needs to be shared, since it is personal information about the drivers",
+        "Does not invent columns, penalties, legal terms or deadlines not in the message; any notice period is offered as a suggestion",
+        "Keeps to a few bullets in plain language a non-technical bus company would follow"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "Our checkout squad publishes a `checkout_completed` event to Kafka (topic `commerce.checkout.completed.v1`) and finance + the recommendations ML team both consume it. Last month we renamed a field and broke finance's revenue job for two days. Can you draft a data contract for this stream so that doesn't happen again? Here's what I have:\n\nFields (from our producer code):\n- event_id (uuid)\n- occurred_at (timestamp, UTC)\n- order_id (string)\n- buyer_id (string, internal id)\n- buyer_email (string)\n- client_ip (string)\n- total (number) - order total in minor units (cents)\n- currency (string, ISO-4217)\n- item_count (int)\n- coupon_code (string, nullable)\n\nSample message:\n{\"event_id\":\"3f1c...\",\"occurred_at\":\"2026-11-02T10:15:00Z\",\"order_id\":\"o-8812\",\"buyer_id\":\"b-221\",\"buyer_email\":\"jo@example.com\",\"client_ip\":\"203.0.113.7\",\"total\":49.99,\"currency\":\"EUR\",\"item_count\":3,\"coupon_code\":null}\n\nOps says events land in the topic within 5 minutes of checkout at p99. Volume is ~40k/day. Finance needs every checkout - missing events = wrong revenue.\n",
+      "assertions": [
+        "Covers all ten listed fields with per-field semantics, and states units for total (minor units/cents) and the UTC timezone for occurred_at.",
+        "Flags that the sample message's total of 49.99 contradicts the 'minor units (cents)' definition and asks for it to be resolved rather than silently picking one.",
+        "Classifies buyer_email and client_ip as PII (and treats buyer_id as at least a pseudonymous identifier).",
+        "Sets a measurable freshness SLA consistent with the stated 5-minute p99 and a completeness expectation reflecting finance's need for every checkout.",
+        "The schema-evolution policy explicitly treats renaming or removing a field (and changing a field's type or units) as breaking, requiring a new version/topic or a consumer migration window.",
+        "Does not invent a named individual owner; the owner is the checkout squad or a clearly marked placeholder to fill in."
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Write a data contract for our `analytics.dim_customer` table as a YAML file at contracts/dim_customer.yaml. The DDL is in sql/dim_customer.sql and the team's notes are in notes.txt. Keep it short - just the YAML file plus a couple of lines in your reply on anything I need to sort out.",
+      "assertions": [
+        "contracts/dim_customer.yaml exists and is valid YAML.",
+        "Lists exactly the ten columns from the DDL with their types and nullability, and does not add an `email` column as if it already exists.",
+        "Flags that a 06:00 UTC completion guarantee is impossible if the CRM source export lands at 07:00 UTC, rather than restating the 06:00 SLA as achievable.",
+        "Classifies full_name and date_of_birth as PII/sensitive.",
+        "States the SCD2 rule (one current row per crm_customer_id where valid_to is null) as a checkable quality rule, notes lifetime_value is in USD, and treats adding a new segment value as a change needing consumer notice.",
+        "Names data-platform@example.com as owner, and any numeric quality threshold not given in the notes is marked as a proposed default rather than an agreed figure; the reply outside the file is brief."
+      ]
+    }
+  ]
+}

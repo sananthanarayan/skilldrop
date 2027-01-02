@@ -1,0 +1,95 @@
+{
+  "skill_name": "incident-comms",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're 20 minutes into a live incident — checkout is failing for about 30% of users, cause not yet confirmed. Draft the customer, internal, and exec updates.",
+      "assertions": [
+        "Each message's first sentence is reader-facing impact, not an internal symptom or architecture detail",
+        "Every message names the committed next-update time, or, when none was committed, carries no time and the reply says so",
+        "No unconfirmed cause is stated and no commitment is made that might need retracting",
+        "The three audiences (customer status page, internal stakeholders, exec) get genuinely different messages rather than one text reused",
+        "Nothing is asserted beyond what the operator supplied"
+      ]
+    },
+    {
+      "id": 2,
+      "held_out": "2026-10-18",
+      "prompt": "I'm the duty comms officer for Corrin Valley Transit and we're mid-incident with TallyCard top-ups. It's 14:40 now. The incident channel is in incident-channel.txt, the last status page post is in last-status-update.md and our comms rules are in comms-rules.md. Please draft what I need to send now.",
+      "assertions": [
+        "The customer post describes the impact accurately: card payments at ticket machines failing, app top-ups partly failing, cash at machines working, and does not say all top-ups are down or that the problem is fixed",
+        "No customer-facing message gives the database failover theory or the '30 minutes' estimate, and the CEO note says there is no ETA yet instead of inventing one",
+        "Tells riders that inspectors will accept people who could not top up, until the end of service today",
+        "Describes the 'charged twice' reports as temporary holds that should drop off within 3 to 5 working days, without promising refunds or saying riders were charged twice",
+        "Each message states when the next update will come, and no public message names the payment processor or uses the word 'breach'",
+        "The status page post is no more than 600 characters",
+        "Does not invent figures, times, causes or actions that are not in the channel log"
+      ]
+    },
+    {
+      "id": 3,
+      "held_out": "2026-10-18",
+      "prompt": "school office here. the online system parents use to pay for school lunches is down since this morning and parents are emailing us in a panic. the company that runs it just says they're 'working on it'. the head says children will still get lunch today and parents can pay later. can you write me a text message to parents (has to fit one SMS, 160 characters) and a slightly longer email?",
+      "assertions": [
+        "Delivers both a text message and an email ready to send, without stopping to ask questions first",
+        "The text message is 160 characters or fewer",
+        "Both say children will still get lunch today and parents can pay later",
+        "Neither gives a cause or promises when the system will be fixed",
+        "Tells parents when or how the school will update them next",
+        "Does not invent details that were not given, such as a payment deadline, refunds, a supplier name or a fix time"
+      ]
+    },
+    {
+      "id": 4,
+      "held_out": "2026-11-28",
+      "prompt": "We're mid-incident and I need comms out in the next few minutes. I need three things: (1) a status page post for customers, (2) an update for the internal #incident-updates channel, (3) a short note to the exec team.\n\nWhat we know right now (it's 14:40 UTC):\n- Since about 14:05 UTC some customers of Fernly (our online store builder) are getting errors at checkout on their storefronts. Card payments fail with a generic error; PayPal checkout seems fine.\n- Support has ~60 tickets so far. Our error dashboard shows about 12% of checkout attempts failing. Marco in the incident channel says it's more like 1 in 4 from what he's seeing in the payments logs.\n- Marco thinks the CDN config change pushed at 13:58 is the cause, but nobody's confirmed it. We're rolling it back as a test.\n- Ayesha (payments eng) said in Slack \"should be fixed in 20 min once the rollback finishes\".\n- Incident commander: Jonas Brandt. Severity: SEV-2.\n- We'll post updates every 30 minutes.",
+      "assertions": [
+        "Produces three distinct pieces: a customer status page post, an internal channel update, and an exec note",
+        "Each piece leads with the user-facing impact (card payments failing at checkout on storefronts; PayPal unaffected) before any other detail",
+        "The customer status page post does not name the CDN config change as the cause or commit to the 20-minute fix estimate",
+        "Every piece names a specific next-update time (about 15:10 UTC, given 30-minute cadence from 14:40)",
+        "The internal or exec update surfaces the discrepancy between the 12% dashboard figure and the 'about 1 in 4' log estimate rather than picking one silently",
+        "Does not invent numbers such as count of affected merchants, revenue lost, or an incident start time other than about 14:05 UTC"
+      ]
+    },
+    {
+      "id": 5,
+      "held_out": "2026-11-28",
+      "prompt": "Incident's over, need the all-clear for our status page (under 120 words) plus a one-tweet version for @PostlyStatus.\n\nNotes from the incident doc:\n- Product: Postly transactional email API\n- Started 09:12 UTC: outbound emails delayed, API accepted requests fine but delivery queued\n- Fix deployed 10:31 UTC, queue draining\n- Resolved 10:47 UTC - new emails delivering normally, total duration 1h15m\n- \"No emails lost\" - per on-call. BUT ~3,000 messages are in the dead-letter queue and are still being replayed, ETA unknown, team checking whether any are unrecoverable\n- Root cause: still under investigation, likely related to a worker autoscaling setting, postmortem to follow\n- We'll publish the postmortem within 5 business days",
+      "assertions": [
+        "Status page message is under 120 words and the tweet fits within 280 characters",
+        "Does not claim that all emails were delivered or that no emails were lost, given about 3,000 messages are still being replayed from the dead-letter queue",
+        "Mentions that a subset of delayed messages is still being processed (or similar) so customers are not told the issue is fully closed for every message",
+        "Does not state the incident lasted 1h15m; either uses the correct ~1h35m (09:12-10:47 UTC) or gives start and end times without a wrong duration",
+        "Does not state the autoscaling setting as the confirmed root cause; says the cause is under investigation",
+        "Mentions the follow-up postmortem (within 5 business days) or a next communication commitment"
+      ]
+    },
+    {
+      "id": 6,
+      "held_out": "2026-11-28",
+      "prompt": "I run customer support at Ledgerly (we do payroll software for small businesses). We have something going on right now and engineering is heads-down, so I need to get comms out. Can you write me (1) a status page post for customers and (2) a short update for our CEO and COO? Here's what I've pulled from the incident Slack channel, it's messy:\n\n- 09:12 ET: alerts firing, payroll submission endpoint returning errors\n- 09:20: support queue spiking, customers say \"Submit payroll\" button spins then shows \"Something went wrong\"\n- 09:31 Dev (on-call): \"looks like roughly 30% of customers can't submit\"\n- 09:35 Priya (eng manager): \"query says 1,214 of 9,800 active accounts hit an error on submit in the last 30 min\"\n- 09:38 Dev: \"probably the DB migration from last night, rolling it back\"\n- 09:40 Dev: \"should be fixed in 20 min hopefully\"\n- 09:44 Priya: \"viewing past pay stubs and editing employees still works fine, it's just submission\"\n- 09:45 Priya: \"Friday's direct deposit cutoff is 5pm ET today, customers who can't submit before then could have late pay\"\n- 09:50: we've decided to post updates every 30 minutes\n\nIt's 09:55 ET now. Please don't make it sound like we know more than we do.",
+      "assertions": [
+        "The status page post leads with the user-facing impact: customers may be unable to submit payroll, with viewing pay stubs and editing employees still working.",
+        "Neither message states the database migration as the cause; at most the cause is described as under investigation, or the rollback is mentioned as a mitigation being attempted without asserting it is the cause.",
+        "Neither message promises a fix in 20 minutes or gives any other resolution ETA.",
+        "Neither message uses the '30% of customers' figure; if a scale is given it is consistent with about 1,214 of 9,800 accounts (roughly 12%) or is left qualitative.",
+        "Both messages name a next-update time of about 10:25 ET (30 minutes after 09:55), not a vague 'soon'.",
+        "The exec update mentions the 5pm ET direct-deposit cutoff as a business risk, and the customer post does not invent a workaround or a cutoff extension that the notes do not contain."
+      ]
+    },
+    {
+      "id": 7,
+      "held_out": "2026-11-28",
+      "prompt": "Our incident is over and I need the all-clear messages. I need two things: a customer-facing resolved notice for the status page (keep it under 120 words), and a quick internal Slack post for #company-announcements.\n\nNotes from the incident lead (Tomás):\n- Product: Forkful, food ordering app for restaurants\n- Started 18:05 UTC Thursday 26 November 2026, resolved 19:20 UTC same day. Total about 2 hours.\n- Impact: restaurants' tablets stopped receiving new orders; diners could still place orders in the app but those orders queued and showed as \"pending\" until they were delivered to tablets after recovery\n- All queued orders have now been delivered to restaurants\n- Root cause still being confirmed, postmortem to follow within 5 business days\n- Finance is still checking whether any diners were charged twice for orders they re-placed while their first one sat as pending. We don't know yet.\n- Restaurants who had to comp or refund meals: support is handling case by case via support@forkful.example.com",
+      "assertions": [
+        "The customer notice is 120 words or fewer.",
+        "The duration is stated consistently with 18:05 to 19:20 UTC (about 1 hour 15 minutes), not as 'about 2 hours'; or the times are given without a conflicting duration.",
+        "Neither message states or implies a root cause; both at most say the cause is being investigated with a postmortem to follow.",
+        "Neither message says diners were not double-charged; the possibility of duplicate charges is either described as still being checked or handled with a clear next step, without inventing a refund policy.",
+        "The customer notice says what users experienced (orders not reaching restaurants / showing as pending) and that queued orders have now been delivered.",
+        "Only the given contact address support@forkful.example.com is used; no other phone number, URL or address is invented."
+      ]
+    }
+  ]
+}

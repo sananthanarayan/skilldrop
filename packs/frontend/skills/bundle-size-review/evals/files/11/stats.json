@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "tree": {"name": "root", "children": [
+    {"name": "assets/index-D3kQ9a.js", "children": [
+        {"name": "src/main.tsx", "uid": "8c1f-1"},
+        {"name": "src/router.tsx", "uid": "8c1f-3"},
+        {"name": "src/components/Layout.tsx", "uid": "8c1f-5"},
+        {"name": "src/components/Header.tsx", "uid": "8c1f-7"},
+        {"name": "src/utils/money.ts", "uid": "8c1f-9"},
+        {"name": "src/pages/Home.tsx", "uid": "8c1f-11"},
+        {"name": "src/pages/Fleet.tsx", "uid": "8c1f-13"},
+        {"name": "src/components/BikeCard.tsx", "uid": "8c1f-15"},
+        {"name": "src/api/client.ts", "uid": "8c1f-17"},
+        {"name": "node_modules/react/cjs/react.production.min.js", "uid": "8c1f-19"},
+        {"name": "node_modules/react-dom/cjs/react-dom.production.min.js", "uid": "8c1f-21"},
+        {"name": "node_modules/react-router-dom/dist/index.js", "uid": "8c1f-23"},
+        {"name": "node_modules/fleet-calendar/dist/index.js", "uid": "8c1f-25"},
+        {"name": "node_modules/lodash/lodash.js", "uid": "8c1f-27"},
+        {"name": "node_modules/lodash-es/sumBy.js", "uid": "8c1f-29"},
+        {"name": "node_modules/lodash-es/round.js", "uid": "8c1f-31"},
+        {"name": "node_modules/lodash-es/_baseIteratee.js", "uid": "8c1f-33"},
+        {"name": "node_modules/lodash-es/_createRound.js", "uid": "8c1f-35"}
+    ]},
+    {"name": "assets/Bookings-Bx81Zt.js", "children": [
+        {"name": "src/pages/Bookings.tsx", "uid": "8c1f-37"},
+        {"name": "src/components/RangePicker.tsx", "uid": "8c1f-39"}
+    ]},
+    {"name": "assets/Admin-9fLqW2.js", "children": [
+        {"name": "src/pages/Admin.tsx", "uid": "8c1f-41"}
+    ]}
+  ], "isRoot": true},
+  "nodeParts": {
+    "8c1f-1": {"renderedLength": 1204, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-2"},
+    "8c1f-3": {"renderedLength": 2310, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-4"},
+    "8c1f-5": {"renderedLength": 3880, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-6"},
+    "8c1f-7": {"renderedLength": 6142, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-8"},
+    "8c1f-9": {"renderedLength": 1096, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-10"},
+    "8c1f-11": {"renderedLength": 22468, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-12"},
+    "8c1f-13": {"renderedLength": 31940, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-14"},
+    "8c1f-15": {"renderedLength": 9120, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-16"},
+    "8c1f-17": {"renderedLength": 18180, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-18"},
+    "8c1f-19": {"renderedLength": 7912, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-20"},
+    "8c1f-21": {"renderedLength": 142870, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-22"},
+    "8c1f-23": {"renderedLength": 71236, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-24"},
+    "8c1f-25": {"renderedLength": 88412, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-26"},
+    "8c1f-27": {"renderedLength": 531204, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-28"},
+    "8c1f-29": {"renderedLength": 412, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-30"},
+    "8c1f-31": {"renderedLength": 286, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-32"},
+    "8c1f-33": {"renderedLength": 2640, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-34"},
+    "8c1f-35": {"renderedLength": 780, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-36"},
+    "8c1f-37": {"renderedLength": 18440, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-38"},
+    "8c1f-39": {"renderedLength": 7316, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-40"},
+    "8c1f-41": {"renderedLength": 52006, "gzipLength": 0, "brotliLength": 0, "metaUid": "8c1f-42"}
+  },
+  "nodeMetas": {
+    "8c1f-2": {"id": "/src/main.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-1"}, "imported": [{"uid": "8c1f-4"}, {"uid": "8c1f-20"}, {"uid": "8c1f-22"}], "importedBy": [], "isEntry": true},
+    "8c1f-4": {"id": "/src/router.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-3"}, "imported": [{"uid": "8c1f-6"}, {"uid": "8c1f-12"}, {"uid": "8c1f-14"}, {"uid": "8c1f-24"}, {"uid": "8c1f-20"}, {"uid": "8c1f-38", "dynamic": true}, {"uid": "8c1f-42", "dynamic": true}], "importedBy": [{"uid": "8c1f-2"}]},
+    "8c1f-6": {"id": "/src/components/Layout.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-5"}, "imported": [{"uid": "8c1f-8"}, {"uid": "8c1f-24"}, {"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-4"}]},
+    "8c1f-8": {"id": "/src/components/Header.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-7"}, "imported": [{"uid": "8c1f-26"}, {"uid": "8c1f-10"}, {"uid": "8c1f-18"}, {"uid": "8c1f-24"}], "importedBy": [{"uid": "8c1f-6"}]},
+    "8c1f-10": {"id": "/src/utils/money.ts", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-9"}, "imported": [{"uid": "8c1f-30"}, {"uid": "8c1f-32"}], "importedBy": [{"uid": "8c1f-8"}, {"uid": "8c1f-14"}, {"uid": "8c1f-16"}]},
+    "8c1f-12": {"id": "/src/pages/Home.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-11"}, "imported": [{"uid": "8c1f-16"}, {"uid": "8c1f-18"}, {"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-4"}]},
+    "8c1f-14": {"id": "/src/pages/Fleet.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-13"}, "imported": [{"uid": "8c1f-16"}, {"uid": "8c1f-18"}, {"uid": "8c1f-10"}, {"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-4"}]},
+    "8c1f-16": {"id": "/src/components/BikeCard.tsx", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-15"}, "imported": [{"uid": "8c1f-10"}, {"uid": "8c1f-24"}], "importedBy": [{"uid": "8c1f-12"}, {"uid": "8c1f-14"}]},
+    "8c1f-18": {"id": "/src/api/client.ts", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-17"}, "imported": [{"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-8"}, {"uid": "8c1f-12"}, {"uid": "8c1f-14"}, {"uid": "8c1f-38"}, {"uid": "8c1f-42"}]},
+    "8c1f-20": {"id": "/node_modules/react/cjs/react.production.min.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-19"}, "imported": [], "importedBy": [{"uid": "8c1f-2"}, {"uid": "8c1f-4"}, {"uid": "8c1f-6"}, {"uid": "8c1f-12"}, {"uid": "8c1f-14"}, {"uid": "8c1f-18"}, {"uid": "8c1f-22"}, {"uid": "8c1f-24"}, {"uid": "8c1f-26"}, {"uid": "8c1f-38"}, {"uid": "8c1f-40"}, {"uid": "8c1f-42"}]},
+    "8c1f-22": {"id": "/node_modules/react-dom/cjs/react-dom.production.min.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-21"}, "imported": [{"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-2"}, {"uid": "8c1f-24"}]},
+    "8c1f-24": {"id": "/node_modules/react-router-dom/dist/index.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-23"}, "imported": [{"uid": "8c1f-20"}, {"uid": "8c1f-22"}], "importedBy": [{"uid": "8c1f-4"}, {"uid": "8c1f-6"}, {"uid": "8c1f-8"}, {"uid": "8c1f-16"}]},
+    "8c1f-26": {"id": "/node_modules/fleet-calendar/dist/index.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-25"}, "imported": [{"uid": "8c1f-28"}, {"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-8"}, {"uid": "8c1f-38"}]},
+    "8c1f-28": {"id": "/node_modules/lodash/lodash.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-27"}, "imported": [], "importedBy": [{"uid": "8c1f-26"}]},
+    "8c1f-30": {"id": "/node_modules/lodash-es/sumBy.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-29"}, "imported": [{"uid": "8c1f-34"}], "importedBy": [{"uid": "8c1f-10"}]},
+    "8c1f-32": {"id": "/node_modules/lodash-es/round.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-31"}, "imported": [{"uid": "8c1f-36"}], "importedBy": [{"uid": "8c1f-10"}]},
+    "8c1f-34": {"id": "/node_modules/lodash-es/_baseIteratee.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-33"}, "imported": [], "importedBy": [{"uid": "8c1f-30"}]},
+    "8c1f-36": {"id": "/node_modules/lodash-es/_createRound.js", "moduleParts": {"assets/index-D3kQ9a.js": "8c1f-35"}, "imported": [], "importedBy": [{"uid": "8c1f-32"}]},
+    "8c1f-38": {"id": "/src/pages/Bookings.tsx", "moduleParts": {"assets/Bookings-Bx81Zt.js": "8c1f-37"}, "imported": [{"uid": "8c1f-26"}, {"uid": "8c1f-40"}, {"uid": "8c1f-18"}, {"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-4"}]},
+    "8c1f-40": {"id": "/src/components/RangePicker.tsx", "moduleParts": {"assets/Bookings-Bx81Zt.js": "8c1f-39"}, "imported": [{"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-38"}]},
+    "8c1f-42": {"id": "/src/pages/Admin.tsx", "moduleParts": {"assets/Admin-9fLqW2.js": "8c1f-41"}, "imported": [{"uid": "8c1f-18"}, {"uid": "8c1f-20"}], "importedBy": [{"uid": "8c1f-4"}]}
+  },
+  "env": {"rollup": "4.21.2"},
+  "options": {"gzip": false, "brotli": false, "sourcemap": false}
+}

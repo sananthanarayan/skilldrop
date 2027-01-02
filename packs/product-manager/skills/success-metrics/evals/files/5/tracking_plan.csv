@@ -1,0 +1,7 @@
+event,trigger,properties,status
+app_opened,app foregrounded,"employee_id, store_id",live
+roster_viewed,roster screen shown,"employee_id, store_id, week",live
+shift_detail_viewed,shift tapped,"employee_id, shift_id",live
+swap_requested,employee submits swap request,"employee_id, shift_id, store_id",planned
+swap_accepted_by_peer,colleague accepts,"employee_id, shift_id, peer_id",planned
+push_opened,push notification tapped,"employee_id, campaign",live

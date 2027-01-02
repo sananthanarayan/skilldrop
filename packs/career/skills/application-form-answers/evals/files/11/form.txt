@@ -1,0 +1,10 @@
+Halvorsen Data Systems - Senior Backend Engineer - Application
+
+Q1. Do you have 5 or more years of professional experience with Python? (Yes/No)
+Q2. Do you now or will you in the future require visa sponsorship to work for us? (Yes/No)
+Q3. Do you hold an active government security clearance? (Yes/No, if yes specify level)
+Q4. Briefly describe the largest-scale system you have designed or owned. (100 words max)
+Q5. Have you worked with Kafka or another event-streaming platform in production? Describe.
+Q6. Why do you want to work at Halvorsen Data Systems? (100 words max)
+Q7. Gender (optional, for monitoring purposes only)
+Q8. I confirm the information provided is accurate. (checkbox)

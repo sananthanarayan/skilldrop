@@ -1,0 +1,13 @@
+[
+  {"job_id": "R-1101", "date": "2026-11-03", "customer": "J. Veldkamp", "bike": "Gazelle city bike", "labour_eur": 45, "parts_eur": 18.5, "paid": true, "mechanic": "Sanne", "notes": ""},
+  {"job_id": "R-1102", "date": "2026-11-03", "customer": "M. Okonjo", "bike": "Cargo bike", "labour_eur": 90, "parts_eur": 132.4, "paid": true, "mechanic": "Pim", "notes": "new rear wheel"},
+  {"job_id": "R-1103", "date": "2026-11-05", "customer": "T. Haverkort", "bike": "Road bike", "labour_eur": "60.00", "parts_eur": "24.95", "paid": true, "mechanic": "Sanne", "notes": ""},
+  {"job_id": "R-1104", "date": "2026-11-07", "customer": "L. de Bruijn", "bike": "Kids bike", "labour_eur": 22.5, "parts_eur": 0, "paid": true, "mechanic": "Pim", "notes": "puncture, own tube"},
+  {"job_id": "R-1105", "date": "2026-11-10", "customer": "A. Yilmaz", "bike": "E-bike", "labour_eur": 75, "parts_eur": null, "paid": false, "mechanic": "Sanne", "notes": "display unit on order, price not known yet"},
+  {"job_id": "R-1106", "date": "2026-11-12", "customer": "J. Veldkamp", "bike": "Gazelle city bike", "labour_eur": 30, "parts_eur": 9.75, "paid": true, "mechanic": "Pim", "notes": ""},
+  {"job_id": "R-1107", "date": "2026-11-14", "customer": "S. Brandsma", "bike": "Folding bike", "labour_eur": 45, "parts_eur": 61, "paid": true, "mechanic": "Sanne", "notes": ""},
+  {"job_id": "R-1103", "date": "2026-11-05", "customer": "T. Haverkort", "bike": "Road bike", "labour_eur": "60.00", "parts_eur": "24.95", "paid": true, "mechanic": "Sanne", "notes": ""},
+  {"job_id": "R-1108", "date": "2026-11-19", "customer": "K. Dijkhuis", "bike": "Road bike", "labour_eur": 120, "parts_eur": 210.3, "paid": false, "mechanic": "Pim", "notes": "full service"},
+  {"job_id": "R-1109", "date": "2026-11-21", "customer": "M. Okonjo", "bike": "Cargo bike", "labour_eur": "15,00", "parts_eur": 4.2, "paid": true, "mechanic": "Sanne", "notes": "brake adjust"},
+  {"job_id": "R-1110", "date": "2026-11-26", "customer": "F. Akkerman", "bike": "City bike", "labour_eur": 45, "parts_eur": 27.5, "paid": true, "mechanic": "Pim", "notes": ""}
+]

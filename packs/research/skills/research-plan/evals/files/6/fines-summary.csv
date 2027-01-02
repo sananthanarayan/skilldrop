@@ -1,0 +1,9 @@
+# Halden Regional Library - overdue fines, fiscal 2025 (Jan-Dec). Prepared by Finance (M. Tessier), 20 Nov 2026
+# "assessed" = fines charged to accounts. "collected" = cash actually received. "waived" = written off at desk or by amnesty.
+category,assessed,collected,waived
+Adult materials,151300,84900,31200
+Children's and teen materials,60700,36500,14800
+Total,212000,121400,46000
+# Staff time handling fines at desks: not measured.
+# Blocked cards (balance over $10) as of 31 Oct 2026: 6310 system-wide. Branch breakdown: not in standard reports, needs custom ILS query.
+# Fiscal 2026 year-to-date: not yet closed.

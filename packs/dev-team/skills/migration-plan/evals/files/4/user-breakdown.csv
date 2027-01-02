@@ -1,0 +1,6 @@
+segment,accounts,bcrypt,sha1,mfa,active_last_90d
+students,151200,96300,54900,none,118400
+teachers,21700,12500,9200,totp,19900
+district_admins,2400,2400,0,totp,2350
+parents_sso_only,9000,n/a,n/a,none,6100
+TOTAL,184700,,,,
