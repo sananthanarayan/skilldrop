@@ -31,4 +31,4 @@ on Windows in CI ([RFC-0056](../rfcs/0056-search-and-windows-ci.md)).
 
 | Idea | Why | Size | Depends on |
 |---|---|---|---|
-| **Turn on the weekly evals** | The workflow, the monthly assertion run and the trend on the site are all built ([RFC-0055](../rfcs/0055-eval-history-branch.md)); they skip without an `ANTHROPIC_API_KEY` secret. Set `EVALS_MONTHLY_BUDGET` to change the monthly cap from $20. | S | You adding the secret |
+| **Turn on the weekly evals** | The workflow, the monthly assertion run and the trend on the site are all built ([RFC-0055](../rfcs/0055-eval-history-branch.md)); they skip until the `evals` environment has an `ANTHROPIC_API_KEY` secret ([RFC-0097](../rfcs/0097-evals-key-in-its-own-environment.md)). `EVALS_WEEKLY_BUDGET` ($2) and `EVALS_MONTHLY_BUDGET` ($8) set the caps. | S | You adding the secret |

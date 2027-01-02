@@ -839,7 +839,7 @@ def trend_section(runs):
     monthly = [r for r in runs if r.get("assertions") and r.get("scope", "all") == "all"]
     if not weekly and not monthly:
         return ('<h2 id="trend">Week by week</h2><p>No scheduled run yet. The weekly trigger check and the monthly '
-                'assertion run start once the repository has an <code>ANTHROPIC_API_KEY</code> secret; each run then '
+                'assertion run start once the <code>evals</code> environment has an <code>ANTHROPIC_API_KEY</code> secret; each run then '
                 'adds a point here.</p>')
     parts = ['<h2 id="trend">Week by week</h2>']
     if weekly:

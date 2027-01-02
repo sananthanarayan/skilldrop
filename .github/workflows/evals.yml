@@ -1,12 +1,15 @@
 # Skill evals against a live model — report-only, never a merge gate.
-# Needs an ANTHROPIC_API_KEY repository secret; without it the run prints a notice and passes.
+# Needs ANTHROPIC_API_KEY as a secret of the `evals` environment, which only main may use
+# (RFC-0097); without it the run prints a notice and passes. Don't add it as a repository
+# secret: every workflow on every branch could then read it.
 #
 # Two schedules:
 #   weekly   activation (trigger queries): does each skill get picked when it should, and not
-#            when it shouldn't. Cheap: one short call per query.
+#            when it shouldn't. One short call per query, under a dollar budget (repository
+#            variable EVALS_WEEKLY_BUDGET, default 2).
 #   monthly  assertion evals: each eval's prompt run through its skill and graded by a judge.
 #            Costs a generation and a judgement per eval, so it runs under a dollar budget
-#            (repository variable EVALS_MONTHLY_BUDGET, default 20) and covers a different part
+#            (repository variable EVALS_MONTHLY_BUDGET, default 8) and covers a different part
 #            of the catalogue each month when the budget runs out first.
 # Calls already in flight when the budget is reached still finish, so a run can end a few
 # cents over it.
@@ -30,7 +33,7 @@ on:
         type: boolean
         default: false
       budget:
-        description: "Dollar cap for this run (blank = no cap for activation, the monthly budget for assertions)"
+        description: "Dollar cap for this run (blank = the weekly budget for activation, the monthly one with assertions)"
         required: false
         default: ""
 
@@ -44,6 +47,7 @@ concurrency:
 jobs:
   evals:
     runs-on: ubuntu-latest
+    environment: evals
     timeout-minutes: 90
     outputs:
       summary: ${{ steps.run.outputs.summary }}
@@ -60,7 +64,8 @@ jobs:
           ASSERTIONS: ${{ inputs.assertions }}
           BUDGET: ${{ inputs.budget }}
           SCHEDULE: ${{ github.event.schedule }}
-          MONTHLY_BUDGET: ${{ vars.EVALS_MONTHLY_BUDGET || '20' }}
+          WEEKLY_BUDGET: ${{ vars.EVALS_WEEKLY_BUDGET || '2' }}
+          MONTHLY_BUDGET: ${{ vars.EVALS_MONTHLY_BUDGET || '8' }}
         run: |
           set -euo pipefail
           args=()
@@ -69,8 +74,8 @@ jobs:
             args+=(--assertions --no-activation --budget "$MONTHLY_BUDGET")
           elif [ "${ASSERTIONS:-false}" = "true" ]; then
             args+=(--assertions --budget "${BUDGET:-$MONTHLY_BUDGET}")
-          elif [ -n "${BUDGET:-}" ]; then
-            args+=(--budget "$BUDGET")
+          else
+            args+=(--budget "${BUDGET:-$WEEKLY_BUDGET}")
           fi
           python3 run_evals.py --out evals-results.json --summary evals-summary.json "${args[@]}"
           if [ -f evals-summary.json ]; then

@@ -35,7 +35,8 @@ from concurrent.futures import ThreadPoolExecutor
 import catalog
 from anthropic_api import APIError, api_key, messages
 
-ROUTER_MODEL = "claude-haiku-4-5-20251001"
+ROUTER_MODEL = "claude-haiku-5-5"
+ROUTER_EFFORT = "low"  # sent only to ROUTER_MODEL: an older model passed with --model may reject it
 SKILL_MODEL = "claude-sonnet-5-5"
 JUDGE_MODEL = "claude-sonnet-5-5"
 
@@ -76,9 +77,19 @@ def router_prompt(all_skills):
             "request — or `none` if no skill fits. Reply with the name only, nothing else.")
 
 
+def metered(model, system, user, **kw):
+    """One paid call. A reply cut off at max_tokens raises: scoring half an answer, or an empty
+    one whose tokens all went on thinking, would report a failure the model didn't make."""
+    text, resp = messages(model, system, user, raw=True, **kw)
+    METER.charge(model, resp.get("usage"))
+    if resp.get("stop_reason") == "max_tokens":
+        raise APIError(f"{model} reply cut off at {kw.get('max_tokens')} tokens")
+    return text
+
+
 def route(system, query, model):
-    text, usage = messages(model, system, query, max_tokens=20, cache_system=True)
-    METER.charge(model, usage)
+    text = metered(model, system, query, max_tokens=1024, cache_system=True,
+                   effort=ROUTER_EFFORT if model == ROUTER_MODEL else None)
     return text.strip().strip("`").split()[0].lower() if text.strip() else "none"
 
 
@@ -114,13 +125,14 @@ def skill_system(md):
 
 def grade(judge_model, output, asserts, send=None):
     """Judge one output against its assertions. Returns (rows, whatever send returned second).
-    send replaces the API call for a caller that caches or meters it (run_bench.py)."""
+    send replaces the API call for a caller that caches or meters it (run_bench.py); without
+    it, a judge that skips an assertion raises instead of counting it as missed."""
     numbered = "\n".join(f"{i}. {a}" for i, a in enumerate(asserts, 1))
-    verdict, meta = (send or messages)(judge_model, JUDGE_SYSTEM,
-                                       f"<output>\n{output}\n</output>\n\n<assertions>\n{numbered}\n</assertions>",
-                                       max_tokens=2000)
-    if send is None:
-        METER.charge(judge_model, meta)
+    request = f"<output>\n{output}\n</output>\n\n<assertions>\n{numbered}\n</assertions>"
+    if send:
+        verdict, meta = send(judge_model, JUDGE_SYSTEM, request, max_tokens=2000)
+    else:
+        verdict, meta = metered(judge_model, JUDGE_SYSTEM, request, max_tokens=8000, timeout=600), None
     start = verdict.find("[")  # the first JSON array; a judge may add prose after it
     try:
         grades = json.JSONDecoder().raw_decode(verdict[start:])[0] if start >= 0 else []
@@ -129,6 +141,8 @@ def grade(judge_model, output, asserts, send=None):
         grades = [{"n": int(n), "pass": p == "true", "why": "judge reply was not valid JSON"}
                   for n, p in re.findall(r'"n"\s*:\s*(\d+)\s*,\s*"pass"\s*:\s*(true|false)', verdict)]
     by_n = {g.get("n"): g for g in grades if isinstance(g, dict)}
+    if send is None and any(i not in by_n for i in range(1, len(asserts) + 1)):
+        raise APIError("the judge did not grade every assertion")
     return [{"assertion": a, "pass": bool(by_n.get(i, {}).get("pass")), "why": by_n.get(i, {}).get("why", "not graded")}
             for i, a in enumerate(asserts, 1)], meta
 
@@ -150,8 +164,7 @@ def assertions(skills, skill_model, judge_model, workers):
         if METER.exhausted():
             return {"skill": s, "id": e.get("id"), "skipped": "budget"}
         try:
-            out, usage = messages(skill_model, skill_system(md), e["prompt"], max_tokens=8000)
-            METER.charge(skill_model, usage)
+            out = metered(skill_model, skill_system(md), e["prompt"], max_tokens=16000, timeout=600)
             rows, _ = grade(judge_model, out, e["assertions"])
         except (APIError, json.JSONDecodeError) as err:
             return {"skill": s, "id": e.get("id"), "error": str(err)}
@@ -252,7 +265,7 @@ def main():
 
     if not api_key():
         print("::notice::ANTHROPIC_API_KEY is not set — skipping the eval run. "
-              "Add it as a repository secret to turn the weekly evals on.")
+              "Add it as a secret of the `evals` environment to turn the scheduled evals on (RFC-0097).")
         return 0
     all_skills = catalog.skills()
     skills = [s.strip() for s in a.skills.split(",")] if a.skills else all_skills
